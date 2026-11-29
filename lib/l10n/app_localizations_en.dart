@@ -1678,6 +1678,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'fullNewMoon': 'Purnima & Amavasya',
       'vrat': 'Vrats',
       'regional': 'Regional',
+      'otherFaiths': 'Other faiths',
       'other': '$category',
     });
     return '$_temp0';
@@ -1799,6 +1800,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'karthigaiDeepam': 'Karthigai Deepam',
       'hornbillFestival': 'Hornbill Festival begins',
       'vaikunthaEkadashi': 'Vaikuntha Ekadashi',
+      'ramadanBegins': 'Ramadan begins',
+      'shabEBarat': 'Shab-e-Barat',
+      'eidUlFitr': 'Eid al-Fitr',
+      'eidUlAdha': 'Eid al-Adha (Bakrid)',
+      'islamicNewYear': 'Islamic New Year',
+      'ashura': 'Muharram (Ashura)',
+      'miladUnNabi': 'Milad-un-Nabi',
+      'ashWednesday': 'Ash Wednesday',
+      'palmSunday': 'Palm Sunday',
+      'goodFriday': 'Good Friday',
+      'easter': 'Easter',
+      'christmas': 'Christmas',
+      'guruGobindSinghJayanti': 'Guru Gobind Singh Jayanti',
+      'holaMohalla': 'Hola Mohalla',
+      'guruArjanDevMartyrdom': 'Guru Arjan Dev Martyrdom Day',
+      'guruTeghBahadurMartyrdom': 'Guru Tegh Bahadur Martyrdom Day',
+      'mahavirJayanti': 'Mahavir Jayanti',
+      'paryushanBegins': 'Paryushan begins',
+      'samvatsari': 'Samvatsari',
+      'jamshediNavroz': 'Jamshedi Navroz',
+      'parsiNewYear': 'Parsi New Year (Navroz)',
+      'khordadSal': 'Khordad Sal',
       'other': '$id',
     });
     return '$_temp0';
@@ -6484,6 +6507,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'hornbillFestival':
           'Nagaland\'s ten-day festival of tribal culture begins.',
       'vaikunthaEkadashi': 'The gate to Vaikuntha opens in Vishnu temples.',
+      'ramadanBegins': 'The month of fasting from dawn to sunset begins.',
+      'shabEBarat': 'Night of forgiveness and prayer in the month of Sha\'ban.',
+      'eidUlFitr':
+          'Festival marking the end of Ramadan, with Eid prayers, sevaiyan and charity.',
+      'eidUlAdha':
+          'Festival of sacrifice, remembering Prophet Ibrahim\'s devotion.',
+      'islamicNewYear': 'First day of Muharram, the start of the Hijri year.',
+      'ashura':
+          'Tenth of Muharram, remembering the martyrdom of Imam Hussain at Karbala.',
+      'miladUnNabi': 'Birth anniversary of Prophet Muhammad.',
+      'ashWednesday':
+          'Start of Lent, forty days of prayer and fasting before Easter.',
+      'palmSunday':
+          'Remembers Jesus\' entry into Jerusalem; the start of Holy Week.',
+      'goodFriday': 'Remembers the crucifixion of Jesus Christ.',
+      'easter': 'Celebrates the resurrection of Jesus Christ.',
+      'christmas': 'Celebrates the birth of Jesus Christ.',
+      'guruGobindSinghJayanti':
+          'Birth anniversary of Guru Gobind Singh Ji, the tenth Sikh Guru.',
+      'holaMohalla':
+          'Sikh festival of martial skills and processions, the day after Holi, at Anandpur Sahib.',
+      'guruArjanDevMartyrdom':
+          'Remembers the martyrdom of Guru Arjan Dev Ji, the fifth Sikh Guru.',
+      'guruTeghBahadurMartyrdom':
+          'Remembers the martyrdom of Guru Tegh Bahadur Ji, the ninth Sikh Guru.',
+      'mahavirJayanti':
+          'Birth anniversary of Bhagwan Mahavir, the 24th Tirthankara.',
+      'paryushanBegins':
+          'Eight days of Jain fasting, prayer and reflection begin.',
+      'samvatsari':
+          'Day of forgiveness that ends Paryushan: Micchami Dukkadam.',
+      'jamshediNavroz':
+          'Parsi spring New Year at the equinox, named after King Jamshed.',
+      'parsiNewYear':
+          'New Year in the Shahenshahi calendar, with fire-temple prayers and feasts.',
+      'khordadSal': 'Birth anniversary of Prophet Zarathustra.',
       'other': '$id',
     });
     return '$_temp0';
@@ -6510,4 +6569,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get regionalFestivalNote =>
       'Regional festivals follow each state\'s own tradition. Local almanacs can differ by a day, so check with your family or temple.';
+
+  @override
+  String festivalFaith(String faith) {
+    String _temp0 = intl.Intl.selectLogic(faith, {
+      'islam': 'Islam',
+      'christianity': 'Christianity',
+      'sikhism': 'Sikhism',
+      'jainism': 'Jainism',
+      'buddhism': 'Buddhism',
+      'zoroastrianism': 'Zoroastrianism',
+      'other': '$faith',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalFaithTitle => 'Faith';
+
+  @override
+  String get faithFestivalNote =>
+      'These dates follow each faith\'s own calendar. Check with your community for local practice.';
+
+  @override
+  String get islamicFestivalNote =>
+      'Islamic dates depend on the local sighting of the crescent moon and can move by a day.';
 }

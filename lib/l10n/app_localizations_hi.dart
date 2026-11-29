@@ -1671,6 +1671,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'fullNewMoon': 'पूर्णिमा और अमावस्या',
       'vrat': 'व्रत',
       'regional': 'क्षेत्रीय',
+      'otherFaiths': 'अन्य धर्म',
       'other': '$category',
     });
     return '$_temp0';
@@ -1792,6 +1793,28 @@ class AppLocalizationsHi extends AppLocalizations {
       'karthigaiDeepam': 'कार्तिगई दीपम',
       'hornbillFestival': 'हॉर्नबिल उत्सव आरंभ',
       'vaikunthaEkadashi': 'वैकुंठ एकादशी',
+      'ramadanBegins': 'रमज़ान आरंभ',
+      'shabEBarat': 'शब-ए-बारात',
+      'eidUlFitr': 'ईद-उल-फ़ित्र',
+      'eidUlAdha': 'ईद-उल-अज़हा (बकरीद)',
+      'islamicNewYear': 'इस्लामी नव वर्ष',
+      'ashura': 'मुहर्रम (आशूरा)',
+      'miladUnNabi': 'मीलाद-उन-नबी',
+      'ashWednesday': 'ऐश वेडनेसडे',
+      'palmSunday': 'पाम संडे',
+      'goodFriday': 'गुड फ़्राइडे',
+      'easter': 'ईस्टर',
+      'christmas': 'क्रिसमस',
+      'guruGobindSinghJayanti': 'गुरु गोबिंद सिंह जयंती',
+      'holaMohalla': 'होला मोहल्ला',
+      'guruArjanDevMartyrdom': 'गुरु अर्जन देव शहीदी दिवस',
+      'guruTeghBahadurMartyrdom': 'गुरु तेग बहादुर शहीदी दिवस',
+      'mahavirJayanti': 'महावीर जयंती',
+      'paryushanBegins': 'पर्युषण आरंभ',
+      'samvatsari': 'संवत्सरी',
+      'jamshediNavroz': 'जमशेदी नवरोज़',
+      'parsiNewYear': 'पारसी नव वर्ष (नवरोज़)',
+      'khordadSal': 'ख़ोरदाद साल',
       'other': '$id',
     });
     return '$_temp0';
@@ -6437,6 +6460,34 @@ class AppLocalizationsHi extends AppLocalizations {
           'दीपों का पर्व; तिरुवन्नामलै पर्वत पर महादीप जलाया जाता है।',
       'hornbillFestival': 'नागालैंड का दस दिन का जनजातीय संस्कृति उत्सव आरंभ।',
       'vaikunthaEkadashi': 'विष्णु मंदिरों में वैकुंठ द्वार खुलता है।',
+      'ramadanBegins': 'सुबह से शाम तक रोज़े का महीना शुरू होता है।',
+      'shabEBarat': 'शाबान महीने में माफ़ी और इबादत की रात।',
+      'eidUlFitr': 'रमज़ान के समापन का पर्व — ईद की नमाज़, सेवइयाँ और ज़कात।',
+      'eidUlAdha': 'क़ुर्बानी का पर्व, पैग़ंबर इब्राहीम की निष्ठा की याद में।',
+      'islamicNewYear': 'मुहर्रम का पहला दिन, हिजरी वर्ष की शुरुआत।',
+      'ashura': 'मुहर्रम की दसवीं, कर्बला में इमाम हुसैन की शहादत की याद।',
+      'miladUnNabi': 'पैग़ंबर मुहम्मद का जन्मदिवस।',
+      'ashWednesday':
+          'लेंट की शुरुआत — ईस्टर से पहले चालीस दिन की प्रार्थना और उपवास।',
+      'palmSunday': 'यीशु के यरूशलेम प्रवेश की याद; पवित्र सप्ताह की शुरुआत।',
+      'goodFriday': 'यीशु मसीह के क्रूस पर चढ़ाए जाने की याद।',
+      'easter': 'यीशु मसीह के पुनरुत्थान का उत्सव।',
+      'christmas': 'यीशु मसीह के जन्म का उत्सव।',
+      'guruGobindSinghJayanti':
+          'दसवें सिख गुरु, गुरु गोबिंद सिंह जी का प्रकाश पर्व।',
+      'holaMohalla':
+          'होली के अगले दिन आनंदपुर साहिब में युद्ध-कौशल और जुलूसों का सिख पर्व।',
+      'guruArjanDevMartyrdom':
+          'पाँचवें सिख गुरु, गुरु अर्जन देव जी की शहादत की याद।',
+      'guruTeghBahadurMartyrdom':
+          'नौवें सिख गुरु, गुरु तेग बहादुर जी की शहादत की याद।',
+      'mahavirJayanti': '24वें तीर्थंकर भगवान महावीर का जन्मकल्याणक।',
+      'paryushanBegins': 'जैन उपवास, प्रार्थना और आत्मचिंतन के आठ दिन शुरू।',
+      'samvatsari': 'पर्युषण का समापन, क्षमा का दिन: मिच्छामि दुक्कड़म्।',
+      'jamshediNavroz': 'वसंत विषुव पर पारसी नव वर्ष, राजा जमशेद के नाम पर।',
+      'parsiNewYear':
+          'शहंशाही कैलेंडर का नव वर्ष, अगियारी में प्रार्थना और दावत।',
+      'khordadSal': 'पैग़ंबर ज़रथुष्ट्र का जन्मदिवस।',
       'other': '$id',
     });
     return '$_temp0';
@@ -6463,4 +6514,29 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get regionalFestivalNote =>
       'क्षेत्रीय पर्व हर राज्य की अपनी परंपरा के अनुसार होते हैं। स्थानीय पंचांग में एक दिन का अंतर हो सकता है, इसलिए परिवार या मंदिर से पुष्टि करें।';
+
+  @override
+  String festivalFaith(String faith) {
+    String _temp0 = intl.Intl.selectLogic(faith, {
+      'islam': 'इस्लाम',
+      'christianity': 'ईसाई धर्म',
+      'sikhism': 'सिख धर्म',
+      'jainism': 'जैन धर्म',
+      'buddhism': 'बौद्ध धर्म',
+      'zoroastrianism': 'पारसी धर्म',
+      'other': '$faith',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalFaithTitle => 'धर्म';
+
+  @override
+  String get faithFestivalNote =>
+      'ये तिथियाँ हर धर्म के अपने कैलेंडर के अनुसार हैं। स्थानीय परंपरा के लिए अपने समुदाय से पुष्टि करें।';
+
+  @override
+  String get islamicFestivalNote =>
+      'इस्लामी तिथियाँ स्थानीय रूप से चाँद दिखने पर निर्भर करती हैं और एक दिन आगे-पीछे हो सकती हैं।';
 }

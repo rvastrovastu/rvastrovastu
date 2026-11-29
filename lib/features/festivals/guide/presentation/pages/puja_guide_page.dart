@@ -29,7 +29,7 @@ class PujaGuidePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (id.isRegional) return _RegionalFestivalPage(id: id, date: date);
+    if (!id.hasPujaGuide) return _RegionalFestivalPage(id: id, date: date);
 
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
@@ -145,23 +145,40 @@ class _RegionalFestivalPage extends StatelessWidget {
             title: l10n.pujaGuideSection('about'),
             text: l10n.regionalFestivalAbout(id.name),
           ),
-          _Section(
-            title: l10n.festivalCelebratedIn,
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final name in states)
+          if (id.faith != null)
+            _Section(
+              title: l10n.festivalFaithTitle,
+              child: Wrap(
+                children: [
                   Chip(
-                    avatar: const Icon(Icons.place_outlined, size: 16),
-                    label: Text(name),
+                    avatar: Icon(observanceIcon(id), size: 16),
+                    label: Text(l10n.festivalFaith(id.faith!.name)),
                   ),
-              ],
+                ],
+              ),
             ),
-          ),
+          if (states.isNotEmpty)
+            _Section(
+              title: l10n.festivalCelebratedIn,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final name in states)
+                    Chip(
+                      avatar: const Icon(Icons.place_outlined, size: 16),
+                      label: Text(name),
+                    ),
+                ],
+              ),
+            ),
           const SizedBox(height: 24),
           Text(
-            l10n.regionalFestivalNote,
+            id.faith == null
+                ? l10n.regionalFestivalNote
+                : id.faith == Faith.islam
+                ? l10n.islamicFestivalNote
+                : l10n.faithFestivalNote,
             style: theme.textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),

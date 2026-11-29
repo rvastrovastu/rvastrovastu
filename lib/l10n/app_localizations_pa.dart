@@ -1670,6 +1670,7 @@ class AppLocalizationsPa extends AppLocalizations {
       'fullNewMoon': 'ਪੂਰਨਮਾਸ਼ੀ ਅਤੇ ਮੱਸਿਆ',
       'vrat': 'ਵਰਤ',
       'regional': 'ਖੇਤਰੀ',
+      'otherFaiths': 'ਹੋਰ ਧਰਮ',
       'other': '$category',
     });
     return '$_temp0';
@@ -1791,6 +1792,28 @@ class AppLocalizationsPa extends AppLocalizations {
       'karthigaiDeepam': 'ਕਾਰਤਿਗਈ ਦੀਪਮ',
       'hornbillFestival': 'ਹੌਰਨਬਿਲ ਉਤਸਵ ਸ਼ੁਰੂ',
       'vaikunthaEkadashi': 'ਵੈਕੁੰਠ ਇਕਾਦਸ਼ੀ',
+      'ramadanBegins': 'ਰਮਜ਼ਾਨ ਸ਼ੁਰੂ',
+      'shabEBarat': 'ਸ਼ਬ-ਏ-ਬਰਾਤ',
+      'eidUlFitr': 'ਈਦ-ਉਲ-ਫ਼ਿਤਰ',
+      'eidUlAdha': 'ਈਦ-ਉਲ-ਅਜ਼ਹਾ (ਬਕਰੀਦ)',
+      'islamicNewYear': 'ਇਸਲਾਮੀ ਨਵਾਂ ਸਾਲ',
+      'ashura': 'ਮੁਹੱਰਮ (ਆਸ਼ੂਰਾ)',
+      'miladUnNabi': 'ਮੀਲਾਦ-ਉਨ-ਨਬੀ',
+      'ashWednesday': 'ਐਸ਼ ਵੈਨਸਡੇ',
+      'palmSunday': 'ਪਾਮ ਸੰਡੇ',
+      'goodFriday': 'ਗੁੱਡ ਫ਼ਰਾਈਡੇ',
+      'easter': 'ਈਸਟਰ',
+      'christmas': 'ਕ੍ਰਿਸਮਸ',
+      'guruGobindSinghJayanti': 'ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ',
+      'holaMohalla': 'ਹੋਲਾ ਮਹੱਲਾ',
+      'guruArjanDevMartyrdom': 'ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ',
+      'guruTeghBahadurMartyrdom': 'ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ',
+      'mahavirJayanti': 'ਮਹਾਵੀਰ ਜਯੰਤੀ',
+      'paryushanBegins': 'ਪਰਯੂਸ਼ਣ ਸ਼ੁਰੂ',
+      'samvatsari': 'ਸੰਵਤਸਰੀ',
+      'jamshediNavroz': 'ਜਮਸ਼ੇਦੀ ਨੌਰੋਜ਼',
+      'parsiNewYear': 'ਪਾਰਸੀ ਨਵਾਂ ਸਾਲ (ਨੌਰੋਜ਼)',
+      'khordadSal': 'ਖ਼ੋਰਦਾਦ ਸਾਲ',
       'other': '$id',
     });
     return '$_temp0';
@@ -6434,6 +6457,36 @@ class AppLocalizationsPa extends AppLocalizations {
           'ਦੀਵਿਆਂ ਦਾ ਤਿਉਹਾਰ; ਤਿਰੂਵੰਨਾਮਲਾਈ ਪਹਾੜੀ ’ਤੇ ਮਹਾਦੀਪ ਜਗਾਇਆ ਜਾਂਦਾ ਹੈ।',
       'hornbillFestival': 'ਨਾਗਾਲੈਂਡ ਦਾ ਦਸ ਦਿਨਾਂ ਦਾ ਕਬਾਇਲੀ ਸਭਿਆਚਾਰ ਉਤਸਵ ਸ਼ੁਰੂ।',
       'vaikunthaEkadashi': 'ਵਿਸ਼ਨੂੰ ਮੰਦਰਾਂ ਵਿੱਚ ਵੈਕੁੰਠ ਦੁਆਰ ਖੁੱਲ੍ਹਦਾ ਹੈ।',
+      'ramadanBegins':
+          'ਸਵੇਰ ਤੋਂ ਸੂਰਜ ਡੁੱਬਣ ਤੱਕ ਰੋਜ਼ਿਆਂ ਦਾ ਮਹੀਨਾ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।',
+      'shabEBarat': 'ਸ਼ਾਬਾਨ ਮਹੀਨੇ ਵਿੱਚ ਮਾਫ਼ੀ ਅਤੇ ਇਬਾਦਤ ਦੀ ਰਾਤ।',
+      'eidUlFitr': 'ਰਮਜ਼ਾਨ ਦੀ ਸਮਾਪਤੀ ਦਾ ਤਿਉਹਾਰ — ਈਦ ਦੀ ਨਮਾਜ਼, ਸੇਵੀਆਂ ਅਤੇ ਦਾਨ।',
+      'eidUlAdha': 'ਕੁਰਬਾਨੀ ਦਾ ਤਿਉਹਾਰ, ਪੈਗੰਬਰ ਇਬਰਾਹੀਮ ਦੀ ਸ਼ਰਧਾ ਦੀ ਯਾਦ ਵਿੱਚ।',
+      'islamicNewYear': 'ਮੁਹੱਰਮ ਦਾ ਪਹਿਲਾ ਦਿਨ, ਹਿਜਰੀ ਸਾਲ ਦੀ ਸ਼ੁਰੂਆਤ।',
+      'ashura': 'ਮੁਹੱਰਮ ਦੀ ਦਸਵੀਂ, ਕਰਬਲਾ ਵਿੱਚ ਇਮਾਮ ਹੁਸੈਨ ਦੀ ਸ਼ਹਾਦਤ ਦੀ ਯਾਦ।',
+      'miladUnNabi': 'ਪੈਗੰਬਰ ਮੁਹੰਮਦ ਦਾ ਜਨਮ ਦਿਨ।',
+      'ashWednesday':
+          'ਲੈਂਟ ਦੀ ਸ਼ੁਰੂਆਤ — ਈਸਟਰ ਤੋਂ ਪਹਿਲਾਂ ਚਾਲੀ ਦਿਨ ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਵਰਤ।',
+      'palmSunday': 'ਯਿਸੂ ਦੇ ਯਰੂਸ਼ਲਮ ਪ੍ਰਵੇਸ਼ ਦੀ ਯਾਦ; ਪਵਿੱਤਰ ਹਫ਼ਤੇ ਦੀ ਸ਼ੁਰੂਆਤ।',
+      'goodFriday': 'ਯਿਸੂ ਮਸੀਹ ਨੂੰ ਸਲੀਬ ’ਤੇ ਚੜ੍ਹਾਏ ਜਾਣ ਦੀ ਯਾਦ।',
+      'easter': 'ਯਿਸੂ ਮਸੀਹ ਦੇ ਮੁੜ ਜੀ ਉੱਠਣ ਦਾ ਜਸ਼ਨ।',
+      'christmas': 'ਯਿਸੂ ਮਸੀਹ ਦੇ ਜਨਮ ਦਾ ਜਸ਼ਨ।',
+      'guruGobindSinghJayanti':
+          'ਦਸਵੇਂ ਸਿੱਖ ਗੁਰੂ, ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ।',
+      'holaMohalla':
+          'ਹੋਲੀ ਤੋਂ ਅਗਲੇ ਦਿਨ ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਜੰਗੀ ਕਰਤਬਾਂ ਅਤੇ ਨਗਰ ਕੀਰਤਨਾਂ ਦਾ ਤਿਉਹਾਰ।',
+      'guruArjanDevMartyrdom':
+          'ਪੰਜਵੇਂ ਸਿੱਖ ਗੁਰੂ, ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦੀ ਸ਼ਹਾਦਤ ਦੀ ਯਾਦ।',
+      'guruTeghBahadurMartyrdom':
+          'ਨੌਵੇਂ ਸਿੱਖ ਗੁਰੂ, ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ ਦੀ ਸ਼ਹਾਦਤ ਦੀ ਯਾਦ।',
+      'mahavirJayanti': '24ਵੇਂ ਤੀਰਥੰਕਰ ਭਗਵਾਨ ਮਹਾਵੀਰ ਦਾ ਜਨਮ ਦਿਨ।',
+      'paryushanBegins': 'ਜੈਨ ਵਰਤ, ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਆਤਮ-ਚਿੰਤਨ ਦੇ ਅੱਠ ਦਿਨ ਸ਼ੁਰੂ।',
+      'samvatsari': 'ਪਰਯੂਸ਼ਣ ਦੀ ਸਮਾਪਤੀ, ਖਿਮਾ ਦਾ ਦਿਨ: ਮਿੱਛਾਮਿ ਦੁੱਕੜਮ।',
+      'jamshediNavroz':
+          'ਬਸੰਤ ਵਿਸ਼ੁਵ ’ਤੇ ਪਾਰਸੀ ਨਵਾਂ ਸਾਲ, ਰਾਜਾ ਜਮਸ਼ੇਦ ਦੇ ਨਾਂ ’ਤੇ।',
+      'parsiNewYear':
+          'ਸ਼ਹਿਨਸ਼ਾਹੀ ਕੈਲੰਡਰ ਦਾ ਨਵਾਂ ਸਾਲ, ਅਗਿਆਰੀ ਵਿੱਚ ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਦਾਅਵਤ।',
+      'khordadSal': 'ਪੈਗੰਬਰ ਜ਼ਰਤੁਸ਼ਤ ਦਾ ਜਨਮ ਦਿਨ।',
       'other': '$id',
     });
     return '$_temp0';
@@ -6460,4 +6513,29 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get regionalFestivalNote =>
       'ਖੇਤਰੀ ਤਿਉਹਾਰ ਹਰ ਰਾਜ ਦੀ ਆਪਣੀ ਰਵਾਇਤ ਅਨੁਸਾਰ ਹੁੰਦੇ ਹਨ। ਸਥਾਨਕ ਜੰਤਰੀ ਵਿੱਚ ਇੱਕ ਦਿਨ ਦਾ ਫ਼ਰਕ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਪਰਿਵਾਰ ਜਾਂ ਮੰਦਰ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।';
+
+  @override
+  String festivalFaith(String faith) {
+    String _temp0 = intl.Intl.selectLogic(faith, {
+      'islam': 'ਇਸਲਾਮ',
+      'christianity': 'ਈਸਾਈ ਧਰਮ',
+      'sikhism': 'ਸਿੱਖ ਧਰਮ',
+      'jainism': 'ਜੈਨ ਧਰਮ',
+      'buddhism': 'ਬੁੱਧ ਧਰਮ',
+      'zoroastrianism': 'ਪਾਰਸੀ ਧਰਮ',
+      'other': '$faith',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalFaithTitle => 'ਧਰਮ';
+
+  @override
+  String get faithFestivalNote =>
+      'ਇਹ ਤਾਰੀਖ਼ਾਂ ਹਰ ਧਰਮ ਦੇ ਆਪਣੇ ਕੈਲੰਡਰ ਅਨੁਸਾਰ ਹਨ। ਸਥਾਨਕ ਰਵਾਇਤ ਲਈ ਆਪਣੇ ਭਾਈਚਾਰੇ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।';
+
+  @override
+  String get islamicFestivalNote =>
+      'ਇਸਲਾਮੀ ਤਾਰੀਖ਼ਾਂ ਸਥਾਨਕ ਚੰਦ ਦੇ ਦੀਦਾਰ ’ਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ ਅਤੇ ਇੱਕ ਦਿਨ ਅੱਗੇ-ਪਿੱਛੇ ਹੋ ਸਕਦੀਆਂ ਹਨ।';
 }

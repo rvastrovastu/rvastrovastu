@@ -1668,6 +1668,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'fullNewMoon': 'ಹುಣ್ಣಿಮೆ & ಅಮಾವಾಸ್ಯೆ',
       'vrat': 'ವ್ರತಗಳು',
       'regional': 'ಪ್ರಾದೇಶಿಕ',
+      'otherFaiths': 'ಇತರ ಧರ್ಮಗಳು',
       'other': '$category',
     });
     return '$_temp0';
@@ -1789,6 +1790,28 @@ class AppLocalizationsKn extends AppLocalizations {
       'karthigaiDeepam': 'ಕಾರ್ತಿಕ ದೀಪಂ',
       'hornbillFestival': 'ಹಾರ್ನ್‌ಬಿಲ್ ಉತ್ಸವ ಆರಂಭ',
       'vaikunthaEkadashi': 'ವೈಕುಂಠ ಏಕಾದಶಿ',
+      'ramadanBegins': 'ರಂಜಾನ್ ಆರಂಭ',
+      'shabEBarat': 'ಶಬ್-ಎ-ಬರಾತ್',
+      'eidUlFitr': 'ರಂಜಾನ್ (ಈದ್-ಉಲ್-ಫಿತ್ರ್)',
+      'eidUlAdha': 'ಬಕ್ರೀದ್ (ಈದ್-ಉಲ್-ಅಝ್ಹಾ)',
+      'islamicNewYear': 'ಇಸ್ಲಾಮಿಕ್ ಹೊಸ ವರ್ಷ',
+      'ashura': 'ಮೊಹರಂ (ಆಶೂರಾ)',
+      'miladUnNabi': 'ಮಿಲಾದ್-ಉನ್-ನಬಿ',
+      'ashWednesday': 'ಆಶ್ ವೆಡ್ನೆಸ್‌ಡೇ',
+      'palmSunday': 'ಗರಿಗಳ ಭಾನುವಾರ',
+      'goodFriday': 'ಗುಡ್ ಫ್ರೈಡೇ',
+      'easter': 'ಈಸ್ಟರ್',
+      'christmas': 'ಕ್ರಿಸ್‌ಮಸ್',
+      'guruGobindSinghJayanti': 'ಗುರು ಗೋಬಿಂದ್ ಸಿಂಗ್ ಜಯಂತಿ',
+      'holaMohalla': 'ಹೋಲಾ ಮೊಹಲ್ಲಾ',
+      'guruArjanDevMartyrdom': 'ಗುರು ಅರ್ಜನ್ ದೇವ್ ಬಲಿದಾನ ದಿನ',
+      'guruTeghBahadurMartyrdom': 'ಗುರು ತೇಗ್ ಬಹದ್ದೂರ್ ಬಲಿದಾನ ದಿನ',
+      'mahavirJayanti': 'ಮಹಾವೀರ ಜಯಂತಿ',
+      'paryushanBegins': 'ಪರ್ಯೂಷಣ ಆರಂಭ',
+      'samvatsari': 'ಸಂವತ್ಸರಿ',
+      'jamshediNavroz': 'ಜಮ್‌ಶೇದಿ ನವರೋಜ್',
+      'parsiNewYear': 'ಪಾರ್ಸಿ ಹೊಸ ವರ್ಷ (ನವರೋಜ್)',
+      'khordadSal': 'ಖೋರ್ದಾದ್ ಸಾಲ್',
       'other': '$id',
     });
     return '$_temp0';
@@ -6444,6 +6467,37 @@ class AppLocalizationsKn extends AppLocalizations {
       'hornbillFestival':
           'ನಾಗಾಲ್ಯಾಂಡ್‌ನ ಹತ್ತು ದಿನಗಳ ಬುಡಕಟ್ಟು ಸಂಸ್ಕೃತಿ ಉತ್ಸವ ಆರಂಭ.',
       'vaikunthaEkadashi': 'ವಿಷ್ಣು ದೇವಾಲಯಗಳಲ್ಲಿ ವೈಕುಂಠ ದ್ವಾರ ತೆರೆಯುತ್ತದೆ.',
+      'ramadanBegins':
+          'ಮುಂಜಾನೆಯಿಂದ ಸೂರ್ಯಾಸ್ತದವರೆಗೆ ಉಪವಾಸದ ತಿಂಗಳು ಆರಂಭವಾಗುತ್ತದೆ.',
+      'shabEBarat': 'ಶಾಬಾನ್ ತಿಂಗಳಲ್ಲಿ ಕ್ಷಮೆ ಮತ್ತು ಪ್ರಾರ್ಥನೆಯ ರಾತ್ರಿ.',
+      'eidUlFitr': 'ರಂಜಾನ್ ಮುಕ್ತಾಯದ ಹಬ್ಬ — ಈದ್ ನಮಾಜ್, ಶ್ಯಾವಿಗೆ ಮತ್ತು ದಾನ.',
+      'eidUlAdha': 'ತ್ಯಾಗದ ಹಬ್ಬ, ಪ್ರವಾದಿ ಇಬ್ರಾಹಿಂ ಅವರ ನಿಷ್ಠೆಯ ಸ್ಮರಣೆ.',
+      'islamicNewYear': 'ಮೊಹರಂನ ಮೊದಲ ದಿನ, ಹಿಜ್ರಿ ವರ್ಷದ ಆರಂಭ.',
+      'ashura': 'ಮೊಹರಂನ ಹತ್ತನೇ ದಿನ, ಕರ್ಬಲಾದಲ್ಲಿ ಇಮಾಮ್ ಹುಸೇನ್ ಬಲಿದಾನದ ಸ್ಮರಣೆ.',
+      'miladUnNabi': 'ಪ್ರವಾದಿ ಮುಹಮ್ಮದ್ ಅವರ ಜನ್ಮದಿನ.',
+      'ashWednesday':
+          'ಲೆಂಟ್ ಆರಂಭ — ಈಸ್ಟರ್‌ಗೆ ಮುನ್ನ ನಲವತ್ತು ದಿನಗಳ ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಉಪವಾಸ.',
+      'palmSunday': 'ಯೇಸುವಿನ ಜೆರುಸಲೇಮ್ ಪ್ರವೇಶದ ಸ್ಮರಣೆ; ಪವಿತ್ರ ವಾರದ ಆರಂಭ.',
+      'goodFriday': 'ಯೇಸು ಕ್ರಿಸ್ತನನ್ನು ಶಿಲುಬೆಗೇರಿಸಿದ ದಿನದ ಸ್ಮರಣೆ.',
+      'easter': 'ಯೇಸು ಕ್ರಿಸ್ತನ ಪುನರುತ್ಥಾನದ ಆಚರಣೆ.',
+      'christmas': 'ಯೇಸು ಕ್ರಿಸ್ತನ ಜನ್ಮೋತ್ಸವ.',
+      'guruGobindSinghJayanti':
+          'ಹತ್ತನೇ ಸಿಖ್ ಗುರು, ಗುರು ಗೋಬಿಂದ್ ಸಿಂಗ್ ಜೀ ಅವರ ಜಯಂತಿ.',
+      'holaMohalla':
+          'ಹೋಳಿಯ ಮರುದಿನ ಆನಂದಪುರ ಸಾಹಿಬ್‌ನಲ್ಲಿ ಸಮರ ಕಲೆ ಮತ್ತು ಮೆರವಣಿಗೆಗಳ ಸಿಖ್ ಹಬ್ಬ.',
+      'guruArjanDevMartyrdom':
+          'ಐದನೇ ಸಿಖ್ ಗುರು, ಗುರು ಅರ್ಜನ್ ದೇವ್ ಜೀ ಅವರ ಬಲಿದಾನದ ಸ್ಮರಣೆ.',
+      'guruTeghBahadurMartyrdom':
+          'ಒಂಬತ್ತನೇ ಸಿಖ್ ಗುರು, ಗುರು ತೇಗ್ ಬಹದ್ದೂರ್ ಜೀ ಅವರ ಬಲಿದಾನದ ಸ್ಮರಣೆ.',
+      'mahavirJayanti': '24ನೇ ತೀರ್ಥಂಕರ ಭಗವಾನ್ ಮಹಾವೀರರ ಜನ್ಮದಿನ.',
+      'paryushanBegins':
+          'ಜೈನ ಉಪವಾಸ, ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಆತ್ಮಚಿಂತನೆಯ ಎಂಟು ದಿನಗಳು ಆರಂಭ.',
+      'samvatsari': 'ಪರ್ಯೂಷಣದ ಸಮಾರೋಪ, ಕ್ಷಮೆಯ ದಿನ: ಮಿಚ್ಛಾಮಿ ದುಕ್ಕಡಂ.',
+      'jamshediNavroz':
+          'ವಸಂತ ವಿಷುವದಂದು ಪಾರ್ಸಿ ಹೊಸ ವರ್ಷ, ರಾಜ ಜಮ್‌ಶೇದ್ ಹೆಸರಿನಲ್ಲಿ.',
+      'parsiNewYear':
+          'ಶಹೆನ್‌ಶಾಹಿ ಪಂಚಾಂಗದ ಹೊಸ ವರ್ಷ, ಅಗ್ನಿ ಮಂದಿರದಲ್ಲಿ ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಔತಣ.',
+      'khordadSal': 'ಪ್ರವಾದಿ ಜರತುಷ್ಟ್ರರ ಜನ್ಮದಿನ.',
       'other': '$id',
     });
     return '$_temp0';
@@ -6470,4 +6524,29 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get regionalFestivalNote =>
       'ಪ್ರಾದೇಶಿಕ ಹಬ್ಬಗಳು ಆಯಾ ರಾಜ್ಯದ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸುತ್ತವೆ. ಸ್ಥಳೀಯ ಪಂಚಾಂಗದಲ್ಲಿ ಒಂದು ದಿನದ ವ್ಯತ್ಯಾಸ ಇರಬಹುದು, ಕುಟುಂಬ ಅಥವಾ ದೇವಾಲಯದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.';
+
+  @override
+  String festivalFaith(String faith) {
+    String _temp0 = intl.Intl.selectLogic(faith, {
+      'islam': 'ಇಸ್ಲಾಂ',
+      'christianity': 'ಕ್ರೈಸ್ತ ಧರ್ಮ',
+      'sikhism': 'ಸಿಖ್ ಧರ್ಮ',
+      'jainism': 'ಜೈನ ಧರ್ಮ',
+      'buddhism': 'ಬೌದ್ಧ ಧರ್ಮ',
+      'zoroastrianism': 'ಪಾರ್ಸಿ ಧರ್ಮ',
+      'other': '$faith',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalFaithTitle => 'ಧರ್ಮ';
+
+  @override
+  String get faithFestivalNote =>
+      'ಈ ದಿನಾಂಕಗಳು ಪ್ರತಿ ಧರ್ಮದ ಸ್ವಂತ ಪಂಚಾಂಗವನ್ನು ಅನುಸರಿಸುತ್ತವೆ. ಸ್ಥಳೀಯ ಆಚರಣೆಗಾಗಿ ನಿಮ್ಮ ಸಮುದಾಯದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.';
+
+  @override
+  String get islamicFestivalNote =>
+      'ಇಸ್ಲಾಮಿಕ್ ದಿನಾಂಕಗಳು ಸ್ಥಳೀಯ ಚಂದ್ರದರ್ಶನವನ್ನು ಅವಲಂಬಿಸಿವೆ ಮತ್ತು ಒಂದು ದಿನ ಬದಲಾಗಬಹುದು.';
 }

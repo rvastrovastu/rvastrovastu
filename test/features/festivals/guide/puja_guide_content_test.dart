@@ -8,8 +8,8 @@ import 'puja_guide_test_bundle.dart';
 void main() {
   final repository = PujaGuideRepository(FileAssetBundle());
 
-  // Regional festivals get a short about page instead of a puja guide.
-  final guided = ObservanceId.values.where((id) => !id.isRegional).toSet();
+  // Regional and other-faith festivals get a short about page instead.
+  final guided = ObservanceId.values.where((id) => id.hasPujaGuide).toSet();
 
   test('every all-India observance has a spec', () {
     expect(pujaGuideSpecs.keys.toSet(), guided);

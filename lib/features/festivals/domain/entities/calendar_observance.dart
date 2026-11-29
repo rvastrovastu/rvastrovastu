@@ -88,9 +88,70 @@ enum ObservanceId {
   karthigaiDeepam,
   hornbillFestival,
   vaikunthaEkadashi,
+  // Festivals of other faiths; see [ObservanceIdInfo.faith].
+  ramadanBegins,
+  shabEBarat,
+  eidUlFitr,
+  eidUlAdha,
+  islamicNewYear,
+  ashura,
+  miladUnNabi,
+  ashWednesday,
+  palmSunday,
+  goodFriday,
+  easter,
+  christmas,
+  guruGobindSinghJayanti,
+  holaMohalla,
+  guruArjanDevMartyrdom,
+  guruTeghBahadurMartyrdom,
+  mahavirJayanti,
+  paryushanBegins,
+  samvatsari,
+  jamshediNavroz,
+  parsiNewYear,
+  khordadSal,
 }
 
-enum ObservanceCategory { festival, ekadashi, fullNewMoon, vrat, regional }
+enum ObservanceCategory {
+  festival,
+  ekadashi,
+  fullNewMoon,
+  vrat,
+  regional,
+  otherFaiths,
+}
+
+/// Faiths other than Hinduism whose festivals the calendar shows. The enum
+/// name is the localization key used by `festivalFaith`.
+enum Faith { islam, christianity, sikhism, jainism, buddhism, zoroastrianism }
+
+const Map<ObservanceId, Faith> faithFestivals = {
+  ObservanceId.ramadanBegins: Faith.islam,
+  ObservanceId.shabEBarat: Faith.islam,
+  ObservanceId.eidUlFitr: Faith.islam,
+  ObservanceId.eidUlAdha: Faith.islam,
+  ObservanceId.islamicNewYear: Faith.islam,
+  ObservanceId.ashura: Faith.islam,
+  ObservanceId.miladUnNabi: Faith.islam,
+  ObservanceId.ashWednesday: Faith.christianity,
+  ObservanceId.palmSunday: Faith.christianity,
+  ObservanceId.goodFriday: Faith.christianity,
+  ObservanceId.easter: Faith.christianity,
+  ObservanceId.christmas: Faith.christianity,
+  ObservanceId.guruNanakJayanti: Faith.sikhism,
+  ObservanceId.guruGobindSinghJayanti: Faith.sikhism,
+  ObservanceId.holaMohalla: Faith.sikhism,
+  ObservanceId.guruArjanDevMartyrdom: Faith.sikhism,
+  ObservanceId.guruTeghBahadurMartyrdom: Faith.sikhism,
+  ObservanceId.mahavirJayanti: Faith.jainism,
+  ObservanceId.paryushanBegins: Faith.jainism,
+  ObservanceId.samvatsari: Faith.jainism,
+  ObservanceId.buddhaPurnima: Faith.buddhism,
+  ObservanceId.jamshediNavroz: Faith.zoroastrianism,
+  ObservanceId.parsiNewYear: Faith.zoroastrianism,
+  ObservanceId.khordadSal: Faith.zoroastrianism,
+};
 
 const _north = {
   IndianRegion.punjab,
@@ -141,14 +202,6 @@ const Map<ObservanceId, Set<IndianRegion>> regionalFestivalRegions = {
   ObservanceId.pohelaBoishakh: {IndianRegion.westBengal, IndianRegion.tripura},
   ObservanceId.panaSankranti: {IndianRegion.odisha},
   ObservanceId.moatsu: {IndianRegion.nagaland},
-  ObservanceId.buddhaPurnima: {
-    IndianRegion.sikkim,
-    IndianRegion.ladakh,
-    IndianRegion.arunachalPradesh,
-    IndianRegion.bihar,
-    IndianRegion.maharashtra,
-    IndianRegion.tripura,
-  },
   ObservanceId.jamaiSasthi: {IndianRegion.westBengal, IndianRegion.tripura},
   ObservanceId.rajaParba: {IndianRegion.odisha},
   ObservanceId.rathYatra: {IndianRegion.odisha, IndianRegion.westBengal},
@@ -208,7 +261,6 @@ const Map<ObservanceId, Set<IndianRegion>> regionalFestivalRegions = {
     IndianRegion.uttarPradesh,
     IndianRegion.delhi,
   },
-  ObservanceId.guruNanakJayanti: _north,
   ObservanceId.devDeepawali: {IndianRegion.uttarPradesh},
   ObservanceId.boitaBandana: {IndianRegion.odisha},
   ObservanceId.karthigaiDeepam: _tamil,
@@ -228,6 +280,12 @@ extension ObservanceIdInfo on ObservanceId {
 
   bool get isRegional => regionalFestivalRegions.containsKey(this);
 
+  /// The faith this festival belongs to, or `null` for Hindu observances.
+  Faith? get faith => faithFestivals[this];
+
+  /// Festivals with a short about page rather than a puja guide.
+  bool get hasPujaGuide => !isRegional && faith == null;
+
   /// Whether this shows for someone in [region]. With no region chosen,
   /// every festival shows.
   bool shownIn(IndianRegion? region) =>
@@ -235,6 +293,7 @@ extension ObservanceIdInfo on ObservanceId {
 
   ObservanceCategory get category {
     if (isRegional) return ObservanceCategory.regional;
+    if (faith != null) return ObservanceCategory.otherFaiths;
     switch (this) {
       case ObservanceId.ekadashi:
       case ObservanceId.nirjalaEkadashi:

@@ -442,6 +442,37 @@ class BuildFestivalCalendar {
       14,
       ObservanceTime.sunrise,
     ),
+    // Jain and Sikh festivals that follow the lunar calendar.
+    _FestivalRule(
+      ObservanceId.mahavirJayanti,
+      LunarMonth.chaitra,
+      12,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.samvatsari,
+      LunarMonth.bhadrapada,
+      3,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.guruGobindSinghJayanti,
+      LunarMonth.pausha,
+      6,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.guruArjanDevMartyrdom,
+      LunarMonth.jyeshtha,
+      3,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.guruTeghBahadurMartyrdom,
+      LunarMonth.margashirsha,
+      4,
+      ObservanceTime.sunrise,
+    ),
   ];
 
   static const List<_SolarRule> _solar = [
@@ -497,7 +528,35 @@ class BuildFestivalCalendar {
     _FixedRule(ObservanceId.moatsu, 5, 1),
     _FixedRule(ObservanceId.solung, 9, 1),
     _FixedRule(ObservanceId.hornbillFestival, 12, 1),
+    _FixedRule(ObservanceId.jamshediNavroz, 3, 21),
+    _FixedRule(ObservanceId.christmas, 12, 25),
   ];
+
+  /// Islamic festivals as (Hijri month, day).
+  static const Map<ObservanceId, (int, int)> _islamic = {
+    ObservanceId.islamicNewYear: (1, 1),
+    ObservanceId.ashura: (1, 10),
+    ObservanceId.miladUnNabi: (3, 12),
+    ObservanceId.shabEBarat: (8, 14),
+    ObservanceId.ramadanBegins: (9, 1),
+    ObservanceId.eidUlFitr: (10, 1),
+    ObservanceId.eidUlAdha: (12, 10),
+  };
+
+  /// The conjunction before 1 Ramadan 1447, which anchors the numbering of
+  /// Hijri months.
+  static final DateTime _ramadan1447Conjunction = DateTime.utc(
+    2026,
+    2,
+    17,
+    12,
+    1,
+  );
+  static const double _synodicDays = 29.530588;
+
+  /// The crescent counts as seen once the Moon is this far from the Sun at
+  /// sunset. 12° reproduces the dates India announced for 2024–2026.
+  static const double _crescentElongation = 12;
 
   static const List<_RecurringRule> _recurring = [
     _RecurringRule(ObservanceId.ekadashi, {10, 25}, ObservanceTime.sunrise),
@@ -592,8 +651,38 @@ class BuildFestivalCalendar {
       results.addAll(_nakshatraFestivals(data, rule));
     }
     results.addAll(_vaikunthaEkadashi(data));
+    results.addAll(_islamicFestivals(data));
+    results.addAll(_derivedFaithFestivals(results.toList()));
 
     for (var year = from.year; year <= to.year; year++) {
+      final easter = easterSunday(year);
+      DateTime fromEaster(int days) =>
+          DateTime(easter.year, easter.month, easter.day + days);
+      results
+        ..add(
+          CalendarObservance(
+            date: fromEaster(-46),
+            id: ObservanceId.ashWednesday,
+          ),
+        )
+        ..add(
+          CalendarObservance(date: fromEaster(-7), id: ObservanceId.palmSunday),
+        )
+        ..add(
+          CalendarObservance(date: fromEaster(-2), id: ObservanceId.goodFriday),
+        )
+        ..add(CalendarObservance(date: easter, id: ObservanceId.easter));
+
+      final navroz = parsiNewYear(year);
+      results
+        ..add(CalendarObservance(date: navroz, id: ObservanceId.parsiNewYear))
+        ..add(
+          CalendarObservance(
+            date: DateTime(navroz.year, navroz.month, navroz.day + 5),
+            id: ObservanceId.khordadSal,
+          ),
+        );
+
       for (final rule in _fixed) {
         results.add(
           CalendarObservance(
@@ -758,6 +847,100 @@ class BuildFestivalCalendar {
     return found;
   }
 
+  /// Festivals dated from others: Hola Mohalla is the day after Holi and
+  /// Paryushan begins seven days before Samvatsari.
+  static List<CalendarObservance> _derivedFaithFestivals(
+    List<CalendarObservance> found,
+  ) => [
+    for (final o in found)
+      if (o.id == ObservanceId.holi)
+        CalendarObservance(
+          date: DateTime(o.date.year, o.date.month, o.date.day + 1),
+          id: ObservanceId.holaMohalla,
+        )
+      else if (o.id == ObservanceId.samvatsari)
+        CalendarObservance(
+          date: DateTime(o.date.year, o.date.month, o.date.day - 7),
+          id: ObservanceId.paryushanBegins,
+        ),
+  ];
+
+  /// Islamic festivals. Each Hijri month begins the day after the first
+  /// evening on which the new crescent could be seen from this place;
+  /// local committees announce the actual date after sighting it.
+  List<CalendarObservance> _islamicFestivals(LunarCalendarData data) {
+    final found = <CalendarObservance>[];
+    for (final newMoon in data.newMoons) {
+      final conjunction = newMoon.time.toUtc();
+      final lunations =
+          conjunction.difference(_ramadan1447Conjunction).inMinutes /
+          (_synodicDays * 24 * 60);
+      final month = (8 + lunations.round()) % 12 + 1;
+
+      DateTime? firstDay;
+      for (var offset = -1; offset <= 3 && firstDay == null; offset++) {
+        final date = DateTime(
+          conjunction.year,
+          conjunction.month,
+          conjunction.day + offset,
+        );
+        final sunset = _sunsetOn(data.days, date);
+        if (sunset == null || !sunset.isAfter(conjunction)) continue;
+        final elongation = _elongationAt(data.tithis, sunset);
+        if (elongation != null && elongation >= _crescentElongation) {
+          firstDay = DateTime(date.year, date.month, date.day + 1);
+        }
+      }
+      if (firstDay == null) continue;
+
+      for (final MapEntry(key: id, value: (m, d)) in _islamic.entries) {
+        if (m != month) continue;
+        found.add(
+          CalendarObservance(
+            date: DateTime(firstDay.year, firstDay.month, firstDay.day + d - 1),
+            id: id,
+          ),
+        );
+      }
+    }
+    return found;
+  }
+
+  /// Moon's distance ahead of the Sun in degrees, from the tithi segments
+  /// (each tithi is 12°).
+  static double? _elongationAt(List<TithiSegment> tithis, DateTime instant) {
+    for (final segment in tithis) {
+      if (!segment.contains(instant)) continue;
+      final span = segment.end.difference(segment.start).inSeconds;
+      if (span <= 0) return segment.index * 12.0;
+      final done = instant.difference(segment.start).inSeconds / span;
+      return (segment.index + done) * 12;
+    }
+    return null;
+  }
+
+  /// Sunset on [date]. Before the first computed day (the lead-in) the
+  /// nearest known sunset is moved by whole days; sunset changes by only a
+  /// minute or two a day.
+  static DateTime? _sunsetOn(List<SolarDay> days, DateTime date) {
+    final exact = _dayOn(days, date)?.sunset;
+    if (exact != null) return exact;
+    SolarDay? nearest;
+    var best = 1 << 30;
+    for (final day in days) {
+      if (day.sunset == null) continue;
+      final gap = (day.date.difference(date).inHours / 24).round().abs();
+      if (gap < best) {
+        best = gap;
+        nearest = day;
+      }
+    }
+    if (nearest == null || best > 60) return null;
+    final shift = (date.difference(_dateOnly(nearest.date)).inHours / 24)
+        .round();
+    return nearest.sunset!.add(Duration(days: shift));
+  }
+
   static SolarDay? _dayOn(List<SolarDay> days, DateTime date) {
     for (final day in days) {
       if (_dateOnly(day.date) == date) return day;
@@ -854,4 +1037,33 @@ class _MonthInfo {
   final bool isAdhik;
 
   const _MonthInfo(this.month, {required this.isAdhik});
+}
+
+/// Easter Sunday in the Gregorian calendar (Western churches), by the
+/// anonymous Gregorian algorithm.
+DateTime easterSunday(int year) {
+  final a = year % 19;
+  final b = year ~/ 100;
+  final c = year % 100;
+  final d = b ~/ 4;
+  final e = b % 4;
+  final f = (b + 8) ~/ 25;
+  final g = (b - f + 1) ~/ 3;
+  final h = (19 * a + b - d - g + 15) % 30;
+  final i = c ~/ 4;
+  final k = c % 4;
+  final l = (32 + 2 * e + 2 * i - h - k) % 7;
+  final m = (a + 11 * h + 22 * l) ~/ 451;
+  final month = (h + l - 7 * m + 114) ~/ 31;
+  final day = (h + l - 7 * m + 114) % 31 + 1;
+  return DateTime(year, month, day);
+}
+
+/// Parsi New Year (Navroz) in the Shahenshahi calendar most Indian Parsis
+/// follow. Its year is always 365 days, so the date moves a day earlier
+/// every four years: 15 August from 2024 to 2027.
+DateTime parsiNewYear(int year) {
+  final anchor = DateTime.utc(2024, 8, 15);
+  final date = anchor.add(Duration(days: 365 * (year - 2024)));
+  return DateTime(date.year, date.month, date.day);
 }

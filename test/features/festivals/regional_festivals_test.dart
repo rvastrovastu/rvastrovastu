@@ -55,7 +55,6 @@ void main() {
     expect(d[ObservanceId.baisakhi], DateTime(2026, 4, 14));
     expect(d[ObservanceId.bohagBihu], DateTime(2026, 4, 14));
     expect(d[ObservanceId.pohelaBoishakh], DateTime(2026, 4, 15));
-    expect(d[ObservanceId.buddhaPurnima], DateTime(2026, 5, 1));
     expect(d[ObservanceId.jamaiSasthi], DateTime(2026, 6, 20));
     expect(d[ObservanceId.rathYatra], DateTime(2026, 7, 16));
     expect(d[ObservanceId.kharchiPuja], DateTime(2026, 7, 21));
@@ -71,7 +70,6 @@ void main() {
     expect(d[ObservanceId.kaliPuja], DateTime(2026, 11, 8));
     expect(d[ObservanceId.gujaratiNewYear], DateTime(2026, 11, 10));
     expect(d[ObservanceId.chhathPuja], DateTime(2026, 11, 15));
-    expect(d[ObservanceId.guruNanakJayanti], DateTime(2026, 11, 24));
     expect(d[ObservanceId.hornbillFestival], DateTime(2026, 12, 1));
   });
 

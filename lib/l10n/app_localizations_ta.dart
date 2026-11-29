@@ -1680,6 +1680,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'fullNewMoon': 'பௌர்ணமி & அமாவாசை',
       'vrat': 'விரதங்கள்',
       'regional': 'மாநில விழாக்கள்',
+      'otherFaiths': 'பிற சமயங்கள்',
       'other': '$category',
     });
     return '$_temp0';
@@ -1801,6 +1802,28 @@ class AppLocalizationsTa extends AppLocalizations {
       'karthigaiDeepam': 'கார்த்திகை தீபம்',
       'hornbillFestival': 'ஹார்ன்பில் திருவிழா தொடக்கம்',
       'vaikunthaEkadashi': 'வைகுண்ட ஏகாதசி',
+      'ramadanBegins': 'ரமலான் தொடக்கம்',
+      'shabEBarat': 'ஷபே பராஅத்',
+      'eidUlFitr': 'ரமலான் பண்டிகை (ஈதுல் ஃபித்ர்)',
+      'eidUlAdha': 'பக்ரீத் (ஈதுல் அழ்ஹா)',
+      'islamicNewYear': 'இஸ்லாமியப் புத்தாண்டு',
+      'ashura': 'முஹர்ரம் (ஆஷுரா)',
+      'miladUnNabi': 'மீலாதுன் நபி',
+      'ashWednesday': 'சாம்பல் புதன்',
+      'palmSunday': 'குருத்தோலை ஞாயிறு',
+      'goodFriday': 'புனித வெள்ளி',
+      'easter': 'ஈஸ்டர்',
+      'christmas': 'கிறிஸ்துமஸ்',
+      'guruGobindSinghJayanti': 'குரு கோவிந்த் சிங் ஜெயந்தி',
+      'holaMohalla': 'ஹோலா மொஹல்லா',
+      'guruArjanDevMartyrdom': 'குரு அர்ஜன் தேவ் தியாக தினம்',
+      'guruTeghBahadurMartyrdom': 'குரு தேக் பகதூர் தியாக தினம்',
+      'mahavirJayanti': 'மகாவீர் ஜெயந்தி',
+      'paryushanBegins': 'பர்யுஷண் தொடக்கம்',
+      'samvatsari': 'சம்வத்சரி',
+      'jamshediNavroz': 'ஜம்ஷேதி நவ்ரோஸ்',
+      'parsiNewYear': 'பார்சி புத்தாண்டு (நவ்ரோஸ்)',
+      'khordadSal': 'கோர்தாத் சால்',
       'other': '$id',
     });
     return '$_temp0';
@@ -6526,6 +6549,40 @@ class AppLocalizationsTa extends AppLocalizations {
       'hornbillFestival':
           'நாகாலாந்தின் பத்து நாள் பழங்குடிப் பண்பாட்டுத் திருவிழா தொடக்கம்.',
       'vaikunthaEkadashi': 'பெருமாள் கோயில்களில் சொர்க்க வாசல் திறக்கப்படும்.',
+      'ramadanBegins':
+          'விடியல் முதல் சூரியன் மறையும் வரை நோன்பிருக்கும் மாதம் தொடங்குகிறது.',
+      'shabEBarat': 'ஷஅபான் மாதத்தில் மன்னிப்பும் வழிபாடும் நிறைந்த இரவு.',
+      'eidUlFitr': 'ரமலான் நிறைவுப் பண்டிகை — பெருநாள் தொழுகை, சேமியா, தர்மம்.',
+      'eidUlAdha':
+          'தியாகத் திருநாள், நபி இப்ராஹீமின் அர்ப்பணிப்பை நினைவுகூர்கிறது.',
+      'islamicNewYear': 'முஹர்ரம் முதல் நாள், ஹிஜ்ரி ஆண்டின் தொடக்கம்.',
+      'ashura':
+          'முஹர்ரம் பத்தாம் நாள், கர்பலாவில் இமாம் ஹுசைனின் தியாகத்தை நினைவுகூர்கிறது.',
+      'miladUnNabi': 'நபிகள் நாயகம் முஹம்மதுவின் பிறந்த நாள்.',
+      'ashWednesday':
+          'தவக்காலத் தொடக்கம் — ஈஸ்டருக்கு முன் நாற்பது நாள் ஜெபமும் நோன்பும்.',
+      'palmSunday':
+          'இயேசுவின் எருசலேம் வருகையை நினைவுகூர்கிறது; புனித வாரத் தொடக்கம்.',
+      'goodFriday': 'இயேசு கிறிஸ்து சிலுவையில் அறையப்பட்டதை நினைவுகூர்கிறது.',
+      'easter': 'இயேசு கிறிஸ்துவின் உயிர்த்தெழுதலைக் கொண்டாடுகிறது.',
+      'christmas': 'இயேசு கிறிஸ்துவின் பிறப்பைக் கொண்டாடுகிறது.',
+      'guruGobindSinghJayanti':
+          'பத்தாவது சீக்கிய குரு, குரு கோவிந்த் சிங் ஜியின் பிறந்த நாள்.',
+      'holaMohalla':
+          'ஹோலிக்கு மறுநாள் ஆனந்த்பூர் சாஹிபில் போர்க்கலை, ஊர்வலங்களுடன் சீக்கியத் திருவிழா.',
+      'guruArjanDevMartyrdom':
+          'ஐந்தாவது சீக்கிய குரு, குரு அர்ஜன் தேவ் ஜியின் தியாகத்தை நினைவுகூர்கிறது.',
+      'guruTeghBahadurMartyrdom':
+          'ஒன்பதாவது சீக்கிய குரு, குரு தேக் பகதூர் ஜியின் தியாகத்தை நினைவுகூர்கிறது.',
+      'mahavirJayanti': '24ஆவது தீர்த்தங்கரர் மகாவீரரின் பிறந்த நாள்.',
+      'paryushanBegins':
+          'சமண நோன்பு, வழிபாடு, சுயசிந்தனையின் எட்டு நாட்கள் தொடக்கம்.',
+      'samvatsari': 'பர்யுஷண் நிறைவு, மன்னிப்பின் நாள்: மிச்சாமி துக்கடம்.',
+      'jamshediNavroz':
+          'வசந்த சம இரவு நாளில் பார்சி புத்தாண்டு, மன்னர் ஜம்ஷேத் பெயரில்.',
+      'parsiNewYear':
+          'ஷஹன்ஷாஹி நாட்காட்டியின் புத்தாண்டு, அக்னிக் கோயில் வழிபாடும் விருந்தும்.',
+      'khordadSal': 'இறைத்தூதர் ஜரதுஷ்டிரரின் பிறந்த நாள்.',
       'other': '$id',
     });
     return '$_temp0';
@@ -6552,4 +6609,29 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get regionalFestivalNote =>
       'மாநில விழாக்கள் அந்தந்த மாநில மரபைப் பின்பற்றுகின்றன. உள்ளூர் பஞ்சாங்கத்தில் ஒரு நாள் வேறுபடலாம், குடும்பத்தினரிடம் அல்லது கோயிலில் உறுதிசெய்யுங்கள்.';
+
+  @override
+  String festivalFaith(String faith) {
+    String _temp0 = intl.Intl.selectLogic(faith, {
+      'islam': 'இஸ்லாம்',
+      'christianity': 'கிறிஸ்தவம்',
+      'sikhism': 'சீக்கியம்',
+      'jainism': 'சமணம்',
+      'buddhism': 'பௌத்தம்',
+      'zoroastrianism': 'ஜரதுஷ்டிரம்',
+      'other': '$faith',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalFaithTitle => 'சமயம்';
+
+  @override
+  String get faithFestivalNote =>
+      'இந்தத் தேதிகள் ஒவ்வொரு சமயத்தின் சொந்த நாட்காட்டியைப் பின்பற்றுகின்றன. உள்ளூர் வழக்கத்தை உங்கள் சமூகத்திடம் உறுதிசெய்யுங்கள்.';
+
+  @override
+  String get islamicFestivalNote =>
+      'இஸ்லாமியத் தேதிகள் உள்ளூரில் பிறை பார்ப்பதைப் பொறுத்தது, ஒரு நாள் மாறலாம்.';
 }

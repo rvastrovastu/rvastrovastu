@@ -21,6 +21,14 @@ IconData observanceIcon(ObservanceId id) {
       return Icons.local_florist_outlined;
     case ObservanceCategory.regional:
       return Icons.temple_hindu_outlined;
+    case ObservanceCategory.otherFaiths:
+      return switch (id.faith!) {
+        Faith.islam => Icons.mosque_outlined,
+        Faith.christianity => Icons.church_outlined,
+        Faith.buddhism => Icons.temple_buddhist_outlined,
+        Faith.zoroastrianism => Icons.local_fire_department_outlined,
+        Faith.sikhism || Faith.jainism => Icons.self_improvement,
+      };
   }
 }
 
@@ -72,6 +80,8 @@ class ObservanceTile extends StatelessWidget {
       weekday,
       if (observance.id.isRegional)
         regionsLabel(l10n, observance.id.regions)
+      else if (observance.id.faith != null)
+        l10n.festivalFaith(observance.id.faith!.name)
       else if (observance.isShukla != null)
         l10n.festivalPaksha(observance.isShukla! ? 'shukla' : 'krishna'),
     ].join(' · ');
