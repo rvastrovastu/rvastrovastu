@@ -1682,6 +1682,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'ekadashi': 'Ekadashi',
       'fullNewMoon': 'Purnima y Amavasya',
       'vrat': 'Vrats',
+      'regional': 'Regionales',
       'other': '$category',
     });
     return '$_temp0';
@@ -1749,6 +1750,60 @@ class AppLocalizationsEs extends AppLocalizations {
       'pradosh': 'Pradosh Vrat',
       'sankashti': 'Sankashti Chaturthi',
       'masikShivaratri': 'Masik Shivaratri',
+      'lohri': 'Lohri',
+      'pongal': 'Pongal',
+      'uttarayan': 'Uttarayan (Festival de Cometas)',
+      'maghBihu': 'Magh Bihu',
+      'thaiPusam': 'Thai Pusam',
+      'luiNgaiNi': 'Lui-Ngai-Ni',
+      'sekrenyi': 'Sekrenyi',
+      'nyokum': 'Nyokum',
+      'phoolDei': 'Phool Dei',
+      'dolJatra': 'Dol Jatra',
+      'yaoshang': 'Yaoshang',
+      'gangaur': 'Gangaur',
+      'sarhul': 'Sarhul',
+      'cheiraoba': 'Cheiraoba (Año Nuevo de Manipur)',
+      'navreh': 'Navreh (Año Nuevo cachemir)',
+      'mopin': 'Mopin',
+      'baisakhi': 'Baisakhi',
+      'vishu': 'Vishu',
+      'puthandu': 'Puthandu (Año Nuevo tamil)',
+      'bohagBihu': 'Bohag Bihu',
+      'pohelaBoishakh': 'Pohela Boishakh (Año Nuevo bengalí)',
+      'panaSankranti': 'Pana Sankranti (Año Nuevo odia)',
+      'moatsu': 'Moatsu',
+      'buddhaPurnima': 'Buddha Purnima',
+      'jamaiSasthi': 'Jamai Sasthi',
+      'rajaParba': 'Raja Parba',
+      'rathYatra': 'Rath Yatra',
+      'harela': 'Harela',
+      'kharchiPuja': 'Kharchi Puja',
+      'hareli': 'Hareli',
+      'aadiPerukku': 'Aadi Perukku',
+      'hariyaliTeej': 'Hariyali Teej',
+      'onam': 'Onam (Thiruvonam)',
+      'pola': 'Pola',
+      'solung': 'Solung',
+      'hartalikaTeej': 'Hartalika Teej',
+      'nuakhai': 'Nuakhai',
+      'karmaPuja': 'Karma Puja',
+      'jitiya': 'Jitiya (Jivitputrika)',
+      'mahalaya': 'Mahalaya',
+      'bathukamma': 'Comienza Bathukamma',
+      'katiBihu': 'Kati Bihu',
+      'durgaPuja': 'Durga Puja (Maha Ashtami)',
+      'kojagariLakshmiPuja': 'Kojagari Lakshmi Puja',
+      'kaliPuja': 'Kali Puja',
+      'gujaratiNewYear': 'Año Nuevo guyaratí (Bestu Varas)',
+      'ningolChakouba': 'Ningol Chakouba',
+      'chhathPuja': 'Chhath Puja',
+      'guruNanakJayanti': 'Guru Nanak Jayanti',
+      'devDeepawali': 'Dev Deepawali',
+      'boitaBandana': 'Boita Bandana',
+      'karthigaiDeepam': 'Karthigai Deepam',
+      'hornbillFestival': 'Comienza el Festival Hornbill',
+      'vaikunthaEkadashi': 'Vaikuntha Ekadashi',
       'other': '$id',
     });
     return '$_temp0';
@@ -6338,4 +6393,174 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyPromise =>
       'Tus datos de nacimiento son privados: nunca los vendemos ni los usamos para publicidad.';
+
+  @override
+  String indianRegion(String region) {
+    String _temp0 = intl.Intl.selectLogic(region, {
+      'andhraPradesh': 'Andhra Pradesh',
+      'arunachalPradesh': 'Arunachal Pradesh',
+      'assam': 'Assam',
+      'bihar': 'Bihar',
+      'chhattisgarh': 'Chhattisgarh',
+      'goa': 'Goa',
+      'gujarat': 'Gujarat',
+      'haryana': 'Haryana',
+      'himachalPradesh': 'Himachal Pradesh',
+      'jharkhand': 'Jharkhand',
+      'karnataka': 'Karnataka',
+      'kerala': 'Kerala',
+      'madhyaPradesh': 'Madhya Pradesh',
+      'maharashtra': 'Maharashtra',
+      'manipur': 'Manipur',
+      'meghalaya': 'Meghalaya',
+      'mizoram': 'Mizoram',
+      'nagaland': 'Nagaland',
+      'odisha': 'Odisha',
+      'punjab': 'Punyab',
+      'rajasthan': 'Rajastán',
+      'sikkim': 'Sikkim',
+      'tamilNadu': 'Tamil Nadu',
+      'telangana': 'Telangana',
+      'tripura': 'Tripura',
+      'uttarPradesh': 'Uttar Pradesh',
+      'uttarakhand': 'Uttarakhand',
+      'westBengal': 'Bengala Occidental',
+      'andamanNicobar': 'Islas Andamán y Nicobar',
+      'chandigarh': 'Chandigarh',
+      'dadraNagarHaveliDamanDiu': 'Dadra y Nagar Haveli y Damán y Diu',
+      'delhi': 'Delhi',
+      'jammuKashmir': 'Jammu y Cachemira',
+      'ladakh': 'Ladakh',
+      'lakshadweep': 'Laquedivas',
+      'puducherry': 'Puducherry',
+      'other': '$region',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String regionalFestivalAbout(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'lohri':
+          'Fiesta de hogueras en la víspera de Makar Sankranti, con sésamo, jaggery y canciones populares.',
+      'pongal':
+          'Fiesta tamil de la cosecha: el arroz nuevo se cuece con leche y jaggery y se ofrece al Sol.',
+      'uttarayan':
+          'Festival de cometas de Gujarat, que marca el viaje del Sol hacia el norte.',
+      'maghBihu':
+          'Fiesta de la cosecha de Assam, con banquetes, hogueras Meji y juegos.',
+      'thaiPusam':
+          'Fiesta del Señor Murugan en el mes tamil de Thai, con ofrendas de kavadi.',
+      'luiNgaiNi':
+          'Fiesta de la siembra de las tribus naga de Manipur y Nagaland.',
+      'sekrenyi':
+          'Fiesta de purificación de los naga angami, que abre su año nuevo.',
+      'nyokum':
+          'Fiesta del pueblo nyishi para pedir una buena cosecha y prosperidad.',
+      'phoolDei':
+          'Fiesta de primavera: los niños dejan flores frescas en cada umbral.',
+      'dolJatra':
+          'Fiesta de los colores con Radha y Krishna en un columpio, en Phalguna Purnima.',
+      'yaoshang':
+          'Holi de cinco días en Manipur, conocido por la danza Thabal Chongba.',
+      'gangaur':
+          'Las mujeres adoran a Gauri (Parvati) por un matrimonio feliz.',
+      'sarhul':
+          'Fiesta tribal de primavera que venera el árbol sal y la naturaleza.',
+      'cheiraoba':
+          'Año Nuevo meitei: se limpian las casas, se comparte un banquete y se sube a las colinas.',
+      'navreh':
+          'Año Nuevo de los pandits de Cachemira, que empieza mirando una bandeja de objetos auspiciosos.',
+      'mopin':
+          'Fiesta galo de la prosperidad, con bendiciones de harina de arroz y la danza Popir.',
+      'baisakhi': 'Fiesta de la cosecha y día de la fundación del Khalsa.',
+      'vishu':
+          'Año Nuevo malayalam: el día empieza con la visión del Vishukkani.',
+      'puthandu': 'Año Nuevo tamil, primer día del mes de Chithirai.',
+      'bohagBihu':
+          'Año Nuevo asamés y fiesta de primavera, con canciones y danzas bihu.',
+      'pohelaBoishakh':
+          'Año Nuevo bengalí, cuando los comerciantes abren libros de cuentas nuevos (Haal Khata).',
+      'panaSankranti':
+          'Año Nuevo odia: se ofrece y comparte una bebida dulce de bael (bel pana).',
+      'moatsu': 'Fiesta de los naga ao al terminar la siembra.',
+      'buddhaPurnima': 'Nacimiento, iluminación y muerte de Gautama Buda.',
+      'jamaiSasthi':
+          'Fiesta bengalí en la que las suegras agasajan a sus yernos.',
+      'rajaParba':
+          'Fiesta de Odisha que celebra a la Madre Tierra y a la mujer.',
+      'rathYatra':
+          'Fiesta de los carros del Señor Jagannath, celebrada a lo grande en Puri.',
+      'harela': 'Fiesta del verdor de Uttarakhand al comienzo de Shravan.',
+      'kharchiPuja':
+          'Culto a las catorce deidades en el templo Chaturdasha Devata, cerca de Agartala.',
+      'hareli':
+          'Fiesta del verdor de Chhattisgarh, que honra los aperos y el ganado.',
+      'aadiPerukku':
+          'Agradecimiento a los ríos y al agua el día 18 del mes tamil de Aadi.',
+      'hariyaliTeej':
+          'Fiesta monzónica de columpios, ropa verde y culto a Parvati.',
+      'onam':
+          'Fiesta de la cosecha de Kerala que da la bienvenida al rey Mahabali, con pookalam y sadya.',
+      'pola': 'Los campesinos adornan y veneran a sus bueyes.',
+      'solung': 'Fiesta adi por una buena cosecha y un ganado sano.',
+      'hartalikaTeej': 'Las mujeres ayunan y adoran a Shiva y Parvati.',
+      'nuakhai':
+          'Fiesta del oeste de Odisha para comer el arroz nuevo de la temporada.',
+      'karmaPuja':
+          'Fiesta tribal que venera el árbol karam para pedir prosperidad.',
+      'jitiya': 'Las madres ayunan sin agua por la larga vida de sus hijos.',
+      'mahalaya':
+          'Último día de Pitru Paksha, cuando Bengala invoca a la diosa Durga.',
+      'bathukamma':
+          'Comienza la fiesta de las flores de Telangana, de nueve días, para la diosa Gauri.',
+      'katiBihu':
+          'El Bihu tranquilo de Assam: se encienden lámparas por el arroz que crece.',
+      'durgaPuja': 'Maha Ashtami de Durga Puja, con Kumari Puja y Sandhi Puja.',
+      'kojagariLakshmiPuja':
+          'Culto nocturno a la diosa Lakshmi en Sharad Purnima.',
+      'kaliPuja': 'Culto a la diosa Kali en la noche de luna nueva de Diwali.',
+      'gujaratiNewYear':
+          'Año Nuevo guyaratí, tras Diwali, cuando se abren libros de cuentas nuevos.',
+      'ningolChakouba':
+          'Fiesta de Manipur en la que se invita a casa a las hermanas casadas para un banquete.',
+      'chhathPuja': 'Ofrendas al Sol poniente y naciente, de pie en el agua.',
+      'guruNanakJayanti':
+          'Aniversario del nacimiento de Guru Nanak Dev Ji, primer gurú sij.',
+      'devDeepawali':
+          'Los ghats de Varanasi brillan con lámparas para los dioses en Kartik Purnima.',
+      'boitaBandana':
+          'Odisha echa a flotar barquitas en memoria de sus antiguos comerciantes marinos.',
+      'karthigaiDeepam':
+          'Fiesta de las lámparas; se enciende la gran llama en la colina de Tiruvannamalai.',
+      'hornbillFestival':
+          'Comienza el festival de diez días de cultura tribal de Nagaland.',
+      'vaikunthaEkadashi':
+          'Se abre la puerta de Vaikuntha en los templos de Vishnu.',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalRegionTitle => 'Tu estado';
+
+  @override
+  String get festivalRegionAll => 'Todos los estados';
+
+  @override
+  String get festivalRegionHint =>
+      'Elige tu estado para ver sus fiestas en Inicio y recibir recordatorios. Con Todos los estados, el calendario muestra las fiestas de cada estado.';
+
+  @override
+  String get festivalCelebratedIn => 'Se celebra en';
+
+  @override
+  String festivalMoreStates(int count) {
+    return '+$count más';
+  }
+
+  @override
+  String get regionalFestivalNote =>
+      'Las fiestas regionales siguen la tradición de cada estado. Los almanaques locales pueden variar un día; confírmalo con tu familia o tu templo.';
 }

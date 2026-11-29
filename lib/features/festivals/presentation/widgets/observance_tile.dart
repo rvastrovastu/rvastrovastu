@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/calendar_observance.dart';
+import '../../domain/entities/indian_region.dart';
 import '../../guide/presentation/puja_guide_route.dart';
 
 IconData observanceIcon(ObservanceId id) {
@@ -18,14 +19,26 @@ IconData observanceIcon(ObservanceId id) {
           : Icons.brightness_2_outlined;
     case ObservanceCategory.vrat:
       return Icons.local_florist_outlined;
+    case ObservanceCategory.regional:
+      return Icons.temple_hindu_outlined;
   }
 }
 
+/// The states a regional festival is celebrated in, shortest first:
+/// "Kerala", or "Odisha, West Bengal +2 more".
+String regionsLabel(AppLocalizations l10n, Set<IndianRegion> regions) {
+  final names = [for (final r in regions) l10n.indianRegion(r.name)];
+  if (names.length <= 2) return names.join(', ');
+  return '${names.take(2).join(', ')} '
+      '${l10n.festivalMoreStates(names.length - 2)}';
+}
+
 /// Days from [today] to [date], both date-only.
-int daysUntil(DateTime today, DateTime date) =>
-    DateTime.utc(date.year, date.month, date.day)
-        .difference(DateTime.utc(today.year, today.month, today.day))
-        .inDays;
+int daysUntil(DateTime today, DateTime date) => DateTime.utc(
+  date.year,
+  date.month,
+  date.day,
+).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
 
 String relativeDayLabel(AppLocalizations l10n, DateTime today, DateTime date) {
   final days = daysUntil(today, date);
@@ -57,7 +70,9 @@ class ObservanceTile extends StatelessWidget {
     final weekday = DateFormat.E(l10n.localeName).format(observance.date);
     final subtitle = <String>[
       weekday,
-      if (observance.isShukla != null)
+      if (observance.id.isRegional)
+        regionsLabel(l10n, observance.id.regions)
+      else if (observance.isShukla != null)
         l10n.festivalPaksha(observance.isShukla! ? 'shukla' : 'krishna'),
     ].join(' · ');
 

@@ -2818,7 +2818,7 @@ abstract class AppLocalizations {
   /// No description provided for @festivalFilter.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, all{All} festival{Festivals} ekadashi{Ekadashi} fullNewMoon{Purnima & Amavasya} vrat{Vrats} other{{category}}}'**
+  /// **'{category, select, all{All} festival{Festivals} ekadashi{Ekadashi} fullNewMoon{Purnima & Amavasya} vrat{Vrats} regional{Regional} other{{category}}}'**
   String festivalFilter(String category);
 
   /// No description provided for @festivalNone.
@@ -2860,7 +2860,7 @@ abstract class AppLocalizations {
   /// No description provided for @festivalName.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, makarSankranti{Makar Sankranti} vasantPanchami{Vasant Panchami} mahaShivaratri{Maha Shivaratri} holi{Holi} ugadi{Ugadi / Gudi Padwa} ramNavami{Ram Navami} hanumanJayanti{Hanuman Jayanti} akshayaTritiya{Akshaya Tritiya} nirjalaEkadashi{Nirjala Ekadashi} devshayaniEkadashi{Devshayani Ekadashi} guruPurnima{Guru Purnima} rakshaBandhan{Raksha Bandhan} janmashtami{Krishna Janmashtami} ganeshChaturthi{Ganesh Chaturthi} navratri{Sharad Navratri begins} dussehra{Dussehra} karvaChauth{Karva Chauth} dhanteras{Dhanteras} diwali{Diwali (Lakshmi Puja)} devUthaniEkadashi{Dev Uthani Ekadashi} ekadashi{Ekadashi} purnima{Purnima} amavasya{Amavasya} pradosh{Pradosh Vrat} sankashti{Sankashti Chaturthi} masikShivaratri{Masik Shivaratri} other{{id}}}'**
+  /// **'{id, select, makarSankranti{Makar Sankranti} vasantPanchami{Vasant Panchami} mahaShivaratri{Maha Shivaratri} holi{Holi} ugadi{Ugadi / Gudi Padwa} ramNavami{Ram Navami} hanumanJayanti{Hanuman Jayanti} akshayaTritiya{Akshaya Tritiya} nirjalaEkadashi{Nirjala Ekadashi} devshayaniEkadashi{Devshayani Ekadashi} guruPurnima{Guru Purnima} rakshaBandhan{Raksha Bandhan} janmashtami{Krishna Janmashtami} ganeshChaturthi{Ganesh Chaturthi} navratri{Sharad Navratri begins} dussehra{Dussehra} karvaChauth{Karva Chauth} dhanteras{Dhanteras} diwali{Diwali (Lakshmi Puja)} devUthaniEkadashi{Dev Uthani Ekadashi} ekadashi{Ekadashi} purnima{Purnima} amavasya{Amavasya} pradosh{Pradosh Vrat} sankashti{Sankashti Chaturthi} masikShivaratri{Masik Shivaratri} lohri{Lohri} pongal{Pongal} uttarayan{Uttarayan (Kite Festival)} maghBihu{Magh Bihu} thaiPusam{Thai Pusam} luiNgaiNi{Lui-Ngai-Ni} sekrenyi{Sekrenyi} nyokum{Nyokum} phoolDei{Phool Dei} dolJatra{Dol Jatra} yaoshang{Yaoshang} gangaur{Gangaur} sarhul{Sarhul} cheiraoba{Cheiraoba (Manipuri New Year)} navreh{Navreh (Kashmiri New Year)} mopin{Mopin} baisakhi{Baisakhi} vishu{Vishu} puthandu{Puthandu (Tamil New Year)} bohagBihu{Bohag Bihu} pohelaBoishakh{Pohela Boishakh (Bengali New Year)} panaSankranti{Pana Sankranti (Odia New Year)} moatsu{Moatsu} buddhaPurnima{Buddha Purnima} jamaiSasthi{Jamai Sasthi} rajaParba{Raja Parba} rathYatra{Rath Yatra} harela{Harela} kharchiPuja{Kharchi Puja} hareli{Hareli} aadiPerukku{Aadi Perukku} hariyaliTeej{Hariyali Teej} onam{Onam (Thiruvonam)} pola{Pola} solung{Solung} hartalikaTeej{Hartalika Teej} nuakhai{Nuakhai} karmaPuja{Karma Puja} jitiya{Jitiya (Jivitputrika)} mahalaya{Mahalaya} bathukamma{Bathukamma begins} katiBihu{Kati Bihu} durgaPuja{Durga Puja (Maha Ashtami)} kojagariLakshmiPuja{Kojagari Lakshmi Puja} kaliPuja{Kali Puja} gujaratiNewYear{Gujarati New Year (Bestu Varas)} ningolChakouba{Ningol Chakouba} chhathPuja{Chhath Puja} guruNanakJayanti{Guru Nanak Jayanti} devDeepawali{Dev Deepawali} boitaBandana{Boita Bandana} karthigaiDeepam{Karthigai Deepam} hornbillFestival{Hornbill Festival begins} vaikunthaEkadashi{Vaikuntha Ekadashi} other{{id}}}'**
   String festivalName(String id);
 
   /// No description provided for @festivalDisclaimer.
@@ -7859,6 +7859,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your birth details stay private: we never sell them or use them for ads.'**
   String get privacyPromise;
+
+  /// Name of an Indian state or union territory.
+  ///
+  /// In en, this message translates to:
+  /// **'{region, select, andhraPradesh{Andhra Pradesh} arunachalPradesh{Arunachal Pradesh} assam{Assam} bihar{Bihar} chhattisgarh{Chhattisgarh} goa{Goa} gujarat{Gujarat} haryana{Haryana} himachalPradesh{Himachal Pradesh} jharkhand{Jharkhand} karnataka{Karnataka} kerala{Kerala} madhyaPradesh{Madhya Pradesh} maharashtra{Maharashtra} manipur{Manipur} meghalaya{Meghalaya} mizoram{Mizoram} nagaland{Nagaland} odisha{Odisha} punjab{Punjab} rajasthan{Rajasthan} sikkim{Sikkim} tamilNadu{Tamil Nadu} telangana{Telangana} tripura{Tripura} uttarPradesh{Uttar Pradesh} uttarakhand{Uttarakhand} westBengal{West Bengal} andamanNicobar{Andaman and Nicobar Islands} chandigarh{Chandigarh} dadraNagarHaveliDamanDiu{Dadra and Nagar Haveli and Daman and Diu} delhi{Delhi} jammuKashmir{Jammu and Kashmir} ladakh{Ladakh} lakshadweep{Lakshadweep} puducherry{Puducherry} other{{region}}}'**
+  String indianRegion(String region);
+
+  /// One-line description of a regional festival.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, lohri{Bonfire festival on the eve of Makar Sankranti, with sesame, jaggery and folk songs.} pongal{Tamil harvest festival: fresh rice is boiled with milk and jaggery and offered to the Sun.} uttarayan{Gujarat\'s kite festival, marking the Sun\'s northward journey.} maghBihu{Assam\'s harvest festival of feasts, Meji bonfires and games.} thaiPusam{Festival of Lord Murugan in the Tamil month of Thai, with kavadi offerings.} luiNgaiNi{Seed-sowing festival of the Naga tribes of Manipur and Nagaland.} sekrenyi{Purification festival of the Angami Nagas that begins their new year.} nyokum{Festival of the Nyishi people, praying for a good harvest and prosperity.} phoolDei{Spring festival: children place fresh flowers at every doorstep.} dolJatra{Festival of colours with Radha and Krishna on a swing, on Phalguna Purnima.} yaoshang{Manipur\'s five-day Holi festival, known for the Thabal Chongba dance.} gangaur{Women worship Gauri (Parvati) for a happy married life.} sarhul{Tribal spring festival worshipping the sal tree and nature.} cheiraoba{Meitei New Year: homes are cleaned, a feast is shared and hills are climbed.} navreh{Kashmiri Pandit New Year, begun by looking at a thali of auspicious items.} mopin{Galo festival of prosperity, with rice-flour blessings and the Popir dance.} baisakhi{Harvest festival and the day the Khalsa was founded.} vishu{Malayalam New Year: the day begins with the sight of the Vishukkani.} puthandu{Tamil New Year, the first day of the month of Chithirai.} bohagBihu{Assamese New Year and spring festival, with Bihu songs and dances.} pohelaBoishakh{Bengali New Year, when traders open new account books (Haal Khata).} panaSankranti{Odia New Year: a sweet bel pana drink is offered and shared.} moatsu{Ao Naga festival celebrated after the sowing is done.} buddhaPurnima{The birth, enlightenment and passing of Gautama Buddha.} jamaiSasthi{Bengali festival on which mothers-in-law honour their sons-in-law.} rajaParba{Odisha\'s festival celebrating Mother Earth and womanhood.} rathYatra{Lord Jagannath\'s chariot festival, celebrated grandly in Puri.} harela{Uttarakhand\'s festival of greenery at the start of Shravan.} kharchiPuja{Worship of the fourteen deities at the Chaturdasha Devata temple near Agartala.} hareli{Chhattisgarh\'s festival of greenery, honouring farm tools and cattle.} aadiPerukku{Thanksgiving to rivers and water on the 18th day of the Tamil month Aadi.} hariyaliTeej{Monsoon festival of swings, green clothes and worship of Parvati.} onam{Kerala\'s harvest festival welcoming King Mahabali, with pookalam and sadya.} pola{Farmers decorate and worship their bullocks.} solung{Adi festival for a good harvest and healthy livestock.} hartalikaTeej{Women fast and worship Shiva and Parvati.} nuakhai{Western Odisha\'s festival of eating the season\'s new rice.} karmaPuja{Tribal festival worshipping the Karam tree for prosperity.} jitiya{Mothers keep a waterless fast for their children\'s long life.} mahalaya{Last day of Pitru Paksha, when Bengal invokes Goddess Durga.} bathukamma{Telangana\'s nine-day flower festival for Goddess Gauri begins.} katiBihu{Quiet Bihu of Assam: lamps are lit for the growing paddy.} durgaPuja{Maha Ashtami of Durga Puja, with Kumari Puja and Sandhi Puja.} kojagariLakshmiPuja{Night-long worship of Goddess Lakshmi on Sharad Purnima.} kaliPuja{Worship of Goddess Kali on the new-moon night of Diwali.} gujaratiNewYear{Gujarati New Year, after Diwali, when new account books are opened.} ningolChakouba{Manipur\'s festival when married women are invited home for a feast.} chhathPuja{Offerings to the setting and rising Sun, made while standing in water.} guruNanakJayanti{Birth anniversary of Guru Nanak Dev Ji, the first Sikh Guru.} devDeepawali{Varanasi\'s ghats glow with lamps for the gods on Kartik Purnima.} boitaBandana{Odisha floats small boats to remember its seafaring traders.} karthigaiDeepam{Festival of lamps; the great flame is lit on Tiruvannamalai hill.} hornbillFestival{Nagaland\'s ten-day festival of tribal culture begins.} vaikunthaEkadashi{The gate to Vaikuntha opens in Vishnu temples.} other{{id}}}'**
+  String regionalFestivalAbout(String id);
+
+  /// No description provided for @festivalRegionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your state'**
+  String get festivalRegionTitle;
+
+  /// No description provided for @festivalRegionAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All states'**
+  String get festivalRegionAll;
+
+  /// No description provided for @festivalRegionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your state to see its festivals on Home and get reminders for them. With All states, the calendar lists every state\'s festivals.'**
+  String get festivalRegionHint;
+
+  /// No description provided for @festivalCelebratedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrated in'**
+  String get festivalCelebratedIn;
+
+  /// No description provided for @festivalMoreStates.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String festivalMoreStates(int count);
+
+  /// No description provided for @regionalFestivalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional festivals follow each state\'s own tradition. Local almanacs can differ by a day, so check with your family or temple.'**
+  String get regionalFestivalNote;
 }
 
 class _AppLocalizationsDelegate

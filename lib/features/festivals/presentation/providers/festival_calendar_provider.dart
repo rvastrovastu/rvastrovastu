@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/time/app_clock_provider.dart';
 
@@ -9,6 +10,7 @@ import '../../../birth_profile/presentation/providers/birth_profile_provider.dar
 import '../../../panchang/presentation/providers/panchang_location_provider.dart';
 import '../../data/repositories/swiss_ephemeris_lunar_calendar_repository.dart';
 import '../../domain/entities/calendar_observance.dart';
+import '../../domain/entities/indian_region.dart';
 import '../../domain/repositories/lunar_calendar_repository.dart';
 import '../../domain/usecases/build_festival_calendar.dart';
 
@@ -104,6 +106,14 @@ class FestivalCalendar {
       .where((o) => o.date.year == year && o.date.month == month)
       .toList();
 
+  FestivalCalendar where(bool Function(CalendarObservance) test) =>
+      FestivalCalendar(
+        place: place,
+        from: from,
+        to: to,
+        observances: observances.where(test).toList(),
+      );
+
   List<CalendarObservance> upcoming(DateTime today, {bool majorOnly = false}) =>
       observances
           .where((o) => !o.date.isBefore(today))
@@ -111,8 +121,46 @@ class FestivalCalendar {
           .toList();
 }
 
-/// Twelve months of festivals and vrats starting with the current month.
+/// The state whose regional festivals the user follows, or `null` for
+/// none chosen. Saved on the device.
+final festivalRegionProvider =
+    AsyncNotifierProvider<FestivalRegionNotifier, IndianRegion?>(
+      FestivalRegionNotifier.new,
+    );
+
+class FestivalRegionNotifier extends AsyncNotifier<IndianRegion?> {
+  static const _key = 'festival_region';
+
+  @override
+  Future<IndianRegion?> build() async {
+    final prefs = await SharedPreferences.getInstance();
+    return IndianRegion.values.asNameMap()[prefs.getString(_key)];
+  }
+
+  Future<void> choose(IndianRegion? region) async {
+    state = AsyncData(region);
+    final prefs = await SharedPreferences.getInstance();
+    if (region == null) {
+      await prefs.remove(_key);
+    } else {
+      await prefs.setString(_key, region.name);
+    }
+  }
+}
+
+/// Twelve months of festivals and vrats starting with the current month,
+/// for the chosen state: all-India observances plus that state's regional
+/// festivals, or every regional festival when no state is chosen.
 final festivalCalendarProvider = FutureProvider<FestivalCalendar?>((ref) async {
+  final calendar = await ref.watch(_fullYearCalendarProvider.future);
+  if (calendar == null) return null;
+  final region = await ref.watch(festivalRegionProvider.future);
+  return calendar.where((o) => o.id.shownIn(region));
+});
+
+final _fullYearCalendarProvider = FutureProvider<FestivalCalendar?>((
+  ref,
+) async {
   final today = ref.watch(festivalTodayProvider);
   final repository = ref.watch(lunarCalendarRepositoryProvider);
   final place = await ref.watch(festivalPlaceProvider.future);
@@ -143,8 +191,21 @@ final festivalCalendarProvider = FutureProvider<FestivalCalendar?>((ref) async {
 
 /// The next ~10 weeks only: what Home's next-festival card and the
 /// evening reminders need. Much cheaper than the full-year calendar, so it
-/// can run while the Today screen loads.
+/// can run while the Today screen loads. Regional festivals are included
+/// only for the state the user chose.
 final upcomingFestivalsProvider = FutureProvider<FestivalCalendar?>((
+  ref,
+) async {
+  final calendar = await ref.watch(_upcomingCalendarProvider.future);
+  if (calendar == null) return null;
+  final region = await ref.watch(festivalRegionProvider.future);
+  return calendar.where(
+    (o) =>
+        !o.id.isRegional || (region != null && o.id.regions.contains(region)),
+  );
+});
+
+final _upcomingCalendarProvider = FutureProvider<FestivalCalendar?>((
   ref,
 ) async {
   final today = ref.watch(festivalTodayProvider);

@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
+import '../../../reminders/presentation/providers/reminder_providers.dart';
 import '../../domain/entities/calendar_observance.dart';
+import '../../domain/entities/indian_region.dart';
 import '../providers/festival_calendar_provider.dart';
 import '../../guide/presentation/puja_guide_route.dart';
 import '../../month/hindu_month_grid.dart';
@@ -83,7 +87,13 @@ class _FestivalCalendarPageState extends ConsumerState<FestivalCalendarPage> {
         .where((o) => _filter == null || o.id.category == _filter)
         .toList();
 
-    final upcomingMajor = calendar.upcoming(today, majorOnly: true);
+    final region = ref.watch(festivalRegionProvider).value;
+    // With no state chosen the list shows every state's festivals, but the
+    // highlight stays on all-India ones.
+    final upcomingMajor = calendar
+        .upcoming(today, majorOnly: true)
+        .where((o) => region != null || !o.id.isRegional)
+        .toList();
     final next = upcomingMajor.isEmpty ? null : upcomingMajor.first;
 
     return ListView(
@@ -97,6 +107,19 @@ class _FestivalCalendarPageState extends ConsumerState<FestivalCalendarPage> {
         ),
         const SizedBox(height: 4),
         Text(l10n.festivalTapForGuide, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ActionChip(
+            key: const ValueKey('festivalRegion'),
+            avatar: const Icon(Icons.place_outlined, size: 18),
+            label: Text(
+              '${l10n.festivalRegionTitle}: '
+              '${region == null ? l10n.festivalRegionAll : l10n.indianRegion(region.name)}',
+            ),
+            onPressed: () => _pickRegion(context, region),
+          ),
+        ),
         if (next != null) ...[
           const SizedBox(height: 12),
           NextFestivalCard(
@@ -126,20 +149,20 @@ class _FestivalCalendarPageState extends ConsumerState<FestivalCalendarPage> {
         ),
         const SizedBox(height: 12),
         if (!_grid)
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _filterChip(context, null, l10n.festivalFilter('all')),
-              for (final category in ObservanceCategory.values)
-                _filterChip(
-                  context,
-                  category,
-                  l10n.festivalFilter(category.name),
-                ),
-            ],
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _filterChip(context, null, l10n.festivalFilter('all')),
+                for (final category in ObservanceCategory.values)
+                  _filterChip(
+                    context,
+                    category,
+                    l10n.festivalFilter(category.name),
+                  ),
+              ],
+            ),
           ),
-        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -195,6 +218,60 @@ class _FestivalCalendarPageState extends ConsumerState<FestivalCalendarPage> {
         ),
       ],
     );
+  }
+
+  Future<void> _pickRegion(BuildContext context, IndianRegion? current) async {
+    final l10n = AppLocalizations.of(context);
+    final regions = [...IndianRegion.values]
+      ..sort(
+        (a, b) =>
+            l10n.indianRegion(a.name).compareTo(l10n.indianRegion(b.name)),
+      );
+    // `null` means the sheet was dismissed; a list holds the choice.
+    final picked = await showModalBottomSheet<List<IndianRegion?>>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.7,
+        maxChildSize: 0.95,
+        builder: (context, scroll) => ListView(
+          controller: scroll,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              child: Text(
+                l10n.festivalRegionTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(
+                l10n.festivalRegionHint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+            ListTile(
+              title: Text(l10n.festivalRegionAll),
+              trailing: current == null ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.pop(context, <IndianRegion?>[null]),
+            ),
+            for (final r in regions)
+              ListTile(
+                title: Text(l10n.indianRegion(r.name)),
+                trailing: current == r ? const Icon(Icons.check) : null,
+                onTap: () => Navigator.pop(context, <IndianRegion?>[r]),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || picked.first == current) return;
+    await ref.read(festivalRegionProvider.notifier).choose(picked.first);
+    // Reminders follow the chosen state's festivals.
+    unawaited(ref.read(reminderSchedulerProvider).sync());
   }
 
   Widget _filterChip(

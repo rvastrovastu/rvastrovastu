@@ -8,8 +8,11 @@ import 'puja_guide_test_bundle.dart';
 void main() {
   final repository = PujaGuideRepository(FileAssetBundle());
 
-  test('every observance has a spec', () {
-    expect(pujaGuideSpecs.keys.toSet(), ObservanceId.values.toSet());
+  // Regional festivals get a short about page instead of a puja guide.
+  final guided = ObservanceId.values.where((id) => !id.isRegional).toSet();
+
+  test('every all-India observance has a spec', () {
+    expect(pujaGuideSpecs.keys.toSet(), guided);
   });
 
   test('every aarti in the specs exists, with matching lines', () async {
@@ -28,7 +31,7 @@ void main() {
   for (final lang in PujaGuideRepository.languages) {
     test('$lang guides cover every observance', () async {
       final guides = await repository.guides(lang);
-      expect(guides.keys.toSet(), ObservanceId.values.toSet());
+      expect(guides.keys.toSet(), guided);
       for (final MapEntry(key: id, value: guide) in guides.entries) {
         expect(
           guide.mantraMeanings.length,

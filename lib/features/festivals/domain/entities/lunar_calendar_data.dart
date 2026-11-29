@@ -74,11 +74,23 @@ class SolarDay {
   /// Moonrise on this local date, or `null` if the Moon does not rise today.
   final DateTime? moonrise;
 
+  /// Sun's sidereal sign (Aries = 0) at sunrise.
+  final int? sunSign;
+
+  /// Moon's nakshatra (Ashwini = 0) at sunrise.
+  final int? nakshatraAtSunrise;
+
+  /// Moon's nakshatra in the early evening, ~72 minutes after sunset.
+  final int? nakshatraAtEvening;
+
   const SolarDay({
     required this.date,
     this.sunrise,
     this.sunset,
     this.nextSunrise,
     this.moonrise,
+    this.sunSign,
+    this.nakshatraAtSunrise,
+    this.nakshatraAtEvening,
   });
 }

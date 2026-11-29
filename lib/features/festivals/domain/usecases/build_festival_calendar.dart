@@ -48,6 +48,91 @@ class _FestivalRule {
   const _FestivalRule(this.id, this.month, this.tithi, this.time);
 }
 
+/// How a regional solar month's first day follows its sankranti (the Sun
+/// entering a sign).
+enum SolarMonthStart {
+  /// The sankranti's own date (Punjab, Odisha, Gujarat, Uttarakhand, and
+  /// the first day of Magh and Bohag Bihu in Assam).
+  sankrantiDay,
+
+  /// The evening before (Lohri, the eve of Makar Sankranti).
+  dayBefore,
+
+  /// Tamil rule as Tamil Nadu observes it: the same day if the sankranti
+  /// is before midday, else the next day. (The traditional Vakya
+  /// panchang puts sankrantis a few hours later than Drik reckoning; this
+  /// matches the state's published Pongal and Puthandu dates.)
+  tamil,
+
+  /// The first sunrise in the new sign (Vishu): the same day if the
+  /// sankranti is before sunrise, else the next day.
+  firstSunrise,
+
+  /// Kerala rule: the same day if the sankranti is before aparahna (3/5 of
+  /// the daytime), else the next day.
+  kerala,
+
+  /// Bengal rule: the day after the sankranti.
+  nextDay,
+}
+
+class _SolarRule {
+  final ObservanceId id;
+  final int signIndex;
+  final SolarMonthStart start;
+
+  /// Days after the month's first day (Aadi Perukku is the 18th of Aadi).
+  final int offset;
+
+  const _SolarRule(this.id, this.signIndex, this.start, [this.offset = 0]);
+}
+
+/// Which of the qualifying days in a solar month is the festival.
+enum _NakshatraPick {
+  /// The first one.
+  first,
+
+  /// The one whose sunrise tithi is closest to Purnima (Thai Pusam).
+  nearestPurnima,
+
+  /// The first one at least nine days into the month, so that Atham, the
+  /// first of the ten days of Onam, is in the month too.
+  afterAtham,
+}
+
+class _NakshatraRule {
+  final ObservanceId id;
+
+  /// The sign the Sun is in during the solar month (Tamil or Kerala rule).
+  final int sunSign;
+  final SolarMonthStart start;
+
+  /// Ashwini = 0.
+  final int nakshatra;
+
+  /// Checked ~72 minutes after sunset rather than at sunrise.
+  final bool evening;
+  final _NakshatraPick pick;
+
+  const _NakshatraRule(
+    this.id,
+    this.sunSign,
+    this.start,
+    this.nakshatra, {
+    this.evening = false,
+    this.pick = _NakshatraPick.first,
+  });
+}
+
+/// Festivals on the same Gregorian date every year.
+class _FixedRule {
+  final ObservanceId id;
+  final int month;
+  final int day;
+
+  const _FixedRule(this.id, this.month, this.day);
+}
+
 class _RecurringRule {
   final ObservanceId id;
   final Set<int> tithis;
@@ -188,6 +273,230 @@ class BuildFestivalCalendar {
       10,
       ObservanceTime.sunrise,
     ),
+    // Regional festivals.
+    _FestivalRule(
+      ObservanceId.dolJatra,
+      LunarMonth.phalguna,
+      14,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.yaoshang,
+      LunarMonth.phalguna,
+      14,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.gangaur,
+      LunarMonth.chaitra,
+      2,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.sarhul,
+      LunarMonth.chaitra,
+      2,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.cheiraoba,
+      LunarMonth.chaitra,
+      0,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.navreh,
+      LunarMonth.chaitra,
+      0,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.buddhaPurnima,
+      LunarMonth.vaishakha,
+      14,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.jamaiSasthi,
+      LunarMonth.jyeshtha,
+      5,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.rathYatra,
+      LunarMonth.ashadha,
+      1,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.kharchiPuja,
+      LunarMonth.ashadha,
+      7,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.hareli,
+      LunarMonth.ashadha,
+      29,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.hariyaliTeej,
+      LunarMonth.shravana,
+      2,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.pola,
+      LunarMonth.shravana,
+      29,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.hartalikaTeej,
+      LunarMonth.bhadrapada,
+      2,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.nuakhai,
+      LunarMonth.bhadrapada,
+      4,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.karmaPuja,
+      LunarMonth.bhadrapada,
+      10,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.jitiya,
+      LunarMonth.bhadrapada,
+      22,
+      ObservanceTime.aparahna,
+    ),
+    _FestivalRule(
+      ObservanceId.mahalaya,
+      LunarMonth.bhadrapada,
+      29,
+      ObservanceTime.aparahna,
+    ),
+    _FestivalRule(
+      ObservanceId.bathukamma,
+      LunarMonth.bhadrapada,
+      29,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.durgaPuja,
+      LunarMonth.ashvin,
+      7,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.kojagariLakshmiPuja,
+      LunarMonth.ashvin,
+      14,
+      ObservanceTime.nishita,
+    ),
+    _FestivalRule(
+      ObservanceId.kaliPuja,
+      LunarMonth.ashvin,
+      29,
+      ObservanceTime.nishita,
+    ),
+    _FestivalRule(
+      ObservanceId.gujaratiNewYear,
+      LunarMonth.kartika,
+      0,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.ningolChakouba,
+      LunarMonth.kartika,
+      1,
+      ObservanceTime.aparahna,
+    ),
+    _FestivalRule(
+      ObservanceId.chhathPuja,
+      LunarMonth.kartika,
+      5,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.guruNanakJayanti,
+      LunarMonth.kartika,
+      14,
+      ObservanceTime.sunrise,
+    ),
+    _FestivalRule(
+      ObservanceId.devDeepawali,
+      LunarMonth.kartika,
+      14,
+      ObservanceTime.pradosh,
+    ),
+    _FestivalRule(
+      ObservanceId.boitaBandana,
+      LunarMonth.kartika,
+      14,
+      ObservanceTime.sunrise,
+    ),
+  ];
+
+  static const List<_SolarRule> _solar = [
+    _SolarRule(ObservanceId.lohri, 9, SolarMonthStart.dayBefore),
+    _SolarRule(ObservanceId.pongal, 9, SolarMonthStart.tamil),
+    _SolarRule(ObservanceId.uttarayan, 9, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.maghBihu, 9, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.phoolDei, 11, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.baisakhi, 0, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.vishu, 0, SolarMonthStart.firstSunrise),
+    _SolarRule(ObservanceId.puthandu, 0, SolarMonthStart.tamil),
+    _SolarRule(ObservanceId.bohagBihu, 0, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.pohelaBoishakh, 0, SolarMonthStart.nextDay),
+    _SolarRule(ObservanceId.panaSankranti, 0, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.rajaParba, 2, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.harela, 3, SolarMonthStart.sankrantiDay),
+    _SolarRule(ObservanceId.aadiPerukku, 3, SolarMonthStart.tamil, 17),
+    _SolarRule(ObservanceId.katiBihu, 6, SolarMonthStart.nextDay),
+  ];
+
+  static const List<_NakshatraRule> _nakshatra = [
+    // Thai Pusam: Pushya in Thai, the one nearest the full moon.
+    _NakshatraRule(
+      ObservanceId.thaiPusam,
+      9,
+      SolarMonthStart.tamil,
+      7,
+      pick: _NakshatraPick.nearestPurnima,
+    ),
+    // Onam: Thiruvonam (Shravana) in Chingam.
+    _NakshatraRule(
+      ObservanceId.onam,
+      4,
+      SolarMonthStart.kerala,
+      21,
+      pick: _NakshatraPick.afterAtham,
+    ),
+    // Karthigai Deepam: Krittika in the evening, in Karthigai.
+    _NakshatraRule(
+      ObservanceId.karthigaiDeepam,
+      7,
+      SolarMonthStart.tamil,
+      2,
+      evening: true,
+    ),
+  ];
+
+  static const List<_FixedRule> _fixed = [
+    _FixedRule(ObservanceId.luiNgaiNi, 2, 15),
+    _FixedRule(ObservanceId.sekrenyi, 2, 25),
+    _FixedRule(ObservanceId.nyokum, 2, 26),
+    _FixedRule(ObservanceId.mopin, 4, 5),
+    _FixedRule(ObservanceId.moatsu, 5, 1),
+    _FixedRule(ObservanceId.solung, 9, 1),
+    _FixedRule(ObservanceId.hornbillFestival, 12, 1),
   ];
 
   static const List<_RecurringRule> _recurring = [
@@ -196,11 +505,7 @@ class BuildFestivalCalendar {
     _RecurringRule(ObservanceId.amavasya, {29}, ObservanceTime.sunrise),
     _RecurringRule(ObservanceId.pradosh, {12, 27}, ObservanceTime.pradosh),
     _RecurringRule(ObservanceId.sankashti, {18}, ObservanceTime.moonrise),
-    _RecurringRule(
-      ObservanceId.masikShivaratri,
-      {28},
-      ObservanceTime.nishita,
-    ),
+    _RecurringRule(ObservanceId.masikShivaratri, {28}, ObservanceTime.nishita),
   ];
 
   /// Named Ekadashis replace the generic Ekadashi entry on the same day.
@@ -271,12 +576,40 @@ class BuildFestivalCalendar {
           ),
         );
       }
+      for (final rule in _solar) {
+        if (rule.signIndex != sankranti.signIndex) continue;
+        final start = _monthStart(data.days, sankranti, rule.start);
+        results.add(
+          CalendarObservance(
+            date: DateTime(start.year, start.month, start.day + rule.offset),
+            id: rule.id,
+          ),
+        );
+      }
+    }
+
+    for (final rule in _nakshatra) {
+      results.addAll(_nakshatraFestivals(data, rule));
+    }
+    results.addAll(_vaikunthaEkadashi(data));
+
+    for (var year = from.year; year <= to.year; year++) {
+      for (final rule in _fixed) {
+        results.add(
+          CalendarObservance(
+            date: DateTime(year, rule.month, rule.day),
+            id: rule.id,
+          ),
+        );
+      }
     }
 
     // Drop generic entries that duplicate a named one on the same day.
     final namedEkadashiDays = {
       for (final o in results)
-        if (_namedEkadashis.contains(o.id)) o.date,
+        if (_namedEkadashis.contains(o.id) ||
+            o.id == ObservanceId.vaikunthaEkadashi)
+          o.date,
     };
     final mahaShivaratriDays = {
       for (final o in results)
@@ -290,16 +623,154 @@ class BuildFestivalCalendar {
               mahaShivaratriDays.contains(o.date)),
     );
 
-    final list = results
-        .where((o) => !o.date.isBefore(from) && !o.date.isAfter(to))
-        .toList()
-      ..sort((a, b) {
-        final byDate = a.date.compareTo(b.date);
-        if (byDate != 0) return byDate;
-        return a.id.index.compareTo(b.id.index);
-      });
+    final list =
+        results
+            .where((o) => !o.date.isBefore(from) && !o.date.isAfter(to))
+            .toList()
+          ..sort((a, b) {
+            final byDate = a.date.compareTo(b.date);
+            if (byDate != 0) return byDate;
+            return a.id.index.compareTo(b.id.index);
+          });
 
     return list;
+  }
+
+  /// The first day of the solar month that begins at [sankranti].
+  DateTime _monthStart(
+    List<SolarDay> days,
+    Sankranti sankranti,
+    SolarMonthStart rule,
+  ) {
+    final date = _dateOnly(sankranti.localDate);
+    DateTime plus(int n) => DateTime(date.year, date.month, date.day + n);
+    switch (rule) {
+      case SolarMonthStart.sankrantiDay:
+        return date;
+      case SolarMonthStart.dayBefore:
+        return plus(-1);
+      case SolarMonthStart.nextDay:
+        return plus(1);
+      case SolarMonthStart.tamil:
+      case SolarMonthStart.kerala:
+      case SolarMonthStart.firstSunrise:
+        final day = _dayOn(days, date);
+        final sunrise = day?.sunrise;
+        final sunset = day?.sunset;
+        if (sunrise == null || sunset == null) return date;
+        final cutoff = switch (rule) {
+          SolarMonthStart.tamil => _between(sunrise, sunset, 0.5),
+          SolarMonthStart.kerala => _between(sunrise, sunset, 0.6),
+          _ => sunrise,
+        };
+        return sankranti.time.isBefore(cutoff) ? date : plus(1);
+    }
+  }
+
+  /// Solar months (first day, day after the last) with the Sun in [sign].
+  List<(DateTime, DateTime)> _solarMonths(
+    LunarCalendarData data,
+    int sign,
+    SolarMonthStart rule,
+  ) {
+    final sankrantis = [...data.sankrantis]
+      ..sort((a, b) => a.time.compareTo(b.time));
+    final months = <(DateTime, DateTime)>[];
+    for (var i = 0; i < sankrantis.length; i++) {
+      if (sankrantis[i].signIndex != sign) continue;
+      final start = _monthStart(data.days, sankrantis[i], rule);
+      final end = i + 1 < sankrantis.length
+          ? _monthStart(data.days, sankrantis[i + 1], rule)
+          : DateTime(start.year, start.month, start.day + 32);
+      months.add((start, end));
+    }
+    return months;
+  }
+
+  List<CalendarObservance> _nakshatraFestivals(
+    LunarCalendarData data,
+    _NakshatraRule rule,
+  ) {
+    final found = <CalendarObservance>[];
+    for (final (start, end) in _solarMonths(data, rule.sunSign, rule.start)) {
+      final earliest = rule.pick == _NakshatraPick.afterAtham
+          ? DateTime(start.year, start.month, start.day + 9)
+          : start;
+      final candidates = [
+        for (final day in data.days)
+          if (!day.date.isBefore(earliest) &&
+              day.date.isBefore(end) &&
+              (rule.evening
+                      ? day.nakshatraAtEvening
+                      : day.nakshatraAtSunrise) ==
+                  rule.nakshatra)
+            day,
+      ];
+      if (candidates.isEmpty) continue;
+
+      var chosen = candidates.first;
+      if (rule.pick == _NakshatraPick.nearestPurnima) {
+        int distance(SolarDay day) {
+          final tithi = _tithiAt(data.tithis, day.sunrise);
+          if (tithi == null) return 99;
+          final d = (tithi - 14).abs();
+          return d > 15 ? 30 - d : d;
+        }
+
+        for (final day in candidates) {
+          if (distance(day) < distance(chosen)) chosen = day;
+        }
+      }
+
+      found.add(
+        CalendarObservance(
+          date: _dateOnly(chosen.date),
+          id: rule.id,
+          tithiIndex: _tithiAt(data.tithis, chosen.sunrise),
+        ),
+      );
+    }
+    return found;
+  }
+
+  /// Vaikuntha Ekadashi: the Shukla Ekadashi in Margazhi (Sun in
+  /// Sagittarius, Tamil rule).
+  List<CalendarObservance> _vaikunthaEkadashi(LunarCalendarData data) {
+    final found = <CalendarObservance>[];
+    final months = _solarMonths(data, 8, SolarMonthStart.tamil);
+    for (final (start, end) in months) {
+      for (final segment in data.tithis) {
+        if (segment.index != 10) continue;
+        final date = _observe(data.days, segment, ObservanceTime.sunrise);
+        if (date == null || date.isBefore(start) || !date.isBefore(end)) {
+          continue;
+        }
+        found.add(
+          CalendarObservance(
+            date: date,
+            id: ObservanceId.vaikunthaEkadashi,
+            tithiIndex: 10,
+          ),
+        );
+        break;
+      }
+    }
+    return found;
+  }
+
+  static SolarDay? _dayOn(List<SolarDay> days, DateTime date) {
+    for (final day in days) {
+      if (_dateOnly(day.date) == date) return day;
+    }
+    return null;
+  }
+
+  static int? _tithiAt(List<TithiSegment> tithis, DateTime? instant) {
+    if (instant == null) return null;
+    for (final segment in tithis) {
+      if (segment.contains(instant)) return segment.index;
+    }
+    return null;
   }
 
   DateTime? _observe(
