@@ -140,16 +140,18 @@ class ObservanceTile extends StatelessWidget {
   }
 }
 
-/// Highlight card for the next major festival, used on the calendar page
-/// and on Home.
+/// Highlight card for the next festival day, used on the calendar page and
+/// on Today. When several festivals fall on that day, each gets its own
+/// row; tapping one opens its page.
 class NextFestivalCard extends StatelessWidget {
-  final CalendarObservance observance;
+  /// Festivals on the same date, most prominent first. Not empty.
+  final List<CalendarObservance> observances;
   final DateTime today;
-  final VoidCallback? onTap;
+  final ValueChanged<CalendarObservance>? onTap;
 
   const NextFestivalCard({
     super.key,
-    required this.observance,
+    required this.observances,
     required this.today,
     this.onTap,
   });
@@ -159,29 +161,50 @@ class NextFestivalCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final date = DateFormat.MMMEd(l10n.localeName).format(observance.date);
+    final first = observances.first;
+    final date = DateFormat.MMMEd(l10n.localeName).format(first.date);
+    final single = observances.length == 1;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                colors.primary.withValues(alpha: 0.22),
-                colors.secondary.withValues(alpha: 0.12),
-              ],
-            ),
+    String? tag(CalendarObservance o) {
+      if (o.id.isRegional) return regionsLabel(l10n, o.id.regions);
+      if (o.id.faith != null) return l10n.festivalFaith(o.id.faith!.name);
+      return null;
+    }
+
+    final header = Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.festivalNextUp, style: theme.textTheme.labelMedium),
+              Text(date, style: theme.textTheme.bodySmall),
+            ],
           ),
+        ),
+        Text(
+          relativeDayLabel(l10n, today, first.date),
+          style: theme.textTheme.titleSmall?.copyWith(
+            color: colors.primary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+
+    Widget row(CalendarObservance o) {
+      final subtitle = tag(o);
+      return InkWell(
+        key: ValueKey('nextFestival_${o.id.name}'),
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap == null ? null : () => onTap!(o),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
           child: Row(
             children: [
               Icon(
-                observanceIcon(observance.id),
-                size: 36,
+                observanceIcon(o.id),
+                size: single ? 36 : 26,
                 color: colors.primary,
               ),
               const SizedBox(width: 14),
@@ -190,30 +213,50 @@ class NextFestivalCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.festivalNextUp,
-                      style: theme.textTheme.labelMedium,
+                      l10n.festivalName(o.id.name),
+                      style:
+                          (single
+                                  ? theme.textTheme.titleLarge
+                                  : theme.textTheme.titleMedium)
+                              ?.copyWith(fontWeight: FontWeight.w700),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.festivalName(observance.id.name),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(date, style: theme.textTheme.bodySmall),
+                    if (subtitle != null)
+                      Text(subtitle, style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),
-              Text(
-                relativeDayLabel(l10n, today, observance.date),
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: colors.primary,
-                  fontWeight: FontWeight.w700,
+              if (onTap != null)
+                Icon(
+                  Icons.chevron_right,
+                  color: colors.onSurface.withValues(alpha: 0.5),
                 ),
-              ),
             ],
           ),
+        ),
+      );
+    }
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(18, 14, 12, 12),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              colors.primary.withValues(alpha: 0.22),
+              colors.secondary.withValues(alpha: 0.12),
+            ],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            header,
+            const SizedBox(height: 6),
+            for (final o in observances) row(o),
+          ],
         ),
       ),
     );

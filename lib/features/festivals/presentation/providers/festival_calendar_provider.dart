@@ -114,12 +114,51 @@ class FestivalCalendar {
         observances: observances.where(test).toList(),
       );
 
+  /// Every festival on the first date from [today] on that has one: all-India
+  /// festivals, regional festivals shown for [region] (every state's when
+  /// none is chosen) and other faiths' festivals. Monthly vrats, Ekadashis
+  /// and full and new moons are left out. All-India festivals come first.
+  List<CalendarObservance> nextFestivals(DateTime today, IndianRegion? region) {
+    final candidates =
+        observances
+            .where((o) => !o.date.isBefore(today))
+            .where((o) => isHighlightFestival(o.id) && o.id.shownIn(region))
+            .toList()
+          ..sort((a, b) {
+            final byDate = a.date.compareTo(b.date);
+            if (byDate != 0) return byDate;
+            return a.id.category.index.compareTo(b.id.category.index);
+          });
+    if (candidates.isEmpty) return const [];
+    final first = candidates.first.date;
+    final seen = <ObservanceId>{};
+    return [
+      for (final o in candidates)
+        if (o.date == first && seen.add(o.id)) o,
+    ];
+  }
+
   List<CalendarObservance> upcoming(DateTime today, {bool majorOnly = false}) =>
       observances
           .where((o) => !o.date.isBefore(today))
           .where((o) => !majorOnly || o.id.isMajorFestival)
           .toList();
 }
+
+/// Festivals for the "Next festival" card: not monthly vrats, Ekadashis or
+/// full and new moons.
+bool isHighlightFestival(ObservanceId id) => switch (id.category) {
+  ObservanceCategory.festival ||
+  ObservanceCategory.regional ||
+  ObservanceCategory.otherFaiths => true,
+  _ => false,
+};
+
+/// The next ~10 weeks of every festival, before the reminders' state
+/// filter: what Today's "Next festival" card shows.
+final upcomingAllFestivalsProvider = FutureProvider<FestivalCalendar?>(
+  (ref) => ref.watch(_upcomingCalendarProvider.future),
+);
 
 /// The state whose regional festivals the user follows, or `null` for
 /// none chosen. Saved on the device.

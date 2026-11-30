@@ -88,13 +88,7 @@ class _FestivalCalendarPageState extends ConsumerState<FestivalCalendarPage> {
         .toList();
 
     final region = ref.watch(festivalRegionProvider).value;
-    // With no state chosen the list shows every state's festivals, but the
-    // highlight stays on all-India ones.
-    final upcomingMajor = calendar
-        .upcoming(today, majorOnly: true)
-        .where((o) => region != null || !o.id.isRegional)
-        .toList();
-    final next = upcomingMajor.isEmpty ? null : upcomingMajor.first;
+    final next = calendar.nextFestivals(today, region);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
@@ -120,12 +114,12 @@ class _FestivalCalendarPageState extends ConsumerState<FestivalCalendarPage> {
             onPressed: () => _pickRegion(context, region),
           ),
         ),
-        if (next != null) ...[
+        if (next.isNotEmpty) ...[
           const SizedBox(height: 12),
           NextFestivalCard(
-            observance: next,
+            observances: next,
             today: today,
-            onTap: () => context.push(pujaGuidePath(next.id, next.date)),
+            onTap: (o) => context.push(pujaGuidePath(o.id, o.date)),
           ),
         ],
         const SizedBox(height: 16),
