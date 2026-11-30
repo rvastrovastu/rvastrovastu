@@ -43,24 +43,40 @@ Future<SwissEph> loadSwissEph() async {
   return SwissEph.load();
 }
 
-/// The path that worked last time, so later loads skip the misses.
-String? _webPath;
-bool _webPathKnown = false;
+/// The one WebAssembly instance every caller shares on the web.
+///
+/// Each `SwissEph.load` on the web instantiates a new module and makes its
+/// memory the global one (`GlobalMemory.yes`). A calculation that was
+/// already running against an earlier instance then reads its results from
+/// the new instance's memory and gets zeros. Today opens several
+/// calculations at once, which left the festival card empty. Sharing one
+/// instance avoids that; `close()` on it only resets Swiss Ephemeris state,
+/// which every caller sets up again before use.
+Future<SwissEph>? _webShared;
 
 Future<SwissEph> _loadWeb() async {
-  if (_webPathKnown) return _open(_webPath);
+  final shared = _webShared ??= _openWeb();
+  try {
+    return await shared;
+  } catch (_) {
+    // Let a failed load be retried next time.
+    if (identical(_webShared, shared)) _webShared = null;
+    rethrow;
+  }
+}
+
+Future<SwissEph> _openWeb() async {
   Object? lastError;
   StackTrace? lastStack;
   for (final path in webEphemerisPaths) {
     try {
-      final swe = await _open(path);
-      _webPath = path;
-      _webPathKnown = true;
-      return swe;
+      return await _open(path);
     } catch (error, stack) {
       lastError = error;
       lastStack = stack;
-      debugPrint('[EPHEMERIS] web load failed for ${path ?? 'default'}: $error');
+      debugPrint(
+        '[EPHEMERIS] web load failed for ${path ?? 'default'}: $error',
+      );
     }
   }
   Telemetry.recordError(lastError!, lastStack, reason: 'ephemeris_web_load');
