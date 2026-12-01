@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
@@ -84,6 +86,44 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
           )
         : null;
 
+    final account = ref.watch(authServiceProvider);
+    final menu = account.isSignedInAccount
+        ? PopupMenuButton<String>(
+            key: const ValueKey('partnerMenu'),
+            onSelected: (value) async {
+              if (value == 'family') {
+                context.go('/home');
+                return;
+              }
+              await ref.read(authServiceProvider).signOutToGuest();
+              ref
+                ..invalidate(birthProfilesProvider)
+                ..invalidate(birthProfileProvider)
+                ..invalidate(myPanditProfileProvider);
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(enabled: false, child: Text(account.email ?? '')),
+              PopupMenuItem(
+                value: 'family',
+                child: Text(l10n.partnerFamilyApp),
+              ),
+              PopupMenuItem(
+                key: const ValueKey('partnerSignOut'),
+                value: 'signout',
+                child: Text(l10n.partnerSignOut),
+              ),
+            ],
+          )
+        : null;
+
+    // Not signed in with an account: the partner sign-in, straight away.
+    if (account.isAvailable && !account.isSignedInAccount) {
+      return Scaffold(
+        appBar: AppBar(leading: homeLeading(context)),
+        body: const PartnerSignIn(),
+      );
+    }
+
     return async.when(
       loading: () => Scaffold(
         appBar: AppBar(
@@ -96,7 +136,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
         appBar: AppBar(
           leading: homeLeading(context),
           title: Text(l10n.partnerTitle),
-          actions: [?adminAction],
+          actions: [?adminAction, ?menu],
         ),
         body: error is PanditNeedsSignIn
             ? const PartnerSignIn()
@@ -118,7 +158,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
             appBar: AppBar(
               leading: homeLeading(context),
               title: Text(l10n.partnerJoinTitle),
-              actions: [?adminAction],
+              actions: [?adminAction, ?menu],
             ),
             body: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
@@ -163,7 +203,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
             appBar: AppBar(
               leading: homeLeading(context),
               title: Text(profile.name),
-              actions: [?adminAction],
+              actions: [?adminAction, ?menu],
               bottom: TabBar(
                 isScrollable: true,
                 tabs: [

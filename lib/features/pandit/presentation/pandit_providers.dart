@@ -4,6 +4,19 @@ import '../../auth/presentation/providers/auth_provider.dart';
 import '../data/pandit_repository.dart';
 import '../domain/pandit.dart';
 
+/// Retries a failed load twice, but never for answers that retrying won't
+/// change (sign in needed, server not set up, a refusal): those show at
+/// once instead of a spinner.
+Duration? panditRetry(int count, Object error) {
+  if (error is PanditNeedsSignIn ||
+      error is PanditNotSetUp ||
+      error is PanditRefused ||
+      count >= 2) {
+    return null;
+  }
+  return Duration(milliseconds: 400 * (count + 1));
+}
+
 final panditRepositoryProvider = Provider<PanditRepository>(
   (ref) => const PanditRepository(),
 );
@@ -25,16 +38,19 @@ final panditSearchProvider = FutureProvider.autoDispose
       (ref, q) => ref
           .watch(panditRepositoryProvider)
           .search(zip: q.zip, pooja: q.pooja, language: q.language),
+      retry: panditRetry,
     );
 
 /// "Dallas, TX" for a ZIP; null if unknown.
 final zipPlaceProvider = FutureProvider.autoDispose.family<String?, String>(
   (ref, zip) => ref.watch(panditRepositoryProvider).place(zip),
+  retry: panditRetry,
 );
 
 final panditReviewsProvider = FutureProvider.autoDispose
     .family<List<PanditReview>, String>(
       (ref, id) => ref.watch(panditRepositoryProvider).reviews(id),
+      retry: panditRetry,
     );
 
 typedef PanditAvailability = (
@@ -56,18 +72,19 @@ final panditAvailabilityProvider = FutureProvider.autoDispose
             from: now,
             to: now.add(Duration(days: rules.bookingDays + 1)),
           );
-    });
+    }, retry: panditRetry);
 
 final myPanditBookingsProvider =
     FutureProvider.autoDispose<List<PanditBooking>>((ref) {
       ref.watch(authUserIdProvider);
       return ref.watch(panditRepositoryProvider).myBookings();
-    });
+    }, retry: panditRetry);
 
 /// Live status and vidhi step of one booking.
 final panditBookingStreamProvider = StreamProvider.autoDispose
     .family<PanditBooking?, String>(
       (ref, id) => ref.watch(panditRepositoryProvider).watch(id),
+      retry: panditRetry,
     );
 
 // ---------------------------------------------------------------- pandits
@@ -79,23 +96,26 @@ final myPanditProfileProvider = FutureProvider.autoDispose<PanditProfile?>((
 ) {
   ref.watch(authUserIdProvider);
   return ref.watch(panditRepositoryProvider).myProfile();
-});
+}, retry: panditRetry);
 
 final panditInboxProvider = FutureProvider.autoDispose<List<PanditBooking>>(
   (ref) => ref.watch(panditRepositoryProvider).inbox(),
+  retry: panditRetry,
 );
 
 final myPanditServicesProvider = FutureProvider.autoDispose
     .family<List<PanditService>, String>(
       (ref, id) => ref.watch(panditRepositoryProvider).myServices(id),
+      retry: panditRetry,
     );
 
 final myPanditHoursProvider = FutureProvider.autoDispose
     .family<(List<WeeklyHours>, Set<DateTime>), String>(
       (ref, id) => ref.watch(panditRepositoryProvider).myHours(id),
+      retry: panditRetry,
     );
 
 final isAppAdminProvider = FutureProvider.autoDispose<bool>((ref) {
   ref.watch(authUserIdProvider);
   return ref.watch(panditRepositoryProvider).isAdmin();
-});
+}, retry: panditRetry);

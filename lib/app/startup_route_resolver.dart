@@ -15,8 +15,11 @@ class StartupRouteResolver {
     required bool supabaseConfigured,
     required bool authenticated,
     bool onboardingDone = false,
+    bool partnerSignupPending = false,
   }) {
     if (!hasSavedLanguage) return '/language';
+    // A pandit who just confirmed their email goes on with registration.
+    if (authenticated && partnerSignupPending) return '/partner/join';
     if (authenticated) return '/home';
     if (!hasProfile && !onboardingDone) return '/onboarding';
     if (supabaseConfigured) return '/auth';

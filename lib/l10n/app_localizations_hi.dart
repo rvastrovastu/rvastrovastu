@@ -7776,4 +7776,35 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get adminRejectHint => 'पंडित को दिखेगा, जैसे 90 दिन से पुराना';
+
+  @override
+  String get partnerLoginTagline =>
+      'पंडितों और पुरोहितों के लिए: आपकी बुकिंग, कैलेंडर और भुगतान';
+
+  @override
+  String partnerSignedInAs(String email) {
+    return '$email से साइन इन';
+  }
+
+  @override
+  String get partnerContinue => 'पार्टनर पोर्टल पर जाएँ';
+
+  @override
+  String get partnerUseAnotherAccount => 'दूसरा खाता इस्तेमाल करें';
+
+  @override
+  String get partnerYourName => 'आपका नाम';
+
+  @override
+  String get partnerCreateAndRegister => 'खाता बनाएँ और पंजीकरण करें';
+
+  @override
+  String get partnerSameAccount =>
+      'पहले से RV Astro Vastu इस्तेमाल करते हैं? उसी ईमेल से साइन इन करें; आपकी पंडित प्रोफ़ाइल उसी खाते में जुड़ जाएगी।';
+
+  @override
+  String get partnerFamilyApp => 'परिवार ऐप पर जाएँ';
+
+  @override
+  String get partnerSignOut => 'साइन आउट';
 }

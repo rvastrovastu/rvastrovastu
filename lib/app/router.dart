@@ -50,6 +50,7 @@ import '../features/pandit/presentation/live_vidhi_page.dart';
 import '../features/pandit/presentation/my_pandit_bookings_page.dart';
 import '../features/pandit/presentation/partner/partner_join_page.dart';
 import '../features/pandit/presentation/partner/partner_portal_page.dart';
+import '../features/pandit/presentation/partner/partner_widgets.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -336,6 +337,13 @@ class AppRouter {
           payoutsReturn: state.uri.queryParameters['payouts'] == 'done',
         ),
         routes: [
+          GoRoute(
+            path: 'login',
+            builder: (context, state) => PartnerLoginPage(
+              next: state.uri.queryParameters['next'],
+              create: state.uri.queryParameters['mode'] == 'create',
+            ),
+          ),
           GoRoute(
             path: 'join',
             builder: (context, state) => PartnerJoinPage(

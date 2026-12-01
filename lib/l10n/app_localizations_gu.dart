@@ -7750,4 +7750,35 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get adminRejectHint => 'Shown to the pandit, e.g. older than 90 days';
+
+  @override
+  String get partnerLoginTagline =>
+      'For pandits and purohits: your bookings, calendar and payments';
+
+  @override
+  String partnerSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get partnerContinue => 'Continue to the partner portal';
+
+  @override
+  String get partnerUseAnotherAccount => 'Use a different account';
+
+  @override
+  String get partnerYourName => 'Your name';
+
+  @override
+  String get partnerCreateAndRegister => 'Create account and register';
+
+  @override
+  String get partnerSameAccount =>
+      'Already use RV Astro Vastu? Sign in with the same email; your pandit profile is added to it.';
+
+  @override
+  String get partnerFamilyApp => 'Go to the family app';
+
+  @override
+  String get partnerSignOut => 'Sign out';
 }

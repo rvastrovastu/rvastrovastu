@@ -4012,5 +4012,21 @@
   "adminReferencesChecked": "Mark references checked",
   "adminCertificate": "Certificate",
   "adminRejectTitle": "Reason",
-  "adminRejectHint": "Shown to the pandit, e.g. older than 90 days"
+  "adminRejectHint": "Shown to the pandit, e.g. older than 90 days",
+  "partnerLoginTagline": "For pandits and purohits: your bookings, calendar and payments",
+  "partnerSignedInAs": "Signed in as {email}",
+  "@partnerSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerContinue": "Continue to the partner portal",
+  "partnerUseAnotherAccount": "Use a different account",
+  "partnerYourName": "Your name",
+  "partnerCreateAndRegister": "Create account and register",
+  "partnerSameAccount": "Already use RV Astro Vastu? Sign in with the same email; your pandit profile is added to it.",
+  "partnerFamilyApp": "Go to the family app",
+  "partnerSignOut": "Sign out"
 }

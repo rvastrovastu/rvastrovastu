@@ -12,6 +12,8 @@ import 'package:rv_astro_vastu/features/pandit/presentation/my_pandit_bookings_p
 import 'package:rv_astro_vastu/features/pandit/presentation/pandit_providers.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_join_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_portal_page.dart';
+import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_widgets.dart';
+import 'package:rv_astro_vastu/features/auth/data/auth_service.dart';
 import 'package:rv_astro_vastu/features/auth/presentation/providers/auth_provider.dart';
 import 'package:rv_astro_vastu/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -237,12 +239,61 @@ PanditProfile _applicant({
   submittedAt: submitted ? DateTime(2026, 12, 1) : null,
 );
 
+class FakeAuth extends AuthService {
+  String? signedInEmail;
+  void Function(bool signedIn)? onChange;
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  bool get isAnonymous => signedInEmail == null;
+
+  @override
+  bool get isSignedInAccount => signedInEmail != null;
+
+  @override
+  String? get email => signedInEmail;
+
+  @override
+  Future<void> signInWithPassword(String email, String password) async {
+    if (password != 'correct-pass') {
+      throw StateError('Invalid login credentials');
+    }
+    signedInEmail = email;
+    onChange?.call(true);
+  }
+
+  @override
+  Future<void> signUpWithPassword(
+    String email,
+    String password,
+    String username,
+  ) async {
+    signedInEmail = email;
+    onChange?.call(true);
+  }
+
+  @override
+  Future<void> signOutToGuest() async {
+    signedInEmail = null;
+    onChange?.call(false);
+  }
+}
+
 void main() {
   setUpAll(tzdata.initializeTimeZones);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   late FakeRepo repo;
-  setUp(() => repo = FakeRepo());
+  late FakeAuth auth;
+  setUp(() {
+    repo = FakeRepo();
+    // Signed in with an account unless a test makes it a guest.
+    auth = FakeAuth()
+      ..signedInEmail = 'ramesh@example.com'
+      ..onChange = (signedIn) => repo.guest = !signedIn;
+  });
 
   Future<AppLocalizations> pump(
     WidgetTester tester,
@@ -279,6 +330,12 @@ void main() {
           builder: (_, _) => const PartnerJoinPage(),
         ),
         GoRoute(
+          path: '/partner/login',
+          builder: (_, state) => PartnerLoginPage(
+            create: state.uri.queryParameters['mode'] == 'create',
+          ),
+        ),
+        GoRoute(
           path: '/partner/vidhi/:id',
           builder: (_, s) =>
               LiveVidhiPage(bookingId: s.pathParameters['id']!, asPandit: true),
@@ -305,6 +362,7 @@ void main() {
             ),
           ),
           authUserIdProvider.overrideWithValue('u1'),
+          authServiceProvider.overrideWithValue(auth),
         ],
         child: MaterialApp.router(
           routerConfig: router,
@@ -462,12 +520,116 @@ void main() {
   });
 
   group('pandits', () {
-    testWidgets('a guest is asked to sign in', (tester) async {
+    testWidgets(
+      'a guest gets the partner sign-in, not the family account page',
+      (tester) async {
+        repo.guest = true;
+        auth.signedInEmail = null;
+        final l10n = await pump(
+          tester,
+          '/partner',
+          size: const Size(420, 1400),
+        );
+        expect(find.text(l10n.partnerSignInTitle), findsOneWidget);
+        expect(find.byKey(const ValueKey('partnerLoginEmail')), findsOneWidget);
+        expect(find.text('account page'), findsNothing);
+        // Nothing about membership here.
+        expect(find.text(l10n.accountSeePremium), findsNothing);
+
+        await tester.enterText(
+          find.byKey(const ValueKey('partnerLoginEmail')),
+          'not-an-email',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('partnerLoginPassword')),
+          'x',
+        );
+        await tester.tap(find.byKey(const ValueKey('partnerLoginSubmit')));
+        await tester.pump();
+        expect(find.text(l10n.accountInvalidEmail), findsOneWidget);
+
+        // Register mode asks for a name and says it leads to registration.
+        await tester.tap(find.text(l10n.partnerRegister).first);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('partnerLoginName')), findsOneWidget);
+        expect(find.text(l10n.partnerCreateAndRegister), findsOneWidget);
+
+        // A new account goes straight on to registration.
+        await tester.enterText(
+          find.byKey(const ValueKey('partnerLoginName')),
+          'Ramesh',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('partnerLoginEmail')),
+          'ramesh@example.com',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('partnerLoginPassword')),
+          'Strong-pass-123',
+        );
+        await tester.tap(find.byKey(const ValueKey('partnerLoginSubmit')));
+        await tester.pumpAndSettle();
+        expect(auth.signedInEmail, 'ramesh@example.com');
+        expect(find.text(l10n.joinStepOf(1, 8)), findsOneWidget);
+      },
+    );
+
+    testWidgets('signing in with the same account opens the partner portal', (
+      tester,
+    ) async {
       repo.guest = true;
-      await pump(tester, '/partner');
-      await tester.tap(find.byKey(const ValueKey('partnerSignIn')));
+      auth.signedInEmail = null;
+      final l10n = await pump(
+        tester,
+        '/partner/login',
+        size: const Size(420, 1400),
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerLoginEmail')),
+        'ramesh@example.com',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerLoginPassword')),
+        'wrong',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerLoginSubmit')));
       await tester.pumpAndSettle();
-      expect(find.text('account page'), findsOneWidget);
+      expect(find.textContaining(l10n.authWrongCredentials), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerLoginPassword')),
+        'correct-pass',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerLoginSubmit')));
+      await tester.pumpAndSettle();
+      expect(find.byType(PartnerPortalPage), findsOneWidget);
+      expect(find.byKey(const ValueKey('partnerStartJoin')), findsOneWidget);
+    });
+
+    testWidgets('a signed-in pandit can sign out from the portal', (
+      tester,
+    ) async {
+      auth.signedInEmail = 'ramesh@example.com';
+      final l10n = await pump(tester, '/partner', size: const Size(420, 1400));
+      await tester.tap(find.byKey(const ValueKey('partnerMenu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('partnerSignOut')));
+      await tester.pumpAndSettle();
+      expect(auth.signedInEmail, isNull);
+      expect(find.text(l10n.partnerSignOut), findsNothing);
+    });
+
+    testWidgets('the partner login page opens in register mode from a link', (
+      tester,
+    ) async {
+      repo.guest = true;
+      auth.signedInEmail = null;
+      final l10n = await pump(
+        tester,
+        '/partner/login?mode=create',
+        size: const Size(420, 1400),
+      );
+      expect(find.text(l10n.partnerCreateAndRegister), findsOneWidget);
     });
 
     testWidgets('a signed-in user without a profile is invited to register', (

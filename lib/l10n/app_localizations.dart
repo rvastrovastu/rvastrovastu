@@ -10109,6 +10109,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shown to the pandit, e.g. older than 90 days'**
   String get adminRejectHint;
+
+  /// No description provided for @partnerLoginTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'For pandits and purohits: your bookings, calendar and payments'**
+  String get partnerLoginTagline;
+
+  /// No description provided for @partnerSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String partnerSignedInAs(String email);
+
+  /// No description provided for @partnerContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to the partner portal'**
+  String get partnerContinue;
+
+  /// No description provided for @partnerUseAnotherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different account'**
+  String get partnerUseAnotherAccount;
+
+  /// No description provided for @partnerYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get partnerYourName;
+
+  /// No description provided for @partnerCreateAndRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account and register'**
+  String get partnerCreateAndRegister;
+
+  /// No description provided for @partnerSameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already use RV Astro Vastu? Sign in with the same email; your pandit profile is added to it.'**
+  String get partnerSameAccount;
+
+  /// No description provided for @partnerFamilyApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the family app'**
+  String get partnerFamilyApp;
+
+  /// No description provided for @partnerSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get partnerSignOut;
 }
 
 class _AppLocalizationsDelegate

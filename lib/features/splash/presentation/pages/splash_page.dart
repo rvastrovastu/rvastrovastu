@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+
+import '../../../pandit/data/partner_signup_flag.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -71,6 +73,8 @@ class _SplashPageState extends ConsumerState<SplashPage> {
       supabaseConfigured: AppInitialization.supabaseAvailable,
       authenticated: AuthService().isAuthenticated,
       onboardingDone: onboardingDone,
+      partnerSignupPending:
+          AuthService().isSignedInAccount && await PartnerSignupFlag.isSet(),
     );
   }
 

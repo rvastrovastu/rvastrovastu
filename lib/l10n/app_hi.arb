@@ -1709,5 +1709,14 @@
   "adminReferencesChecked": "संदर्भ जाँचे गए",
   "adminCertificate": "प्रमाणपत्र",
   "adminRejectTitle": "कारण",
-  "adminRejectHint": "पंडित को दिखेगा, जैसे 90 दिन से पुराना"
+  "adminRejectHint": "पंडित को दिखेगा, जैसे 90 दिन से पुराना",
+  "partnerLoginTagline": "पंडितों और पुरोहितों के लिए: आपकी बुकिंग, कैलेंडर और भुगतान",
+  "partnerSignedInAs": "{email} से साइन इन",
+  "partnerContinue": "पार्टनर पोर्टल पर जाएँ",
+  "partnerUseAnotherAccount": "दूसरा खाता इस्तेमाल करें",
+  "partnerYourName": "आपका नाम",
+  "partnerCreateAndRegister": "खाता बनाएँ और पंजीकरण करें",
+  "partnerSameAccount": "पहले से RV Astro Vastu इस्तेमाल करते हैं? उसी ईमेल से साइन इन करें; आपकी पंडित प्रोफ़ाइल उसी खाते में जुड़ जाएगी।",
+  "partnerFamilyApp": "परिवार ऐप पर जाएँ",
+  "partnerSignOut": "साइन आउट"
 }

@@ -10,7 +10,9 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/data/auth_service.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../data/pandit_repository.dart';
+import '../../data/partner_signup_flag.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
@@ -37,6 +39,14 @@ class PartnerJoinPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final account = ref.watch(authServiceProvider);
+    if (account.isAvailable && !account.isSignedInAccount) {
+      return Scaffold(
+        appBar: AppBar(leading: homeLeading(context)),
+        body: const PartnerSignIn(next: '/partner/join', create: true),
+      );
+    }
+    PartnerSignupFlag.clear();
     final async = ref.watch(myPanditProfileProvider);
     return async.when(
       loading: () => Scaffold(
@@ -49,7 +59,7 @@ class PartnerJoinPage extends ConsumerWidget {
           title: Text(l10n.partnerJoinTitle),
         ),
         body: error is PanditNeedsSignIn
-            ? const PartnerSignIn()
+            ? const PartnerSignIn(next: '/partner/join', create: true)
             : PanditMessage(
                 icon: Icons.cloud_off_rounded,
                 text: error is PanditNotSetUp

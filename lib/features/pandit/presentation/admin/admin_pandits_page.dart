@@ -12,11 +12,13 @@ import '../widgets/pandit_widgets.dart';
 
 final _adminPanditsProvider = FutureProvider.autoDispose<List<PanditProfile>>(
   (ref) => ref.watch(panditRepositoryProvider).adminPandits(),
+  retry: panditRetry,
 );
 
 final _adminIssuesProvider =
     FutureProvider.autoDispose<List<Map<String, dynamic>>>(
       (ref) => ref.watch(panditRepositoryProvider).adminIssues(),
+      retry: panditRetry,
     );
 
 /// For the app owner (listed in `app_admins`): approve or suspend pandits

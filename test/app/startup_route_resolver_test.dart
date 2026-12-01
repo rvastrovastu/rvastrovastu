@@ -119,4 +119,26 @@ void main() {
       );
     });
   });
+
+  test('a pandit back from the confirm-email link continues registration', () {
+    expect(
+      StartupRouteResolver.routeAfterSplash(
+        hasSavedLanguage: true,
+        hasProfile: false,
+        supabaseConfigured: true,
+        authenticated: true,
+        partnerSignupPending: true,
+      ),
+      '/partner/join',
+    );
+    expect(
+      StartupRouteResolver.routeAfterSplash(
+        hasSavedLanguage: true,
+        hasProfile: true,
+        supabaseConfigured: true,
+        authenticated: true,
+      ),
+      '/home',
+    );
+  });
 }
