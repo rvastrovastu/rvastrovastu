@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,7 @@ import '../../../birth_profile/presentation/providers/birth_profile_provider.dar
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/config/app_initialization.dart';
 import '../../../auth/data/auth_service.dart';
+import '../../../../app/onboarding_status.dart';
 import '../../../../app/startup_route_resolver.dart';
 
 class SplashPage extends ConsumerStatefulWidget {
@@ -22,53 +24,54 @@ class SplashPage extends ConsumerStatefulWidget {
 }
 
 class _SplashPageState extends ConsumerState<SplashPage> {
-  Timer? _navigationTimer;
+  /// How long the logo shows at least. The web page already shows its own
+  /// splash while the app downloads, so the web skips this one.
+  static const _minimumShow = kIsWeb
+      ? Duration.zero
+      : Duration(milliseconds: 900);
+
+  final _shownLongEnough = Completer<void>();
+  Timer? _minimumTimer;
 
   AppLocalizations get l10n => AppLocalizations.of(context);
 
   @override
   void initState() {
     super.initState();
-
-    _navigationTimer = Timer(const Duration(seconds: 2), _navigateNext);
-  }
-
-  Future<void> _navigateNext() async {
-    if (!mounted) return;
-
-    final hasLanguage = await ref
-        .read(languageProvider.notifier)
-        .hasSavedLanguage();
-
-    if (!mounted) return;
-
-    if (!hasLanguage) {
-      context.go('/language');
-      return;
-    }
-
-    await ref.read(birthProfileProvider.notifier).loadProfile();
-
-    if (!mounted) return;
-
-    final profile = ref.read(birthProfileProvider);
-
-    final route = StartupRouteResolver.routeAfterSplash(
-      hasSavedLanguage: true,
-      hasProfile: profile != null,
-      supabaseConfigured: AppInitialization.supabaseAvailable,
-      authenticated: AuthService().isAuthenticated,
-    );
-
-    if (!mounted) return;
-    context.go(route);
+    _minimumTimer = Timer(_minimumShow, _shownLongEnough.complete);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _navigateNext());
   }
 
   @override
   void dispose() {
-    _navigationTimer?.cancel();
-    _navigationTimer = null;
+    _minimumTimer?.cancel();
     super.dispose();
+  }
+
+  Future<void> _navigateNext() async {
+    final route = await _decideRoute();
+    await _shownLongEnough.future;
+    if (!mounted) return;
+    context.go(route);
+  }
+
+  Future<String> _decideRoute() async {
+    final hasLanguage = await ref
+        .read(languageProvider.notifier)
+        .hasSavedLanguage();
+    if (!hasLanguage) return '/language';
+
+    await ref.read(birthProfileProvider.notifier).loadProfile();
+    final profile = ref.read(birthProfileProvider);
+    final onboardingDone = await OnboardingStatus.isDone();
+
+    return StartupRouteResolver.routeAfterSplash(
+      hasSavedLanguage: true,
+      hasProfile: profile != null,
+      supabaseConfigured: AppInitialization.supabaseAvailable,
+      authenticated: AuthService().isAuthenticated,
+      onboardingDone: onboardingDone,
+    );
   }
 
   @override

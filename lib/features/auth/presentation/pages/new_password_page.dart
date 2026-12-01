@@ -49,7 +49,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.authPasswordUpdated)),
       );
-      context.go('/account');
+      context.go('/home');
     } catch (error) {
       debugPrint('[AUTH] password update failed: $error');
       if (mounted) {

@@ -64,6 +64,46 @@ void main() {
     });
   });
 
+  group('returning users skip setup', () {
+    test('a guest or signed-in user without a profile opens on Today', () {
+      expect(
+        StartupRouteResolver.routeAfterSplash(
+          hasSavedLanguage: true,
+          hasProfile: false,
+          supabaseConfigured: true,
+          authenticated: true,
+        ),
+        '/home',
+      );
+    });
+
+    test('finished tour without a session goes to sign-in, not the tour', () {
+      expect(
+        StartupRouteResolver.routeAfterSplash(
+          hasSavedLanguage: true,
+          hasProfile: false,
+          supabaseConfigured: true,
+          authenticated: false,
+          onboardingDone: true,
+        ),
+        '/auth',
+      );
+    });
+
+    test('finished tour without accounts opens on Today', () {
+      expect(
+        StartupRouteResolver.routeAfterSplash(
+          hasSavedLanguage: true,
+          hasProfile: false,
+          supabaseConfigured: false,
+          authenticated: false,
+          onboardingDone: true,
+        ),
+        '/home',
+      );
+    });
+  });
+
   group('StartupRouteResolver.routeAfterOnboarding', () {
     test('requires the auth step when Supabase is configured', () {
       expect(

@@ -6,6 +6,16 @@
 <title>RV Astro Vastu</title>
 <meta name="description" content="Your family's honest astrologer: daily horoscope, Kundli, Panchang and Vastu from your own chart. No fear, no meter.">
 <link rel="canonical" href="https://www.rvastrovastu.com/">
+<script>
+// Returning web-app users go straight to the app, as signed-in users of
+// most web apps do. The app sets this flag once its main tabs have shown.
+// Add ?home to the address to see this page anyway; payment notices
+// (?paid=) always show here.
+try{var p=new URLSearchParams(location.search);
+if(!p.has('home')&&!p.has('paid')&&localStorage.getItem('flutter.web_returning')==='true')location.replace('app/'+location.hash);
+}catch(e){}
+</script>
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RV Astro Vastu">
 <meta property="og:title" content="RV Astro Vastu: your family's honest astrologer">
@@ -50,7 +60,7 @@ footer a{color:var(--gold2);margin:0 8px}
 <p class="sub">Astrology and Vastu in one app: personal guidance for every day from your own chart, and real astrologers at a fixed price. No fear, no meter.</p>
 <div class="notice" id="paid"><h2>Payment received. Thank you!</h2><p>Your consultation is booked. Return to the app: it shows the booking as <b>Paid</b> under My bookings, and we will call you at the booked time. Booked on the website? <a href="app/#/consult/bookings" style="color:var(--gold2)">Open My bookings</a>.</p></div>
 <div class="notice" id="cancelled"><h2>Payment not completed</h2><p>No money was taken. Return to the app and tap <b>Pay</b> again under My bookings whenever you are ready.</p></div>
-<a class="cta" href="app/">Open in your browser</a>
+<a class="cta" href="app/">Open the web app</a>
 <a class="cta ghost" href="https://play.google.com/store/apps/details?id=com.rvastrovastu.app">Get it on Google Play</a>
 <p class="sub" style="margin:10px 0 0">iPhone, Android and web: same account, same charts and Premium everywhere.</p>
 <ul class="features">

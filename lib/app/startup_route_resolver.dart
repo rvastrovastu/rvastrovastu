@@ -5,19 +5,21 @@
 class StartupRouteResolver {
   const StartupRouteResolver._();
 
+  /// Where the app opens. Someone who has been through setup once (signed
+  /// in, continued as a guest, saved a birth profile or finished the tour)
+  /// goes straight to Today; the tour and welcome screens are first-run
+  /// only. A birth profile is optional, so it is not what marks setup done.
   static String routeAfterSplash({
     required bool hasSavedLanguage,
     required bool hasProfile,
     required bool supabaseConfigured,
     required bool authenticated,
+    bool onboardingDone = false,
   }) {
     if (!hasSavedLanguage) return '/language';
-    if (!hasProfile) return '/onboarding';
-
-    if (supabaseConfigured && !authenticated) {
-      return '/auth';
-    }
-
+    if (authenticated) return '/home';
+    if (!hasProfile && !onboardingDone) return '/onboarding';
+    if (supabaseConfigured) return '/auth';
     return '/home';
   }
 

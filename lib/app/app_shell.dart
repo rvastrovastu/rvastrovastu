@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../l10n/app_localizations.dart';
+import 'onboarding_status.dart';
 
 /// Bottom-tab scaffold for the five main areas. Each tab keeps its own
 /// navigation stack; detail screens (Dosha, Muhurat, profiles…) open full
@@ -13,6 +15,8 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Lets the website send this visitor straight to the app next time.
+    if (kIsWeb) OnboardingStatus.markWebReturning();
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(

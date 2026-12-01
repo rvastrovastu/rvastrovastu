@@ -222,9 +222,32 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     // Rebuild on every sign-in or sign-out.
     ref.watch(authUserIdProvider);
     final auth = ref.watch(authServiceProvider);
+    final router = GoRouter.maybeOf(context);
+    final canGoBack = Navigator.of(context).canPop();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.accountTitle)),
+      appBar: AppBar(
+        title: Text(l10n.accountTitle),
+        // Opened from a link or after a reload there is nothing to go back
+        // to, so Today takes the back arrow's place; otherwise it sits on
+        // the right.
+        leading: router == null || canGoBack
+            ? null
+            : IconButton(
+                tooltip: l10n.navToday,
+                icon: const Icon(Icons.home_rounded),
+                onPressed: () => router.go('/home'),
+              ),
+        actions: [
+          if (router != null && canGoBack)
+            IconButton(
+              key: const ValueKey('accountToday'),
+              tooltip: l10n.navToday,
+              icon: const Icon(Icons.home_rounded),
+              onPressed: () => router.go('/home'),
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
