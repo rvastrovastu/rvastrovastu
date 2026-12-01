@@ -232,30 +232,31 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     });
     final auth = ref.watch(authServiceProvider);
     final router = GoRouter.maybeOf(context);
-    final canGoBack = Navigator.of(context).canPop();
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.accountTitle),
-        // Opened from a link or after a reload there is nothing to go back
-        // to, so Today takes the back arrow's place; otherwise it sits on
-        // the right.
-        leading: router == null || canGoBack
+        // A labelled Home button where people look first, in place of the
+        // back arrow, whether Account was opened from a screen or a link.
+        leadingWidth: router == null ? null : 132,
+        leading: router == null
             ? null
-            : IconButton(
-                tooltip: l10n.navToday,
-                icon: const Icon(Icons.home_rounded),
-                onPressed: () => router.go('/home'),
+            : Padding(
+                padding: const EdgeInsetsDirectional.only(start: 8),
+                child: TextButton.icon(
+                  key: const ValueKey('accountHome'),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  icon: const Icon(Icons.home_rounded),
+                  label: Text(
+                    l10n.home,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onPressed: () => router.go('/home'),
+                ),
               ),
-        actions: [
-          if (router != null && canGoBack)
-            IconButton(
-              key: const ValueKey('accountToday'),
-              tooltip: l10n.navToday,
-              icon: const Icon(Icons.home_rounded),
-              onPressed: () => router.go('/home'),
-            ),
-        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

@@ -69,6 +69,10 @@ Future<AppLocalizations> _pumpRouted(
         path: '/onboarding',
         builder: (_, _) => const Scaffold(body: Text('onboarding')),
       ),
+      GoRoute(
+        path: '/home',
+        builder: (_, _) => const Scaffold(body: Text('today')),
+      ),
     ],
   );
   await tester.pumpWidget(
@@ -130,6 +134,24 @@ Future<void> _settleRealIo(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('a labelled Home button opens Today', (tester) async {
+    final l10n = await _pumpRouted(
+      tester,
+      auth: _FakeAuth(),
+      store: FakePurchasesService(),
+    );
+    final home = find.byKey(const ValueKey('accountHome'));
+    expect(home, findsOneWidget);
+    expect(
+      find.descendant(of: home, matching: find.text(l10n.home)),
+      findsOneWidget,
+    );
+
+    await tester.tap(home);
+    await tester.pumpAndSettle();
+    expect(find.text('today'), findsOneWidget);
+  });
+
   testWidgets('signs in with email and password', (tester) async {
     final auth = _FakeAuth();
     final l10n = await _pump(tester, auth: auth, store: FakePurchasesService());
