@@ -4028,5 +4028,7 @@
   "partnerCreateAndRegister": "Create account and register",
   "partnerSameAccount": "Already use RV Astro Vastu? Sign in with the same email; your pandit profile is added to it.",
   "partnerFamilyApp": "Go to the family app",
-  "partnerSignOut": "Sign out"
+  "partnerSignOut": "Sign out",
+  "accountTabMine": "My account",
+  "accountTabPartner": "Pandit partner"
 }

@@ -7821,4 +7821,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get partnerSignOut => 'Sign out';
+
+  @override
+  String get accountTabMine => 'My account';
+
+  @override
+  String get accountTabPartner => 'Pandit partner';
 }

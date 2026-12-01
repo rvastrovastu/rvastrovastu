@@ -55,14 +55,13 @@ a.card-link:hover b{text-decoration:underline}
 .partner h2{margin:0 0 4px;font-size:1.2rem;color:var(--gold2)}
 .partner p{margin:0;color:var(--muted)}
 .partner .cta{margin:0;white-space:nowrap}
-.toplink{position:absolute;top:14px;right:16px;color:var(--gold2);font-size:.95rem;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 14px}
-.toplink:hover{border-color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ctas .cta{margin:0}
 footer{margin-top:40px;color:var(--muted);font-size:.95rem}
 footer a{color:var(--gold2);margin:0 8px}
 </style>
 </head>
 <body>
-<a class="toplink" href="app/#/partner">Pandit partner login</a>
 <main>
 <img class="logo" src="assets/images/logo.png" alt="RV Astro Vastu logo">
 <h1>RV Astro Vastu</h1>
@@ -70,8 +69,11 @@ footer a{color:var(--gold2);margin:0 8px}
 <p class="sub">Astrology and Vastu in one app: personal guidance for every day from your own chart, and real astrologers at a fixed price. No fear, no meter.</p>
 <div class="notice" id="paid"><h2>Payment received. Thank you!</h2><p>Your consultation is booked. Return to the app: it shows the booking as <b>Paid</b> under My bookings, and we will call you at the booked time. Booked on the website? <a href="app/#/consult/bookings" style="color:var(--gold2)">Open My bookings</a>.</p></div>
 <div class="notice" id="cancelled"><h2>Payment not completed</h2><p>No money was taken. Return to the app and tap <b>Pay</b> again under My bookings whenever you are ready.</p></div>
+<div class="ctas">
 <a class="cta" href="app/">Open the web app</a>
 <a class="cta ghost" href="https://play.google.com/store/apps/details?id=com.rvastrovastu.app">Get it on Google Play</a>
+<a class="cta ghost" href="app/#/partner">Pandit partner login</a>
+</div>
 <p class="sub" style="margin:10px 0 0">iPhone, Android and web: same account, same charts and Premium everywhere.</p>
 <ul class="features">
 <li><b>Daily horoscope</b><br>From your own birth star, not just your sign</li>

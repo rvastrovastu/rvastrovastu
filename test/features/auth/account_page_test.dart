@@ -152,6 +152,25 @@ void main() {
     expect(find.text('today'), findsOneWidget);
   });
 
+  testWidgets(
+    'pandit partner is a tab beside the account, without membership',
+    (tester) async {
+      final l10n = await _pumpRouted(
+        tester,
+        auth: _FakeAuth(),
+        store: FakePurchasesService(),
+      );
+      expect(find.byKey(const ValueKey('accountPartnerLink')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('accountTabPartner')));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.partnerSignInTitle), findsOneWidget);
+      expect(find.byKey(const ValueKey('partnerLoginEmail')), findsOneWidget);
+      expect(find.text(l10n.accountMembershipTitle), findsNothing);
+    },
+  );
+
   testWidgets('signs in with email and password', (tester) async {
     final auth = _FakeAuth();
     final l10n = await _pump(tester, auth: auth, store: FakePurchasesService());

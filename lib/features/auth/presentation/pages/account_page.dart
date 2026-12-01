@@ -11,6 +11,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/storage/personal_data_reset.dart';
 import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../../membership/domain/legal_links.dart';
+import '../../../pandit/presentation/partner/partner_widgets.dart';
 import '../../domain/auth_errors.dart';
 import '../../../membership/domain/membership.dart';
 import '../../../membership/presentation/providers/membership_provider.dart';
@@ -30,7 +31,10 @@ class AccountPage extends ConsumerStatefulWidget {
   /// differs.
   final String? mode;
 
-  const AccountPage({super.key, this.next, this.mode});
+  /// Open on the "Pandit partner" tab.
+  final bool partnerTab;
+
+  const AccountPage({super.key, this.next, this.mode, this.partnerTab = false});
 
   @override
   ConsumerState<AccountPage> createState() => _AccountPageState();
@@ -207,79 +211,107 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     final auth = ref.watch(authServiceProvider);
     final router = GoRouter.maybeOf(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.accountTitle),
-        // A labelled Home button where people look first, in place of the
-        // back arrow, whether Account was opened from a screen or a link.
-        leadingWidth: router == null ? null : 132,
-        leading: router == null
-            ? null
-            : Padding(
-                padding: const EdgeInsetsDirectional.only(start: 8),
-                child: TextButton.icon(
-                  key: const ValueKey('accountHome'),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                  ),
-                  icon: const Icon(Icons.home_rounded),
-                  label: Text(
-                    l10n.home,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  onPressed: () => router.go('/home'),
-                ),
+    return DefaultTabController(
+      // A new key when ?tab= changes, so a link to the partner tab opens it.
+      key: ValueKey(widget.partnerTab),
+      length: 2,
+      initialIndex: widget.partnerTab ? 1 : 0,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.accountTitle),
+          // Family account and pandit partner side by side: same accounts,
+          // but pandits never see the membership section.
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                key: const ValueKey('accountTabMine'),
+                icon: const Icon(Icons.person_outline_rounded),
+                text: l10n.accountTabMine,
               ),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: [
-          if (!auth.isAvailable)
-            _Section(child: Text(l10n.accountUnavailable))
-          else if (!auth.isAnonymous && auth.email != null)
-            _SignedIn(email: auth.email!, busy: _busy, onSignOut: _signOut)
-          else
-            _signInForm(context),
-          const SizedBox(height: 16),
-          const _MembershipSection(),
-          const SizedBox(height: 12),
-          Card(
-            child: ListTile(
-              key: const ValueKey('accountPartnerLink'),
-              leading: const Icon(Icons.handshake_outlined),
-              title: Text(l10n.partnerMenu),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => context.push('/partner'),
-            ),
+              Tab(
+                key: const ValueKey('accountTabPartner'),
+                icon: const Icon(Icons.temple_hindu_outlined),
+                text: l10n.accountTabPartner,
+              ),
+            ],
           ),
-          if (auth.isAvailable) ...[
-            const SizedBox(height: 24),
+          // A labelled Home button where people look first, in place of the
+          // back arrow, whether Account was opened from a screen or a link.
+          leadingWidth: router == null ? null : 132,
+          leading: router == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8),
+                  child: TextButton.icon(
+                    key: const ValueKey('accountHome'),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                    icon: const Icon(Icons.home_rounded),
+                    label: Text(
+                      l10n.home,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onPressed: () => router.go('/home'),
+                  ),
+                ),
+        ),
+        body: TabBarView(
+          children: [
+            ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              children: [
+                if (!auth.isAvailable)
+                  _Section(child: Text(l10n.accountUnavailable))
+                else if (!auth.isAnonymous && auth.email != null)
+                  _SignedIn(
+                    email: auth.email!,
+                    busy: _busy,
+                    onSignOut: _signOut,
+                  )
+                else
+                  _signInForm(context),
+                const SizedBox(height: 16),
+                const _MembershipSection(),
+                if (auth.isAvailable) ...[
+                  const SizedBox(height: 24),
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: _busy ? null : _deleteAccount,
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.error,
+                      ),
+                      icon: const Icon(Icons.delete_forever_outlined),
+                      label: Text(l10n.accountDeleteButton),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () => _openLink(LegalLinks.terms),
+                      child: Text(l10n.premiumTerms),
+                    ),
+                    if (LegalLinks.privacy.isNotEmpty)
+                      TextButton(
+                        onPressed: () => _openLink(LegalLinks.privacy),
+                        child: Text(l10n.premiumPrivacy),
+                      ),
+                  ],
+                ),
+              ],
+            ),
             Center(
-              child: TextButton.icon(
-                onPressed: _busy ? null : _deleteAccount,
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                icon: const Icon(Icons.delete_forever_outlined),
-                label: Text(l10n.accountDeleteButton),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: const PartnerSignIn(),
               ),
             ),
           ],
-          const SizedBox(height: 8),
-          Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              TextButton(
-                onPressed: () => _openLink(LegalLinks.terms),
-                child: Text(l10n.premiumTerms),
-              ),
-              if (LegalLinks.privacy.isNotEmpty)
-                TextButton(
-                  onPressed: () => _openLink(LegalLinks.privacy),
-                  child: Text(l10n.premiumPrivacy),
-                ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -233,7 +233,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "es": [
@@ -470,7 +472,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "gu": [
@@ -707,7 +711,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "kn": [
@@ -944,7 +950,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "ml": [
@@ -1181,7 +1189,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "mr": [
@@ -1418,7 +1428,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "pa": [
@@ -1655,7 +1667,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "ta": [
@@ -1892,7 +1906,9 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ],
 
   "te": [
@@ -2129,6 +2145,8 @@
     "partnerCreateAndRegister",
     "partnerSameAccount",
     "partnerFamilyApp",
-    "partnerSignOut"
+    "partnerSignOut",
+    "accountTabMine",
+    "accountTabPartner"
   ]
 }

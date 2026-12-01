@@ -10163,6 +10163,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get partnerSignOut;
+
+  /// No description provided for @accountTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get accountTabMine;
+
+  /// No description provided for @accountTabPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit partner'**
+  String get accountTabPartner;
 }
 
 class _AppLocalizationsDelegate

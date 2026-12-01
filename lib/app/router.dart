@@ -288,6 +288,7 @@ class AppRouter {
         builder: (context, state) => AccountPage(
           next: state.uri.queryParameters['next'],
           mode: state.uri.queryParameters['mode'],
+          partnerTab: state.uri.queryParameters['tab'] == 'partner',
         ),
       ),
       // Book a Pandit (families).

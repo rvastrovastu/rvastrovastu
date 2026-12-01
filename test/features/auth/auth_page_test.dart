@@ -91,4 +91,17 @@ void main() {
 
     expect(find.text('Home'), findsOneWidget);
   });
+
+  testWidgets('pandit partner login sits in a tab next to the normal login', (
+    tester,
+  ) async {
+    final l10n = await pump(tester);
+
+    expect(find.text(l10n.accountTabMine), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('authTabPartner')));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.partnerSignInTitle), findsOneWidget);
+    expect(find.text(l10n.authContinueGuest), findsNothing);
+  });
 }

@@ -7807,4 +7807,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get partnerSignOut => 'साइन आउट';
+
+  @override
+  String get accountTabMine => 'मेरा खाता';
+
+  @override
+  String get accountTabPartner => 'पंडित पार्टनर';
 }
