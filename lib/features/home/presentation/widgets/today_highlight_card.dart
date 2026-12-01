@@ -194,8 +194,10 @@ class TodayHighlightStripe extends ConsumerWidget {
   }
 }
 
-/// Text that scrolls from right to left and loops, when it is wider than
-/// the space it has. Shorter text stays still.
+/// Text that scrolls from right to left in a loop, like a news ticker,
+/// at the same speed whatever its length. Long text loops as two copies
+/// with a gap; short text crosses the whole strip. It stays still only
+/// when the device asks for reduced motion.
 class _Marquee extends StatefulWidget {
   const _Marquee({required this.text, required this.style});
 
@@ -208,10 +210,13 @@ class _Marquee extends StatefulWidget {
 
 class _MarqueeState extends State<_Marquee>
     with SingleTickerProviderStateMixin {
+  /// Scrolling speed in logical pixels per second.
+  static const _speed = 45.0;
+  static const _gap = 72.0;
+
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 14),
-  )..repeat();
+  );
 
   @override
   void dispose() {
@@ -219,8 +224,18 @@ class _MarqueeState extends State<_Marquee>
     super.dispose();
   }
 
+  void _run(double travel) {
+    final duration = Duration(
+      milliseconds: (travel / _speed * 1000).round().clamp(4000, 60000),
+    );
+    if (_controller.duration == duration && _controller.isAnimating) return;
+    _controller.duration = duration;
+    _controller.repeat();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return LayoutBuilder(
       builder: (context, constraints) {
         final painter = TextPainter(
@@ -231,7 +246,8 @@ class _MarqueeState extends State<_Marquee>
         final textWidth = painter.width;
         final width = constraints.maxWidth;
 
-        if (textWidth <= width) {
+        if (still || !width.isFinite || width <= 0) {
+          _controller.stop();
           return Text(
             widget.text,
             style: widget.style,
@@ -240,13 +256,28 @@ class _MarqueeState extends State<_Marquee>
           );
         }
 
-        const gap = 72.0;
-        final travel = textWidth + gap;
+        final long = textWidth > width;
+        // Long text: one copy follows the other, so the loop has no jump.
+        // Short text: it enters at the right edge and leaves at the left.
+        final travel = long ? textWidth + _gap : width + textWidth;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _run(travel);
+        });
+
+        final line = Text(
+          widget.text,
+          style: widget.style,
+          maxLines: 1,
+          softWrap: false,
+        );
         return ClipRect(
           child: AnimatedBuilder(
             animation: _controller,
             builder: (context, child) => Transform.translate(
-              offset: Offset(width - _controller.value * travel, 0),
+              offset: Offset(
+                (long ? 0 : width) - _controller.value * travel,
+                0,
+              ),
               child: child,
             ),
             // The row is allowed to be wider than the stripe; ClipRect hides
@@ -258,9 +289,8 @@ class _MarqueeState extends State<_Marquee>
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(widget.text, style: widget.style, maxLines: 1, softWrap: false),
-                  const SizedBox(width: gap),
-                  Text(widget.text, style: widget.style, maxLines: 1, softWrap: false),
+                  line,
+                  if (long) ...[const SizedBox(width: _gap), line],
                 ],
               ),
             ),
