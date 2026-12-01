@@ -44,6 +44,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
   late bool _creating;
   String? _error;
   bool _busy = false;
+  bool _awaitingConfirmation = false;
 
   @override
   void initState() {
@@ -125,7 +126,9 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       final signedIn = ref.read(authServiceProvider).isSignedInAccount;
       if (!signedIn) {
         // Sign-up with email confirmation on: the account exists but has no
-        // session until the email link is opened.
+        // session until the email link is opened. When it is opened on this
+        // device, build() moves on to Today.
+        _awaitingConfirmation = true;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.authCheckEmailToConfirm)),
         );
@@ -221,6 +224,12 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     final l10n = context.l10n;
     // Rebuild on every sign-in or sign-out.
     ref.watch(authUserIdProvider);
+    ref.listen(authUserIdProvider, (_, _) {
+      if (!_awaitingConfirmation) return;
+      if (!ref.read(authServiceProvider).isSignedInAccount) return;
+      _awaitingConfirmation = false;
+      GoRouter.maybeOf(context)?.go(widget.next ?? '/home');
+    });
     final auth = ref.watch(authServiceProvider);
     final router = GoRouter.maybeOf(context);
     final canGoBack = Navigator.of(context).canPop();

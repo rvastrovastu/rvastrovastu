@@ -7,9 +7,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/web/install_app.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../membership/domain/legal_links.dart';
+import 'install_app_sheet.dart';
 
 /// Support address shown in the menu.
 const supportEmail = 'rvastrovastu@gmail.com';
@@ -143,6 +145,24 @@ class AppDrawer extends ConsumerWidget {
             '/premium',
           ),
           item(Icons.account_circle_outlined, l10n.accountTitle, '/account'),
+          // In a browser only: put the web app on the home screen, or get
+          // the Google Play app.
+          if (kIsWeb && canOfferInstall)
+            ListTile(
+              key: const ValueKey('menuInstallApp'),
+              dense: true,
+              leading: const Icon(
+                Icons.install_mobile_rounded,
+                color: AppColors.primary,
+                size: 22,
+              ),
+              title: Text(
+                l10n.installAppTitle,
+                style: theme.textTheme.bodyLarge,
+              ),
+              subtitle: Text(l10n.installAppMenuSubtitle),
+              onTap: () => openInstallApp(context),
+            ),
           section(l10n.menuSectionHelp),
           ListTile(
             dense: true,

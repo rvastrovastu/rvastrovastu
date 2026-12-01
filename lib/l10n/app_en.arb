@@ -3370,5 +3370,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "installAppTitle": "Install app",
+  "installAppMenuSubtitle": "Open it from your home screen",
+  "installAppSubtitle": "Put RV Astro Vastu on your home screen and open it in one tap, like any other app. No download from a store needed.",
+  "installAppStepsIos": "On iPhone or iPad, in Safari: tap the Share button, then Add to Home Screen, then Add.",
+  "installAppStepsAndroid": "In Chrome: tap the menu (⋮) at the top right, then Add to Home screen or Install app.",
+  "installAppStepsDesktop": "In Chrome or Edge: click the install icon at the right end of the address bar, or open the browser menu and choose Install RV Astro Vastu.",
+  "installAppPlayHint": "On Android you can also get the app from Google Play, with daily reminders and a home-screen widget.",
+  "installAppGooglePlay": "Get it on Google Play",
+  "installAppDone": "RV Astro Vastu is installed. Open it from your home screen."
 }

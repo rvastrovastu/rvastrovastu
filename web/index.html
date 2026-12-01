@@ -64,6 +64,19 @@
       setTimeout(function () { splash.remove(); }, 350);
     });
   </script>
+  <script>
+    // Keep Chrome's install offer so the app's menu can show it
+    // (Menu > Install app). Safari has no such event; the menu explains the
+    // Add to Home Screen steps there.
+    window.rvInstall = { prompt: null };
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.rvInstall.prompt = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      window.rvInstall.prompt = null;
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

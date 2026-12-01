@@ -7931,6 +7931,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Islamic dates depend on the local sighting of the crescent moon and can move by a day.'**
   String get islamicFestivalNote;
+
+  /// No description provided for @installAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install app'**
+  String get installAppTitle;
+
+  /// No description provided for @installAppMenuSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it from your home screen'**
+  String get installAppMenuSubtitle;
+
+  /// No description provided for @installAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Put RV Astro Vastu on your home screen and open it in one tap, like any other app. No download from a store needed.'**
+  String get installAppSubtitle;
+
+  /// No description provided for @installAppStepsIos.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone or iPad, in Safari: tap the Share button, then Add to Home Screen, then Add.'**
+  String get installAppStepsIos;
+
+  /// No description provided for @installAppStepsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chrome: tap the menu (⋮) at the top right, then Add to Home screen or Install app.'**
+  String get installAppStepsAndroid;
+
+  /// No description provided for @installAppStepsDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chrome or Edge: click the install icon at the right end of the address bar, or open the browser menu and choose Install RV Astro Vastu.'**
+  String get installAppStepsDesktop;
+
+  /// No description provided for @installAppPlayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android you can also get the app from Google Play, with daily reminders and a home-screen widget.'**
+  String get installAppPlayHint;
+
+  /// No description provided for @installAppGooglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it on Google Play'**
+  String get installAppGooglePlay;
+
+  /// No description provided for @installAppDone.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu is installed. Open it from your home screen.'**
+  String get installAppDone;
 }
 
 class _AppLocalizationsDelegate

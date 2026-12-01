@@ -1345,5 +1345,14 @@
   "festivalFaith": "{faith, select, islam{ఇస్లాం} christianity{క్రైస్తవం} sikhism{సిక్కు మతం} jainism{జైన మతం} buddhism{బౌద్ధం} zoroastrianism{జొరాస్ట్రియన్ మతం} other{{faith}}}",
   "festivalFaithTitle": "మతం",
   "faithFestivalNote": "ఈ తేదీలు ఆయా మతాల సొంత క్యాలెండర్‌ను అనుసరిస్తాయి. స్థానిక ఆచారం కోసం మీ సమాజంలో నిర్ధారించుకోండి.",
-  "islamicFestivalNote": "ఇస్లామిక్ తేదీలు స్థానికంగా నెలవంక కనిపించడంపై ఆధారపడతాయి, ఒక రోజు మారవచ్చు."
+  "islamicFestivalNote": "ఇస్లామిక్ తేదీలు స్థానికంగా నెలవంక కనిపించడంపై ఆధారపడతాయి, ఒక రోజు మారవచ్చు.",
+  "installAppTitle": "యాప్ ఇన్‌స్టాల్ చేయండి",
+  "installAppMenuSubtitle": "హోమ్ స్క్రీన్ నుంచి తెరవండి",
+  "installAppSubtitle": "RV Astro Vastu‌ని మీ హోమ్ స్క్రీన్‌పై ఉంచి, ఇతర యాప్‌లాగే ఒక్క ట్యాప్‌తో తెరవండి. స్టోర్ నుంచి డౌన్‌లోడ్ అవసరం లేదు.",
+  "installAppStepsIos": "iPhone లేదా iPadలో Safariలో: షేర్ బటన్ నొక్కండి, తర్వాత Add to Home Screen, తర్వాత Add.",
+  "installAppStepsAndroid": "Chromeలో: పైన కుడివైపు మెనూ (⋮) నొక్కండి, తర్వాత Add to Home screen లేదా Install app.",
+  "installAppStepsDesktop": "Chrome లేదా Edgeలో: అడ్రస్ బార్ కుడి చివర ఉన్న ఇన్‌స్టాల్ ఐకాన్ క్లిక్ చేయండి, లేదా బ్రౌజర్ మెనూలో Install RV Astro Vastu ఎంచుకోండి.",
+  "installAppPlayHint": "Androidలో Google Play నుంచి కూడా యాప్ పొందవచ్చు, అందులో రోజువారీ రిమైండర్లు, హోమ్-స్క్రీన్ విడ్జెట్ ఉన్నాయి.",
+  "installAppGooglePlay": "Google Playలో పొందండి",
+  "installAppDone": "RV Astro Vastu ఇన్‌స్టాల్ అయింది. హోమ్ స్క్రీన్ నుంచి తెరవండి."
 }

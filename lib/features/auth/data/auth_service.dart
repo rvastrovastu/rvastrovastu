@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_initialization.dart';
@@ -71,15 +72,29 @@ class AuthService {
           password: password,
           data: {'username': username.trim()},
         ),
+        emailRedirectTo: confirmEmailRedirect,
       );
     } else {
       await client.auth.signUp(
         email: email.trim(),
         password: password,
         data: {'username': username.trim()},
+        emailRedirectTo: confirmEmailRedirect,
       );
     }
   }
+
+  /// Where the "confirm your email" link opens: the web app itself on the
+  /// web, the phone app elsewhere. Either way the person lands signed in on
+  /// Today rather than on the website. Both addresses must be listed under
+  /// Supabase > Authentication > URL Configuration > Redirect URLs.
+  static String get confirmEmailRedirect =>
+      kIsWeb ? '${Uri.base.origin}/app/' : 'rvastrovastu://login-callback';
+
+  /// Where a password-reset link opens. On the web it is the web app,
+  /// which then shows the new-password screen.
+  static String get resetPasswordRedirect =>
+      kIsWeb ? '${Uri.base.origin}/app/' : 'rvastrovastu://reset-password';
 
   /// Signs in with email and password.
   Future<void> signInWithPassword(String email, String password) async {
@@ -97,7 +112,7 @@ class AuthService {
     if (client == null) throw StateError('Sign-in is not configured.');
     await client.auth.resetPasswordForEmail(
       email.trim(),
-      redirectTo: 'rvastrovastu://reset-password',
+      redirectTo: resetPasswordRedirect,
     );
   }
 

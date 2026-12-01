@@ -46,6 +46,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="rvastrovastu" android:host="reset-password" />
+                <data android:scheme="rvastrovastu" android:host="login-callback" />
             </intent-filter>
 </activity>
         <receiver

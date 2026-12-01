@@ -6647,4 +6647,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get islamicFestivalNote =>
       'Las fechas islámicas dependen del avistamiento local de la luna creciente y pueden moverse un día.';
+
+  @override
+  String get installAppTitle => 'Instalar app';
+
+  @override
+  String get installAppMenuSubtitle => 'Ábrela desde tu pantalla de inicio';
+
+  @override
+  String get installAppSubtitle =>
+      'Pon RV Astro Vastu en tu pantalla de inicio y ábrela con un toque, como cualquier otra app. Sin descargar nada de una tienda.';
+
+  @override
+  String get installAppStepsIos =>
+      'En iPhone o iPad, en Safari: toca el botón Compartir, luego Añadir a pantalla de inicio y después Añadir.';
+
+  @override
+  String get installAppStepsAndroid =>
+      'En Chrome: toca el menú (⋮) arriba a la derecha y luego Añadir a pantalla de inicio o Instalar app.';
+
+  @override
+  String get installAppStepsDesktop =>
+      'En Chrome o Edge: haz clic en el icono de instalar al final de la barra de direcciones, o abre el menú del navegador y elige Instalar RV Astro Vastu.';
+
+  @override
+  String get installAppPlayHint =>
+      'En Android también puedes descargar la app de Google Play, con recordatorios diarios y un widget para la pantalla de inicio.';
+
+  @override
+  String get installAppGooglePlay => 'Disponible en Google Play';
+
+  @override
+  String get installAppDone =>
+      'RV Astro Vastu está instalada. Ábrela desde tu pantalla de inicio.';
 }

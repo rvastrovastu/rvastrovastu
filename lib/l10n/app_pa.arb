@@ -1335,5 +1335,14 @@
   "festivalFaith": "{faith, select, islam{ਇਸਲਾਮ} christianity{ਈਸਾਈ ਧਰਮ} sikhism{ਸਿੱਖ ਧਰਮ} jainism{ਜੈਨ ਧਰਮ} buddhism{ਬੁੱਧ ਧਰਮ} zoroastrianism{ਪਾਰਸੀ ਧਰਮ} other{{faith}}}",
   "festivalFaithTitle": "ਧਰਮ",
   "faithFestivalNote": "ਇਹ ਤਾਰੀਖ਼ਾਂ ਹਰ ਧਰਮ ਦੇ ਆਪਣੇ ਕੈਲੰਡਰ ਅਨੁਸਾਰ ਹਨ। ਸਥਾਨਕ ਰਵਾਇਤ ਲਈ ਆਪਣੇ ਭਾਈਚਾਰੇ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।",
-  "islamicFestivalNote": "ਇਸਲਾਮੀ ਤਾਰੀਖ਼ਾਂ ਸਥਾਨਕ ਚੰਦ ਦੇ ਦੀਦਾਰ ’ਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ ਅਤੇ ਇੱਕ ਦਿਨ ਅੱਗੇ-ਪਿੱਛੇ ਹੋ ਸਕਦੀਆਂ ਹਨ।"
+  "islamicFestivalNote": "ਇਸਲਾਮੀ ਤਾਰੀਖ਼ਾਂ ਸਥਾਨਕ ਚੰਦ ਦੇ ਦੀਦਾਰ ’ਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ ਅਤੇ ਇੱਕ ਦਿਨ ਅੱਗੇ-ਪਿੱਛੇ ਹੋ ਸਕਦੀਆਂ ਹਨ।",
+  "installAppTitle": "ਐਪ ਇੰਸਟਾਲ ਕਰੋ",
+  "installAppMenuSubtitle": "ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ",
+  "installAppSubtitle": "RV Astro Vastu ਨੂੰ ਆਪਣੀ ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ ਰੱਖੋ ਅਤੇ ਕਿਸੇ ਵੀ ਐਪ ਵਾਂਗ ਇੱਕ ਟੈਪ ਵਿੱਚ ਖੋਲ੍ਹੋ। ਸਟੋਰ ਤੋਂ ਡਾਊਨਲੋਡ ਦੀ ਲੋੜ ਨਹੀਂ।",
+  "installAppStepsIos": "iPhone ਜਾਂ iPad ’ਤੇ Safari ਵਿੱਚ: ਸ਼ੇਅਰ ਬਟਨ ਦਬਾਓ, ਫਿਰ Add to Home Screen, ਫਿਰ Add।",
+  "installAppStepsAndroid": "Chrome ਵਿੱਚ: ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਮੀਨੂ (⋮) ਦਬਾਓ, ਫਿਰ Add to Home screen ਜਾਂ Install app।",
+  "installAppStepsDesktop": "Chrome ਜਾਂ Edge ਵਿੱਚ: ਐਡਰੈੱਸ ਬਾਰ ਦੇ ਸੱਜੇ ਸਿਰੇ ’ਤੇ ਇੰਸਟਾਲ ਆਈਕਨ ਕਲਿੱਕ ਕਰੋ, ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਮੀਨੂ ਵਿੱਚ Install RV Astro Vastu ਚੁਣੋ।",
+  "installAppPlayHint": "Android ’ਤੇ ਤੁਸੀਂ Google Play ਤੋਂ ਵੀ ਐਪ ਲੈ ਸਕਦੇ ਹੋ, ਜਿਸ ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਅਤੇ ਹੋਮ-ਸਕ੍ਰੀਨ ਵਿਜੇਟ ਹੈ।",
+  "installAppGooglePlay": "Google Play ’ਤੇ ਲਓ",
+  "installAppDone": "RV Astro Vastu ਇੰਸਟਾਲ ਹੋ ਗਿਆ। ਇਸ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ।"
 }

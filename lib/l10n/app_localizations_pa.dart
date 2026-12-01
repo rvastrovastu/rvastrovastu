@@ -6538,4 +6538,37 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get islamicFestivalNote =>
       'ਇਸਲਾਮੀ ਤਾਰੀਖ਼ਾਂ ਸਥਾਨਕ ਚੰਦ ਦੇ ਦੀਦਾਰ ’ਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ ਅਤੇ ਇੱਕ ਦਿਨ ਅੱਗੇ-ਪਿੱਛੇ ਹੋ ਸਕਦੀਆਂ ਹਨ।';
+
+  @override
+  String get installAppTitle => 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ';
+
+  @override
+  String get installAppMenuSubtitle => 'ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ';
+
+  @override
+  String get installAppSubtitle =>
+      'RV Astro Vastu ਨੂੰ ਆਪਣੀ ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ ਰੱਖੋ ਅਤੇ ਕਿਸੇ ਵੀ ਐਪ ਵਾਂਗ ਇੱਕ ਟੈਪ ਵਿੱਚ ਖੋਲ੍ਹੋ। ਸਟੋਰ ਤੋਂ ਡਾਊਨਲੋਡ ਦੀ ਲੋੜ ਨਹੀਂ।';
+
+  @override
+  String get installAppStepsIos =>
+      'iPhone ਜਾਂ iPad ’ਤੇ Safari ਵਿੱਚ: ਸ਼ੇਅਰ ਬਟਨ ਦਬਾਓ, ਫਿਰ Add to Home Screen, ਫਿਰ Add।';
+
+  @override
+  String get installAppStepsAndroid =>
+      'Chrome ਵਿੱਚ: ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਮੀਨੂ (⋮) ਦਬਾਓ, ਫਿਰ Add to Home screen ਜਾਂ Install app।';
+
+  @override
+  String get installAppStepsDesktop =>
+      'Chrome ਜਾਂ Edge ਵਿੱਚ: ਐਡਰੈੱਸ ਬਾਰ ਦੇ ਸੱਜੇ ਸਿਰੇ ’ਤੇ ਇੰਸਟਾਲ ਆਈਕਨ ਕਲਿੱਕ ਕਰੋ, ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਮੀਨੂ ਵਿੱਚ Install RV Astro Vastu ਚੁਣੋ।';
+
+  @override
+  String get installAppPlayHint =>
+      'Android ’ਤੇ ਤੁਸੀਂ Google Play ਤੋਂ ਵੀ ਐਪ ਲੈ ਸਕਦੇ ਹੋ, ਜਿਸ ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਅਤੇ ਹੋਮ-ਸਕ੍ਰੀਨ ਵਿਜੇਟ ਹੈ।';
+
+  @override
+  String get installAppGooglePlay => 'Google Play ’ਤੇ ਲਓ';
+
+  @override
+  String get installAppDone =>
+      'RV Astro Vastu ਇੰਸਟਾਲ ਹੋ ਗਿਆ। ਇਸ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ।';
 }

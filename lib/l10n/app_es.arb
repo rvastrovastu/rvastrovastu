@@ -1345,5 +1345,14 @@
   "festivalFaith": "{faith, select, islam{Islam} christianity{Cristianismo} sikhism{Sijismo} jainism{Jainismo} buddhism{Budismo} zoroastrianism{Zoroastrismo} other{{faith}}}",
   "festivalFaithTitle": "Religión",
   "faithFestivalNote": "Estas fechas siguen el calendario de cada religión. Confirma la práctica local con tu comunidad.",
-  "islamicFestivalNote": "Las fechas islámicas dependen del avistamiento local de la luna creciente y pueden moverse un día."
+  "islamicFestivalNote": "Las fechas islámicas dependen del avistamiento local de la luna creciente y pueden moverse un día.",
+  "installAppTitle": "Instalar app",
+  "installAppMenuSubtitle": "Ábrela desde tu pantalla de inicio",
+  "installAppSubtitle": "Pon RV Astro Vastu en tu pantalla de inicio y ábrela con un toque, como cualquier otra app. Sin descargar nada de una tienda.",
+  "installAppStepsIos": "En iPhone o iPad, en Safari: toca el botón Compartir, luego Añadir a pantalla de inicio y después Añadir.",
+  "installAppStepsAndroid": "En Chrome: toca el menú (⋮) arriba a la derecha y luego Añadir a pantalla de inicio o Instalar app.",
+  "installAppStepsDesktop": "En Chrome o Edge: haz clic en el icono de instalar al final de la barra de direcciones, o abre el menú del navegador y elige Instalar RV Astro Vastu.",
+  "installAppPlayHint": "En Android también puedes descargar la app de Google Play, con recordatorios diarios y un widget para la pantalla de inicio.",
+  "installAppGooglePlay": "Disponible en Google Play",
+  "installAppDone": "RV Astro Vastu está instalada. Ábrela desde tu pantalla de inicio."
 }
