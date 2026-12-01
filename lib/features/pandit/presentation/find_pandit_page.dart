@@ -272,6 +272,12 @@ class _PanditCard extends StatelessWidget {
               CircleAvatar(
                 radius: 26,
                 backgroundColor: AppColors.surfaceLight,
+                foregroundImage: switch (const PanditRepository().photoUrl(
+                  match.photoPath,
+                )) {
+                  final String url => NetworkImage(url),
+                  null => null,
+                },
                 child: Text(
                   initialOf(match.name),
                   style: theme.textTheme.titleLarge?.copyWith(

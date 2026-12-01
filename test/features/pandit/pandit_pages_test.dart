@@ -10,6 +10,7 @@ import 'package:rv_astro_vastu/features/pandit/presentation/find_pandit_page.dar
 import 'package:rv_astro_vastu/features/pandit/presentation/live_vidhi_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/my_pandit_bookings_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/pandit_providers.dart';
+import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_join_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_portal_page.dart';
 import 'package:rv_astro_vastu/features/auth/presentation/providers/auth_provider.dart';
 import 'package:rv_astro_vastu/l10n/app_localizations.dart';
@@ -168,7 +169,73 @@ class FakeRepo extends PanditRepository {
 
   @override
   Future<bool> isAdmin() async => false;
+
+  // Registration
+  final fieldWrites = <Map<String, Object?>>[];
+  PanditProfile? registered;
+  bool submitted = false;
+  String? submitError;
+
+  @override
+  Future<void> register(PanditProfile profile) async {
+    registered = profile;
+    this.profile = PanditProfile(
+      id: 'p9',
+      name: profile.name,
+      phone: profile.phone,
+      zip: profile.zip,
+      languages: profile.languages,
+    );
+  }
+
+  @override
+  Future<void> updateProfile(PanditProfile profile) async {}
+
+  @override
+  Future<void> updateFields(
+    String panditId,
+    Map<String, Object?> fields,
+  ) async => fieldWrites.add(fields);
+
+  @override
+  Future<void> submitApplication() async {
+    if (submitError != null) throw PanditRefused(submitError!);
+    submitted = true;
+  }
+
+  @override
+  Future<Uri?> identity(String action) async => null;
+
+  @override
+  String? photoUrl(String? path) => null;
 }
+
+/// A pandit part-way through registration (steps 1–4 done).
+PanditProfile _applicant({
+  IdStatus id = IdStatus.notStarted,
+  AddressStatus address = AddressStatus.notStarted,
+  bool submitted = false,
+}) => PanditProfile(
+  id: 'p9',
+  name: 'Pt. Ramesh Sharma',
+  phone: '2145550101',
+  zip: '75062',
+  languages: const ['hi'],
+  legalName: 'Ramesh Kumar Sharma',
+  dateOfBirth: DateTime(1979, 3, 14),
+  street: '1820 W Northgate Dr',
+  city: 'Irving',
+  state: 'TX',
+  training: 'gurukul',
+  currentWork: 'temple',
+  referees: const [
+    Referee(name: 'A', phone: '9725550177'),
+    Referee(name: 'B', phone: '4695550120'),
+  ],
+  idStatus: id,
+  addressStatus: address,
+  submittedAt: submitted ? DateTime(2026, 12, 1) : null,
+);
 
 void main() {
   setUpAll(tzdata.initializeTimeZones);
@@ -207,6 +274,10 @@ void main() {
           builder: (_, s) => LiveVidhiPage(bookingId: s.pathParameters['id']!),
         ),
         GoRoute(path: '/partner', builder: (_, _) => const PartnerPortalPage()),
+        GoRoute(
+          path: '/partner/join',
+          builder: (_, _) => const PartnerJoinPage(),
+        ),
         GoRoute(
           path: '/partner/vidhi/:id',
           builder: (_, s) =>
@@ -399,18 +470,144 @@ void main() {
       expect(find.text('account page'), findsOneWidget);
     });
 
-    testWidgets('a signed-in user without a profile sees the sign-up form', (
+    testWidgets('a signed-in user without a profile is invited to register', (
       tester,
     ) async {
-      final l10n = await pump(tester, '/partner', size: const Size(420, 2400));
+      final l10n = await pump(tester, '/partner', size: const Size(420, 1600));
       expect(find.text(l10n.partnerJoinTitle), findsOneWidget);
-      expect(find.byKey(const ValueKey('partnerSave')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('partnerStartJoin')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.joinStepOf(1, 8)), findsOneWidget);
+    });
+
+    testWidgets('an unfinished application resumes at the next step', (
+      tester,
+    ) async {
+      repo.profile = _applicant();
+      final l10n = await pump(tester, '/partner');
+      expect(find.text(l10n.joinResume(5, 8)), findsOneWidget);
+    });
+
+    testWidgets('registration saves about you, then checks each step', (
+      tester,
+    ) async {
+      final l10n = await pump(
+        tester,
+        '/partner/join',
+        size: const Size(700, 2400),
+      );
+      // Step 1: mobile number.
+      await tester.enterText(
+        find.byKey(const ValueKey('joinPhone')),
+        '214 555 0101',
+      );
+      await tester.tap(find.byKey(const ValueKey('joinContinue')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.joinStepOf(2, 8)), findsOneWidget);
+
+      // Step 2 needs the date of birth and a language.
+      await tester.enterText(
+        find.byKey(const ValueKey('joinLegal')),
+        'Ramesh Kumar Sharma',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('joinDisplay')),
+        'Pt. Ramesh Sharma',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('joinStreet')),
+        '1820 W Northgate Dr',
+      );
+      await tester.enterText(find.byKey(const ValueKey('joinCity')), 'Irving');
+      await tester.enterText(find.byKey(const ValueKey('joinZip')), '75062');
+      await tester.tap(find.byKey(const ValueKey('joinState')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('TX').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('joinContinue')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.joinDobRequired), findsOneWidget);
+      expect(repo.registered, isNull);
+
+      await tester.tap(find.byKey(const ValueKey('joinDob')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('joinLang_hi')));
+      await tester.tap(find.byKey(const ValueKey('joinContinue')));
+      await tester.pumpAndSettle();
+
+      expect(repo.registered?.name, 'Pt. Ramesh Sharma');
+      expect(repo.registered?.phone, '214 555 0101');
+      expect(repo.fieldWrites.single['legal_name'], 'Ramesh Kumar Sharma');
+      expect(repo.fieldWrites.single['state'], 'TX');
+      expect(repo.fieldWrites.single['date_of_birth'], isA<String>());
+      expect(find.text(l10n.joinStepOf(3, 8)), findsOneWidget);
+    });
+
+    testWidgets('identity: continue only once the ID check has started', (
+      tester,
+    ) async {
+      repo.profile = _applicant();
+      final l10n = await pump(tester, '/partner/join');
+      expect(find.text(l10n.joinStepOf(5, 8)), findsOneWidget);
+      expect(find.byKey(const ValueKey('joinVerifyId')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('joinContinue')));
+      await tester.pump();
+      expect(find.text(l10n.joinIdRequired), findsOneWidget);
+    });
+
+    testWidgets('address: matched from the ID needs no document', (
+      tester,
+    ) async {
+      repo.profile = _applicant(
+        id: IdStatus.verified,
+        address: AddressStatus.idMatch,
+      );
+      final l10n = await pump(tester, '/partner/join');
+      expect(find.text(l10n.joinStepOf(7, 8)), findsOneWidget);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('1820 W Northgate Dr'), findsOneWidget);
+      expect(find.byKey(const ValueKey('joinUploadDoc')), findsNothing);
+    });
+
+    testWidgets('poojas and hours are required before payouts', (tester) async {
+      repo.profile = _applicant(
+        id: IdStatus.verified,
+        address: AddressStatus.idMatch,
+      );
+      final l10n = await pump(
+        tester,
+        '/partner/join',
+        size: const Size(420, 2400),
+      );
+      await tester.tap(find.byTooltip('Back')); // to 6
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('joinContinue'))); // 6 → 7
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.joinStepOf(7, 8)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('joinContinue')));
+      await tester.pump();
+      expect(find.text(l10n.joinServicesRequired), findsOneWidget);
+    });
+
+    testWidgets('a submitted application shows the tracker', (tester) async {
+      repo.profile = _applicant(
+        id: IdStatus.verified,
+        address: AddressStatus.submitted,
+        submitted: true,
+      );
+      final l10n = await pump(tester, '/partner');
+      expect(find.text(l10n.trackTitle), findsOneWidget);
+      expect(find.text(l10n.trackIdentityDone), findsOneWidget);
+      expect(find.text(l10n.trackAddressReview), findsOneWidget);
     });
 
     testWidgets('requests can be accepted, with the pandit\'s share shown', (
       tester,
     ) async {
-      repo.profile = const PanditProfile(
+      repo.profile = PanditProfile(
         id: 'p1',
         name: 'Pt Ramesh Sharma',
         phone: '5551234567',
@@ -418,6 +615,7 @@ void main() {
         status: PanditStatus.approved,
         payoutsEnabled: true,
         hasStripeAccount: true,
+        submittedAt: DateTime(2026, 11, 1),
       );
       repo.inboxRows = [_booking(PanditBookingStatus.requested, id: 'q1')];
       final l10n = await pump(tester, '/partner');

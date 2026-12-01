@@ -7433,4 +7433,434 @@ class AppLocalizationsMl extends AppLocalizations {
   String panditDurationHours(String hours) {
     return '$hours മണിക്കൂർ';
   }
+
+  @override
+  String get partnerSignInTitle => 'RV Astro Vastu Partner';
+
+  @override
+  String get partnerSignInButton => 'Sign in';
+
+  @override
+  String get partnerNewHere =>
+      'New pandit? Registration is free and takes about 15 minutes.';
+
+  @override
+  String get partnerRegister => 'Register as a pandit';
+
+  @override
+  String joinResume(int step, int total) {
+    return 'Continue your application (step $step of $total)';
+  }
+
+  @override
+  String get joinHowLong =>
+      'About 15 minutes. Your progress is saved after each step.';
+
+  @override
+  String joinStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get joinStepAccount => 'Your account';
+
+  @override
+  String get joinStepAbout => 'About you';
+
+  @override
+  String get joinStepTraining => 'Training and experience';
+
+  @override
+  String get joinStepWork => 'Current work and references';
+
+  @override
+  String get joinStepIdentity => 'Verify your identity';
+
+  @override
+  String get joinStepAddress => 'Verify your address';
+
+  @override
+  String get joinStepServices => 'Poojas, prices and hours';
+
+  @override
+  String get joinStepPayouts => 'Payouts and agreements';
+
+  @override
+  String get joinContinue => 'Continue';
+
+  @override
+  String get joinSubmit => 'Submit application';
+
+  @override
+  String get joinAccountNote =>
+      'This is your own pandit sign-in, separate from the family app. We\'ll send booking requests to this mobile number.';
+
+  @override
+  String get joinMobile => 'Mobile number';
+
+  @override
+  String get joinAddPhoto => 'Add a profile photo';
+
+  @override
+  String get joinLegalName => 'Full legal name (as on your ID)';
+
+  @override
+  String get joinDob => 'Date of birth';
+
+  @override
+  String get joinDobRequired => 'Enter your date of birth';
+
+  @override
+  String get joinHomeAddress => 'Home address';
+
+  @override
+  String get joinStreet => 'Street and apartment';
+
+  @override
+  String get joinCity => 'City';
+
+  @override
+  String get joinState => 'State';
+
+  @override
+  String get joinAddressPrivate =>
+      'Kept private. Families only see your city and distance.';
+
+  @override
+  String get joinTraining => 'Training';
+
+  @override
+  String get joinTrainingGurukul => 'Gurukul / Veda Pathshala';
+
+  @override
+  String get joinTrainingUniversity => 'Sanskrit university degree';
+
+  @override
+  String get joinTrainingFamily => 'Family tradition (parampara)';
+
+  @override
+  String get joinTrainingTemple => 'Temple training';
+
+  @override
+  String get joinOther => 'Other';
+
+  @override
+  String get joinNone => 'None';
+
+  @override
+  String get joinInstitution => 'Institution and year';
+
+  @override
+  String get joinQualification => 'Qualification';
+
+  @override
+  String get joinSpecialities => 'Poojas you specialise in';
+
+  @override
+  String joinCertificates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count certificates added · add another',
+      one: '1 certificate added · add another',
+      zero: 'Upload certificates (optional)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get joinTrainingRequired => 'Choose your training';
+
+  @override
+  String get joinWorkNote =>
+      'Tell families where you serve today. Temple priests are welcome; poojas here fit around your temple hours.';
+
+  @override
+  String get joinCurrentWork => 'Current work';
+
+  @override
+  String get joinWorkTemple => 'Temple priest, part of my week';
+
+  @override
+  String get joinWorkIndependent => 'Independent pandit, full time';
+
+  @override
+  String get joinWorkOtherJob => 'Pandit alongside another job';
+
+  @override
+  String get joinTemple => 'Temple or organisation (optional)';
+
+  @override
+  String get joinRole => 'Role';
+
+  @override
+  String get joinSince => 'Since (year)';
+
+  @override
+  String get joinFreeDays => 'Days you\'re free for home poojas';
+
+  @override
+  String get joinFreeWeekends => 'Weekends and evenings';
+
+  @override
+  String get joinFreeAny => 'Any day';
+
+  @override
+  String get joinFreeWeekdays => 'Weekdays';
+
+  @override
+  String get joinReferences => 'Two references';
+
+  @override
+  String get joinReferencesNote =>
+      'A temple trustee, a family you have served, or another pandit. We call them before approval.';
+
+  @override
+  String joinRefName(int number) {
+    return 'Reference $number: name';
+  }
+
+  @override
+  String get joinRefRelation => 'How they know you';
+
+  @override
+  String get joinRefRelationHint =>
+      'Temple trustee, family served, fellow pandit…';
+
+  @override
+  String get joinWorkRequired =>
+      'Choose your current work and add two references';
+
+  @override
+  String get joinIdNote =>
+      'Families let you into their homes, so every pandit verifies their identity. It takes about 2 minutes with Stripe Identity; we never see or store your ID images.';
+
+  @override
+  String get joinIdStep1 => 'Photograph a government ID';
+
+  @override
+  String get joinIdStep1Detail =>
+      'US driver\'s license or state ID (also checks your address), US or Indian passport';
+
+  @override
+  String get joinIdStep2 => 'Take a selfie';
+
+  @override
+  String get joinIdStep2Detail => 'Matched to the photo on your ID';
+
+  @override
+  String get joinVerifyId => 'Verify with ID and selfie';
+
+  @override
+  String get joinVerifyIdAgain => 'Try the ID check again';
+
+  @override
+  String joinIdVerified(String name) {
+    return 'Identity verified: $name.';
+  }
+
+  @override
+  String get joinIdChecking =>
+      'Stripe is checking your ID. This usually takes a minute; you can continue meanwhile.';
+
+  @override
+  String get joinIdReview =>
+      'Your ID was checked, but the name or details differ from your application. Our team will review it; you can continue.';
+
+  @override
+  String get joinIdRetry =>
+      'The ID check couldn\'t be completed (for example a blurry photo). Please try again.';
+
+  @override
+  String get joinIdRequired => 'Please verify your identity to continue';
+
+  @override
+  String get joinCheckAgain => 'Check again';
+
+  @override
+  String joinAddressMatched(String address) {
+    return 'Address verified. Your ID shows $address, the same as your home address. No document needed.';
+  }
+
+  @override
+  String get joinAddressInReview =>
+      'Document received. Our team checks it, usually the same day. You can continue.';
+
+  @override
+  String get joinAddressDifferent =>
+      'Your ID shows a different address, so we need one document with your name and current home address, dated in the last 90 days.';
+
+  @override
+  String get joinAddressPending =>
+      'If the address on your driver\'s license matches your home address, it\'s verified automatically once the ID check finishes. Otherwise, upload one document with your name and current address, dated in the last 90 days.';
+
+  @override
+  String joinAddressRejected(String reason) {
+    return 'Your last document wasn\'t accepted: $reason';
+  }
+
+  @override
+  String get joinDocType => 'Document type';
+
+  @override
+  String get joinDocUtility => 'Utility bill (electric, water, gas, internet)';
+
+  @override
+  String get joinDocLease => 'Lease or mortgage statement';
+
+  @override
+  String get joinDocBank => 'Bank statement';
+
+  @override
+  String get joinDocGovernment => 'Government letter';
+
+  @override
+  String get joinUploadDoc => 'Upload a photo of the document';
+
+  @override
+  String joinDocPrivate(String address) {
+    return 'We check it against $address. Kept private: only our review team can open it.';
+  }
+
+  @override
+  String get joinAddressRequired => 'Please verify your address to continue';
+
+  @override
+  String get joinServicesRequired =>
+      'Add at least one pooja with a price, and your weekly hours';
+
+  @override
+  String get joinPayoutsLater =>
+      'You can submit now and finish payouts later; you\'ll appear to families once payouts are on.';
+
+  @override
+  String get joinAgreements => 'Agreements';
+
+  @override
+  String get joinAgreeTerms =>
+      'I agree to the partner terms and the platform commission.';
+
+  @override
+  String get joinAgreeConduct =>
+      'Code of conduct: I\'ll arrive on time, perform the pooja as described, and keep families\' details private.';
+
+  @override
+  String get joinAgreeCancel =>
+      'Cancellation policy: I\'ll answer requests within 12 hours; if I cancel, the family is refunded in full.';
+
+  @override
+  String get joinMissingAbout =>
+      'Please complete About you: legal name, date of birth, address and languages';
+
+  @override
+  String get joinMissingAge => 'Pandits must be 18 or older';
+
+  @override
+  String get trackTitle => 'Your application';
+
+  @override
+  String get trackReceived => 'Application received';
+
+  @override
+  String get trackReceivedNote =>
+      'Usually approved within 2–3 days. We\'ll text and email you.';
+
+  @override
+  String get trackIdentity => 'Identity';
+
+  @override
+  String get trackIdentityDone => 'ID and selfie matched by Stripe Identity';
+
+  @override
+  String get trackIdentityChecking => 'Stripe is checking your ID';
+
+  @override
+  String get trackIdentityReview => 'Our team is reviewing your ID';
+
+  @override
+  String get trackIdentityRetry => 'Please try the ID check again';
+
+  @override
+  String get trackAddress => 'Address';
+
+  @override
+  String get trackAddressMatched => 'Matched the address on your ID';
+
+  @override
+  String get trackAddressVerified => 'Document accepted';
+
+  @override
+  String get trackAddressReview => 'Our team is checking your document';
+
+  @override
+  String get trackAddressRejected =>
+      'Document not accepted; please upload another';
+
+  @override
+  String get trackReferences => 'References and a short call';
+
+  @override
+  String get trackReferencesNote =>
+      'We call your references and may set up a 15-minute video call about your training';
+
+  @override
+  String get trackPayoutsDone => 'Payouts are on';
+
+  @override
+  String get trackPayoutsTodo => 'Set up payouts in Setup to receive bookings';
+
+  @override
+  String get trackApproved => 'Approved and listed';
+
+  @override
+  String get trackApprovedNote => 'Families near you can book you';
+
+  @override
+  String get trackFix => 'Fix this';
+
+  @override
+  String get adminSubmitted => 'Application submitted';
+
+  @override
+  String get adminNotSubmitted => 'Application not submitted yet';
+
+  @override
+  String adminIdentity(String status, String name, String note) {
+    return 'ID: $status · name on ID: $name $note';
+  }
+
+  @override
+  String get adminAcceptId => 'Accept ID';
+
+  @override
+  String get adminRejectId => 'Ask for a new ID check';
+
+  @override
+  String adminAddress(String status) {
+    return 'Address: $status';
+  }
+
+  @override
+  String get adminViewDocument => 'View document';
+
+  @override
+  String get adminAddressOk => 'Address OK';
+
+  @override
+  String get adminAddressReject => 'Reject document';
+
+  @override
+  String get adminReferences => 'References';
+
+  @override
+  String get adminReferencesChecked => 'Mark references checked';
+
+  @override
+  String get adminCertificate => 'Certificate';
+
+  @override
+  String get adminRejectTitle => 'Reason';
+
+  @override
+  String get adminRejectHint => 'Shown to the pandit, e.g. older than 90 days';
 }

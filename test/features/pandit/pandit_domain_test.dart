@@ -185,4 +185,84 @@ void main() {
     expect(const PanditRules().keepPct, 85);
     expect(const PanditRules(commissionPct: 12.5).keepPct, 88);
   });
+
+  test('registration resumes at the first unfinished step', () {
+    const base = PanditProfile(name: 'Pt', phone: '1', zip: '75062');
+    expect(base.nextStep, 2);
+    final about = PanditProfile(
+      name: 'Pt',
+      phone: '1',
+      zip: '75062',
+      languages: const ['hi'],
+      legalName: 'R S',
+      street: '1 Main',
+    );
+    expect(about.nextStep, 3);
+    PanditProfile at({
+      IdStatus id = IdStatus.notStarted,
+      AddressStatus a = AddressStatus.notStarted,
+      DateTime? submitted,
+    }) => PanditProfile(
+      name: 'Pt',
+      phone: '1',
+      zip: '75062',
+      languages: const ['hi'],
+      legalName: 'R S',
+      street: '1 Main',
+      training: 'family',
+      currentWork: 'independent',
+      referees: const [
+        Referee(name: 'a', phone: '1'),
+        Referee(name: 'b', phone: '2'),
+      ],
+      idStatus: id,
+      addressStatus: a,
+      submittedAt: submitted,
+    );
+    expect(at().nextStep, 5);
+    expect(at(id: IdStatus.requiresInput).nextStep, 5);
+    expect(at(id: IdStatus.pending).nextStep, 6);
+    expect(at(id: IdStatus.verified, a: AddressStatus.rejected).nextStep, 6);
+    expect(at(id: IdStatus.verified, a: AddressStatus.submitted).nextStep, 7);
+    expect(
+      at(id: IdStatus.verified, a: AddressStatus.idMatch).isVerified,
+      isTrue,
+    );
+    expect(
+      at(id: IdStatus.verified, a: AddressStatus.submitted).isVerified,
+      isFalse,
+    );
+    expect(
+      at(
+        id: IdStatus.verified,
+        a: AddressStatus.idMatch,
+        submitted: DateTime(2026),
+      ).nextStep,
+      9,
+    );
+  });
+
+  test('registration fields and verification read from the database row', () {
+    final p = PanditProfile.fromRow({
+      'id': 'p1',
+      'display_name': 'Pt',
+      'phone': '1',
+      'zip': '75062',
+      'legal_name': 'Ramesh Kumar Sharma',
+      'date_of_birth': '1979-03-14',
+      'referees': [
+        {'name': 'A', 'phone': '9725550177', 'relation': 'trustee'},
+      ],
+      'id_status': 'review',
+      'id_note': 'name_mismatch',
+      'address_status': 'id_match',
+      'submitted_at': '2026-12-01T10:00:00Z',
+    });
+    expect(p.dateOfBirth, DateTime(1979, 3, 14));
+    expect(p.referees.single.relation, 'trustee');
+    expect(p.idStatus, IdStatus.review);
+    expect(p.addressStatus, AddressStatus.idMatch);
+    expect(p.isSubmitted, isTrue);
+    expect(p.toWrite().containsKey('id_status'), isFalse);
+  });
 }

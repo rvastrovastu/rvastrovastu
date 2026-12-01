@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
@@ -192,6 +193,7 @@ class _PanditsTab extends ConsumerWidget {
                         ),
                       ),
                       RatingLabel(rating: p.rating, count: p.ratingCount),
+                      _Verification(profile: p),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -199,8 +201,14 @@ class _PanditsTab extends ConsumerWidget {
                           if (p.status != PanditStatus.approved)
                             FilledButton(
                               key: ValueKey('approve_${p.id}'),
-                              onPressed: () =>
-                                  _set(context, ref, p, PanditStatus.approved),
+                              onPressed: p.isSubmitted && p.isVerified
+                                  ? () => _set(
+                                      context,
+                                      ref,
+                                      p,
+                                      PanditStatus.approved,
+                                    )
+                                  : null,
                               child: Text(l10n.adminApprove),
                             ),
                           if (p.status != PanditStatus.suspended)
@@ -362,6 +370,240 @@ class _IssuesTab extends ConsumerWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// What the admin checks before approving: the application, the ID,
+/// the address and the references.
+class _Verification extends ConsumerWidget {
+  final PanditProfile profile;
+
+  const _Verification({required this.profile});
+
+  Future<void> _review(
+    BuildContext context,
+    WidgetRef ref, {
+    AddressStatus? address,
+    bool? referees,
+    IdStatus? identity,
+    bool askNote = false,
+  }) async {
+    final l10n = context.l10n;
+    String? note;
+    if (askNote) {
+      final controller = TextEditingController();
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.adminRejectTitle),
+          content: TextField(
+            controller: controller,
+            decoration: InputDecoration(hintText: l10n.adminRejectHint),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l10n.panditKeep),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.partnerConfirm),
+            ),
+          ],
+        ),
+      );
+      note = controller.text.trim();
+      controller.dispose();
+      if (ok != true) return;
+    }
+    try {
+      await ref
+          .read(panditRepositoryProvider)
+          .adminReview(
+            profile.id!,
+            address: address,
+            refereesChecked: referees,
+            identity: identity,
+            note: note,
+          );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.panditActionFailed)));
+      }
+    }
+    ref.invalidate(_adminPanditsProvider);
+  }
+
+  Future<void> _open(WidgetRef ref, String path) async {
+    final url = await ref.read(panditRepositoryProvider).documentLink(path);
+    await launchUrl(url, mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final small = Theme.of(context).textTheme.bodySmall;
+    final p = profile;
+    Widget row(bool? ok, String text) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            ok == true
+                ? Icons.check_circle_rounded
+                : ok == false
+                ? Icons.cancel_rounded
+                : Icons.schedule_rounded,
+            size: 18,
+            color: ok == true
+                ? AppColors.success
+                : ok == false
+                ? AppColors.error
+                : AppColors.warning,
+          ),
+          const SizedBox(width: 6),
+          Expanded(child: Text(text, style: small)),
+        ],
+      ),
+    );
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          row(
+            p.isSubmitted ? true : null,
+            p.isSubmitted ? l10n.adminSubmitted : l10n.adminNotSubmitted,
+          ),
+          if (p.legalName != null)
+            Text(
+              [
+                p.legalName!,
+                if (p.dateOfBirth != null)
+                  DateFormat.yMMMd(l10n.localeName).format(p.dateOfBirth!),
+                [p.street, p.city, p.state].whereType<String>().join(', '),
+              ].join(' · '),
+              style: small,
+            ),
+          if (p.training != null || p.currentWork != null)
+            Text(
+              [
+                ?p.training,
+                ?p.institution,
+                ?p.qualification,
+                ?p.currentWork,
+                ?p.templeName,
+                if (p.templeSince != null) '${p.templeSince}',
+              ].join(' · '),
+              style: small,
+            ),
+          const Divider(height: 16),
+          row(
+            p.idStatus == IdStatus.verified
+                ? true
+                : p.idStatus == IdStatus.requiresInput
+                ? false
+                : null,
+            l10n.adminIdentity(
+              p.idStatus.db,
+              p.idVerifiedName ?? '—',
+              p.idNote ?? '',
+            ),
+          ),
+          if (p.idStatus == IdStatus.review)
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton(
+                  onPressed: () =>
+                      _review(context, ref, identity: IdStatus.verified),
+                  child: Text(l10n.adminAcceptId),
+                ),
+                TextButton(
+                  onPressed: () => _review(
+                    context,
+                    ref,
+                    identity: IdStatus.requiresInput,
+                    askNote: true,
+                  ),
+                  child: Text(l10n.adminRejectId),
+                ),
+              ],
+            ),
+          row(
+            p.addressStatus.isVerified
+                ? true
+                : p.addressStatus == AddressStatus.rejected
+                ? false
+                : null,
+            l10n.adminAddress(p.addressStatus.db),
+          ),
+          if (p.addressDocPath != null)
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  onPressed: () => _open(ref, p.addressDocPath!),
+                  icon: const Icon(Icons.description_outlined, size: 18),
+                  label: Text(l10n.adminViewDocument),
+                ),
+                if (p.addressStatus == AddressStatus.submitted) ...[
+                  OutlinedButton(
+                    key: ValueKey('addressOk_${p.id}'),
+                    onPressed: () =>
+                        _review(context, ref, address: AddressStatus.verified),
+                    child: Text(l10n.adminAddressOk),
+                  ),
+                  TextButton(
+                    onPressed: () => _review(
+                      context,
+                      ref,
+                      address: AddressStatus.rejected,
+                      askNote: true,
+                    ),
+                    child: Text(l10n.adminAddressReject),
+                  ),
+                ],
+              ],
+            ),
+          row(p.refereesChecked ? true : null, l10n.adminReferences),
+          for (final r in p.referees)
+            Padding(
+              padding: const EdgeInsets.only(left: 24),
+              child: InkWell(
+                onTap: () => launchUrl(Uri(scheme: 'tel', path: r.phone)),
+                child: Text(
+                  [
+                    r.name,
+                    r.phone,
+                    if (r.relation.isNotEmpty) r.relation,
+                  ].join(' · '),
+                  style: small?.copyWith(color: AppColors.primary),
+                ),
+              ),
+            ),
+          if (!p.refereesChecked && p.referees.isNotEmpty)
+            TextButton(
+              onPressed: () => _review(context, ref, referees: true),
+              child: Text(l10n.adminReferencesChecked),
+            ),
+          for (final cert in p.certificatePaths)
+            TextButton.icon(
+              onPressed: () => _open(ref, cert),
+              icon: const Icon(Icons.workspace_premium_outlined, size: 18),
+              label: Text(l10n.adminCertificate),
+            ),
+        ],
       ),
     );
   }

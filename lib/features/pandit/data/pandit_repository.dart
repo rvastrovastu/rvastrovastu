@@ -39,6 +39,9 @@ class PanditRepository {
   static const checkoutFunction = 'pandit-checkout';
   static const bookingFunction = 'pandit-booking';
   static const connectFunction = 'pandit-connect';
+  static const identityFunction = 'pandit-identity';
+  static const photoBucket = 'pandit-photos';
+  static const docsBucket = 'pandit-docs';
 
   const PanditRepository();
 
@@ -430,6 +433,98 @@ class PanditRepository {
       return data?['payouts_enabled'] as bool?;
     });
   }
+
+  // -------------------------------------------------------- registration
+
+  /// Saves registration fields (only the columns the pandit may write).
+  Future<void> updateFields(String panditId, Map<String, Object?> fields) =>
+      _run(() => _account().from('pandits').update(fields).eq('id', panditId));
+
+  /// Uploads a file into the pandit's own folder and returns its path,
+  /// e.g. `<user id>/address-1712345678.jpg`.
+  Future<String> uploadFile({
+    required String bucket,
+    required String name,
+    required Uint8List bytes,
+    required String contentType,
+  }) => _run(() async {
+    final client = _account();
+    final path = '${client.auth.currentUser!.id}/$name';
+    await client.storage
+        .from(bucket)
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: contentType, upsert: true),
+        );
+    return path;
+  });
+
+  /// Public address of a photo in the pandit-photos bucket.
+  String? photoUrl(String? path) {
+    if (path == null || !AppInitialization.supabaseAvailable) return null;
+    return AppInitialization.supabase.storage
+        .from(photoBucket)
+        .getPublicUrl(path);
+  }
+
+  /// A short-lived link to a private document (the owner or an admin).
+  Future<Uri> documentLink(String path) => _run(() async {
+    final url = await _account().storage
+        .from(docsBucket)
+        .createSignedUrl(path, 300);
+    return Uri.parse(url);
+  });
+
+  /// Stripe Identity: `start` returns the verification page (or null when
+  /// already verified); `status` refreshes the result.
+  Future<Uri?> identity(String action) async {
+    final client = _account();
+    return _run(() async {
+      final res = await client.functions.invoke(
+        identityFunction,
+        body: {'action': action},
+      );
+      final url = (res.data as Map?)?['url'];
+      return url is String ? Uri.parse(url) : null;
+    });
+  }
+
+  /// Records an uploaded proof of address; returns the address status.
+  Future<String?> submitAddressDocument(String path, String type) => _run(
+    () async =>
+        await _account().rpc(
+              'pandit_submit_address_doc',
+              params: {'p_path': path, 'p_type': type},
+            )
+            as String?,
+  );
+
+  /// Sends the application for review. Throws [PanditRefused] with
+  /// `incomplete:<part>` when something is missing.
+  Future<void> submitApplication() =>
+      _run(() => _account().rpc('pandit_submit_application'));
+
+  /// Admin: address document verdict, references checked, or an identity
+  /// decision after a mismatch.
+  Future<void> adminReview(
+    String panditId, {
+    AddressStatus? address,
+    bool? refereesChecked,
+    IdStatus? identity,
+    String? note,
+  }) => _run(
+    () => _account().rpc(
+      'admin_review_pandit',
+      params: {
+        'p_pandit': panditId,
+        'p_address_status': address?.db,
+        'p_referees_checked': refereesChecked,
+        'p_id_status': identity?.db,
+        'p_note': note,
+      },
+    ),
+  );
 
   // --------------------------------------------------------------- admin
 

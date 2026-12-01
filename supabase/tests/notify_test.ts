@@ -1,4 +1,4 @@
-// deno test --allow-env supabase/tests/notify_test.ts
+// deno test --allow-env supabase/tests/notify_test.ts (notifications and identity checks)
 function assertEquals(a: unknown, b: unknown) {
   if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${JSON.stringify(a)} != ${JSON.stringify(b)}`);
 }
@@ -48,4 +48,30 @@ Deno.test("a failing channel doesn't throw", async () => {
   } finally {
     globalThis.fetch = real;
   }
+});
+
+const { namesMatch, addressMatches, ageFrom } = await import("../functions/_shared/identity.ts");
+
+Deno.test("ID names match the legal name entered", () => {
+  assertEquals(namesMatch("Ramesh Kumar Sharma", "RAMESH", "SHARMA"), true);
+  assertEquals(namesMatch("Ramesh Kumar Sharma", "Ramesh Kumar", "Sharma"), true);
+  assertEquals(namesMatch("Venkatesh Iyer", "Venkatesh", "Iyer-Subramanian"), false);
+  assertEquals(namesMatch("José Pérez", "JOSE", "PEREZ"), true);
+  assertEquals(namesMatch("Ramesh Sharma", "Suresh", "Sharma"), false);
+  assertEquals(namesMatch(null, "A", "B"), false);
+});
+
+Deno.test("the ID's address matches by ZIP and house number", () => {
+  assertEquals(addressMatches("1820 W Northgate Dr, Apt 214", "75062", { line1: "1820 WEST NORTHGATE DRIVE", postal_code: "75062-1234" }), true);
+  assertEquals(addressMatches("1820 W Northgate Dr", "75062", { line1: "1821 W Northgate Dr", postal_code: "75062" }), false);
+  assertEquals(addressMatches("1820 W Northgate Dr", "75062", { line1: "1820 W Northgate Dr", postal_code: "75038" }), false);
+  assertEquals(addressMatches("1820 W Northgate Dr", "75062", null), false);
+});
+
+Deno.test("age from the date of birth on the ID", () => {
+  const today = new Date(Date.UTC(2026, 11, 1));
+  assertEquals(ageFrom({ year: 1979, month: 3, day: 14 }, today), 47);
+  assertEquals(ageFrom({ year: 2008, month: 12, day: 2 }, today), 17);
+  assertEquals(ageFrom({ year: 2008, month: 12, day: 1 }, today), 18);
+  assertEquals(ageFrom(null, today), null);
 });

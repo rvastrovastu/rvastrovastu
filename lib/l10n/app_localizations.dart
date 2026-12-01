@@ -9353,6 +9353,762 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} hr'**
   String panditDurationHours(String hours);
+
+  /// No description provided for @partnerSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu Partner'**
+  String get partnerSignInTitle;
+
+  /// No description provided for @partnerSignInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get partnerSignInButton;
+
+  /// No description provided for @partnerNewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New pandit? Registration is free and takes about 15 minutes.'**
+  String get partnerNewHere;
+
+  /// No description provided for @partnerRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register as a pandit'**
+  String get partnerRegister;
+
+  /// No description provided for @joinResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your application (step {step} of {total})'**
+  String joinResume(int step, int total);
+
+  /// No description provided for @joinHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'About 15 minutes. Your progress is saved after each step.'**
+  String get joinHowLong;
+
+  /// No description provided for @joinStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String joinStepOf(int step, int total);
+
+  /// No description provided for @joinStepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get joinStepAccount;
+
+  /// No description provided for @joinStepAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get joinStepAbout;
+
+  /// No description provided for @joinStepTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training and experience'**
+  String get joinStepTraining;
+
+  /// No description provided for @joinStepWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Current work and references'**
+  String get joinStepWork;
+
+  /// No description provided for @joinStepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your identity'**
+  String get joinStepIdentity;
+
+  /// No description provided for @joinStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your address'**
+  String get joinStepAddress;
+
+  /// No description provided for @joinStepServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Poojas, prices and hours'**
+  String get joinStepServices;
+
+  /// No description provided for @joinStepPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts and agreements'**
+  String get joinStepPayouts;
+
+  /// No description provided for @joinContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get joinContinue;
+
+  /// No description provided for @joinSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit application'**
+  String get joinSubmit;
+
+  /// No description provided for @joinAccountNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own pandit sign-in, separate from the family app. We\'ll send booking requests to this mobile number.'**
+  String get joinAccountNote;
+
+  /// No description provided for @joinMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get joinMobile;
+
+  /// No description provided for @joinAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile photo'**
+  String get joinAddPhoto;
+
+  /// No description provided for @joinLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full legal name (as on your ID)'**
+  String get joinLegalName;
+
+  /// No description provided for @joinDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get joinDob;
+
+  /// No description provided for @joinDobRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your date of birth'**
+  String get joinDobRequired;
+
+  /// No description provided for @joinHomeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Home address'**
+  String get joinHomeAddress;
+
+  /// No description provided for @joinStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street and apartment'**
+  String get joinStreet;
+
+  /// No description provided for @joinCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get joinCity;
+
+  /// No description provided for @joinState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get joinState;
+
+  /// No description provided for @joinAddressPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept private. Families only see your city and distance.'**
+  String get joinAddressPrivate;
+
+  /// No description provided for @joinTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get joinTraining;
+
+  /// No description provided for @joinTrainingGurukul.
+  ///
+  /// In en, this message translates to:
+  /// **'Gurukul / Veda Pathshala'**
+  String get joinTrainingGurukul;
+
+  /// No description provided for @joinTrainingUniversity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanskrit university degree'**
+  String get joinTrainingUniversity;
+
+  /// No description provided for @joinTrainingFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family tradition (parampara)'**
+  String get joinTrainingFamily;
+
+  /// No description provided for @joinTrainingTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple training'**
+  String get joinTrainingTemple;
+
+  /// No description provided for @joinOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get joinOther;
+
+  /// No description provided for @joinNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get joinNone;
+
+  /// No description provided for @joinInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution and year'**
+  String get joinInstitution;
+
+  /// No description provided for @joinQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get joinQualification;
+
+  /// No description provided for @joinSpecialities.
+  ///
+  /// In en, this message translates to:
+  /// **'Poojas you specialise in'**
+  String get joinSpecialities;
+
+  /// No description provided for @joinCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Upload certificates (optional)} =1{1 certificate added · add another} other{{count} certificates added · add another}}'**
+  String joinCertificates(int count);
+
+  /// No description provided for @joinTrainingRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your training'**
+  String get joinTrainingRequired;
+
+  /// No description provided for @joinWorkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell families where you serve today. Temple priests are welcome; poojas here fit around your temple hours.'**
+  String get joinWorkNote;
+
+  /// No description provided for @joinCurrentWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Current work'**
+  String get joinCurrentWork;
+
+  /// No description provided for @joinWorkTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple priest, part of my week'**
+  String get joinWorkTemple;
+
+  /// No description provided for @joinWorkIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent pandit, full time'**
+  String get joinWorkIndependent;
+
+  /// No description provided for @joinWorkOtherJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit alongside another job'**
+  String get joinWorkOtherJob;
+
+  /// No description provided for @joinTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple or organisation (optional)'**
+  String get joinTemple;
+
+  /// No description provided for @joinRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get joinRole;
+
+  /// No description provided for @joinSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since (year)'**
+  String get joinSince;
+
+  /// No description provided for @joinFreeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days you\'re free for home poojas'**
+  String get joinFreeDays;
+
+  /// No description provided for @joinFreeWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends and evenings'**
+  String get joinFreeWeekends;
+
+  /// No description provided for @joinFreeAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any day'**
+  String get joinFreeAny;
+
+  /// No description provided for @joinFreeWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get joinFreeWeekdays;
+
+  /// No description provided for @joinReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Two references'**
+  String get joinReferences;
+
+  /// No description provided for @joinReferencesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A temple trustee, a family you have served, or another pandit. We call them before approval.'**
+  String get joinReferencesNote;
+
+  /// No description provided for @joinRefName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {number}: name'**
+  String joinRefName(int number);
+
+  /// No description provided for @joinRefRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'How they know you'**
+  String get joinRefRelation;
+
+  /// No description provided for @joinRefRelationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple trustee, family served, fellow pandit…'**
+  String get joinRefRelationHint;
+
+  /// No description provided for @joinWorkRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your current work and add two references'**
+  String get joinWorkRequired;
+
+  /// No description provided for @joinIdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families let you into their homes, so every pandit verifies their identity. It takes about 2 minutes with Stripe Identity; we never see or store your ID images.'**
+  String get joinIdNote;
+
+  /// No description provided for @joinIdStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph a government ID'**
+  String get joinIdStep1;
+
+  /// No description provided for @joinIdStep1Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'US driver\'s license or state ID (also checks your address), US or Indian passport'**
+  String get joinIdStep1Detail;
+
+  /// No description provided for @joinIdStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a selfie'**
+  String get joinIdStep2;
+
+  /// No description provided for @joinIdStep2Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to the photo on your ID'**
+  String get joinIdStep2Detail;
+
+  /// No description provided for @joinVerifyId.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with ID and selfie'**
+  String get joinVerifyId;
+
+  /// No description provided for @joinVerifyIdAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the ID check again'**
+  String get joinVerifyIdAgain;
+
+  /// No description provided for @joinIdVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified: {name}.'**
+  String joinIdVerified(String name);
+
+  /// No description provided for @joinIdChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe is checking your ID. This usually takes a minute; you can continue meanwhile.'**
+  String get joinIdChecking;
+
+  /// No description provided for @joinIdReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID was checked, but the name or details differ from your application. Our team will review it; you can continue.'**
+  String get joinIdReview;
+
+  /// No description provided for @joinIdRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'The ID check couldn\'t be completed (for example a blurry photo). Please try again.'**
+  String get joinIdRetry;
+
+  /// No description provided for @joinIdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your identity to continue'**
+  String get joinIdRequired;
+
+  /// No description provided for @joinCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get joinCheckAgain;
+
+  /// No description provided for @joinAddressMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Address verified. Your ID shows {address}, the same as your home address. No document needed.'**
+  String joinAddressMatched(String address);
+
+  /// No description provided for @joinAddressInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Document received. Our team checks it, usually the same day. You can continue.'**
+  String get joinAddressInReview;
+
+  /// No description provided for @joinAddressDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID shows a different address, so we need one document with your name and current home address, dated in the last 90 days.'**
+  String get joinAddressDifferent;
+
+  /// No description provided for @joinAddressPending.
+  ///
+  /// In en, this message translates to:
+  /// **'If the address on your driver\'s license matches your home address, it\'s verified automatically once the ID check finishes. Otherwise, upload one document with your name and current address, dated in the last 90 days.'**
+  String get joinAddressPending;
+
+  /// No description provided for @joinAddressRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last document wasn\'t accepted: {reason}'**
+  String joinAddressRejected(String reason);
+
+  /// No description provided for @joinDocType.
+  ///
+  /// In en, this message translates to:
+  /// **'Document type'**
+  String get joinDocType;
+
+  /// No description provided for @joinDocUtility.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility bill (electric, water, gas, internet)'**
+  String get joinDocUtility;
+
+  /// No description provided for @joinDocLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease or mortgage statement'**
+  String get joinDocLease;
+
+  /// No description provided for @joinDocBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank statement'**
+  String get joinDocBank;
+
+  /// No description provided for @joinDocGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government letter'**
+  String get joinDocGovernment;
+
+  /// No description provided for @joinUploadDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo of the document'**
+  String get joinUploadDoc;
+
+  /// No description provided for @joinDocPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'We check it against {address}. Kept private: only our review team can open it.'**
+  String joinDocPrivate(String address);
+
+  /// No description provided for @joinAddressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your address to continue'**
+  String get joinAddressRequired;
+
+  /// No description provided for @joinServicesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one pooja with a price, and your weekly hours'**
+  String get joinServicesRequired;
+
+  /// No description provided for @joinPayoutsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can submit now and finish payouts later; you\'ll appear to families once payouts are on.'**
+  String get joinPayoutsLater;
+
+  /// No description provided for @joinAgreements.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreements'**
+  String get joinAgreements;
+
+  /// No description provided for @joinAgreeTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the partner terms and the platform commission.'**
+  String get joinAgreeTerms;
+
+  /// No description provided for @joinAgreeConduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Code of conduct: I\'ll arrive on time, perform the pooja as described, and keep families\' details private.'**
+  String get joinAgreeConduct;
+
+  /// No description provided for @joinAgreeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation policy: I\'ll answer requests within 12 hours; if I cancel, the family is refunded in full.'**
+  String get joinAgreeCancel;
+
+  /// No description provided for @joinMissingAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete About you: legal name, date of birth, address and languages'**
+  String get joinMissingAbout;
+
+  /// No description provided for @joinMissingAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandits must be 18 or older'**
+  String get joinMissingAge;
+
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application'**
+  String get trackTitle;
+
+  /// No description provided for @trackReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get trackReceived;
+
+  /// No description provided for @trackReceivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually approved within 2–3 days. We\'ll text and email you.'**
+  String get trackReceivedNote;
+
+  /// No description provided for @trackIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get trackIdentity;
+
+  /// No description provided for @trackIdentityDone.
+  ///
+  /// In en, this message translates to:
+  /// **'ID and selfie matched by Stripe Identity'**
+  String get trackIdentityDone;
+
+  /// No description provided for @trackIdentityChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe is checking your ID'**
+  String get trackIdentityChecking;
+
+  /// No description provided for @trackIdentityReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is reviewing your ID'**
+  String get trackIdentityReview;
+
+  /// No description provided for @trackIdentityRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try the ID check again'**
+  String get trackIdentityRetry;
+
+  /// No description provided for @trackAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get trackAddress;
+
+  /// No description provided for @trackAddressMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched the address on your ID'**
+  String get trackAddressMatched;
+
+  /// No description provided for @trackAddressVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Document accepted'**
+  String get trackAddressVerified;
+
+  /// No description provided for @trackAddressReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is checking your document'**
+  String get trackAddressReview;
+
+  /// No description provided for @trackAddressRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Document not accepted; please upload another'**
+  String get trackAddressRejected;
+
+  /// No description provided for @trackReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References and a short call'**
+  String get trackReferences;
+
+  /// No description provided for @trackReferencesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We call your references and may set up a 15-minute video call about your training'**
+  String get trackReferencesNote;
+
+  /// No description provided for @trackPayoutsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts are on'**
+  String get trackPayoutsDone;
+
+  /// No description provided for @trackPayoutsTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up payouts in Setup to receive bookings'**
+  String get trackPayoutsTodo;
+
+  /// No description provided for @trackApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved and listed'**
+  String get trackApproved;
+
+  /// No description provided for @trackApprovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families near you can book you'**
+  String get trackApprovedNote;
+
+  /// No description provided for @trackFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix this'**
+  String get trackFix;
+
+  /// No description provided for @adminSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Application submitted'**
+  String get adminSubmitted;
+
+  /// No description provided for @adminNotSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Application not submitted yet'**
+  String get adminNotSubmitted;
+
+  /// No description provided for @adminIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'ID: {status} · name on ID: {name} {note}'**
+  String adminIdentity(String status, String name, String note);
+
+  /// No description provided for @adminAcceptId.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept ID'**
+  String get adminAcceptId;
+
+  /// No description provided for @adminRejectId.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a new ID check'**
+  String get adminRejectId;
+
+  /// No description provided for @adminAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address: {status}'**
+  String adminAddress(String status);
+
+  /// No description provided for @adminViewDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'View document'**
+  String get adminViewDocument;
+
+  /// No description provided for @adminAddressOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Address OK'**
+  String get adminAddressOk;
+
+  /// No description provided for @adminAddressReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject document'**
+  String get adminAddressReject;
+
+  /// No description provided for @adminReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References'**
+  String get adminReferences;
+
+  /// No description provided for @adminReferencesChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark references checked'**
+  String get adminReferencesChecked;
+
+  /// No description provided for @adminCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate'**
+  String get adminCertificate;
+
+  /// No description provided for @adminRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get adminRejectTitle;
+
+  /// No description provided for @adminRejectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to the pandit, e.g. older than 90 days'**
+  String get adminRejectHint;
 }
 
 class _AppLocalizationsDelegate

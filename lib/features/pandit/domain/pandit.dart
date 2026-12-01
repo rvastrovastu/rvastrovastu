@@ -110,6 +110,10 @@ class PanditMatch {
   final int priceCents;
   final int minutes;
 
+  /// Path in the public pandit-photos bucket.
+  final String? photoPath;
+  final String? qualification;
+
   const PanditMatch({
     required this.id,
     required this.name,
@@ -125,6 +129,8 @@ class PanditMatch {
     required this.serviceId,
     required this.priceCents,
     required this.minutes,
+    this.photoPath,
+    this.qualification,
   });
 
   factory PanditMatch.fromRow(Map<String, dynamic> row) => PanditMatch(
@@ -142,6 +148,8 @@ class PanditMatch {
     serviceId: row['service_id'] as String,
     priceCents: (row['price_cents'] as num).toInt(),
     minutes: (row['duration_minutes'] as num).toInt(),
+    photoPath: row['photo_path'] as String?,
+    qualification: row['qualification'] as String?,
   );
 
   String get place => [city, state].whereType<String>().join(', ');
@@ -231,6 +239,35 @@ class PanditProfile {
   final double? rating;
   final int ratingCount;
 
+  // Registration details.
+  final String? legalName;
+  final DateTime? dateOfBirth;
+  final String? street;
+  final String? city;
+  final String? state;
+  final String? photoPath;
+  final String? training;
+  final String? institution;
+  final String? qualification;
+  final List<String> specialities;
+  final List<String> certificatePaths;
+  final String? currentWork;
+  final String? templeName;
+  final String? templeRole;
+  final int? templeSince;
+  final String? freeDays;
+  final List<Referee> referees;
+
+  // Verification (set by the server and admins).
+  final IdStatus idStatus;
+  final String? idVerifiedName;
+  final String? idNote;
+  final AddressStatus addressStatus;
+  final String? addressDocPath;
+  final String? addressNote;
+  final bool refereesChecked;
+  final DateTime? submittedAt;
+
   const PanditProfile({
     this.id,
     required this.name,
@@ -249,6 +286,31 @@ class PanditProfile {
     this.payoutsEnabled = false,
     this.rating,
     this.ratingCount = 0,
+    this.legalName,
+    this.dateOfBirth,
+    this.street,
+    this.city,
+    this.state,
+    this.photoPath,
+    this.training,
+    this.institution,
+    this.qualification,
+    this.specialities = const [],
+    this.certificatePaths = const [],
+    this.currentWork,
+    this.templeName,
+    this.templeRole,
+    this.templeSince,
+    this.freeDays,
+    this.referees = const [],
+    this.idStatus = IdStatus.notStarted,
+    this.idVerifiedName,
+    this.idNote,
+    this.addressStatus = AddressStatus.notStarted,
+    this.addressDocPath,
+    this.addressNote,
+    this.refereesChecked = false,
+    this.submittedAt,
   });
 
   factory PanditProfile.fromRow(Map<String, dynamic> row) => PanditProfile(
@@ -273,6 +335,35 @@ class PanditProfile {
     payoutsEnabled: row['payouts_enabled'] as bool? ?? false,
     rating: (row['rating_avg'] as num?)?.toDouble(),
     ratingCount: (row['rating_count'] as num?)?.toInt() ?? 0,
+    legalName: row['legal_name'] as String?,
+    dateOfBirth: DateTime.tryParse('${row['date_of_birth'] ?? ''}'),
+    street: row['street'] as String?,
+    city: row['city'] as String?,
+    state: row['state'] as String?,
+    photoPath: row['photo_path'] as String?,
+    training: row['training'] as String?,
+    institution: row['institution'] as String?,
+    qualification: row['qualification'] as String?,
+    specialities: _strings(row['specialities']),
+    certificatePaths: _strings(row['certificate_paths']),
+    currentWork: row['current_work'] as String?,
+    templeName: row['temple_name'] as String?,
+    templeRole: row['temple_role'] as String?,
+    templeSince: (row['temple_since'] as num?)?.toInt(),
+    freeDays: row['free_days'] as String?,
+    referees: [
+      for (final r
+          in row['referees'] is List ? row['referees'] as List : const [])
+        if (r is Map) Referee.fromJson(Map<String, dynamic>.from(r)),
+    ],
+    idStatus: IdStatus.parse(row['id_status'] as String?),
+    idVerifiedName: row['id_verified_name'] as String?,
+    idNote: row['id_note'] as String?,
+    addressStatus: AddressStatus.parse(row['address_status'] as String?),
+    addressDocPath: row['address_doc_path'] as String?,
+    addressNote: row['address_note'] as String?,
+    refereesChecked: row['referees_checked'] as bool? ?? false,
+    submittedAt: DateTime.tryParse('${row['submitted_at'] ?? ''}'),
   );
 
   /// Columns the pandit may write themselves.
@@ -291,6 +382,91 @@ class PanditProfile {
 
   /// Can appear in search: approved and able to receive payments.
   bool get isListed => status == PanditStatus.approved && payoutsEnabled;
+
+  bool get isSubmitted => submittedAt != null;
+
+  /// Identity and address both checked: an admin may approve.
+  bool get isVerified =>
+      idStatus == IdStatus.verified && addressStatus.isVerified;
+
+  /// The first registration step (1–8) still to do; 9 when all are done.
+  int get nextStep {
+    if (legalName == null || street == null || languages.isEmpty) return 2;
+    if (training == null) return 3;
+    if (currentWork == null || referees.length < 2) return 4;
+    if (idStatus == IdStatus.notStarted || idStatus == IdStatus.requiresInput) {
+      return 5;
+    }
+    if (addressStatus == AddressStatus.notStarted ||
+        addressStatus == AddressStatus.rejected) {
+      return 6;
+    }
+    return isSubmitted ? 9 : 7;
+  }
+}
+
+/// Someone who can vouch for a pandit.
+class Referee {
+  final String name;
+  final String phone;
+  final String relation;
+
+  const Referee({required this.name, required this.phone, this.relation = ''});
+
+  factory Referee.fromJson(Map<String, dynamic> json) => Referee(
+    name: '${json['name'] ?? ''}',
+    phone: '${json['phone'] ?? ''}',
+    relation: '${json['relation'] ?? ''}',
+  );
+
+  Map<String, String> toJson() => {
+    'name': name.trim(),
+    'phone': phone.trim(),
+    'relation': relation.trim(),
+  };
+}
+
+/// Stripe Identity check of the pandit's ID and selfie.
+enum IdStatus {
+  notStarted('not_started'),
+  pending('pending'),
+  processing('processing'),
+  verified('verified'),
+  requiresInput('requires_input'),
+
+  /// Stripe verified the ID but the name or age doesn't fit: an admin decides.
+  review('review');
+
+  final String db;
+
+  const IdStatus(this.db);
+
+  static IdStatus parse(String? v) =>
+      values.firstWhere((s) => s.db == v, orElse: () => IdStatus.notStarted);
+}
+
+enum AddressStatus {
+  notStarted('not_started'),
+
+  /// The address on the ID equals the home address.
+  idMatch('id_match'),
+
+  /// Proof of address uploaded, waiting for an admin.
+  submitted('submitted'),
+  verified('verified'),
+  rejected('rejected');
+
+  final String db;
+
+  const AddressStatus(this.db);
+
+  static AddressStatus parse(String? v) => values.firstWhere(
+    (s) => s.db == v,
+    orElse: () => AddressStatus.notStarted,
+  );
+
+  bool get isVerified =>
+      this == AddressStatus.idMatch || this == AddressStatus.verified;
 }
 
 /// A booking, as the family or the pandit sees it. For the pandit, the

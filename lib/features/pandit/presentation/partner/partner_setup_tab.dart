@@ -61,12 +61,12 @@ class PartnerSetupTab extends ConsumerWidget {
               ),
             ),
           ),
-        _PayoutsCard(profile: profile),
+        PartnerPayoutsCard(profile: profile),
         const SizedBox(height: 12),
-        _ServicesCard(panditId: id, services: services),
+        PartnerServicesCard(panditId: id, services: services),
         const SizedBox(height: 12),
         if (hours != null)
-          _HoursCard(panditId: id, hours: hours.$1, daysOff: hours.$2),
+          PartnerHoursCard(panditId: id, hours: hours.$1, daysOff: hours.$2),
         const SizedBox(height: 12),
         Card(
           child: ExpansionTile(
@@ -91,16 +91,16 @@ class PartnerSetupTab extends ConsumerWidget {
   }
 }
 
-class _PayoutsCard extends ConsumerStatefulWidget {
+class PartnerPayoutsCard extends ConsumerStatefulWidget {
   final PanditProfile profile;
 
-  const _PayoutsCard({required this.profile});
+  const PartnerPayoutsCard({super.key, required this.profile});
 
   @override
-  ConsumerState<_PayoutsCard> createState() => _PayoutsCardState();
+  ConsumerState<PartnerPayoutsCard> createState() => PartnerPayoutsCardState();
 }
 
-class _PayoutsCardState extends ConsumerState<_PayoutsCard> {
+class PartnerPayoutsCardState extends ConsumerState<PartnerPayoutsCard> {
   bool _busy = false;
 
   Future<void> _open(String action) async {
@@ -192,11 +192,15 @@ class _PayoutsCardState extends ConsumerState<_PayoutsCard> {
   }
 }
 
-class _ServicesCard extends ConsumerWidget {
+class PartnerServicesCard extends ConsumerWidget {
   final String panditId;
   final List<PanditService> services;
 
-  const _ServicesCard({required this.panditId, required this.services});
+  const PartnerServicesCard({
+    super.key,
+    required this.panditId,
+    required this.services,
+  });
 
   Future<void> _edit(
     BuildContext context,
@@ -388,22 +392,23 @@ class _ServicesCard extends ConsumerWidget {
   }
 }
 
-class _HoursCard extends ConsumerStatefulWidget {
+class PartnerHoursCard extends ConsumerStatefulWidget {
   final String panditId;
   final List<WeeklyHours> hours;
   final Set<DateTime> daysOff;
 
-  const _HoursCard({
+  const PartnerHoursCard({
+    super.key,
     required this.panditId,
     required this.hours,
     required this.daysOff,
   });
 
   @override
-  ConsumerState<_HoursCard> createState() => _HoursCardState();
+  ConsumerState<PartnerHoursCard> createState() => PartnerHoursCardState();
 }
 
-class _HoursCardState extends ConsumerState<_HoursCard> {
+class PartnerHoursCardState extends ConsumerState<PartnerHoursCard> {
   /// One window per weekday; null = not working.
   late final Map<int, (int, int)?> _week = {
     for (var d = 1; d <= 7; d++)

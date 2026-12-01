@@ -48,6 +48,7 @@ import '../features/pandit/presentation/book_pandit_page.dart';
 import '../features/pandit/presentation/find_pandit_page.dart';
 import '../features/pandit/presentation/live_vidhi_page.dart';
 import '../features/pandit/presentation/my_pandit_bookings_page.dart';
+import '../features/pandit/presentation/partner/partner_join_page.dart';
 import '../features/pandit/presentation/partner/partner_portal_page.dart';
 
 class AppRouter {
@@ -335,6 +336,12 @@ class AppRouter {
           payoutsReturn: state.uri.queryParameters['payouts'] == 'done',
         ),
         routes: [
+          GoRoute(
+            path: 'join',
+            builder: (context, state) => PartnerJoinPage(
+              identityReturn: state.uri.queryParameters['identity'] == 'done',
+            ),
+          ),
           GoRoute(
             path: 'vidhi/:id',
             builder: (context, state) => LiveVidhiPage(

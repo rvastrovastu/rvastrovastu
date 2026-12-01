@@ -1,7 +1,8 @@
 // Stripe webhook: marks a consultation booking 'paid' when its Checkout
 // session completes. Pandit bookings (metadata.kind = "pandit"): when the
 // card hold is placed, the request goes to the pandit. account.updated
-// (Connect) records when a pandit can be paid.
+// (Connect) records when a pandit can be paid. identity.verification_session.*
+// records a pandit's ID check (Stripe Identity).
 //
 // Deploy without JWT checks (Stripe signs the request instead):
 //   supabase functions deploy stripe-webhook --no-verify-jwt
@@ -13,6 +14,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17.7.0";
 import { Booking, loadBooking, tell } from "../_shared/pandit.ts";
+import { applyIdentity } from "../_shared/identity.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", {
   httpClient: Stripe.createFetchHttpClient(),
@@ -93,6 +95,19 @@ Deno.serve(async (req) => {
   if (!event) {
     console.error("[STRIPE] bad signature");
     return new Response("bad signature", { status: 400 });
+  }
+
+  if (event.type.startsWith("identity.verification_session.")) {
+    const session = event.data.object as Stripe.Identity.VerificationSession;
+    try {
+      await applyIdentity(stripe, admin(), session.id);
+    } catch (error) {
+      console.error("[STRIPE] identity", session.id, error);
+      return new Response("identity update failed", { status: 500 });
+    }
+    return new Response(JSON.stringify({ received: true }), {
+      headers: { "Content-Type": "application/json" },
+    });
   }
 
   if (event.type === "account.updated") {

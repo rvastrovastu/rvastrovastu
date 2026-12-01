@@ -7348,4 +7348,432 @@ class AppLocalizationsHi extends AppLocalizations {
   String panditDurationHours(String hours) {
     return '$hours घंटे';
   }
+
+  @override
+  String get partnerSignInTitle => 'RV Astro Vastu पार्टनर';
+
+  @override
+  String get partnerSignInButton => 'साइन इन करें';
+
+  @override
+  String get partnerNewHere =>
+      'नए पंडित? पंजीकरण मुफ़्त है और लगभग 15 मिनट लगते हैं।';
+
+  @override
+  String get partnerRegister => 'पंडित के रूप में पंजीकरण करें';
+
+  @override
+  String joinResume(int step, int total) {
+    return 'अपना आवेदन जारी रखें (चरण $step / $total)';
+  }
+
+  @override
+  String get joinHowLong =>
+      'लगभग 15 मिनट। हर चरण के बाद आपकी प्रगति सहेजी जाती है।';
+
+  @override
+  String joinStepOf(int step, int total) {
+    return 'चरण $step / $total';
+  }
+
+  @override
+  String get joinStepAccount => 'आपका खाता';
+
+  @override
+  String get joinStepAbout => 'आपके बारे में';
+
+  @override
+  String get joinStepTraining => 'शिक्षा और अनुभव';
+
+  @override
+  String get joinStepWork => 'वर्तमान कार्य और संदर्भ';
+
+  @override
+  String get joinStepIdentity => 'पहचान सत्यापित करें';
+
+  @override
+  String get joinStepAddress => 'पता सत्यापित करें';
+
+  @override
+  String get joinStepServices => 'पूजाएँ, दक्षिणा और समय';
+
+  @override
+  String get joinStepPayouts => 'भुगतान और अनुबंध';
+
+  @override
+  String get joinContinue => 'आगे बढ़ें';
+
+  @override
+  String get joinSubmit => 'आवेदन जमा करें';
+
+  @override
+  String get joinAccountNote =>
+      'यह आपका अपना पंडित साइन-इन है, परिवार ऐप से अलग। बुकिंग अनुरोध इसी मोबाइल नंबर पर भेजे जाएँगे।';
+
+  @override
+  String get joinMobile => 'मोबाइल नंबर';
+
+  @override
+  String get joinAddPhoto => 'प्रोफ़ाइल फ़ोटो जोड़ें';
+
+  @override
+  String get joinLegalName => 'पूरा कानूनी नाम (पहचान पत्र जैसा)';
+
+  @override
+  String get joinDob => 'जन्म तिथि';
+
+  @override
+  String get joinDobRequired => 'अपनी जन्म तिथि डालें';
+
+  @override
+  String get joinHomeAddress => 'घर का पता';
+
+  @override
+  String get joinStreet => 'गली और अपार्टमेंट';
+
+  @override
+  String get joinCity => 'शहर';
+
+  @override
+  String get joinState => 'राज्य';
+
+  @override
+  String get joinAddressPrivate =>
+      'निजी रखा जाता है। परिवारों को केवल आपका शहर और दूरी दिखती है।';
+
+  @override
+  String get joinTraining => 'शिक्षा';
+
+  @override
+  String get joinTrainingGurukul => 'गुरुकुल / वेद पाठशाला';
+
+  @override
+  String get joinTrainingUniversity => 'संस्कृत विश्वविद्यालय की डिग्री';
+
+  @override
+  String get joinTrainingFamily => 'पारिवारिक परंपरा';
+
+  @override
+  String get joinTrainingTemple => 'मंदिर में प्रशिक्षण';
+
+  @override
+  String get joinOther => 'अन्य';
+
+  @override
+  String get joinNone => 'कोई नहीं';
+
+  @override
+  String get joinInstitution => 'संस्थान और वर्ष';
+
+  @override
+  String get joinQualification => 'योग्यता';
+
+  @override
+  String get joinSpecialities => 'जिन पूजाओं में आप विशेषज्ञ हैं';
+
+  @override
+  String joinCertificates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रमाणपत्र जोड़े · और जोड़ें',
+      zero: 'प्रमाणपत्र अपलोड करें (वैकल्पिक)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get joinTrainingRequired => 'अपनी शिक्षा चुनें';
+
+  @override
+  String get joinWorkNote =>
+      'परिवारों को बताएँ कि आप अभी कहाँ सेवा करते हैं। मंदिर के पुजारियों का स्वागत है; यहाँ की पूजाएँ आपके मंदिर के समय के अनुसार होंगी।';
+
+  @override
+  String get joinCurrentWork => 'वर्तमान कार्य';
+
+  @override
+  String get joinWorkTemple => 'मंदिर पुजारी, सप्ताह का कुछ भाग';
+
+  @override
+  String get joinWorkIndependent => 'स्वतंत्र पंडित, पूर्णकालिक';
+
+  @override
+  String get joinWorkOtherJob => 'दूसरी नौकरी के साथ पंडित';
+
+  @override
+  String get joinTemple => 'मंदिर या संस्था (वैकल्पिक)';
+
+  @override
+  String get joinRole => 'पद';
+
+  @override
+  String get joinSince => 'कब से (वर्ष)';
+
+  @override
+  String get joinFreeDays => 'घर पर पूजा के लिए खाली दिन';
+
+  @override
+  String get joinFreeWeekends => 'सप्ताहांत और शाम';
+
+  @override
+  String get joinFreeAny => 'कोई भी दिन';
+
+  @override
+  String get joinFreeWeekdays => 'कार्यदिवस';
+
+  @override
+  String get joinReferences => 'दो संदर्भ';
+
+  @override
+  String get joinReferencesNote =>
+      'मंदिर के ट्रस्टी, आपके द्वारा सेवा किया गया परिवार, या दूसरे पंडित। स्वीकृति से पहले हम उनसे बात करते हैं।';
+
+  @override
+  String joinRefName(int number) {
+    return 'संदर्भ $number: नाम';
+  }
+
+  @override
+  String get joinRefRelation => 'वे आपको कैसे जानते हैं';
+
+  @override
+  String get joinRefRelationHint =>
+      'मंदिर ट्रस्टी, सेवा किया परिवार, साथी पंडित…';
+
+  @override
+  String get joinWorkRequired => 'अपना वर्तमान कार्य चुनें और दो संदर्भ जोड़ें';
+
+  @override
+  String get joinIdNote =>
+      'परिवार आपको अपने घर बुलाते हैं, इसलिए हर पंडित अपनी पहचान सत्यापित करता है। Stripe Identity से लगभग 2 मिनट लगते हैं; हम आपके पहचान पत्र की तस्वीरें न देखते हैं न रखते हैं।';
+
+  @override
+  String get joinIdStep1 => 'सरकारी पहचान पत्र की फ़ोटो लें';
+
+  @override
+  String get joinIdStep1Detail =>
+      'US ड्राइविंग लाइसेंस या स्टेट ID (पता भी जाँचता है), US या भारतीय पासपोर्ट';
+
+  @override
+  String get joinIdStep2 => 'सेल्फ़ी लें';
+
+  @override
+  String get joinIdStep2Detail => 'पहचान पत्र की फ़ोटो से मिलाई जाती है';
+
+  @override
+  String get joinVerifyId => 'ID और सेल्फ़ी से सत्यापित करें';
+
+  @override
+  String get joinVerifyIdAgain => 'ID जाँच फिर से करें';
+
+  @override
+  String joinIdVerified(String name) {
+    return 'पहचान सत्यापित: $name।';
+  }
+
+  @override
+  String get joinIdChecking =>
+      'Stripe आपका ID जाँच रहा है। आमतौर पर एक मिनट लगता है; तब तक आप आगे बढ़ सकते हैं।';
+
+  @override
+  String get joinIdReview =>
+      'आपका ID जाँचा गया, पर नाम या विवरण आवेदन से अलग है। हमारी टीम देखेगी; आप आगे बढ़ सकते हैं।';
+
+  @override
+  String get joinIdRetry =>
+      'ID जाँच पूरी नहीं हो सकी (जैसे धुंधली फ़ोटो)। कृपया फिर से करें।';
+
+  @override
+  String get joinIdRequired => 'आगे बढ़ने के लिए अपनी पहचान सत्यापित करें';
+
+  @override
+  String get joinCheckAgain => 'फिर से जाँचें';
+
+  @override
+  String joinAddressMatched(String address) {
+    return 'पता सत्यापित। आपके ID पर $address है, जो आपके घर के पते जैसा ही है। कोई दस्तावेज़ नहीं चाहिए।';
+  }
+
+  @override
+  String get joinAddressInReview =>
+      'दस्तावेज़ मिल गया। हमारी टीम आमतौर पर उसी दिन जाँचती है। आप आगे बढ़ सकते हैं।';
+
+  @override
+  String get joinAddressDifferent =>
+      'आपके ID पर दूसरा पता है, इसलिए आपके नाम और वर्तमान घर के पते वाला पिछले 90 दिनों का एक दस्तावेज़ चाहिए।';
+
+  @override
+  String get joinAddressPending =>
+      'यदि आपके ड्राइविंग लाइसेंस का पता आपके घर के पते से मिलता है, तो ID जाँच पूरी होने पर यह अपने आप सत्यापित हो जाएगा। नहीं तो, अपने नाम और वर्तमान पते वाला पिछले 90 दिनों का एक दस्तावेज़ अपलोड करें।';
+
+  @override
+  String joinAddressRejected(String reason) {
+    return 'आपका पिछला दस्तावेज़ स्वीकार नहीं हुआ: $reason';
+  }
+
+  @override
+  String get joinDocType => 'दस्तावेज़ का प्रकार';
+
+  @override
+  String get joinDocUtility => 'बिजली, पानी, गैस या इंटरनेट का बिल';
+
+  @override
+  String get joinDocLease => 'किराया अनुबंध या मॉर्गेज विवरण';
+
+  @override
+  String get joinDocBank => 'बैंक स्टेटमेंट';
+
+  @override
+  String get joinDocGovernment => 'सरकारी पत्र';
+
+  @override
+  String get joinUploadDoc => 'दस्तावेज़ की फ़ोटो अपलोड करें';
+
+  @override
+  String joinDocPrivate(String address) {
+    return 'हम इसे $address से मिलाते हैं। निजी रखा जाता है: केवल हमारी जाँच टीम इसे खोल सकती है।';
+  }
+
+  @override
+  String get joinAddressRequired => 'आगे बढ़ने के लिए अपना पता सत्यापित करें';
+
+  @override
+  String get joinServicesRequired =>
+      'कम से कम एक पूजा दक्षिणा सहित और अपना साप्ताहिक समय जोड़ें';
+
+  @override
+  String get joinPayoutsLater =>
+      'आप अभी जमा करके भुगतान बाद में सेट कर सकते हैं; भुगतान चालू होने पर आप परिवारों को दिखेंगे।';
+
+  @override
+  String get joinAgreements => 'अनुबंध';
+
+  @override
+  String get joinAgreeTerms =>
+      'मैं पार्टनर शर्तों और प्लेटफ़ॉर्म कमीशन से सहमत हूँ।';
+
+  @override
+  String get joinAgreeConduct =>
+      'आचार संहिता: मैं समय पर पहुँचूँगा, बताई गई विधि से पूजा कराऊँगा, और परिवारों की जानकारी निजी रखूँगा।';
+
+  @override
+  String get joinAgreeCancel =>
+      'रद्दीकरण नीति: मैं 12 घंटे में अनुरोधों का जवाब दूँगा; मेरे रद्द करने पर परिवार को पूरा पैसा वापस मिलेगा।';
+
+  @override
+  String get joinMissingAbout =>
+      'कृपया \'आपके बारे में\' पूरा करें: कानूनी नाम, जन्म तिथि, पता और भाषाएँ';
+
+  @override
+  String get joinMissingAge => 'पंडित की आयु 18 वर्ष या अधिक होनी चाहिए';
+
+  @override
+  String get trackTitle => 'आपका आवेदन';
+
+  @override
+  String get trackReceived => 'आवेदन प्राप्त हुआ';
+
+  @override
+  String get trackReceivedNote =>
+      'आमतौर पर 2–3 दिन में स्वीकृत। हम आपको SMS और ईमेल करेंगे।';
+
+  @override
+  String get trackIdentity => 'पहचान';
+
+  @override
+  String get trackIdentityDone => 'Stripe Identity ने ID और सेल्फ़ी मिलाई';
+
+  @override
+  String get trackIdentityChecking => 'Stripe आपका ID जाँच रहा है';
+
+  @override
+  String get trackIdentityReview => 'हमारी टीम आपका ID देख रही है';
+
+  @override
+  String get trackIdentityRetry => 'कृपया ID जाँच फिर से करें';
+
+  @override
+  String get trackAddress => 'पता';
+
+  @override
+  String get trackAddressMatched => 'आपके ID के पते से मिल गया';
+
+  @override
+  String get trackAddressVerified => 'दस्तावेज़ स्वीकार';
+
+  @override
+  String get trackAddressReview => 'हमारी टीम आपका दस्तावेज़ जाँच रही है';
+
+  @override
+  String get trackAddressRejected =>
+      'दस्तावेज़ स्वीकार नहीं हुआ; कृपया दूसरा अपलोड करें';
+
+  @override
+  String get trackReferences => 'संदर्भ और छोटी बातचीत';
+
+  @override
+  String get trackReferencesNote =>
+      'हम आपके संदर्भों से बात करते हैं और आपकी शिक्षा पर 15 मिनट की वीडियो कॉल कर सकते हैं';
+
+  @override
+  String get trackPayoutsDone => 'भुगतान चालू है';
+
+  @override
+  String get trackPayoutsTodo => 'बुकिंग पाने के लिए सेटअप में भुगतान सेट करें';
+
+  @override
+  String get trackApproved => 'स्वीकृत और सूचीबद्ध';
+
+  @override
+  String get trackApprovedNote => 'आपके पास के परिवार आपको बुक कर सकते हैं';
+
+  @override
+  String get trackFix => 'ठीक करें';
+
+  @override
+  String get adminSubmitted => 'आवेदन जमा';
+
+  @override
+  String get adminNotSubmitted => 'आवेदन अभी जमा नहीं';
+
+  @override
+  String adminIdentity(String status, String name, String note) {
+    return 'ID: $status · ID पर नाम: $name $note';
+  }
+
+  @override
+  String get adminAcceptId => 'ID स्वीकार करें';
+
+  @override
+  String get adminRejectId => 'नई ID जाँच माँगें';
+
+  @override
+  String adminAddress(String status) {
+    return 'पता: $status';
+  }
+
+  @override
+  String get adminViewDocument => 'दस्तावेज़ देखें';
+
+  @override
+  String get adminAddressOk => 'पता सही';
+
+  @override
+  String get adminAddressReject => 'दस्तावेज़ अस्वीकार करें';
+
+  @override
+  String get adminReferences => 'संदर्भ';
+
+  @override
+  String get adminReferencesChecked => 'संदर्भ जाँचे गए';
+
+  @override
+  String get adminCertificate => 'प्रमाणपत्र';
+
+  @override
+  String get adminRejectTitle => 'कारण';
+
+  @override
+  String get adminRejectHint => 'पंडित को दिखेगा, जैसे 90 दिन से पुराना';
 }

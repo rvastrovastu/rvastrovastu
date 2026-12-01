@@ -234,7 +234,93 @@ do $$ begin
     end;
 end $$;
 
+-- Registration: the pandit can't mark themselves verified or submitted.
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    begin
+        update public.pandits set id_status = 'verified';
+        raise exception 'pandit verified their own identity';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        update public.pandits set address_status = 'verified';
+        raise exception 'pandit verified their own address';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        update public.pandits set submitted_at = now();
+        raise exception 'pandit set submitted_at directly';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        perform public.pandit_submit_application();
+        raise exception 'incomplete application accepted';
+    exception when invalid_parameter_value then null;
+    end;
+    begin
+        perform public.pandit_submit_address_doc('55555555-5555-5555-5555-555555555555/x.jpg', 'utility');
+        raise exception 'address document in someone else''s folder accepted';
+    exception when invalid_parameter_value then null;
+    end;
+end $$;
+update public.pandits set legal_name = 'Ramesh Kumar Sharma', date_of_birth = '1979-03-14',
+    street = '1820 W Northgate Dr', city = 'Irving', state = 'TX', training = 'gurukul',
+    current_work = 'temple', temple_name = 'DFW Hindu Temple',
+    referees = '[{"name":"A","phone":"9725550177"},{"name":"B","phone":"4695550120"}]';
+do $$ begin
+    if public.pandit_submit_address_doc('44444444-4444-4444-4444-444444444444/address-1.jpg', 'utility')
+       <> 'submitted' then
+        raise exception 'address document not recorded';
+    end if;
+    -- Identity not started yet.
+    begin
+        perform public.pandit_submit_application();
+        raise exception 'application without identity accepted';
+    exception when invalid_parameter_value then null;
+    end;
+end $$;
+
+-- Private documents: the owner and admins only.
+reset role;
+insert into storage.objects (bucket_id, name, owner) values
+    ('pandit-docs', '44444444-4444-4444-4444-444444444444/address-1.jpg',
+     '44444444-4444-4444-4444-444444444444');
+set role authenticated;
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if exists (select 1 from storage.objects where bucket_id = 'pandit-docs') then
+        raise exception 'family read a pandit''s address document';
+    end if;
+end $$;
 set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+do $$ begin
+    if not exists (select 1 from storage.objects where bucket_id = 'pandit-docs') then
+        raise exception 'admin cannot open the address document';
+    end if;
+    -- Not approvable before verification.
+    begin
+        perform public.admin_set_pandit_status((select id from public.admin_pandits() limit 1), 'approved');
+        raise exception 'unverified pandit approved';
+    exception when invalid_parameter_value then null;
+    end;
+end $$;
+
+-- Stripe Identity verifies the ID (the server writes this); the pandit submits.
+reset role;
+update public.pandits set id_status = 'verified', id_verified_name = 'RAMESH KUMAR SHARMA',
+    id_verified_at = now();
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    if public.pandit_submit_application() is null then
+        raise exception 'complete application refused';
+    end if;
+end $$;
+
+-- Admin: address document accepted, references checked, then approval.
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+select public.admin_review_pandit((select id from public.admin_pandits() limit 1),
+    p_address_status => 'verified', p_referees_checked => true);
 select public.admin_set_pandit_status((select id from public.admin_pandits() limit 1), 'approved');
 reset role;
 update public.pandits set payouts_enabled = true;  -- Stripe says the account is ready

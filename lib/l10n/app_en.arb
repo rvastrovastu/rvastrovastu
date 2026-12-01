@@ -3804,5 +3804,213 @@
         "type": "String"
       }
     }
-  }
+  },
+  "partnerSignInTitle": "RV Astro Vastu Partner",
+  "partnerSignInButton": "Sign in",
+  "partnerNewHere": "New pandit? Registration is free and takes about 15 minutes.",
+  "partnerRegister": "Register as a pandit",
+  "joinResume": "Continue your application (step {step} of {total})",
+  "@joinResume": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "joinHowLong": "About 15 minutes. Your progress is saved after each step.",
+  "joinStepOf": "Step {step} of {total}",
+  "@joinStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "joinStepAccount": "Your account",
+  "joinStepAbout": "About you",
+  "joinStepTraining": "Training and experience",
+  "joinStepWork": "Current work and references",
+  "joinStepIdentity": "Verify your identity",
+  "joinStepAddress": "Verify your address",
+  "joinStepServices": "Poojas, prices and hours",
+  "joinStepPayouts": "Payouts and agreements",
+  "joinContinue": "Continue",
+  "joinSubmit": "Submit application",
+  "joinAccountNote": "This is your own pandit sign-in, separate from the family app. We'll send booking requests to this mobile number.",
+  "joinMobile": "Mobile number",
+  "joinAddPhoto": "Add a profile photo",
+  "joinLegalName": "Full legal name (as on your ID)",
+  "joinDob": "Date of birth",
+  "joinDobRequired": "Enter your date of birth",
+  "joinHomeAddress": "Home address",
+  "joinStreet": "Street and apartment",
+  "joinCity": "City",
+  "joinState": "State",
+  "joinAddressPrivate": "Kept private. Families only see your city and distance.",
+  "joinTraining": "Training",
+  "joinTrainingGurukul": "Gurukul / Veda Pathshala",
+  "joinTrainingUniversity": "Sanskrit university degree",
+  "joinTrainingFamily": "Family tradition (parampara)",
+  "joinTrainingTemple": "Temple training",
+  "joinOther": "Other",
+  "joinNone": "None",
+  "joinInstitution": "Institution and year",
+  "joinQualification": "Qualification",
+  "joinSpecialities": "Poojas you specialise in",
+  "joinCertificates": "{count, plural, =0{Upload certificates (optional)} =1{1 certificate added · add another} other{{count} certificates added · add another}}",
+  "@joinCertificates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinTrainingRequired": "Choose your training",
+  "joinWorkNote": "Tell families where you serve today. Temple priests are welcome; poojas here fit around your temple hours.",
+  "joinCurrentWork": "Current work",
+  "joinWorkTemple": "Temple priest, part of my week",
+  "joinWorkIndependent": "Independent pandit, full time",
+  "joinWorkOtherJob": "Pandit alongside another job",
+  "joinTemple": "Temple or organisation (optional)",
+  "joinRole": "Role",
+  "joinSince": "Since (year)",
+  "joinFreeDays": "Days you're free for home poojas",
+  "joinFreeWeekends": "Weekends and evenings",
+  "joinFreeAny": "Any day",
+  "joinFreeWeekdays": "Weekdays",
+  "joinReferences": "Two references",
+  "joinReferencesNote": "A temple trustee, a family you have served, or another pandit. We call them before approval.",
+  "joinRefName": "Reference {number}: name",
+  "@joinRefName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "joinRefRelation": "How they know you",
+  "joinRefRelationHint": "Temple trustee, family served, fellow pandit…",
+  "joinWorkRequired": "Choose your current work and add two references",
+  "joinIdNote": "Families let you into their homes, so every pandit verifies their identity. It takes about 2 minutes with Stripe Identity; we never see or store your ID images.",
+  "joinIdStep1": "Photograph a government ID",
+  "joinIdStep1Detail": "US driver's license or state ID (also checks your address), US or Indian passport",
+  "joinIdStep2": "Take a selfie",
+  "joinIdStep2Detail": "Matched to the photo on your ID",
+  "joinVerifyId": "Verify with ID and selfie",
+  "joinVerifyIdAgain": "Try the ID check again",
+  "joinIdVerified": "Identity verified: {name}.",
+  "@joinIdVerified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinIdChecking": "Stripe is checking your ID. This usually takes a minute; you can continue meanwhile.",
+  "joinIdReview": "Your ID was checked, but the name or details differ from your application. Our team will review it; you can continue.",
+  "joinIdRetry": "The ID check couldn't be completed (for example a blurry photo). Please try again.",
+  "joinIdRequired": "Please verify your identity to continue",
+  "joinCheckAgain": "Check again",
+  "joinAddressMatched": "Address verified. Your ID shows {address}, the same as your home address. No document needed.",
+  "@joinAddressMatched": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "joinAddressInReview": "Document received. Our team checks it, usually the same day. You can continue.",
+  "joinAddressDifferent": "Your ID shows a different address, so we need one document with your name and current home address, dated in the last 90 days.",
+  "joinAddressPending": "If the address on your driver's license matches your home address, it's verified automatically once the ID check finishes. Otherwise, upload one document with your name and current address, dated in the last 90 days.",
+  "joinAddressRejected": "Your last document wasn't accepted: {reason}",
+  "@joinAddressRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "joinDocType": "Document type",
+  "joinDocUtility": "Utility bill (electric, water, gas, internet)",
+  "joinDocLease": "Lease or mortgage statement",
+  "joinDocBank": "Bank statement",
+  "joinDocGovernment": "Government letter",
+  "joinUploadDoc": "Upload a photo of the document",
+  "joinDocPrivate": "We check it against {address}. Kept private: only our review team can open it.",
+  "@joinDocPrivate": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "joinAddressRequired": "Please verify your address to continue",
+  "joinServicesRequired": "Add at least one pooja with a price, and your weekly hours",
+  "joinPayoutsLater": "You can submit now and finish payouts later; you'll appear to families once payouts are on.",
+  "joinAgreements": "Agreements",
+  "joinAgreeTerms": "I agree to the partner terms and the platform commission.",
+  "joinAgreeConduct": "Code of conduct: I'll arrive on time, perform the pooja as described, and keep families' details private.",
+  "joinAgreeCancel": "Cancellation policy: I'll answer requests within 12 hours; if I cancel, the family is refunded in full.",
+  "joinMissingAbout": "Please complete About you: legal name, date of birth, address and languages",
+  "joinMissingAge": "Pandits must be 18 or older",
+  "trackTitle": "Your application",
+  "trackReceived": "Application received",
+  "trackReceivedNote": "Usually approved within 2–3 days. We'll text and email you.",
+  "trackIdentity": "Identity",
+  "trackIdentityDone": "ID and selfie matched by Stripe Identity",
+  "trackIdentityChecking": "Stripe is checking your ID",
+  "trackIdentityReview": "Our team is reviewing your ID",
+  "trackIdentityRetry": "Please try the ID check again",
+  "trackAddress": "Address",
+  "trackAddressMatched": "Matched the address on your ID",
+  "trackAddressVerified": "Document accepted",
+  "trackAddressReview": "Our team is checking your document",
+  "trackAddressRejected": "Document not accepted; please upload another",
+  "trackReferences": "References and a short call",
+  "trackReferencesNote": "We call your references and may set up a 15-minute video call about your training",
+  "trackPayoutsDone": "Payouts are on",
+  "trackPayoutsTodo": "Set up payouts in Setup to receive bookings",
+  "trackApproved": "Approved and listed",
+  "trackApprovedNote": "Families near you can book you",
+  "trackFix": "Fix this",
+  "adminSubmitted": "Application submitted",
+  "adminNotSubmitted": "Application not submitted yet",
+  "adminIdentity": "ID: {status} · name on ID: {name} {note}",
+  "@adminIdentity": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAcceptId": "Accept ID",
+  "adminRejectId": "Ask for a new ID check",
+  "adminAddress": "Address: {status}",
+  "@adminAddress": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adminViewDocument": "View document",
+  "adminAddressOk": "Address OK",
+  "adminAddressReject": "Reject document",
+  "adminReferences": "References",
+  "adminReferencesChecked": "Mark references checked",
+  "adminCertificate": "Certificate",
+  "adminRejectTitle": "Reason",
+  "adminRejectHint": "Shown to the pandit, e.g. older than 90 days"
 }

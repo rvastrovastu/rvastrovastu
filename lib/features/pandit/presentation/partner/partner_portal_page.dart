@@ -11,8 +11,8 @@ import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
-import 'partner_profile_form.dart';
 import 'partner_setup_tab.dart';
+import 'partner_widgets.dart';
 
 /// The pandit's own side of the app (like a driver app): sign up, accept
 /// or decline requests, see the schedule, start the live vidhi, set prices
@@ -99,7 +99,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
           actions: [?adminAction],
         ),
         body: error is PanditNeedsSignIn
-            ? _SignInPrompt()
+            ? const PartnerSignIn()
             : PanditMessage(
                 icon: Icons.cloud_off_rounded,
                 text: error is PanditNotSetUp
@@ -112,7 +112,8 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
               ),
       ),
       data: (profile) {
-        if (profile == null) {
+        if (profile == null || !profile.isSubmitted) {
+          final step = profile?.nextStep ?? 1;
           return Scaffold(
             appBar: AppBar(
               leading: homeLeading(context),
@@ -124,8 +125,20 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
               children: [
                 const _WhyJoin(),
                 const SizedBox(height: 16),
-                PartnerProfileForm(
-                  onSaved: () => ref.invalidate(myPanditProfileProvider),
+                FilledButton(
+                  key: const ValueKey('partnerStartJoin'),
+                  onPressed: () => context.push('/partner/join'),
+                  child: Text(
+                    profile == null
+                        ? l10n.partnerRegister
+                        : l10n.joinResume(step.clamp(1, 8), 8),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.joinHowLong,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
             ),
@@ -145,7 +158,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
         }
         return DefaultTabController(
           length: 4,
-          initialIndex: profile.isListed ? 0 : 2,
+          initialIndex: 0,
           child: Scaffold(
             appBar: AppBar(
               leading: homeLeading(context),
@@ -161,45 +174,17 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
                 ],
               ),
             ),
-            body: Column(
+            body: TabBarView(
               children: [
-                if (profile.status == PanditStatus.pending)
-                  MaterialBanner(
-                    content: Text(l10n.partnerPending),
-                    leading: const Icon(Icons.hourglass_top_rounded),
-                    actions: const [SizedBox.shrink()],
-                  ),
-                Expanded(
-                  child: TabBarView(
-                    children: [
-                      _RequestsTab(profile: profile, highlight: widget.booking),
-                      _ScheduleTab(profile: profile),
-                      PartnerSetupTab(profile: profile),
-                      _EarningsTab(profile: profile),
-                    ],
-                  ),
-                ),
+                _RequestsTab(profile: profile, highlight: widget.booking),
+                _ScheduleTab(profile: profile),
+                PartnerSetupTab(profile: profile),
+                _EarningsTab(profile: profile),
               ],
             ),
           ),
         );
       },
-    );
-  }
-}
-
-class _SignInPrompt extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return PanditMessage(
-      icon: Icons.handshake_outlined,
-      text: l10n.partnerSignInPrompt,
-      action: FilledButton(
-        key: const ValueKey('partnerSignIn'),
-        onPressed: () => context.push('/account?next=/partner'),
-        child: Text(l10n.partnerSignIn),
-      ),
     );
   }
 }
@@ -343,10 +328,23 @@ class _RequestsTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    if (!profile.isListed) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
+        children: [
+          ApplicationTracker(profile: profile),
+          const SizedBox(height: 8),
+          Text(
+            l10n.partnerNotListedYet,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      );
+    }
     return _InboxList(
-      empty: profile.isListed
-          ? l10n.partnerNoRequests
-          : l10n.partnerNotListedYet,
+      empty: l10n.partnerNoRequests,
       filter: (b) => b.status == PanditBookingStatus.requested,
       card: (b) => Card(
         key: ValueKey('request_${b.id}'),
