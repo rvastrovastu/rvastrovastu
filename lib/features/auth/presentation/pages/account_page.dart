@@ -114,13 +114,15 @@ class _AccountPageState extends ConsumerState<AccountPage> {
         );
         return;
       }
-      // Go straight to Today. Birth profiles sync in the background.
-      final repo = ref.read(birthProfileRepositoryProvider);
-      if (!mounted) return;
-      // Reloading the plans list brings in the account's Vastu plans.
+      // Bring in the account's birth profiles before Today opens, so a
+      // profile made on another phone or browser is already there (capped,
+      // so a slow network never holds sign-in up; it finishes in the
+      // background and the screens refresh when it does).
+      final sync = ref.read(accountProfileSyncProvider)();
       ref.invalidate(vastuLayoutsProvider);
+      await sync.timeout(const Duration(seconds: 6), onTimeout: () {});
+      if (!mounted) return;
       context.go(widget.next ?? '/home');
-      unawaited(repo.syncWithAccount());
     }, l10n.accountErrorGeneric);
   }
 

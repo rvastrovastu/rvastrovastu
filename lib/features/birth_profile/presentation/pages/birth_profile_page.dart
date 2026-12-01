@@ -35,8 +35,7 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
   final _nameController = TextEditingController();
   final _placeController = TextEditingController();
 
-  final LocationSearchService _locationService = PlaceSearchService()
-    ..warmUp();
+  final LocationSearchService _locationService = PlaceSearchService()..warmUp();
 
   Timer? _searchTimer;
 
@@ -305,7 +304,9 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
             .updateProfile(updatedProfile);
       } else {
         // Free accounts keep a limited number of profiles.
-        final saved = await ref.read(birthProfileRepositoryProvider).getProfiles();
+        final saved = await ref
+            .read(birthProfileRepositoryProvider)
+            .getProfiles();
         final membership = ref.read(membershipProvider).value;
         if (!canAddProfile(membership, saved.length)) {
           if (!mounted) return;

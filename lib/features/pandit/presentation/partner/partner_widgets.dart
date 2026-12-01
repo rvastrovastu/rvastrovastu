@@ -53,7 +53,7 @@ class _PartnerSignInState extends ConsumerState<PartnerSignIn> {
 
   void _signedIn() {
     ref.invalidate(myPanditProfileProvider);
-    unawaited(ref.read(birthProfileRepositoryProvider).syncWithAccount());
+    unawaited(ref.read(accountProfileSyncProvider)());
     GoRouter.maybeOf(context)?.go(_after);
   }
 

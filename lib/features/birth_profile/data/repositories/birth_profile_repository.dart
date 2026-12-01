@@ -97,7 +97,10 @@ class BirthProfileRepository {
     if (user == null || user.isAnonymous) return;
 
     try {
-      final rows = await client.from('birth_profiles').select().eq('user_id', user.id);
+      final rows = await client
+          .from('birth_profiles')
+          .select()
+          .eq('user_id', user.id);
 
       final cloud = <String, Map<String, dynamic>>{};
       for (final row in rows) {
@@ -120,10 +123,7 @@ class BirthProfileRepository {
           await _upload(client, user.id, entry.value);
         } else if (_isNewer(entry.value, remote)) {
           // Keep local-only fields (created_at) the cloud copy lacks.
-          merged[entry.key] = {
-            ...remote,
-            ...entry.value,
-          };
+          merged[entry.key] = {...remote, ...entry.value};
           await _upload(client, user.id, entry.value);
         }
       }
@@ -144,13 +144,19 @@ class BirthProfileRepository {
     // the database keeps its own created_at.
     final remote = Map<String, dynamic>.from(json)..remove('created_at');
     final updated = DateTime.tryParse(json['updated_at'] as String? ?? '');
-    remote['updated_at'] = (updated ?? DateTime.now()).toUtc().toIso8601String();
+    remote['updated_at'] = (updated ?? DateTime.now())
+        .toUtc()
+        .toIso8601String();
     await client.from('birth_profiles').upsert({'user_id': userId, ...remote});
   }
 
   bool _isNewer(Map<String, dynamic> local, Map<String, dynamic> remote) {
-    final localUpdated = DateTime.tryParse(local['updated_at'] as String? ?? '');
-    final remoteUpdated = DateTime.tryParse(remote['updated_at'] as String? ?? '');
+    final localUpdated = DateTime.tryParse(
+      local['updated_at'] as String? ?? '',
+    );
+    final remoteUpdated = DateTime.tryParse(
+      remote['updated_at'] as String? ?? '',
+    );
     if (remoteUpdated == null) return true;
     if (localUpdated == null) return false;
     return localUpdated.isAfter(remoteUpdated);

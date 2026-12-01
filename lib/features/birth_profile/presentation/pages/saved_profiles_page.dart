@@ -147,7 +147,8 @@ class _SavedProfilesPageState extends ConsumerState<SavedProfilesPage> {
                                 ),
                               ),
                             ),
-                            if (isActive) Chip(label: Text(context.l10n.profilesActive)),
+                            if (isActive)
+                              Chip(label: Text(context.l10n.profilesActive)),
                           ],
                         ),
                         subtitle: Padding(
@@ -232,10 +233,7 @@ class _EmptyProfiles extends StatelessWidget {
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text(
-              context.l10n.profilesEmptyBody,
-              textAlign: TextAlign.center,
-            ),
+            Text(context.l10n.profilesEmptyBody, textAlign: TextAlign.center),
             const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: onAdd,
