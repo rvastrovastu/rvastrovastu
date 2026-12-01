@@ -10,5 +10,7 @@
   Cache-Control: no-cache
 /app/version.json
   Cache-Control: no-cache
+/app/main.dart.js
+  Cache-Control: no-cache
 /app/*.wasm
   Content-Type: application/wasm

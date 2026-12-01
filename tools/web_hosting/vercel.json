@@ -23,7 +23,7 @@
   ],
   "headers": [
     {
-      "source": "/app/(index.html|flutter_bootstrap.js|flutter_service_worker.js|version.json|manifest.json)?",
+      "source": "/app/(index.html|flutter_bootstrap.js|flutter_service_worker.js|version.json|manifest.json|main.dart.js)?",
       "headers": [
         {
           "key": "Cache-Control",

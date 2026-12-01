@@ -77,6 +77,31 @@
       window.rvInstall.prompt = null;
     });
   </script>
+  <script>
+    // Remove the service worker older releases installed, and its caches,
+    // so this visit and every later one runs the release just deployed.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        var had = regs.length > 0;
+        regs.forEach(function (r) { r.unregister(); });
+        var clear = window.caches
+          ? caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            })
+          : Promise.resolve();
+        clear.then(function () {
+          // The old worker may have served this page's files: load once more
+          // from the network (only once, guarded by sessionStorage).
+          try {
+            if (had && !sessionStorage.getItem('rv_sw_cleared')) {
+              sessionStorage.setItem('rv_sw_cleared', '1');
+              location.reload();
+            }
+          } catch (e) {}
+        });
+      }).catch(function () {});
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
