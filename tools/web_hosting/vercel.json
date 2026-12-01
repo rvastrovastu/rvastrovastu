@@ -9,6 +9,16 @@
       "source": "/app",
       "destination": "/app/",
       "permanent": true
+    },
+    {
+      "source": "/partner",
+      "destination": "/app/#/partner",
+      "permanent": false
+    },
+    {
+      "source": "/pandit",
+      "destination": "/app/#/pandit",
+      "permanent": false
     }
   ],
   "headers": [

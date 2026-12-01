@@ -69,10 +69,7 @@ class AppDrawer extends ConsumerWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _Header(
-            appName: l10n.appName,
-            tagline: l10n.authTagline,
-          ),
+          _Header(appName: l10n.appName, tagline: l10n.authTagline),
           if (auth.isAvailable)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
@@ -105,6 +102,8 @@ class AppDrawer extends ConsumerWidget {
             '/consult',
             tab: true,
           ),
+          item(Icons.temple_hindu_outlined, l10n.panditBookTitle, '/pandit'),
+          item(Icons.handshake_outlined, l10n.partnerMenu, '/partner'),
           section(l10n.menuSectionCharts),
           item(Icons.auto_awesome, l10n.homeMyKundali, '/kundali', tab: true),
           item(Icons.shield_moon_outlined, l10n.doshaCheckTitle, '/dosha'),
@@ -139,11 +138,7 @@ class AppDrawer extends ConsumerWidget {
               '/reminders',
             ),
           item(Icons.language, l10n.homeLanguage, '/language?edit=true'),
-          item(
-            Icons.workspace_premium_rounded,
-            l10n.premiumTitle,
-            '/premium',
-          ),
+          item(Icons.workspace_premium_rounded, l10n.premiumTitle, '/premium'),
           item(Icons.account_circle_outlined, l10n.accountTitle, '/account'),
           // In a browser only: put the web app on the home screen, or get
           // the Google Play app.

@@ -41,6 +41,8 @@ li{margin:.3rem 0}
 <tr><td>Questions you ask Ask AI, with a summary of your chart</td><td>To write an answer about your own chart</td><td>Sent to our AI provider to write the reply. We store only the date and length of each question, to count your free questions, never the question or the answer</td></tr>
 <tr><td>Consultation bookings: name, phone number, email, chosen time, your question and, if you agree, the birth details you choose to share</td><td>To arrange your consultation and contact you about it</td><td>Our cloud database, seen only by you and the astrologer</td></tr>
 <tr><td>Consultation payment status</td><td>To confirm a paid booking</td><td>Our cloud database. Card details stay with Stripe</td></tr>
+<tr><td>Pandit bookings: name, phone number, email, the address and ZIP code of the pooja, your notes, how you want updates, and your rating of the pandit</td><td>To find pandits near you, arrange the pooja, send updates and reminders, and handle payment and refunds</td><td>Our cloud database. The pandit sees your name and ZIP code with the request, and your address, phone and email once they accept</td></tr>
+<tr><td>Pandit partner profiles: name, phone, email, ZIP code, languages, prices, hours and bookings</td><td>To list the pandit for families nearby and manage their bookings and payouts</td><td>Our cloud database. Families see the name, area, languages, prices and ratings; the phone number once a booking is accepted. Identity and bank details go only to Stripe</td></tr>
 <tr><td>Saved Vastu house plans: the plan photo, its rooms, entrance and compass direction, and which bought report it uses</td><td>To draw and score your plan, and to keep it on a new phone</td><td>On your device. If you sign in with email, also in our cloud database and private file storage, seen only by your account</td></tr>
 <tr><td>Reminder settings, daily remedy streaks and evening check-ins</td><td>To show reminders and your progress</td><td>On your device only</td></tr>
 <tr><td>App usage events (for example "booking created" or "plan saved"), crash reports and basic device details (model, system version, app version, a random app ID)</td><td>To find and fix crashes and to see which features help people</td><td>Google Firebase. These never include birth details, names, places, questions or contact details</td></tr>
@@ -53,6 +55,7 @@ li{margin:.3rem 0}
 <li><strong>OpenAI</strong>, <strong>Groq</strong>, <strong>Google Gemini</strong> and <strong>OpenRouter</strong> (tried in turn, if one is unavailable) write answers when you use Ask AI. They receive your question, a summary of your birth chart and recent messages in that chat, and only once you agree in the app. They use it only to write the reply.</li>
 <li><strong>Stripe</strong> takes payment for astrologer consultations. Stripe receives your payment details. We do not store your card number.</li>
 <li>Your astrologer, only when you book a consultation and agree to share your birth details, receives those details to prepare your reading.</li>
+<li><strong>Pandits</strong> you book receive the booking details described above. Booking updates are sent by email (Resend), text message (Twilio) or WhatsApp (Meta), as you choose.</li>
 <li><strong>RevenueCat</strong> checks your purchases with Apple or Google. It receives your random account ID and your purchase history, not your birth details.</li>
 <li><strong>Apple App Store and Google Play</strong> take Premium subscription payments. We never see your card or bank details.</li>
 <li><strong>Your phone's map service</strong> (Apple or Google) turns a city name you search for into coordinates.</li>
@@ -63,7 +66,7 @@ li{margin:.3rem 0}
 <p>These providers process information only to run their part of the app. They may store it in countries other than yours, including the United States.</p>
 
 <h2>Sharing</h2>
-<p>We share information only with the services above, with the astrologer for a consultation you book, when the law requires it, or with your instruction (for example when you share a report or your family's day on WhatsApp). What you share leaves the app under your control.</p>
+<p>We share information only with the services above, with the astrologer for a consultation you book, with the pandit for a pooja you book, when the law requires it, or with your instruction (for example when you share a report or your family's day on WhatsApp). What you share leaves the app under your control.</p>
 <p>If you add family members' birth details, please make sure they are happy for you to do so.</p>
 
 <h2>How long we keep it</h2>

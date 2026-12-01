@@ -1,0 +1,237 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/pandit.dart';
+
+String poojaLabel(AppLocalizations l10n, Pooja? pooja) => switch (pooja) {
+  Pooja.satyanarayan => l10n.poojaSatyanarayan,
+  Pooja.grihaPravesh => l10n.poojaGrihaPravesh,
+  Pooja.ganesh => l10n.poojaGanesh,
+  Pooja.lakshmi => l10n.poojaLakshmi,
+  Pooja.rudrabhishek => l10n.poojaRudrabhishek,
+  Pooja.navgraha => l10n.poojaNavgraha,
+  Pooja.havan => l10n.poojaHavan,
+  Pooja.vastuShanti => l10n.poojaVastuShanti,
+  Pooja.sundarkand => l10n.poojaSundarkand,
+  Pooja.mahamrityunjaya => l10n.poojaMahamrityunjaya,
+  Pooja.namkaran => l10n.poojaNamkaran,
+  Pooja.mundan => l10n.poojaMundan,
+  Pooja.annaprashan => l10n.poojaAnnaprashan,
+  Pooja.upanayana => l10n.poojaUpanayana,
+  Pooja.vivah => l10n.poojaVivah,
+  Pooja.shraddh => l10n.poojaShraddh,
+  Pooja.kaalSarp => l10n.poojaKaalSarp,
+  Pooja.consultation => l10n.poojaConsultation,
+  null => '—',
+};
+
+String bookingStatusLabel(AppLocalizations l10n, PanditBookingStatus s) =>
+    switch (s) {
+      PanditBookingStatus.due => l10n.panditStatusDue,
+      PanditBookingStatus.pendingPayment => l10n.panditStatusPendingPayment,
+      PanditBookingStatus.requested => l10n.panditStatusRequested,
+      PanditBookingStatus.accepted => l10n.panditStatusAccepted,
+      PanditBookingStatus.onTheWay => l10n.panditStatusOnTheWay,
+      PanditBookingStatus.inProgress => l10n.panditStatusInProgress,
+      PanditBookingStatus.completed => l10n.panditStatusCompleted,
+      PanditBookingStatus.declined => l10n.panditStatusDeclined,
+      PanditBookingStatus.expired => l10n.panditStatusExpired,
+      PanditBookingStatus.cancelled => l10n.panditStatusCancelled,
+    };
+
+Color bookingStatusColor(PanditBookingStatus s) => switch (s) {
+  PanditBookingStatus.accepted ||
+  PanditBookingStatus.onTheWay ||
+  PanditBookingStatus.inProgress ||
+  PanditBookingStatus.completed => AppColors.success,
+  PanditBookingStatus.declined ||
+  PanditBookingStatus.expired ||
+  PanditBookingStatus.cancelled => AppColors.textMuted,
+  _ => AppColors.primary,
+};
+
+/// "Sat, Dec 5 · 10:00 AM CST" in [zone].
+String formatSlot(BuildContext context, DateTime utc, String zone) {
+  final locale = context.l10n.localeName;
+  tz.Location location;
+  try {
+    location = tz.getLocation(zone);
+  } catch (_) {
+    location = tz.getLocation('America/Chicago');
+  }
+  final local = tz.TZDateTime.from(utc, location);
+  return '${DateFormat.MMMEd(locale).format(local)} · '
+      '${DateFormat.jm(locale).format(local)} ${local.timeZoneName}';
+}
+
+class StatusChip extends StatelessWidget {
+  final PanditBookingStatus status;
+
+  const StatusChip(this.status, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = bookingStatusColor(status);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Text(
+        bookingStatusLabel(context.l10n, status),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: color,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
+/// ★ 4.8 (23) or "New".
+class RatingLabel extends StatelessWidget {
+  final double? rating;
+  final int count;
+
+  const RatingLabel({super.key, this.rating, this.count = 0});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.bodySmall;
+    if (rating == null || count == 0) {
+      return Text(
+        context.l10n.panditNew,
+        style: style?.copyWith(color: AppColors.accent),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.star_rounded, size: 16, color: AppColors.primary),
+        const SizedBox(width: 2),
+        Text('${rating!.toStringAsFixed(1)} ($count)', style: style),
+      ],
+    );
+  }
+}
+
+/// Five tappable stars.
+class StarPicker extends StatelessWidget {
+  final int value;
+  final ValueChanged<int> onChanged;
+
+  const StarPicker({super.key, required this.value, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 1; i <= 5; i++)
+          IconButton(
+            key: ValueKey('star$i'),
+            tooltip: '$i',
+            onPressed: () => onChanged(i),
+            icon: Icon(
+              i <= value ? Icons.star_rounded : Icons.star_outline_rounded,
+              color: AppColors.primary,
+              size: 34,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A short message shown when the server isn't reachable or set up.
+class PanditMessage extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final Widget? action;
+
+  const PanditMessage({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.action,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 48, color: AppColors.textMuted),
+            const SizedBox(height: 12),
+            Text(text, textAlign: TextAlign.center),
+            if (action != null) ...[const SizedBox(height: 16), action!],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A readable reason for a server refusal code.
+String refusalText(AppLocalizations l10n, String code) => switch (code) {
+  'too_early' => l10n.panditTooEarly,
+  'payment_expired' => l10n.panditPaymentExpired,
+  'wrong_status' => l10n.panditWrongStatus,
+  'slot_not_offered' || 'slot_out_of_range' => l10n.panditSlotTaken,
+  'pandit_unavailable' || 'service_not_found' => l10n.panditUnavailable,
+  _ => l10n.panditActionFailed,
+};
+
+/// "45 min", "2 hr", "1½ hr".
+String durationLabel(AppLocalizations l10n, int minutes) {
+  if (minutes < 60 || minutes % 30 != 0) {
+    return l10n.panditDurationMinutes(minutes);
+  }
+  final whole = minutes ~/ 60;
+  return l10n.panditDurationHours(minutes % 60 == 0 ? '$whole' : '$whole½');
+}
+
+/// "Pt. Ramesh Sharma" → "R": the first letter after a title.
+String initialOf(String name) {
+  const titles = {
+    'pt',
+    'pt.',
+    'pandit',
+    'panditji',
+    'acharya',
+    'shri',
+    'sri',
+    'dr',
+    'dr.',
+  };
+  final words = name.trim().split(RegExp(r'\s+'));
+  final word = words.firstWhere(
+    (w) => !titles.contains(w.toLowerCase()),
+    orElse: () => words.isEmpty ? '?' : words.first,
+  );
+  return word.isEmpty ? '?' : word.characters.first.toUpperCase();
+}
+
+/// A Home button for pages opened straight from a link (nothing to go
+/// back to); null otherwise, so the normal back arrow shows.
+Widget? homeLeading(BuildContext context) {
+  if (GoRouter.maybeOf(context)?.canPop() ?? Navigator.canPop(context)) {
+    return null;
+  }
+  return IconButton(
+    key: const ValueKey('panditHome'),
+    tooltip: context.l10n.home,
+    onPressed: () => context.go('/home'),
+    icon: const Icon(Icons.home_rounded),
+  );
+}

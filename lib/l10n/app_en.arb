@@ -3379,5 +3379,430 @@
   "installAppStepsDesktop": "In Chrome or Edge: click the install icon at the right end of the address bar, or open the browser menu and choose Install RV Astro Vastu.",
   "installAppPlayHint": "On Android you can also get the app from Google Play, with daily reminders and a home-screen widget.",
   "installAppGooglePlay": "Get it on Google Play",
-  "installAppDone": "RV Astro Vastu is installed. Open it from your home screen."
+  "installAppDone": "RV Astro Vastu is installed. Open it from your home screen.",
+  "panditBookTitle": "Book a Pandit",
+  "panditFindTitle": "Find a pandit",
+  "panditFindIntro": "Verified pandits near you for any pooja or a consultation. Choose a pandit and a free time; your card is only charged when the pandit accepts.",
+  "panditMyBookings": "My bookings",
+  "panditZipLabel": "ZIP code",
+  "panditZipInvalid": "Enter a 5-digit US ZIP code",
+  "panditPoojaLabel": "Pooja or service",
+  "panditLanguageLabel": "Language",
+  "panditAnyLanguage": "Any language",
+  "panditSearch": "Find pandits",
+  "panditFoundCount": "{count, plural, =1{1 pandit serves {place}} other{{count} pandits serve {place}}}",
+  "@panditFoundCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "panditNoneFound": "No pandit offers {pooja} near {place} yet. Try another pooja or a nearby ZIP code.",
+  "@panditNoneFound": {
+    "placeholders": {
+      "pooja": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "panditChoose": "Choose a pandit",
+  "panditMilesAway": "{miles} mi away",
+  "@panditMilesAway": {
+    "placeholders": {
+      "miles": {
+        "type": "int"
+      }
+    }
+  },
+  "panditYears": "{years} yrs experience",
+  "@panditYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "panditDurationMinutes": "{minutes} min",
+  "@panditDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "panditNew": "New",
+  "panditJoinAsPartner": "Are you a pandit? Join as a partner",
+  "panditHowTitle": "How it works",
+  "panditHow1": "Enter your ZIP code and pick the pooja. You see verified pandits near you with prices and free times.",
+  "panditHow2": "Send a request. Your card is only held; you are charged when the pandit accepts.",
+  "panditHow3": "The pandit is notified at once and accepts within hours. You get updates by email, text or WhatsApp.",
+  "panditHow4": "Get the samagri checklist and follow the vidhi live, step by step, during the pooja.",
+  "panditNotSetUp": "Pandit booking isn't available yet. Please try again later.",
+  "panditLoadFailed": "Couldn't load. Check your connection and try again.",
+  "panditRetry": "Try again",
+  "panditUnavailable": "This pandit is no longer available for this pooja.",
+  "panditFindAnother": "Find another pandit",
+  "panditReviews": "Reviews",
+  "panditChooseDay": "Choose a day and time",
+  "panditTimesIn": "Times are in the pandit's time zone ({zone})",
+  "@panditTimesIn": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "panditNoTimes": "No free times in the coming weeks. Please choose another pandit.",
+  "panditCheckMuhurat": "Check auspicious times (muhurat)",
+  "panditYourDetails": "Your details",
+  "panditName": "Your name",
+  "panditPhone": "Phone",
+  "panditPhoneInvalid": "Enter a phone number with area code",
+  "panditEmail": "Email",
+  "panditEmailInvalid": "Enter a valid email address",
+  "panditAddress": "Address where the pooja will be held",
+  "panditRequired": "Required",
+  "panditNotes": "Notes for the pandit (optional)",
+  "panditNotesHint": "Occasion, family tradition, gotra, number of people…",
+  "panditUpdatesBy": "Send me updates by",
+  "panditByEmail": "Email",
+  "panditByText": "Text (SMS)",
+  "panditByWhatsApp": "WhatsApp",
+  "panditRepeat": "Repeat",
+  "panditRepeatNone": "Once",
+  "panditRepeatMonthly": "Every month",
+  "panditRepeatYearly": "Every year",
+  "panditRepeatNote": "We'll book the same pandit and time for the next date and remind you to confirm it.",
+  "panditHoldNote": "Your card is only held now. You're charged when the pandit accepts (within {hours} hours); otherwise the hold is released.",
+  "@panditHoldNote": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "panditCancelRule": "Free cancellation up to {hours} hours before. Full refund if the pandit cancels.",
+  "@panditCancelRule": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "panditRequestButton": "Request · {price}",
+  "@panditRequestButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "panditPickTime": "Choose a time first",
+  "panditPickContact": "Choose at least one way to get updates",
+  "panditSlotTaken": "That time was just taken. Please choose another.",
+  "panditSignInToBook": "Please sign in to book.",
+  "panditBookFailed": "Couldn't send the request. Please try again.",
+  "panditNoBookings": "No pandit bookings yet.",
+  "panditStatusDue": "Confirm",
+  "panditStatusPendingPayment": "Not sent",
+  "panditStatusRequested": "Waiting for pandit",
+  "panditStatusAccepted": "Confirmed",
+  "panditStatusOnTheWay": "On the way",
+  "panditStatusInProgress": "In progress",
+  "panditStatusCompleted": "Completed",
+  "panditStatusDeclined": "Declined",
+  "panditStatusExpired": "No answer",
+  "panditStatusCancelled": "Cancelled",
+  "panditDueNote": "Your next date is ready. Confirm and pay to send the request.",
+  "panditPendingNote": "Payment wasn't completed, so the request wasn't sent.",
+  "panditRequestedNote": "Your card is held. The pandit answers by {time}.",
+  "@panditRequestedNote": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panditAcceptedNote": "Confirmed. Get the samagri ready with the checklist.",
+  "panditOnTheWayNote": "Your pandit is on the way.",
+  "panditReleasedNote": "The hold on your card was released. You weren't charged.",
+  "panditRefundedNote": "{amount} refunded.",
+  "@panditRefundedNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "panditIssueOpen": "Problem reported. We'll contact you.",
+  "panditIssueResolved": "Problem resolved.",
+  "panditPayToSend": "Pay {price} and send",
+  "@panditPayToSend": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "panditCall": "Call",
+  "panditSamagriAndVidhi": "Samagri and vidhi",
+  "panditRate": "Rate the pandit",
+  "panditBookAgain": "Book again",
+  "panditCancelBooking": "Cancel booking",
+  "panditReport": "Report a problem",
+  "panditCancelTitle": "Cancel this booking?",
+  "panditCancelRefund": "You'll get your money back in full (or the hold is released).",
+  "panditCancelNoRefund": "It's less than {hours} hours before the pooja, so there's no refund.",
+  "@panditCancelNoRefund": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "panditKeep": "Go back",
+  "panditRateTitle": "How was {name}?",
+  "@panditRateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panditRateHint": "Tell other families about your pooja (optional)",
+  "panditLater": "Later",
+  "panditSend": "Send",
+  "panditReportTitle": "Report a problem",
+  "panditReportHint": "What went wrong?",
+  "panditReportSent": "Thank you. We'll look into it and contact you.",
+  "panditActionFailed": "Something went wrong. Please try again.",
+  "panditTooEarly": "That's only possible closer to the pooja time.",
+  "panditPaymentExpired": "The card hold expired, so the booking couldn't be confirmed.",
+  "panditWrongStatus": "This booking has already changed. Pull down to refresh.",
+  "poojaSatyanarayan": "Satyanarayan Puja",
+  "poojaGrihaPravesh": "Griha Pravesh",
+  "poojaGanesh": "Ganesh Puja",
+  "poojaLakshmi": "Lakshmi Puja",
+  "poojaRudrabhishek": "Rudrabhishek",
+  "poojaNavgraha": "Navgraha Shanti",
+  "poojaHavan": "Havan",
+  "poojaVastuShanti": "Vastu Shanti",
+  "poojaSundarkand": "Sundarkand Path",
+  "poojaMahamrityunjaya": "Mahamrityunjaya Jaap",
+  "poojaNamkaran": "Namkaran (naming)",
+  "poojaMundan": "Mundan",
+  "poojaAnnaprashan": "Annaprashan (first food)",
+  "poojaUpanayana": "Upanayana (sacred thread)",
+  "poojaVivah": "Vivah (wedding)",
+  "poojaShraddh": "Shraddh",
+  "poojaKaalSarp": "Kaal Sarp Dosh Puja",
+  "poojaConsultation": "Consultation",
+  "vidhiLiveNow": "Live now: follow along as the pandit moves through each step.",
+  "vidhiBeforeDay": "Get the samagri ready before the day. During the pooja, the current step lights up here.",
+  "vidhiSamagri": "Samagri checklist",
+  "vidhiSamagriCount": "{have} of {total} ready",
+  "@vidhiSamagriCount": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vidhiSteps": "Vidhi, step by step",
+  "vidhiNextStep": "Step {step} of {total}",
+  "@vidhiNextStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vidhiFullGuide": "Full puja guide, katha and aarti",
+  "partnerMenu": "Pandit partner login",
+  "partnerTitle": "Pandit partner",
+  "partnerJoinTitle": "Join as a pandit",
+  "partnerSignInPrompt": "Pandits sign in with their own account to receive bookings, manage their calendar and get paid.",
+  "partnerSignIn": "Sign in or create account",
+  "partnerSignInNeeded": "Please sign in with an email account first.",
+  "partnerWhy1": "Families near you find you by ZIP code, pooja and language.",
+  "partnerWhy2": "You set your poojas, prices and hours. Accept only what suits you.",
+  "partnerWhy3": "Paid straight to your bank. You keep {keep}% of your price.",
+  "@partnerWhy3": {
+    "placeholders": {
+      "keep": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerWhy4": "Live vidhi on screen helps the family follow every step.",
+  "partnerDisplayName": "Name shown to families",
+  "partnerBio": "About you",
+  "partnerBioHint": "Training, traditions you follow, poojas you specialise in…",
+  "partnerYears": "Years of experience",
+  "partnerBaseZip": "Your ZIP code",
+  "partnerRadius": "I travel up to {miles} miles",
+  "@partnerRadius": {
+    "placeholders": {
+      "miles": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerTimeZone": "Time zone",
+  "partnerLanguages": "Languages you perform in",
+  "partnerNotifyBy": "Tell me about new requests by",
+  "partnerAgree": "I confirm the details are true, I will perform poojas as booked, and I agree to the partner terms and the cancellation policy.",
+  "partnerAgreeRequired": "Please confirm the partner terms",
+  "partnerPickLanguage": "Choose at least one language",
+  "partnerApply": "Apply to join",
+  "partnerSaveProfile": "Save profile",
+  "partnerReviewNote": "We review every pandit before they appear to families, usually within 2 days.",
+  "partnerPending": "Your profile is being reviewed. Meanwhile, add your poojas, hours and payouts.",
+  "partnerSuspended": "Your partner account is paused. Please contact support.",
+  "partnerRequests": "Requests",
+  "partnerSchedule": "Schedule",
+  "partnerSetup": "Setup",
+  "partnerEarnings": "Earnings",
+  "partnerNoRequests": "No new requests. You'll be notified the moment one arrives.",
+  "partnerNotListedYet": "You'll get requests once you're approved and payouts are set up.",
+  "partnerNoUpcoming": "No upcoming poojas.",
+  "partnerYouGet": "You get {net} (family pays {price})",
+  "@partnerYouGet": {
+    "placeholders": {
+      "net": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerAnswerBy": "Answer by {time}",
+  "@partnerAnswerBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerAccept": "Accept",
+  "partnerDecline": "Decline",
+  "partnerDeclineTitle": "Decline this request?",
+  "partnerCancelTitle": "Cancel this pooja? The family gets a full refund.",
+  "partnerReasonHint": "Reason (optional)",
+  "partnerConfirm": "Confirm",
+  "partnerDone": "Done",
+  "partnerDirections": "Directions",
+  "partnerOnMyWay": "On my way",
+  "partnerStartPooja": "Start pooja",
+  "partnerContinuePooja": "Continue pooja",
+  "partnerComplete": "Pooja complete",
+  "partnerChecklist": "To start receiving bookings",
+  "partnerStepProfile": "Profile",
+  "partnerStepPoojas": "Poojas and prices",
+  "partnerStepHours": "Weekly hours",
+  "partnerStepPayouts": "Payouts",
+  "partnerStepApproval": "Approval",
+  "partnerPayouts": "Payouts",
+  "partnerPayoutsOn": "Payouts are on. Money from each pooja goes to your bank through Stripe.",
+  "partnerPayoutsOff": "Set up payouts with Stripe (2–5 minutes: ID and bank account). You keep {keep}% of your price; Stripe sends your tax forms.",
+  "@partnerPayoutsOff": {
+    "placeholders": {
+      "keep": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerPayoutsSetup": "Set up payouts",
+  "partnerPayoutsContinue": "Finish payout setup",
+  "partnerPayoutsCheck": "I've finished, check again",
+  "partnerPayoutsDashboard": "Payouts and tax forms",
+  "partnerPoojas": "Poojas and prices",
+  "partnerYouReceive": "Families see your price; you receive {keep}% of it.",
+  "@partnerYouReceive": {
+    "placeholders": {
+      "keep": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerNet": "you get {amount}",
+  "@partnerNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerAddPooja": "Add a pooja",
+  "partnerPrice": "Price (dakshina)",
+  "partnerPriceInvalid": "Enter a price of at least $10",
+  "partnerDuration": "Takes about",
+  "partnerOffered": "Offered",
+  "partnerRemove": "Remove",
+  "partnerSave": "Save",
+  "partnerSaved": "Saved",
+  "partnerHours": "Weekly hours",
+  "partnerHoursNote": "Families can book poojas that fit inside these hours, at least a day ahead.",
+  "partnerOff": "Off",
+  "partnerDaysOff": "Days off",
+  "partnerAddDayOff": "Add a day off",
+  "partnerProfile": "Profile",
+  "partnerThisMonth": "This month",
+  "partnerUpcomingPay": "Upcoming",
+  "partnerAllTime": "All time",
+  "partnerPayoutNote": "Amounts after the platform commission. Stripe pays out to your bank on its usual schedule.",
+  "partnerHistory": "History",
+  "adminTitle": "Admin",
+  "adminOnly": "Only admins can open this page.",
+  "adminPandits": "Pandits",
+  "adminIssues": "Problems",
+  "adminNoPandits": "No pandits yet.",
+  "adminNoIssues": "No reported problems.",
+  "adminPending": "Pending",
+  "adminApproved": "Approved",
+  "adminSuspended": "Suspended",
+  "adminApprove": "Approve",
+  "adminSuspend": "Suspend",
+  "adminPayoutsReady": "Payouts ready",
+  "adminPayoutsNotReady": "Payouts not set up",
+  "adminRefund": "Refund",
+  "adminRefundMax": "Up to {amount}",
+  "@adminRefundMax": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRefunded": "{amount} refunded",
+  "@adminRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminResolve": "Mark resolved",
+  "panditDurationHours": "{hours} hr",
+  "@panditDurationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -173,3 +173,224 @@ do $$ begin
     end;
 end $$;
 reset role;
+
+-- ============ Book a Pandit ============
+-- 4444 = a pandit, 5555 = a family, 6666 = the admin; 3333 is a guest.
+insert into auth.users values
+    ('44444444-4444-4444-4444-444444444444', false),
+    ('55555555-5555-5555-5555-555555555555', false),
+    ('66666666-6666-6666-6666-666666666666', false);
+insert into public.app_admins values ('66666666-6666-6666-6666-666666666666');
+insert into public.zip_codes values ('75201', 32.7904, -96.8044, 'Dallas', 'TX'),
+    ('75038', 32.8735, -96.9947, 'Irving', 'TX'), ('10001', 40.7484, -73.9967, 'New York', 'NY')
+    on conflict do nothing;
+
+-- A guest cannot sign up as a pandit.
+set role authenticated;
+set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333';
+do $$ begin
+    begin
+        insert into public.pandits (display_name, phone, zip) values ('G', '5551234567', '75201');
+        raise exception 'guest became a pandit';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+
+-- A pandit signs up as pending and cannot approve themselves or turn on payouts.
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+insert into public.pandits (display_name, phone, zip, languages)
+    values ('Pt Sharma', '5551234567', '75038', '{hi,en}');
+do $$ begin
+    begin
+        update public.pandits set status = 'approved';
+        raise exception 'pandit approved themselves';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        update public.pandits set payouts_enabled = true;
+        raise exception 'pandit enabled payouts';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+update public.pandits set bio = 'Vedic priest, 20 years';
+insert into public.pandit_services (pandit_id, pooja, price_cents, duration_minutes)
+    values (public.my_pandit_id(), 'satyanarayan', 25100, 120);
+insert into public.pandit_hours (pandit_id, weekday, start_minute, end_minute)
+    select public.my_pandit_id(), d, 480, 1200 from generate_series(1, 7) d;
+
+-- Not listed until approved and able to be paid.
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if exists (select 1 from public.search_pandits('75201', 'satyanarayan')) then
+        raise exception 'unapproved pandit listed';
+    end if;
+    if exists (select 1 from public.admin_pandits()) then
+        raise exception 'non-admin saw the pandit list';
+    end if;
+    begin
+        perform public.admin_set_pandit_status(
+            (select id from public.search_pandits('75201', 'satyanarayan') limit 1), 'approved');
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+select public.admin_set_pandit_status((select id from public.admin_pandits() limit 1), 'approved');
+reset role;
+update public.pandits set payouts_enabled = true;  -- Stripe says the account is ready
+set role authenticated;
+
+-- A family nearby finds the pandit; far away or another language does not.
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if (select count(*) from public.search_pandits('75201', 'satyanarayan')) <> 1 then
+        raise exception 'nearby pandit not found';
+    end if;
+    if exists (select 1 from public.search_pandits('10001', 'satyanarayan'))
+       or exists (select 1 from public.search_pandits('75201', 'satyanarayan', 'ta'))
+       or exists (select 1 from public.search_pandits('75201', 'havan')) then
+        raise exception 'search filter broken';
+    end if;
+    if (select phone from public.pandits limit 1) is not null then
+        raise exception 'family read the pandit''s phone';
+    end if;
+end $$;
+
+-- Booking: price and commission come from the server; slot rules hold.
+do $$
+declare
+    svc uuid := (select service_id from public.search_pandits('75201', 'satyanarayan'));
+    at10 timestamptz := ((current_date + 3)::timestamp + time '10:00') at time zone 'America/Chicago';
+    b public.pandit_bookings;
+begin
+    b := public.create_pandit_booking(svc, at10, 'Family', '2145550101', 'f@example.com',
+        '1 Main St, Dallas TX', '75201', null, '{email,sms}', 'monthly');
+    if b.status <> 'pending_payment' or b.price_cents <> 25100 or b.fee_cents <> 3765 then
+        raise exception 'booking price or status wrong: %', row_to_json(b);
+    end if;
+    begin
+        perform public.create_pandit_booking(svc, at10 + interval '1 hour', 'X', '2145550101',
+            null, '2 Main St, Dallas TX', '75201', null, null, 'none');
+        raise exception 'double booking allowed';
+    exception when exclusion_violation then null;
+    end;
+    begin
+        perform public.create_pandit_booking(svc, at10 + interval '1 day 9 hours', 'X',
+            '2145550101', null, '2 Main St, Dallas TX', '75201', null, null, 'none');
+        raise exception 'booking outside hours allowed';
+    exception when invalid_parameter_value then null;
+    end;
+    begin
+        perform public.create_pandit_booking(svc, now() + interval '2 hours', 'X',
+            '2145550101', null, '2 Main St, Dallas TX', '75201', null, null, 'none');
+        raise exception 'booking without notice allowed';
+    exception when invalid_parameter_value then null;
+    end;
+    begin
+        update public.pandit_bookings set status = 'completed';
+        raise exception 'family changed booking status';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+
+-- The pandit doesn't see the address or phone until they accept.
+reset role;
+update public.pandit_bookings set status = 'requested';
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    if (select count(*) from public.pandit_inbox()) <> 1 then
+        raise exception 'pandit inbox empty';
+    end if;
+    if (select address from public.pandit_inbox()) is not null
+       or (select phone from public.pandit_inbox()) is not null then
+        raise exception 'address shown before accepting';
+    end if;
+    if exists (select 1 from public.pandit_bookings) then
+        raise exception 'pandit read the bookings table directly';
+    end if;
+end $$;
+reset role;
+update public.pandit_bookings set status = 'accepted',
+    slot_start = now() - interval '3 hours', slot_end = now() - interval '1 hour';
+set role authenticated;
+do $$ begin
+    if (select address from public.pandit_inbox()) is null then
+        raise exception 'address hidden after accepting';
+    end if;
+    perform public.pandit_set_vidhi_step((select id from public.pandit_inbox()), 4);
+end $$;
+
+-- Other accounts can't move the live vidhi or see the booking.
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+    perform public.pandit_set_vidhi_step((select id from public.pandit_bookings limit 1), 9);
+    if exists (select 1 from public.pandit_bookings) then
+        raise exception 'stranger saw a pandit booking';
+    end if;
+end $$;
+
+-- Reviews only after the pooja is completed.
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if (select count(*) from public.my_pandit_bookings()) <> 1
+       or (select b ->> 'pandit_phone' from public.my_pandit_bookings() b) is null
+       or (select b ? 'payment_intent_id' from public.my_pandit_bookings() b) then
+        raise exception 'my_pandit_bookings wrong';
+    end if;
+    if (select vidhi_step from public.pandit_bookings) <> 4 then
+        raise exception 'vidhi step not saved or changed by a stranger';
+    end if;
+    begin
+        insert into public.pandit_reviews (booking_id, pandit_id, rating)
+            select id, pandit_id, 5 from public.pandit_bookings;
+        raise exception 'review before completion';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+update public.pandit_bookings set status = 'completed';
+set role authenticated;
+insert into public.pandit_reviews (booking_id, pandit_id, rating, comment)
+    select id, pandit_id, 4, 'Very good' from public.pandit_bookings;
+reset role;
+do $$ begin
+    if (select rating_count from public.pandits) <> 1
+       or (select rating_avg from public.pandits) <> 4 then
+        raise exception 'rating not rolled up';
+    end if;
+    -- The monthly booking's next date is created once, as 'due'.
+    declare first_run int; second_run int; due int;
+    begin
+        select count(*) into first_run from public.pandit_spawn_repeats();
+        select count(*) into second_run from public.pandit_spawn_repeats();
+        select count(*) into due from public.pandit_bookings where status = 'due';
+        if first_run <> 1 or second_run <> 0 or due <> 1 then
+            raise exception 'monthly repeat not created exactly once: % % %',
+                first_run, second_run, due;
+        end if;
+    end;
+end $$;
+
+-- Families can't run the repeat job; guests and visitors can't search contact data.
+set role authenticated;
+do $$ begin
+    begin
+        perform public.pandit_spawn_repeats();
+        raise exception 'user ran the repeat job';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+set role anon;
+do $$ begin
+    if (select count(*) from public.search_pandits('75201', 'satyanarayan')) <> 1 then
+        raise exception 'visitors cannot search';
+    end if;
+    begin
+        perform 1 from public.pandit_bookings;
+        raise exception 'anon read pandit bookings';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;

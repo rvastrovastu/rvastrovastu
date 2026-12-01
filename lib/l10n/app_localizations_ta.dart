@@ -6667,4 +6667,789 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get installAppDone =>
       'RV Astro Vastu நிறுவப்பட்டது. முகப்புத் திரையிலிருந்து திறக்கவும்.';
+
+  @override
+  String get panditBookTitle => 'புரோகிதரை முன்பதிவு செய்';
+
+  @override
+  String get panditFindTitle => 'புரோகிதரைத் தேடு';
+
+  @override
+  String get panditFindIntro =>
+      'எந்த பூஜைக்கும் ஆலோசனைக்கும் உங்கள் அருகிலுள்ள சரிபார்க்கப்பட்ட புரோகிதர்கள். புரோகிதரையும் காலியான நேரத்தையும் தேர்வு செய்யுங்கள்; புரோகிதர் ஏற்றுக்கொண்ட பிறகே கார்டில் கட்டணம் எடுக்கப்படும்.';
+
+  @override
+  String get panditMyBookings => 'என் முன்பதிவுகள்';
+
+  @override
+  String get panditZipLabel => 'ZIP குறியீடு';
+
+  @override
+  String get panditZipInvalid => '5 இலக்க US ZIP குறியீட்டை உள்ளிடவும்';
+
+  @override
+  String get panditPoojaLabel => 'பூஜை அல்லது சேவை';
+
+  @override
+  String get panditLanguageLabel => 'மொழி';
+
+  @override
+  String get panditAnyLanguage => 'எந்த மொழியும்';
+
+  @override
+  String get panditSearch => 'புரோகிதர்களைத் தேடு';
+
+  @override
+  String panditFoundCount(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$place பகுதியில் $count புரோகிதர்கள்',
+      one: '$place பகுதியில் 1 புரோகிதர்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String panditNoneFound(String pooja, String place) {
+    return '$place அருகே இன்னும் யாரும் $pooja செய்வதில்லை. வேறு பூஜை அல்லது அருகிலுள்ள ZIP குறியீட்டை முயலவும்.';
+  }
+
+  @override
+  String get panditChoose => 'புரோகிதரைத் தேர்வு செய்';
+
+  @override
+  String panditMilesAway(int miles) {
+    return '$miles மைல் தூரம்';
+  }
+
+  @override
+  String panditYears(int years) {
+    return '$years ஆண்டு அனுபவம்';
+  }
+
+  @override
+  String panditDurationMinutes(int minutes) {
+    return '$minutes நிமிடம்';
+  }
+
+  @override
+  String get panditNew => 'புதியவர்';
+
+  @override
+  String get panditJoinAsPartner => 'நீங்கள் புரோகிதரா? கூட்டாளராக இணையுங்கள்';
+
+  @override
+  String get panditHowTitle => 'இது எப்படி வேலை செய்கிறது';
+
+  @override
+  String get panditHow1 =>
+      'ZIP குறியீட்டை உள்ளிட்டு பூஜையைத் தேர்வு செய்யுங்கள். அருகிலுள்ள புரோகிதர்கள், தட்சிணை, காலியான நேரங்கள் தெரியும்.';
+
+  @override
+  String get panditHow2 =>
+      'கோரிக்கையை அனுப்புங்கள். கார்டில் தொகை தற்காலிகமாக மட்டுமே நிறுத்தப்படும்; புரோகிதர் ஏற்றுக்கொண்டால் மட்டுமே கட்டணம்.';
+
+  @override
+  String get panditHow3 =>
+      'புரோகிதருக்கு உடனே தகவல் சென்று சில மணி நேரத்தில் ஏற்றுக்கொள்வார். மின்னஞ்சல், SMS அல்லது WhatsApp மூலம் தகவல் பெறுவீர்கள்.';
+
+  @override
+  String get panditHow4 =>
+      'பூஜைப் பொருட்களின் பட்டியலைப் பெற்று, பூஜையின் போது விதிமுறையை நேரலையாக படிப்படியாகப் பின்பற்றுங்கள்.';
+
+  @override
+  String get panditNotSetUp =>
+      'புரோகிதர் முன்பதிவு இன்னும் கிடைக்கவில்லை. பின்னர் முயலவும்.';
+
+  @override
+  String get panditLoadFailed =>
+      'ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
+
+  @override
+  String get panditRetry => 'மீண்டும் முயல்';
+
+  @override
+  String get panditUnavailable =>
+      'இந்த புரோகிதர் இந்த பூஜைக்கு இப்போது கிடைக்கவில்லை.';
+
+  @override
+  String get panditFindAnother => 'வேறு புரோகிதரைத் தேடு';
+
+  @override
+  String get panditReviews => 'மதிப்புரைகள்';
+
+  @override
+  String get panditChooseDay => 'நாள் மற்றும் நேரத்தைத் தேர்வு செய்';
+
+  @override
+  String panditTimesIn(String zone) {
+    return 'நேரங்கள் புரோகிதரின் நேர மண்டலத்தில் ($zone)';
+  }
+
+  @override
+  String get panditNoTimes =>
+      'வரும் வாரங்களில் காலியான நேரம் இல்லை. வேறு புரோகிதரைத் தேர்வு செய்யுங்கள்.';
+
+  @override
+  String get panditCheckMuhurat => 'நல்ல நேரம் (முகூர்த்தம்) பார்க்க';
+
+  @override
+  String get panditYourDetails => 'உங்கள் விவரங்கள்';
+
+  @override
+  String get panditName => 'உங்கள் பெயர்';
+
+  @override
+  String get panditPhone => 'தொலைபேசி';
+
+  @override
+  String get panditPhoneInvalid =>
+      'பகுதி குறியீட்டுடன் தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get panditEmail => 'மின்னஞ்சல்';
+
+  @override
+  String get panditEmailInvalid => 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
+
+  @override
+  String get panditAddress => 'பூஜை நடக்கும் முகவரி';
+
+  @override
+  String get panditRequired => 'தேவை';
+
+  @override
+  String get panditNotes => 'புரோகிதருக்கான குறிப்பு (விருப்பம்)';
+
+  @override
+  String get panditNotesHint =>
+      'நிகழ்வு, குடும்ப வழக்கம், கோத்திரம், எத்தனை பேர்…';
+
+  @override
+  String get panditUpdatesBy => 'தகவல் அனுப்பும் வழி';
+
+  @override
+  String get panditByEmail => 'மின்னஞ்சல்';
+
+  @override
+  String get panditByText => 'SMS';
+
+  @override
+  String get panditByWhatsApp => 'WhatsApp';
+
+  @override
+  String get panditRepeat => 'மீண்டும்';
+
+  @override
+  String get panditRepeatNone => 'ஒருமுறை';
+
+  @override
+  String get panditRepeatMonthly => 'ஒவ்வொரு மாதமும்';
+
+  @override
+  String get panditRepeatYearly => 'ஒவ்வொரு ஆண்டும்';
+
+  @override
+  String get panditRepeatNote =>
+      'அடுத்த தேதிக்கு அதே புரோகிதரும் நேரமும் முன்பதிவாகும்; உறுதிப்படுத்த நினைவூட்டுவோம்.';
+
+  @override
+  String panditHoldNote(int hours) {
+    return 'இப்போது கார்டில் தொகை தற்காலிகமாக நிறுத்தப்படும். புரோகிதர் ($hours மணி நேரத்தில்) ஏற்றுக்கொண்டால் கட்டணம்; இல்லையெனில் விடுவிக்கப்படும்.';
+  }
+
+  @override
+  String panditCancelRule(int hours) {
+    return 'பூஜைக்கு $hours மணி நேரம் முன்பு வரை இலவச ரத்து. புரோகிதர் ரத்து செய்தால் முழுத் தொகையும் திரும்ப.';
+  }
+
+  @override
+  String panditRequestButton(String price) {
+    return 'கோரிக்கை · $price';
+  }
+
+  @override
+  String get panditPickTime => 'முதலில் நேரத்தைத் தேர்வு செய்யுங்கள்';
+
+  @override
+  String get panditPickContact =>
+      'தகவல் பெற குறைந்தது ஒரு வழியைத் தேர்வு செய்யுங்கள்';
+
+  @override
+  String get panditSlotTaken =>
+      'அந்த நேரத்தை இப்போதுதான் வேறொருவர் எடுத்தார். வேறு நேரம் தேர்வு செய்யுங்கள்.';
+
+  @override
+  String get panditSignInToBook => 'முன்பதிவு செய்ய உள்நுழையவும்.';
+
+  @override
+  String get panditBookFailed =>
+      'கோரிக்கையை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get panditNoBookings => 'இன்னும் புரோகிதர் முன்பதிவுகள் இல்லை.';
+
+  @override
+  String get panditStatusDue => 'உறுதிப்படுத்து';
+
+  @override
+  String get panditStatusPendingPayment => 'அனுப்பப்படவில்லை';
+
+  @override
+  String get panditStatusRequested => 'புரோகிதருக்காகக் காத்திருக்கிறது';
+
+  @override
+  String get panditStatusAccepted => 'உறுதி';
+
+  @override
+  String get panditStatusOnTheWay => 'வழியில்';
+
+  @override
+  String get panditStatusInProgress => 'நடந்துகொண்டிருக்கிறது';
+
+  @override
+  String get panditStatusCompleted => 'முடிந்தது';
+
+  @override
+  String get panditStatusDeclined => 'மறுக்கப்பட்டது';
+
+  @override
+  String get panditStatusExpired => 'பதில் இல்லை';
+
+  @override
+  String get panditStatusCancelled => 'ரத்து';
+
+  @override
+  String get panditDueNote =>
+      'உங்கள் அடுத்த தேதி தயார். கோரிக்கையை அனுப்ப உறுதிப்படுத்தி பணம் செலுத்துங்கள்.';
+
+  @override
+  String get panditPendingNote =>
+      'பணம் செலுத்துதல் முடியவில்லை, அதனால் கோரிக்கை அனுப்பப்படவில்லை.';
+
+  @override
+  String panditRequestedNote(String time) {
+    return 'கார்டில் தொகை நிறுத்தப்பட்டுள்ளது. புரோகிதர் $time க்குள் பதிலளிப்பார்.';
+  }
+
+  @override
+  String get panditAcceptedNote =>
+      'உறுதியானது. பட்டியலின்படி பூஜைப் பொருட்களைத் தயார் செய்யுங்கள்.';
+
+  @override
+  String get panditOnTheWayNote => 'உங்கள் புரோகிதர் வழியில் இருக்கிறார்.';
+
+  @override
+  String get panditReleasedNote =>
+      'கார்டில் நிறுத்திய தொகை விடுவிக்கப்பட்டது. கட்டணம் எடுக்கப்படவில்லை.';
+
+  @override
+  String panditRefundedNote(String amount) {
+    return '$amount திருப்பி அளிக்கப்பட்டது.';
+  }
+
+  @override
+  String get panditIssueOpen => 'பிரச்சினை பதிவானது. நாங்கள் தொடர்பு கொள்வோம்.';
+
+  @override
+  String get panditIssueResolved => 'பிரச்சினை தீர்ந்தது.';
+
+  @override
+  String panditPayToSend(String price) {
+    return '$price செலுத்தி அனுப்பு';
+  }
+
+  @override
+  String get panditCall => 'அழை';
+
+  @override
+  String get panditSamagriAndVidhi => 'பூஜைப் பொருட்கள் மற்றும் விதி';
+
+  @override
+  String get panditRate => 'புரோகிதரை மதிப்பிடு';
+
+  @override
+  String get panditBookAgain => 'மீண்டும் முன்பதிவு';
+
+  @override
+  String get panditCancelBooking => 'முன்பதிவை ரத்து செய்';
+
+  @override
+  String get panditReport => 'பிரச்சினையைத் தெரிவி';
+
+  @override
+  String get panditCancelTitle => 'இந்த முன்பதிவை ரத்து செய்யவா?';
+
+  @override
+  String get panditCancelRefund =>
+      'முழுத் தொகையும் திரும்பக் கிடைக்கும் (அல்லது நிறுத்திய தொகை விடுவிக்கப்படும்).';
+
+  @override
+  String panditCancelNoRefund(int hours) {
+    return 'பூஜைக்கு $hours மணி நேரத்துக்கும் குறைவாக உள்ளது, அதனால் பணம் திரும்பாது.';
+  }
+
+  @override
+  String get panditKeep => 'பின்செல்';
+
+  @override
+  String panditRateTitle(String name) {
+    return '$name எப்படி இருந்தார்?';
+  }
+
+  @override
+  String get panditRateHint =>
+      'உங்கள் பூஜை பற்றி மற்ற குடும்பங்களுக்குச் சொல்லுங்கள் (விருப்பம்)';
+
+  @override
+  String get panditLater => 'பிறகு';
+
+  @override
+  String get panditSend => 'அனுப்பு';
+
+  @override
+  String get panditReportTitle => 'பிரச்சினையைத் தெரிவி';
+
+  @override
+  String get panditReportHint => 'என்ன தவறு நடந்தது?';
+
+  @override
+  String get panditReportSent =>
+      'நன்றி. நாங்கள் பார்த்து உங்களைத் தொடர்பு கொள்வோம்.';
+
+  @override
+  String get panditActionFailed => 'ஏதோ தவறு நடந்தது. மீண்டும் முயலவும்.';
+
+  @override
+  String get panditTooEarly =>
+      'இது பூஜை நேரம் நெருங்கும்போது மட்டுமே முடியும்.';
+
+  @override
+  String get panditPaymentExpired =>
+      'கார்டில் நிறுத்திய காலம் முடிந்ததால் முன்பதிவை உறுதிப்படுத்த முடியவில்லை.';
+
+  @override
+  String get panditWrongStatus =>
+      'இந்த முன்பதிவு ஏற்கனவே மாறிவிட்டது. புதுப்பிக்க கீழே இழுக்கவும்.';
+
+  @override
+  String get poojaSatyanarayan => 'சத்யநாராயண பூஜை';
+
+  @override
+  String get poojaGrihaPravesh => 'கிரகப்பிரவேசம்';
+
+  @override
+  String get poojaGanesh => 'விநாயகர் பூஜை';
+
+  @override
+  String get poojaLakshmi => 'லட்சுமி பூஜை';
+
+  @override
+  String get poojaRudrabhishek => 'ருத்ராபிஷேகம்';
+
+  @override
+  String get poojaNavgraha => 'நவக்கிரக சாந்தி';
+
+  @override
+  String get poojaHavan => 'ஹோமம்';
+
+  @override
+  String get poojaVastuShanti => 'வாஸ்து சாந்தி';
+
+  @override
+  String get poojaSundarkand => 'சுந்தரகாண்ட பாராயணம்';
+
+  @override
+  String get poojaMahamrityunjaya => 'மகாமிருத்யுஞ்ஜய ஜபம்';
+
+  @override
+  String get poojaNamkaran => 'நாமகரணம்';
+
+  @override
+  String get poojaMundan => 'முடி இறக்குதல்';
+
+  @override
+  String get poojaAnnaprashan => 'அன்னப்பிராசனம்';
+
+  @override
+  String get poojaUpanayana => 'உபநயனம் (பூணூல்)';
+
+  @override
+  String get poojaVivah => 'திருமணம்';
+
+  @override
+  String get poojaShraddh => 'சிராத்தம் (திவசம்)';
+
+  @override
+  String get poojaKaalSarp => 'கால சர்ப்ப தோஷ பூஜை';
+
+  @override
+  String get poojaConsultation => 'ஆலோசனை';
+
+  @override
+  String get vidhiLiveNow =>
+      'இப்போது நேரலை: புரோகிதருடன் ஒவ்வொரு படியையும் பின்பற்றுங்கள்.';
+
+  @override
+  String get vidhiBeforeDay =>
+      'பூஜைக்கு முன் பொருட்களைத் தயார் செய்யுங்கள். பூஜையின் போது தற்போதைய படி இங்கே ஒளிரும்.';
+
+  @override
+  String get vidhiSamagri => 'பூஜைப் பொருட்கள் பட்டியல்';
+
+  @override
+  String vidhiSamagriCount(int have, int total) {
+    return '$total இல் $have தயார்';
+  }
+
+  @override
+  String get vidhiSteps => 'விதி, படிப்படியாக';
+
+  @override
+  String vidhiNextStep(int step, int total) {
+    return 'படி $step / $total';
+  }
+
+  @override
+  String get vidhiFullGuide => 'முழு பூஜை வழிகாட்டி, கதை, ஆரத்தி';
+
+  @override
+  String get partnerMenu => 'புரோகிதர் கூட்டாளர் உள்நுழைவு';
+
+  @override
+  String get partnerTitle => 'Pandit partner';
+
+  @override
+  String get partnerJoinTitle => 'Join as a pandit';
+
+  @override
+  String get partnerSignInPrompt =>
+      'Pandits sign in with their own account to receive bookings, manage their calendar and get paid.';
+
+  @override
+  String get partnerSignIn => 'Sign in or create account';
+
+  @override
+  String get partnerSignInNeeded =>
+      'Please sign in with an email account first.';
+
+  @override
+  String get partnerWhy1 =>
+      'Families near you find you by ZIP code, pooja and language.';
+
+  @override
+  String get partnerWhy2 =>
+      'You set your poojas, prices and hours. Accept only what suits you.';
+
+  @override
+  String partnerWhy3(int keep) {
+    return 'Paid straight to your bank. You keep $keep% of your price.';
+  }
+
+  @override
+  String get partnerWhy4 =>
+      'Live vidhi on screen helps the family follow every step.';
+
+  @override
+  String get partnerDisplayName => 'Name shown to families';
+
+  @override
+  String get partnerBio => 'About you';
+
+  @override
+  String get partnerBioHint =>
+      'Training, traditions you follow, poojas you specialise in…';
+
+  @override
+  String get partnerYears => 'Years of experience';
+
+  @override
+  String get partnerBaseZip => 'Your ZIP code';
+
+  @override
+  String partnerRadius(int miles) {
+    return 'I travel up to $miles miles';
+  }
+
+  @override
+  String get partnerTimeZone => 'Time zone';
+
+  @override
+  String get partnerLanguages => 'Languages you perform in';
+
+  @override
+  String get partnerNotifyBy => 'Tell me about new requests by';
+
+  @override
+  String get partnerAgree =>
+      'I confirm the details are true, I will perform poojas as booked, and I agree to the partner terms and the cancellation policy.';
+
+  @override
+  String get partnerAgreeRequired => 'Please confirm the partner terms';
+
+  @override
+  String get partnerPickLanguage => 'Choose at least one language';
+
+  @override
+  String get partnerApply => 'Apply to join';
+
+  @override
+  String get partnerSaveProfile => 'Save profile';
+
+  @override
+  String get partnerReviewNote =>
+      'We review every pandit before they appear to families, usually within 2 days.';
+
+  @override
+  String get partnerPending =>
+      'Your profile is being reviewed. Meanwhile, add your poojas, hours and payouts.';
+
+  @override
+  String get partnerSuspended =>
+      'Your partner account is paused. Please contact support.';
+
+  @override
+  String get partnerRequests => 'Requests';
+
+  @override
+  String get partnerSchedule => 'Schedule';
+
+  @override
+  String get partnerSetup => 'Setup';
+
+  @override
+  String get partnerEarnings => 'Earnings';
+
+  @override
+  String get partnerNoRequests =>
+      'No new requests. You\'ll be notified the moment one arrives.';
+
+  @override
+  String get partnerNotListedYet =>
+      'You\'ll get requests once you\'re approved and payouts are set up.';
+
+  @override
+  String get partnerNoUpcoming => 'No upcoming poojas.';
+
+  @override
+  String partnerYouGet(String net, String price) {
+    return 'You get $net (family pays $price)';
+  }
+
+  @override
+  String partnerAnswerBy(String time) {
+    return 'Answer by $time';
+  }
+
+  @override
+  String get partnerAccept => 'Accept';
+
+  @override
+  String get partnerDecline => 'Decline';
+
+  @override
+  String get partnerDeclineTitle => 'Decline this request?';
+
+  @override
+  String get partnerCancelTitle =>
+      'Cancel this pooja? The family gets a full refund.';
+
+  @override
+  String get partnerReasonHint => 'Reason (optional)';
+
+  @override
+  String get partnerConfirm => 'Confirm';
+
+  @override
+  String get partnerDone => 'Done';
+
+  @override
+  String get partnerDirections => 'Directions';
+
+  @override
+  String get partnerOnMyWay => 'On my way';
+
+  @override
+  String get partnerStartPooja => 'Start pooja';
+
+  @override
+  String get partnerContinuePooja => 'Continue pooja';
+
+  @override
+  String get partnerComplete => 'Pooja complete';
+
+  @override
+  String get partnerChecklist => 'To start receiving bookings';
+
+  @override
+  String get partnerStepProfile => 'Profile';
+
+  @override
+  String get partnerStepPoojas => 'Poojas and prices';
+
+  @override
+  String get partnerStepHours => 'Weekly hours';
+
+  @override
+  String get partnerStepPayouts => 'Payouts';
+
+  @override
+  String get partnerStepApproval => 'Approval';
+
+  @override
+  String get partnerPayouts => 'Payouts';
+
+  @override
+  String get partnerPayoutsOn =>
+      'Payouts are on. Money from each pooja goes to your bank through Stripe.';
+
+  @override
+  String partnerPayoutsOff(int keep) {
+    return 'Set up payouts with Stripe (2–5 minutes: ID and bank account). You keep $keep% of your price; Stripe sends your tax forms.';
+  }
+
+  @override
+  String get partnerPayoutsSetup => 'Set up payouts';
+
+  @override
+  String get partnerPayoutsContinue => 'Finish payout setup';
+
+  @override
+  String get partnerPayoutsCheck => 'I\'ve finished, check again';
+
+  @override
+  String get partnerPayoutsDashboard => 'Payouts and tax forms';
+
+  @override
+  String get partnerPoojas => 'Poojas and prices';
+
+  @override
+  String partnerYouReceive(int keep) {
+    return 'Families see your price; you receive $keep% of it.';
+  }
+
+  @override
+  String partnerNet(String amount) {
+    return 'you get $amount';
+  }
+
+  @override
+  String get partnerAddPooja => 'Add a pooja';
+
+  @override
+  String get partnerPrice => 'Price (dakshina)';
+
+  @override
+  String get partnerPriceInvalid => 'Enter a price of at least \$10';
+
+  @override
+  String get partnerDuration => 'Takes about';
+
+  @override
+  String get partnerOffered => 'Offered';
+
+  @override
+  String get partnerRemove => 'Remove';
+
+  @override
+  String get partnerSave => 'Save';
+
+  @override
+  String get partnerSaved => 'Saved';
+
+  @override
+  String get partnerHours => 'Weekly hours';
+
+  @override
+  String get partnerHoursNote =>
+      'Families can book poojas that fit inside these hours, at least a day ahead.';
+
+  @override
+  String get partnerOff => 'Off';
+
+  @override
+  String get partnerDaysOff => 'Days off';
+
+  @override
+  String get partnerAddDayOff => 'Add a day off';
+
+  @override
+  String get partnerProfile => 'Profile';
+
+  @override
+  String get partnerThisMonth => 'This month';
+
+  @override
+  String get partnerUpcomingPay => 'Upcoming';
+
+  @override
+  String get partnerAllTime => 'All time';
+
+  @override
+  String get partnerPayoutNote =>
+      'Amounts after the platform commission. Stripe pays out to your bank on its usual schedule.';
+
+  @override
+  String get partnerHistory => 'History';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminOnly => 'Only admins can open this page.';
+
+  @override
+  String get adminPandits => 'Pandits';
+
+  @override
+  String get adminIssues => 'Problems';
+
+  @override
+  String get adminNoPandits => 'No pandits yet.';
+
+  @override
+  String get adminNoIssues => 'No reported problems.';
+
+  @override
+  String get adminPending => 'Pending';
+
+  @override
+  String get adminApproved => 'Approved';
+
+  @override
+  String get adminSuspended => 'Suspended';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminSuspend => 'Suspend';
+
+  @override
+  String get adminPayoutsReady => 'Payouts ready';
+
+  @override
+  String get adminPayoutsNotReady => 'Payouts not set up';
+
+  @override
+  String get adminRefund => 'Refund';
+
+  @override
+  String adminRefundMax(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String adminRefunded(String amount) {
+    return '$amount refunded';
+  }
+
+  @override
+  String get adminResolve => 'Mark resolved';
+
+  @override
+  String panditDurationHours(String hours) {
+    return '$hours மணி நேரம்';
+  }
 }

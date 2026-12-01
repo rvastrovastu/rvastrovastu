@@ -42,6 +42,13 @@ import '../features/vastu/layout/presentation/pages/vastu_plan_editor_page.dart'
 import '../features/vastu/layout/presentation/pages/vastu_plan_result_page.dart';
 import '../features/vastu/layout/presentation/pages/vastu_plans_page.dart';
 import '../features/splash/presentation/pages/splash_page.dart';
+import '../features/pandit/domain/pandit.dart';
+import '../features/pandit/presentation/admin/admin_pandits_page.dart';
+import '../features/pandit/presentation/book_pandit_page.dart';
+import '../features/pandit/presentation/find_pandit_page.dart';
+import '../features/pandit/presentation/live_vidhi_page.dart';
+import '../features/pandit/presentation/my_pandit_bookings_page.dart';
+import '../features/pandit/presentation/partner/partner_portal_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -90,8 +97,7 @@ class AppRouter {
                 routes: [
                   GoRoute(
                     path: 'entrance',
-                    builder: (context, state) =>
-                        const VastuEntryAnalysisPage(),
+                    builder: (context, state) => const VastuEntryAnalysisPage(),
                   ),
                   GoRoute(
                     path: 'compass',
@@ -136,8 +142,7 @@ class AppRouter {
                   return ConsultationPage(
                     // A new topic from a link starts a fresh form.
                     key: ValueKey(topic),
-                    initialTopic: ConsultationTopic.values
-                        .asNameMap()[topic],
+                    initialTopic: ConsultationTopic.values.asNameMap()[topic],
                   );
                 },
                 routes: [
@@ -213,10 +218,7 @@ class AppRouter {
           date: DateTime.tryParse(state.uri.queryParameters['date'] ?? ''),
         ),
       ),
-      GoRoute(
-        path: '/kp',
-        builder: (context, state) => const KpPage(),
-      ),
+      GoRoute(path: '/kp', builder: (context, state) => const KpPage()),
       GoRoute(
         path: '/varshphal',
         builder: (context, state) => const VarshphalPage(),
@@ -229,10 +231,7 @@ class AppRouter {
         path: '/baby-names',
         builder: (context, state) => const BabyNamesPage(),
       ),
-      GoRoute(
-        path: '/ask',
-        builder: (context, state) => const AiChatPage(),
-      ),
+      GoRoute(path: '/ask', builder: (context, state) => const AiChatPage()),
       GoRoute(
         path: '/week-ahead',
         builder: (context, state) => WeekAheadPage(
@@ -249,18 +248,14 @@ class AppRouter {
       ),
       GoRoute(
         path: '/plan-days',
-        builder: (context, state) => PlanDaysPage(
-          forYou: state.uri.queryParameters['view'] != 'today',
-        ),
+        builder: (context, state) =>
+            PlanDaysPage(forYou: state.uri.queryParameters['view'] != 'today'),
       ),
       GoRoute(
         path: '/rashifal',
         builder: (context, state) => const RashifalPage(),
       ),
-      GoRoute(
-        path: '/gochar',
-        builder: (context, state) => const GocharPage(),
-      ),
+      GoRoute(path: '/gochar', builder: (context, state) => const GocharPage()),
       GoRoute(
         path: '/numerology',
         builder: (context, state) => const NumerologyPage(),
@@ -269,10 +264,7 @@ class AppRouter {
         path: '/remedies',
         builder: (context, state) => const RemediesPage(),
       ),
-      GoRoute(
-        path: '/dosha',
-        builder: (context, state) => const DoshaPage(),
-      ),
+      GoRoute(path: '/dosha', builder: (context, state) => const DoshaPage()),
       GoRoute(
         path: '/muhurat',
         // ?section=abhijit|rahuKaal|choghadiya|hora opens at that part.
@@ -282,7 +274,6 @@ class AppRouter {
 
       // Daily Timing was merged into the Muhurat planner.
       GoRoute(path: '/daily-timing', redirect: (context, state) => '/muhurat'),
-
 
       GoRoute(
         path: '/compatibility',
@@ -296,6 +287,66 @@ class AppRouter {
           next: state.uri.queryParameters['next'],
           mode: state.uri.queryParameters['mode'],
         ),
+      ),
+      // Book a Pandit (families).
+      GoRoute(
+        path: '/pandit',
+        builder: (context, state) {
+          final q = state.uri.queryParameters;
+          return FindPanditPage(
+            key: ValueKey('${q['pooja']}${q['zip']}'),
+            initialZip: q['zip'],
+            initialPooja: Pooja.byName(q['pooja']),
+          );
+        },
+        routes: [
+          GoRoute(
+            path: 'book/:id',
+            builder: (context, state) {
+              final q = state.uri.queryParameters;
+              return BookPanditPage(
+                panditId: state.pathParameters['id']!,
+                pooja: Pooja.byName(q['pooja']) ?? Pooja.satyanarayan,
+                zip: q['zip'] ?? '',
+                match: state.extra is PanditMatch
+                    ? state.extra as PanditMatch
+                    : null,
+              );
+            },
+          ),
+          GoRoute(
+            path: 'bookings',
+            builder: (context, state) => MyPanditBookingsPage(
+              highlight: state.uri.queryParameters['id'],
+            ),
+          ),
+          GoRoute(
+            path: 'vidhi/:id',
+            builder: (context, state) =>
+                LiveVidhiPage(bookingId: state.pathParameters['id']!),
+          ),
+        ],
+      ),
+      // The pandits' own side (separate sign-in).
+      GoRoute(
+        path: '/partner',
+        builder: (context, state) => PartnerPortalPage(
+          booking: state.uri.queryParameters['booking'],
+          payoutsReturn: state.uri.queryParameters['payouts'] == 'done',
+        ),
+        routes: [
+          GoRoute(
+            path: 'vidhi/:id',
+            builder: (context, state) => LiveVidhiPage(
+              bookingId: state.pathParameters['id']!,
+              asPandit: true,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/admin/pandits',
+        builder: (context, state) => const AdminPanditsPage(),
       ),
       GoRoute(
         path: '/account/new-password',

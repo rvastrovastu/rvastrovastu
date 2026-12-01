@@ -1,0 +1,470 @@
+import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/config/app_initialization.dart';
+import '../domain/pandit.dart';
+
+/// The server side isn't there yet (Supabase not configured, or the
+/// pandit tables / functions not deployed).
+class PanditNotSetUp implements Exception {
+  final Object? cause;
+  const PanditNotSetUp([this.cause]);
+  @override
+  String toString() => 'PanditNotSetUp($cause)';
+}
+
+/// The action needs a signed-in account (pandits must not be guests).
+class PanditNeedsSignIn implements Exception {
+  const PanditNeedsSignIn();
+}
+
+/// Someone else took the time first.
+class PanditSlotTaken implements Exception {
+  const PanditSlotTaken();
+}
+
+/// The server refused, with its reason (e.g. `wrong_status`, `too_early`,
+/// `payment_expired`, `slot_not_offered`).
+class PanditRefused implements Exception {
+  final String code;
+  const PanditRefused(this.code);
+  @override
+  String toString() => 'PanditRefused($code)';
+}
+
+/// Everything about Book a Pandit in Supabase: search, booking and paying
+/// for families; profile, hours, prices and requests for pandits; and the
+/// admin's approvals.
+class PanditRepository {
+  static const checkoutFunction = 'pandit-checkout';
+  static const bookingFunction = 'pandit-booking';
+  static const connectFunction = 'pandit-connect';
+
+  const PanditRepository();
+
+  SupabaseClient _plain() {
+    if (!AppInitialization.supabaseAvailable) {
+      throw const PanditNotSetUp('Supabase is not configured');
+    }
+    return AppInitialization.supabase;
+  }
+
+  /// A client with a session, starting a guest session for families who
+  /// haven't signed in (like consultations).
+  Future<SupabaseClient> _session() async {
+    final client = _plain();
+    if (client.auth.currentSession == null) {
+      try {
+        await client.auth.signInAnonymously();
+      } catch (error) {
+        debugPrint('[PANDIT] guest sign-in failed: $error');
+      }
+    }
+    if (client.auth.currentSession == null) throw const PanditNeedsSignIn();
+    return client;
+  }
+
+  /// A real account (not a guest), for pandits and admins.
+  SupabaseClient _account() {
+    final client = _plain();
+    final user = client.auth.currentUser;
+    if (user == null || user.isAnonymous) throw const PanditNeedsSignIn();
+    return client;
+  }
+
+  static Never _rethrow(Object error, StackTrace stack) {
+    debugPrint('[PANDIT] $error');
+    if (error is PostgrestException) {
+      const missing = {'PGRST205', 'PGRST202', '42P01', '42883', 'PGRST204'};
+      if (error.code == '23P01' || error.code == '23505') {
+        throw const PanditSlotTaken();
+      }
+      if (missing.contains(error.code)) throw PanditNotSetUp(error);
+      if (error.code == '28000') throw const PanditNeedsSignIn();
+      if (error.code == '22023' ||
+          error.code == 'P0002' ||
+          error.code == '42501') {
+        throw PanditRefused(error.message);
+      }
+    }
+    if (error is FunctionException) {
+      if (error.status == 404) throw PanditNotSetUp(error);
+      if (error.status == 401) throw const PanditNeedsSignIn();
+      final details = error.details;
+      if (details is Map && details['error'] is String) {
+        throw PanditRefused(details['error'] as String);
+      }
+    }
+    Error.throwWithStackTrace(error, stack);
+  }
+
+  Future<T> _run<T>(Future<T> Function() body) async {
+    try {
+      return await body();
+    } on PanditNotSetUp {
+      rethrow;
+    } on PanditNeedsSignIn {
+      rethrow;
+    } catch (error, stack) {
+      _rethrow(error, stack);
+    }
+  }
+
+  // ------------------------------------------------------------ families
+
+  Future<PanditRules> rules() => _run(() async {
+    final row = await _plain().from('pandit_settings').select().maybeSingle();
+    return row == null ? const PanditRules() : PanditRules.fromRow(row);
+  });
+
+  /// "Dallas, TX" for a ZIP, or null when it isn't a known US ZIP.
+  Future<String?> place(String zip) => _run(() async {
+    final row = await _plain()
+        .from('zip_codes')
+        .select('city, state')
+        .eq('zip', zip)
+        .maybeSingle();
+    if (row == null) return null;
+    return [row['city'], row['state']].whereType<String>().join(', ');
+  });
+
+  Future<List<PanditMatch>> search({
+    required String zip,
+    required Pooja pooja,
+    String? language,
+  }) => _run(() async {
+    final rows = await _plain().rpc(
+      'search_pandits',
+      params: {'p_zip': zip, 'p_pooja': pooja.name, 'p_language': language},
+    );
+    return [
+      for (final row in rows as List)
+        PanditMatch.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  /// Weekly hours, days off and booked times of one pandit.
+  Future<(List<WeeklyHours>, Set<DateTime>, List<(DateTime, DateTime)>)>
+  availability(
+    String panditId, {
+    required DateTime from,
+    required DateTime to,
+  }) => _run(() async {
+    final client = _plain();
+    final results = await Future.wait([
+      client.from('pandit_hours').select().eq('pandit_id', panditId),
+      client.from('pandit_days_off').select('day').eq('pandit_id', panditId),
+      client.rpc(
+        'pandit_busy',
+        params: {
+          'p_pandit': panditId,
+          'from_time': from.toUtc().toIso8601String(),
+          'to_time': to.toUtc().toIso8601String(),
+        },
+      ),
+    ]);
+    return (
+      [
+        for (final row in results[0] as List)
+          WeeklyHours.fromRow(Map<String, dynamic>.from(row as Map)),
+      ],
+      {
+        for (final row in results[1] as List)
+          DateTime.parse((row as Map)['day'] as String),
+      },
+      [
+        for (final row in results[2] as List)
+          (
+            DateTime.parse((row as Map)['slot_start'] as String).toUtc(),
+            DateTime.parse(row['slot_end'] as String).toUtc(),
+          ),
+      ],
+    );
+  });
+
+  Future<List<PanditReview>> reviews(String panditId) => _run(() async {
+    final rows = await _plain()
+        .from('pandit_reviews')
+        .select('rating, comment, created_at')
+        .eq('pandit_id', panditId)
+        .order('created_at', ascending: false)
+        .limit(20);
+    return [for (final row in rows) PanditReview.fromRow(row)];
+  });
+
+  /// Creates the booking (price from the server) and returns its id.
+  Future<String> book({
+    required String serviceId,
+    required DateTime start,
+    required String name,
+    required String phone,
+    String? email,
+    required String address,
+    required String zip,
+    String? notes,
+    required Set<ContactChannel> contact,
+    required RepeatRule repeat,
+  }) async {
+    final client = await _session();
+    return _run(() async {
+      final row = await client.rpc(
+        'create_pandit_booking',
+        params: {
+          'p_service': serviceId,
+          'p_slot_start': start.toUtc().toIso8601String(),
+          'p_name': name.trim(),
+          'p_phone': phone.trim(),
+          'p_email': email?.trim(),
+          'p_address': address.trim(),
+          'p_zip': zip.trim(),
+          'p_notes': notes?.trim(),
+          'p_contact_pref': [for (final c in contact) c.name],
+          'p_repeat': repeat.name,
+        },
+      );
+      return (row as Map)['id'] as String;
+    });
+  }
+
+  /// The Stripe page that holds the card for [bookingId].
+  Future<Uri> checkout(String bookingId) async {
+    final client = await _session();
+    return _run(() async {
+      final res = await client.functions.invoke(
+        checkoutFunction,
+        body: {'booking_id': bookingId},
+      );
+      final url = (res.data as Map?)?['url'];
+      if (url is! String) throw const PanditRefused('no_url');
+      return Uri.parse(url);
+    });
+  }
+
+  Future<List<PanditBooking>> myBookings() async {
+    final SupabaseClient client;
+    try {
+      client = await _session();
+    } on PanditNeedsSignIn {
+      return const [];
+    }
+    return _run(() async {
+      final rows = await client.rpc('my_pandit_bookings');
+      return [
+        for (final row in rows as List)
+          PanditBooking.fromRow(Map<String, dynamic>.from(row as Map)),
+      ];
+    });
+  }
+
+  /// Live updates of one booking (status and the vidhi step).
+  Stream<PanditBooking?> watch(String bookingId) {
+    final client = _plain();
+    return client
+        .from('pandit_bookings')
+        .stream(primaryKey: ['id'])
+        .eq('id', bookingId)
+        .map((rows) => rows.isEmpty ? null : PanditBooking.fromRow(rows.first));
+  }
+
+  /// accept | decline | cancel | on_the_way | start | complete | report |
+  /// refund | resolve. Returns the new status.
+  Future<String?> act(
+    String bookingId,
+    String action, {
+    String? note,
+    int? amountCents,
+  }) async {
+    final client = _plain();
+    if (client.auth.currentSession == null) throw const PanditNeedsSignIn();
+    return _run(() async {
+      final res = await client.functions.invoke(
+        bookingFunction,
+        body: {
+          'booking_id': bookingId,
+          'action': action,
+          'note': ?note,
+          'amount_cents': ?amountCents,
+        },
+      );
+      return (res.data as Map?)?['status'] as String?;
+    });
+  }
+
+  Future<void> review(
+    PanditBooking booking, {
+    required int rating,
+    String? comment,
+  }) async {
+    final client = await _session();
+    await _run(
+      () => client.from('pandit_reviews').insert({
+        'booking_id': booking.id,
+        'pandit_id': booking.panditId,
+        'rating': rating,
+        if (comment != null && comment.trim().isNotEmpty)
+          'comment': comment.trim(),
+      }),
+    );
+  }
+
+  // ------------------------------------------------------------- pandits
+
+  /// The signed-in pandit's profile, or null if they haven't signed up.
+  Future<PanditProfile?> myProfile() async {
+    final client = _account();
+    return _run(() async {
+      final row = await client
+          .from('pandits')
+          .select()
+          .eq('user_id', client.auth.currentUser!.id)
+          .maybeSingle();
+      return row == null ? null : PanditProfile.fromRow(row);
+    });
+  }
+
+  Future<void> register(PanditProfile profile) async {
+    final client = _account();
+    await _run(() => client.from('pandits').insert(profile.toWrite()));
+  }
+
+  Future<void> updateProfile(PanditProfile profile) async {
+    final client = _account();
+    await _run(
+      () => client
+          .from('pandits')
+          .update(profile.toWrite())
+          .eq('id', profile.id!),
+    );
+  }
+
+  Future<List<PanditService>> myServices(String panditId) => _run(() async {
+    final rows = await _account()
+        .from('pandit_services')
+        .select()
+        .eq('pandit_id', panditId);
+    return [for (final row in rows) ?PanditService.fromRow(row)]
+      ..sort((a, b) => a.pooja.index - b.pooja.index);
+  });
+
+  Future<void> saveService(String panditId, PanditService service) => _run(
+    () => _account().from('pandit_services').upsert({
+      'pandit_id': panditId,
+      'pooja': service.pooja.name,
+      'price_cents': service.priceCents,
+      'duration_minutes': service.minutes,
+      'active': service.active,
+    }, onConflict: 'pandit_id,pooja'),
+  );
+
+  Future<void> removeService(String panditId, Pooja pooja) => _run(
+    () => _account()
+        .from('pandit_services')
+        .delete()
+        .eq('pandit_id', panditId)
+        .eq('pooja', pooja.name),
+  );
+
+  Future<(List<WeeklyHours>, Set<DateTime>)> myHours(String panditId) async {
+    final (hours, off, _) = await availability(
+      panditId,
+      from: DateTime.now(),
+      to: DateTime.now(),
+    );
+    return (hours, off);
+  }
+
+  /// Replaces the weekly hours.
+  Future<void> saveHours(String panditId, List<WeeklyHours> hours) =>
+      _run(() async {
+        final client = _account();
+        await client.from('pandit_hours').delete().eq('pandit_id', panditId);
+        if (hours.isNotEmpty) {
+          await client.from('pandit_hours').insert([
+            for (final h in hours) h.toRow(panditId),
+          ]);
+        }
+      });
+
+  Future<void> setDayOff(
+    String panditId,
+    DateTime day,
+    bool off,
+  ) => _run(() async {
+    final date =
+        '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+    final table = _account().from('pandit_days_off');
+    if (off) {
+      await table.upsert({'pandit_id': panditId, 'day': date});
+    } else {
+      await table.delete().eq('pandit_id', panditId).eq('day', date);
+    }
+  });
+
+  /// The pandit's requests and bookings, newest first.
+  Future<List<PanditBooking>> inbox() => _run(() async {
+    final rows = await _account().rpc('pandit_inbox');
+    return [
+      for (final row in rows as List)
+        PanditBooking.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  Future<void> setVidhiStep(String bookingId, int step) => _run(
+    () => _account().rpc(
+      'pandit_set_vidhi_step',
+      params: {'p_booking': bookingId, 'p_step': step},
+    ),
+  );
+
+  /// Stripe Connect: `onboard` / `dashboard` return a link; `status`
+  /// returns whether payouts are on.
+  Future<Object?> connect(String action) async {
+    final client = _account();
+    return _run(() async {
+      final res = await client.functions.invoke(
+        connectFunction,
+        body: {'action': action},
+      );
+      final data = res.data as Map?;
+      if (data?['url'] case final String url) return Uri.parse(url);
+      return data?['payouts_enabled'] as bool?;
+    });
+  }
+
+  // --------------------------------------------------------------- admin
+
+  Future<bool> isAdmin() async {
+    try {
+      final client = _account();
+      return await client.rpc('is_app_admin') == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<List<PanditProfile>> adminPandits() => _run(() async {
+    final rows = await _account().rpc('admin_pandits');
+    return [
+      for (final row in rows as List)
+        PanditProfile.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  Future<void> setPanditStatus(
+    String panditId,
+    PanditStatus status, {
+    String? note,
+  }) => _run(
+    () => _account().rpc(
+      'admin_set_pandit_status',
+      params: {'p_pandit': panditId, 'p_status': status.name, 'p_note': note},
+    ),
+  );
+
+  Future<List<Map<String, dynamic>>> adminIssues() => _run(() async {
+    final rows = await _account().rpc('admin_pandit_issues');
+    return [
+      for (final row in rows as List) Map<String, dynamic>.from(row as Map),
+    ];
+  });
+}
