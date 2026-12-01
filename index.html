@@ -48,11 +48,21 @@ ul.features li{background:var(--card);border:1px solid var(--line);border-radius
 ul.features b{color:var(--gold2)}
 p.cities{color:var(--muted);font-size:.95rem;margin-top:32px}
 p.cities a{color:var(--gold2);white-space:nowrap}
+a.card-link{color:inherit;text-decoration:none;display:block}
+a.card-link:hover b{text-decoration:underline}
+.partner{margin:36px 0 0;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:20px 18px;text-align:left;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.partner div{flex:1 1 300px}
+.partner h2{margin:0 0 4px;font-size:1.2rem;color:var(--gold2)}
+.partner p{margin:0;color:var(--muted)}
+.partner .cta{margin:0;white-space:nowrap}
+.toplink{position:absolute;top:14px;right:16px;color:var(--gold2);font-size:.95rem;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+.toplink:hover{border-color:var(--gold)}
 footer{margin-top:40px;color:var(--muted);font-size:.95rem}
 footer a{color:var(--gold2);margin:0 8px}
 </style>
 </head>
 <body>
+<a class="toplink" href="app/#/partner">Pandit partner login</a>
 <main>
 <img class="logo" src="assets/images/logo.png" alt="RV Astro Vastu logo">
 <h1>RV Astro Vastu</h1>
@@ -69,16 +79,25 @@ footer a{color:var(--gold2);margin:0 8px}
 <li><b>Kundli</b><br>16 divisional charts, dashas, transits, KP and matching</li>
 <li><b>49 yogas &amp; 6 doshas</b><br>Raj, Dhana, Lakshmi, Saraswati and more; Manglik, Kaal Sarp, Sade Sati, Pitra, Grahan</li>
 <li><b>Vastu</b><br>16-zone chakra, compass and house-plan score</li>
+<li><a class="card-link" href="app/#/pandit"><b>Book a Pandit</b><br>Verified pandits near you for any pooja, with live step-by-step vidhi</a></li>
 <li><b>Real astrologers</b><br>Book an Astrology or Vastu session at a fixed price, not per minute</li>
 <li><b>11 languages</b><br>English, हिन्दी, मराठी, ગુજરાતી, বাংলা, தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, Español</li>
 <li><b>Private by design</b><br>Your birth details are never sold or used for ads</li>
 </ul>
+<section class="partner" id="partners">
+<div>
+<h2>Are you a pandit or purohit?</h2>
+<p>Join as an RV Astro Vastu partner: families near you book you by ZIP code, pooja and language. Set your own dakshina and hours, accept only what suits you, and get paid straight to your bank. Registration is free.</p>
+</div>
+<a class="cta" href="app/#/partner">Join or sign in as a pandit</a>
+</section>
 <p class="cities">Living abroad? Hindu calendar for
 <a href="cities/new-york.html">New York</a> · <a href="cities/dallas.html">Dallas</a> · <a href="cities/houston.html">Houston</a> · <a href="cities/chicago.html">Chicago</a> · <a href="cities/bay-area.html">Bay Area</a> · <a href="cities/toronto.html">Toronto</a> · <a href="cities/london.html">London</a> · <a href="cities/sydney.html">Sydney</a> · <a href="cities/dubai.html">Dubai</a> · <a href="cities/singapore.html">Singapore</a></p>
 <footer>
 <a href="legal/privacy.html">Privacy Policy</a>
 <a href="legal/terms.html">Terms of Use</a>
 <a href="legal/delete-account.html">Delete your account</a>
+<a href="app/#/partner">Pandit partners</a>
 <p>Questions? <a href="mailto:rvastrovastu@gmail.com">rvastrovastu@gmail.com</a></p>
 </footer>
 </main>
