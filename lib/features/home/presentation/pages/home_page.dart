@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../pandit/presentation/widgets/pandit_links.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/home_header.dart';
 import '../widgets/dashboard_state_widgets.dart';
@@ -74,6 +75,8 @@ class HomePage extends ConsumerWidget {
                     children: [
                       const TodayHighlightStripe(),
                       const SizedBox(height: 10),
+                      // A pooja booked for this week.
+                      const PanditTodayCard(),
                       // Your horoscope first, then the day in five
                       // seconds: best hour and where today's ritual
                       // stands.
@@ -88,9 +91,7 @@ class HomePage extends ConsumerWidget {
                             natalMoonLongitude: kundali.moonLongitude,
                           ),
                           const SizedBox(height: 12),
-                          NumerologySection(
-                            birthDate: profile.dateOfBirth,
-                          ),
+                          NumerologySection(birthDate: profile.dateOfBirth),
                           const SizedBox(height: 12),
                         ],
                       PanchangSection(now: now),
@@ -128,7 +129,10 @@ class HomePage extends ConsumerWidget {
                         );
                       }
 
-                      final dashaBirthData = dashaBirthDataFor(profile, kundali);
+                      final dashaBirthData = dashaBirthDataFor(
+                        profile,
+                        kundali,
+                      );
 
                       return Column(
                         children: [

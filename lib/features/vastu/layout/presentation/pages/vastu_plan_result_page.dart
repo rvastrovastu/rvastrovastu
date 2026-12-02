@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:printing/printing.dart';
 
+import '../../../../pandit/domain/pandit.dart';
+import '../../../../pandit/presentation/widgets/pandit_links.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/localization/language_provider.dart';
 import '../../../../../core/theme/app_colors.dart';
@@ -28,27 +30,28 @@ final vastuPlanImageProvider = FutureProvider.family<Uint8List?, String>(
 
 /// Builds the detailed report for a property and opens the system
 /// print/share sheet. Replaced in tests.
-final vastuReportExporterProvider = Provider<Future<void> Function(VastuLayout)>(
-  (ref) => (layout) async {
-    // The PDF font covers Latin and Devanagari scripts.
-    final code = ref.read(languageProvider).code;
-    final l10n = lookupAppLocalizations(
-      Locale(const {'hi', 'mr'}.contains(code) ? code : 'en'),
+final vastuReportExporterProvider =
+    Provider<Future<void> Function(VastuLayout)>(
+      (ref) => (layout) async {
+        // The PDF font covers Latin and Devanagari scripts.
+        final code = ref.read(languageProvider).code;
+        final l10n = lookupAppLocalizations(
+          Locale(const {'hi', 'mr'}.contains(code) ? code : 'en'),
+        );
+        final image = layout.imageFile == null
+            ? null
+            : await ref.read(vastuImageStoreProvider).bytes(layout.imageFile!);
+        final bytes = await const VastuReportPdfService().build(
+          layout: layout,
+          l10n: l10n,
+          planImage: image,
+        );
+        await Printing.layoutPdf(
+          name: 'vastu_${layout.name.replaceAll(RegExp(r'\s+'), '_')}.pdf',
+          onLayout: (_) async => bytes,
+        );
+      },
     );
-    final image = layout.imageFile == null
-        ? null
-        : await ref.read(vastuImageStoreProvider).bytes(layout.imageFile!);
-    final bytes = await const VastuReportPdfService().build(
-      layout: layout,
-      l10n: l10n,
-      planImage: image,
-    );
-    await Printing.layoutPdf(
-      name: 'vastu_${layout.name.replaceAll(RegExp(r'\s+'), '_')}.pdf',
-      onLayout: (_) async => bytes,
-    );
-  },
-);
 
 /// Score, doshas and placements for one property; remedies and the full
 /// grid for Premium; the detailed PDF report as a per-property purchase.
@@ -65,7 +68,8 @@ class VastuPlanResultPage extends ConsumerWidget {
     return layout.when(
       loading: () =>
           const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (_, _) => Scaffold(body: Center(child: Text(l10n.vastuPlansEmpty))),
+      error: (_, _) =>
+          Scaffold(body: Center(child: Text(l10n.vastuPlansEmpty))),
       data: (layout) => layout == null
           ? Scaffold(
               appBar: AppBar(),
@@ -157,6 +161,17 @@ class _Result extends ConsumerWidget {
           else
             for (final dosha in analysis.doshas)
               _DoshaTile(dosha: dosha, showRemedy: premium),
+          if (analysis.majorCount > 0)
+            Card(
+              key: const ValueKey('vastuBookShanti'),
+              child: ListTile(
+                leading: const Icon(Icons.temple_hindu_outlined),
+                title: Text(l10n.panditLinkVastuShanti),
+                subtitle: Text(l10n.panditLinkVastuShantiNote),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => openPanditsFor(context, ref, Pooja.vastuShanti),
+              ),
+            ),
 
           if (analysis.rooms.isNotEmpty) ...[
             _SectionTitle(l10n.vastuPlacementsTitle),
@@ -439,9 +454,8 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
     }
   }
 
-  void _toast(String text) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(text)));
+  void _toast(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _download() async {
     final ui = context.l10n;
@@ -515,7 +529,10 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
           children: [
             Row(
               children: [
-                const Icon(Icons.description_outlined, color: AppColors.primary),
+                const Icon(
+                  Icons.description_outlined,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

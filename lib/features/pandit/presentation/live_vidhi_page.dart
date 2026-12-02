@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -286,6 +287,36 @@ class _VidhiViewState extends ConsumerState<_VidhiView> {
                       ),
                     ),
                   ),
+                if (b.isOnline && b.videoLink != null) ...[
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    key: const ValueKey('vidhiJoinVideo'),
+                    onPressed: () => launchUrl(
+                      Uri.parse(b.videoLink!),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    icon: const Icon(Icons.videocam_rounded),
+                    label: Text(
+                      widget.asPandit
+                          ? l10n.partnerOpenVideo
+                          : l10n.panditJoinVideo,
+                    ),
+                  ),
+                ],
+                if (b.sankalp.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.family_restroom_outlined),
+                      title: Text(l10n.panditSankalp),
+                      subtitle: Text(
+                        b.sankalp
+                            .map((n) => n.label(l10n.panditGotraOf))
+                            .join(', '),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 Text(l10n.vidhiSamagri, style: theme.textTheme.titleMedium),
                 Text(

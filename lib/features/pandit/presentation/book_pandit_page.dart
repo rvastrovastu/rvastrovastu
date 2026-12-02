@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/data/auth_service.dart';
+import '../../birth_profile/data/models/birth_profile_model.dart';
 import '../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../data/pandit_repository.dart';
 import '../domain/pandit.dart';
@@ -22,6 +23,7 @@ class BookPanditPage extends ConsumerWidget {
   final String panditId;
   final Pooja pooja;
   final String zip;
+  final PanditMode mode;
   final PanditMatch? match;
 
   const BookPanditPage({
@@ -29,19 +31,29 @@ class BookPanditPage extends ConsumerWidget {
     required this.panditId,
     required this.pooja,
     required this.zip,
+    this.mode = PanditMode.home,
     this.match,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final known = match;
-    if (known != null) return _BookForm(match: known, pooja: pooja, zip: zip);
+    if (known != null) {
+      return _BookForm(match: known, pooja: pooja, zip: zip, mode: mode);
+    }
     // Opened from a link: find the pandit again.
     final async = ref.watch(
-      panditSearchProvider((zip: zip, pooja: pooja, language: null)),
+      panditSearchProvider((
+        zip: zip,
+        pooja: pooja,
+        language: null,
+        mode: mode,
+      )),
     );
     final found = async.value?.where((m) => m.id == panditId).firstOrNull;
-    if (found != null) return _BookForm(match: found, pooja: pooja, zip: zip);
+    if (found != null) {
+      return _BookForm(match: found, pooja: pooja, zip: zip, mode: mode);
+    }
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.panditFindTitle)),
       body: async.isLoading
@@ -50,8 +62,9 @@ class BookPanditPage extends ConsumerWidget {
               icon: Icons.person_off_outlined,
               text: context.l10n.panditUnavailable,
               action: FilledButton(
-                onPressed: () =>
-                    context.go('/pandit?pooja=${pooja.name}&zip=$zip'),
+                onPressed: () => context.go(
+                  findPanditPath(pooja: pooja, zip: zip, mode: mode),
+                ),
                 child: Text(context.l10n.panditFindAnother),
               ),
             ),
@@ -63,11 +76,13 @@ class _BookForm extends ConsumerStatefulWidget {
   final PanditMatch match;
   final Pooja pooja;
   final String zip;
+  final PanditMode mode;
 
   const _BookForm({
     required this.match,
     required this.pooja,
     required this.zip,
+    required this.mode,
   });
 
   @override
@@ -93,6 +108,59 @@ class _BookFormState extends ConsumerState<_BookForm> {
       ? RepeatRule.yearly
       : RepeatRule.none;
   bool _sending = false;
+  bool _shipPrasad = false;
+
+  // Sankalp: saved family profiles to name, the family gotra, extra names.
+  final _gotra = TextEditingController();
+  final _extra = TextEditingController();
+  final Set<String> _picked = {};
+  final List<String> _extraNames = [];
+  bool _sankalpReady = false;
+
+  bool get _online => widget.mode == PanditMode.online;
+
+  /// Picks every saved family member (up to 12) and their gotra, once the
+  /// profiles have loaded.
+  void _initSankalp(List<BirthProfileModel> profiles) {
+    if (_sankalpReady || profiles.isEmpty) return;
+    _sankalpReady = true;
+    final active = ref.read(birthProfileProvider);
+    _picked.addAll(profiles.take(12).map((p) => p.id));
+    final gotra =
+        active?.gotraOrNull ??
+        profiles.map((p) => p.gotraOrNull).nonNulls.firstOrNull;
+    if (gotra != null && _gotra.text.isEmpty) _gotra.text = gotra;
+  }
+
+  List<SankalpName> _sankalp(List<BirthProfileModel> profiles) {
+    final family = _gotra.text.trim();
+    return [
+      for (final p in profiles)
+        if (_picked.contains(p.id))
+          SankalpName(
+            name: p.name,
+            gotra: p.gotraOrNull ?? (family.isEmpty ? null : family),
+            relation: p.relationship,
+          ),
+      for (final n in _extraNames)
+        SankalpName(name: n, gotra: family.isEmpty ? null : family),
+    ].take(12).toList();
+  }
+
+  /// Saves the family gotra on the picked profiles that don't have one, so
+  /// it is never typed again.
+  Future<void> _rememberGotra(List<BirthProfileModel> profiles) async {
+    final family = _gotra.text.trim();
+    if (family.isEmpty) return;
+    final notifier = ref.read(birthProfilesProvider.notifier);
+    for (final p in profiles) {
+      if (_picked.contains(p.id) && p.gotraOrNull == null) {
+        await notifier.updateProfile(
+          p.copyWith(gotra: family, updatedAt: DateTime.now()),
+        );
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -104,7 +172,16 @@ class _BookFormState extends ConsumerState<_BookForm> {
 
   @override
   void dispose() {
-    for (final c in [_name, _phone, _email, _address, _zip, _notes]) {
+    for (final c in [
+      _name,
+      _phone,
+      _email,
+      _address,
+      _zip,
+      _notes,
+      _gotra,
+      _extra,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -132,6 +209,8 @@ class _BookFormState extends ConsumerState<_BookForm> {
     }
     setState(() => _sending = true);
     final repo = ref.read(panditRepositoryProvider);
+    final profiles = ref.read(birthProfilesProvider);
+    final needsAddress = !_online || _shipPrasad;
     try {
       final id = await repo.book(
         serviceId: widget.match.serviceId,
@@ -139,12 +218,16 @@ class _BookFormState extends ConsumerState<_BookForm> {
         name: _name.text,
         phone: _phone.text,
         email: _email.text,
-        address: _address.text,
-        zip: _zip.text,
+        address: needsAddress ? _address.text : null,
+        zip: needsAddress || isUsZip(_zip.text) ? _zip.text : null,
         notes: _notes.text,
         contact: _contact,
         repeat: _repeat,
+        mode: widget.mode,
+        sankalp: _sankalp(profiles),
+        shipPrasad: _online && _shipPrasad,
       );
+      await _rememberGotra(profiles);
       final url = await repo.checkout(id);
       ref.invalidate(myPanditBookingsProvider);
       if (!mounted) return;
@@ -158,12 +241,25 @@ class _BookFormState extends ConsumerState<_BookForm> {
       messenger.showSnackBar(SnackBar(content: Text(l10n.panditNotSetUp)));
     } on PanditNeedsSignIn {
       messenger.showSnackBar(SnackBar(content: Text(l10n.panditSignInToBook)));
+    } on PanditRefused catch (e) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(refusalText(l10n, e.code))),
+      );
     } catch (error) {
       debugPrint('[PANDIT] booking failed: $error');
       messenger.showSnackBar(SnackBar(content: Text(l10n.panditBookFailed)));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
+  }
+
+  void _addExtra() {
+    final name = _extra.text.trim();
+    if (name.isEmpty || _picked.length + _extraNames.length >= 12) return;
+    setState(() {
+      _extraNames.add(name);
+      _extra.clear();
+    });
   }
 
   @override
@@ -175,6 +271,9 @@ class _BookFormState extends ConsumerState<_BookForm> {
     final availability = ref.watch(panditAvailabilityProvider(m.id));
     final reviews = ref.watch(panditReviewsProvider(m.id)).value ?? const [];
     final locale = l10n.localeName;
+    final profiles = ref.watch(birthProfilesProvider);
+    _initSankalp(profiles);
+    final needsAddress = !_online || _shipPrasad;
 
     final days = switch (availability.value) {
       (final hours, final off, final busy) => panditSlots(
@@ -221,8 +320,10 @@ class _BookFormState extends ConsumerState<_BookForm> {
                     const SizedBox(height: 4),
                     Text(
                       [
+                        if (_online) l10n.panditOnlineShort,
                         if (m.place.isNotEmpty) m.place,
-                        l10n.panditMilesAway(m.distanceMiles.round()),
+                        if (!_online && m.distanceMiles != null)
+                          l10n.panditMilesAway(m.distanceMiles!.round()),
                         if (m.yearsExperience != null)
                           l10n.panditYears(m.yearsExperience!),
                       ].join(' · '),
@@ -288,6 +389,16 @@ class _BookFormState extends ConsumerState<_BookForm> {
                 color: AppColors.textMuted,
               ),
             ),
+            if (_online && _slot != null)
+              Text(
+                l10n.panditYourLocalTime(
+                  DateFormat.MMMEd(locale).add_jm().format(_slot!.toLocal()),
+                ),
+                key: const ValueKey('panditLocalTime'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.accent,
+                ),
+              ),
             const SizedBox(height: 8),
             if (availability.isLoading)
               const Center(child: CircularProgressIndicator())
@@ -382,26 +493,104 @@ class _BookFormState extends ConsumerState<_BookForm> {
                 return null;
               },
             ),
-            const SizedBox(height: 8),
-            TextFormField(
-              key: const ValueKey('panditAddress'),
-              controller: _address,
-              decoration: InputDecoration(labelText: l10n.panditAddress),
-              validator: (v) =>
-                  (v ?? '').trim().length < 5 ? l10n.panditRequired : null,
+            if (_online) ...[
+              const SizedBox(height: 4),
+              SwitchListTile(
+                key: const ValueKey('panditShipPrasad'),
+                contentPadding: EdgeInsets.zero,
+                value: _shipPrasad,
+                onChanged: (v) => setState(() => _shipPrasad = v),
+                title: Text(l10n.panditShipPrasad),
+                subtitle: Text(l10n.panditShipPrasadNote),
+              ),
+            ],
+            if (needsAddress) ...[
+              const SizedBox(height: 8),
+              TextFormField(
+                key: const ValueKey('panditAddress'),
+                controller: _address,
+                decoration: InputDecoration(labelText: l10n.panditAddress),
+                validator: (v) =>
+                    (v ?? '').trim().length < 5 ? l10n.panditRequired : null,
+              ),
+              const SizedBox(height: 8),
+              TextFormField(
+                key: const ValueKey('panditBookZip'),
+                controller: _zip,
+                keyboardType: TextInputType.number,
+                maxLength: 5,
+                decoration: InputDecoration(
+                  labelText: l10n.panditZipLabel,
+                  counterText: '',
+                ),
+                validator: (v) =>
+                    isUsZip(v ?? '') ? null : l10n.panditZipInvalid,
+              ),
+            ],
+
+            // ---- Sankalp
+            const SizedBox(height: 12),
+            Text(l10n.panditSankalp, style: theme.textTheme.titleMedium),
+            Text(
+              l10n.panditSankalpNote,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.textMuted,
+              ),
             ),
             const SizedBox(height: 8),
             TextFormField(
-              key: const ValueKey('panditBookZip'),
-              controller: _zip,
-              keyboardType: TextInputType.number,
-              maxLength: 5,
+              key: const ValueKey('panditGotra'),
+              controller: _gotra,
+              maxLength: 60,
+              textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(
-                labelText: l10n.panditZipLabel,
+                labelText: l10n.profileGotra,
+                hintText: l10n.profileGotraHint,
                 counterText: '',
               ),
-              validator: (v) => isUsZip(v ?? '') ? null : l10n.panditZipInvalid,
             ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final p in profiles)
+                  FilterChip(
+                    key: ValueKey('sankalp_${p.id}'),
+                    selected: _picked.contains(p.id),
+                    onSelected: (on) => setState(
+                      () => on ? _picked.add(p.id) : _picked.remove(p.id),
+                    ),
+                    label: Text(p.name),
+                  ),
+                for (final (i, n) in _extraNames.indexed)
+                  InputChip(
+                    key: ValueKey('sankalpExtra$i'),
+                    label: Text(n),
+                    onDeleted: () => setState(() => _extraNames.removeAt(i)),
+                  ),
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('sankalpAddName'),
+                    controller: _extra,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: InputDecoration(
+                      labelText: l10n.panditSankalpAdd,
+                    ),
+                    onSubmitted: (_) => _addExtra(),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.panditSankalpAdd,
+                  onPressed: _addExtra,
+                  icon: const Icon(Icons.person_add_alt_1_outlined),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
             const SizedBox(height: 8),
             TextFormField(
               controller: _notes,

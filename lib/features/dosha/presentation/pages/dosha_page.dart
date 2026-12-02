@@ -7,6 +7,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../astrology/presentation/utils/astrology_localization.dart';
 import '../../domain/entities/kaal_sarp_result.dart';
 import '../../domain/entities/manglik_result.dart';
+import '../../../pandit/domain/pandit.dart';
+import '../../../pandit/presentation/widgets/pandit_links.dart';
 import '../../domain/entities/sade_sati.dart';
 import '../../domain/entities/zodiac_signs.dart';
 import '../../domain/usecases/check_pitra_grahan_dosha.dart';
@@ -83,12 +85,20 @@ class _DoshaReportView extends ConsumerWidget {
         Text(l10n.doshaIntro, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),
         _ManglikCard(result: report.manglik),
+        if (report.manglik.isEffectivelyManglik)
+          const BookRemedyPooja(pooja: Pooja.navgraha, tag: 'manglik'),
         const SizedBox(height: 12),
         _KaalSarpCard(result: report.kaalSarp, locked: locked),
+        if (report.kaalSarp.isPresent)
+          const BookRemedyPooja(pooja: Pooja.kaalSarp, tag: 'kaalSarp'),
         const SizedBox(height: 12),
         _SadeSatiCard(report: report.sadeSati, locked: locked),
+        if (report.sadeSati.isActive)
+          const BookRemedyPooja(pooja: Pooja.navgraha, tag: 'sadeSati'),
         const SizedBox(height: 12),
         _PitraCard(result: report.pitra, locked: locked),
+        if (report.pitra.isPresent)
+          const BookRemedyPooja(pooja: Pooja.shraddh, tag: 'pitra'),
         const SizedBox(height: 12),
         _GrahanCard(result: report.grahan, locked: locked),
         const SizedBox(height: 12),

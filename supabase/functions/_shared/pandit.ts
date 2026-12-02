@@ -68,9 +68,13 @@ export interface Booking {
   name: string;
   phone: string;
   email: string | null;
-  address: string;
-  zip: string;
+  address: string | null;
+  zip: string | null;
   notes: string | null;
+  mode?: "home" | "online";
+  video_link?: string | null;
+  ship_prasad?: boolean;
+  sankalp?: { name: string; gotra?: string; relation?: string }[];
   contact_pref: string[];
   repeat: string;
   price_cents: number;
@@ -95,6 +99,27 @@ export interface Pandit {
   stripe_account_id: string | null;
   payouts_enabled: boolean;
   status: string;
+  offers_online?: boolean;
+  video_link?: string | null;
+}
+
+/** An https meeting link (Zoom, Google Meet…), as the database accepts. */
+export function isMeetingLink(value: string): boolean {
+  return /^https:\/\/\S+$/.test(value) && value.length <= 300;
+}
+
+const online = (b: Booking) => b.mode === "online";
+
+/** Where the pooja happens, for messages. */
+function where(b: Booking): string {
+  if (online(b)) return "online (video)";
+  return b.zip ? `near ZIP ${b.zip}` : "at the family's home";
+}
+
+/** The sankalp names, e.g. "Ritesh (Kashyap gotra), Priya". */
+function sankalpLine(b: Booking): string {
+  const names = (b.sankalp ?? []).map((s) => s.gotra ? `${s.name} (${s.gotra} gotra)` : s.name);
+  return names.length ? ` Sankalp: ${names.join(", ")}.` : "";
 }
 
 export async function loadBooking(db: SupabaseClient, id: string) {
@@ -121,6 +146,9 @@ export const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 const pooja = (b: Booking) => POOJAS[b.pooja] ?? b.pooja;
 
+const findLink = (b: Booking) =>
+  `${APP_URL}#/pandit/find?pooja=${b.pooja}&mode=${b.mode ?? "home"}` +
+  (b.zip ? `&zip=${b.zip}` : "");
 const familyLink = (b: Booking) => `${APP_URL}#/pandit/bookings?id=${b.id}`;
 const panditLink = (b: Booking) => `${APP_URL}#/partner?booking=${b.id}`;
 
@@ -147,9 +175,12 @@ export async function tell(
     case "requested":
       await notify(toPandit(p), {
         subject: `New booking request: ${what}, ${at}`,
-        text: `New request from ${b.name}: ${what} on ${at} near ZIP ${b.zip}, ` +
+        text: `New request from ${b.name}: ${what} on ${at} ${where(b)}, ` +
           `${money(b.price_cents)} (you receive ${money(b.price_cents - b.fee_cents)}). ` +
-          `Please accept or decline by ${when(b.respond_by ?? b.slot_start, p.time_zone)}.`,
+          `Please accept or decline by ${when(b.respond_by ?? b.slot_start, p.time_zone)}.` +
+          (online(b) && !p.video_link ? " Add your meeting link when you accept." : "") +
+          (b.ship_prasad ? " The family asked for prasad by post." : "") +
+          sankalpLine(b),
         link: panditLink(b),
       });
       await notify(toFamily(b), {
@@ -163,7 +194,8 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `Confirmed: ${what} with ${p.display_name}`,
         text: `${p.display_name} accepted your ${what} on ${at}. ` +
-          `${money(b.price_cents)} was charged. Pandit's phone: ${p.phone}.`,
+          `${money(b.price_cents)} was charged. Pandit's phone: ${p.phone}.` +
+          (online(b) && b.video_link ? ` Join the pooja online: ${b.video_link}` : ""),
         link: familyLink(b),
       });
       break;
@@ -173,7 +205,7 @@ export async function tell(
         subject: `${p.display_name} can't make it`,
         text: `${p.display_name} ${event === "declined" ? "is not available" : "did not answer in time"} ` +
           `for your ${what} on ${at}. The hold on your card was released. Please choose another pandit.`,
-        link: `${APP_URL}#/pandit?pooja=${b.pooja}&zip=${b.zip}`,
+        link: findLink(b),
       });
       break;
     case "cancelled_by_family":
@@ -196,7 +228,7 @@ export async function tell(
         subject: `${p.display_name} cancelled your booking`,
         text: `${p.display_name} had to cancel your ${what} on ${at}. ` +
           `You get a full refund. Please choose another pandit.`,
-        link: `${APP_URL}#/pandit?pooja=${b.pooja}&zip=${b.zip}`,
+        link: findLink(b),
       });
       break;
     case "on_the_way":
@@ -217,12 +249,16 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `Reminder: ${what} ${extra.hours === 2 ? "in 2 hours" : "tomorrow"}`,
         text: `Reminder: ${what} with ${p.display_name} on ${at}. Keep the samagri ready; ` +
-          `the checklist is in the app.`,
+          `the checklist is in the app.` +
+          (online(b) && b.video_link ? ` Join online: ${b.video_link}` : ""),
         link: familyLink(b),
       });
       await notify(toPandit(p), {
         subject: `Reminder: ${what} ${extra.hours === 2 ? "in 2 hours" : "tomorrow"}`,
-        text: `Reminder: ${what} for ${b.name} on ${at} at ${b.address}.`,
+        text: online(b)
+          ? `Reminder: online ${what} for ${b.name} on ${at}. Your link: ${b.video_link ?? "add it in the app"}.` +
+            sankalpLine(b)
+          : `Reminder: ${what} for ${b.name} on ${at} at ${b.address}.` + sankalpLine(b),
         link: panditLink(b),
       });
       break;

@@ -480,3 +480,115 @@ do $$ begin
     end;
 end $$;
 reset role;
+
+-- ---------- Pandit tab: online poojas, sankalp, prices, top pandits ----------
+-- Not online yet: online search is empty and an online booking is refused.
+set role authenticated;
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if exists (select 1 from public.search_pandits('10001', 'satyanarayan', null, 'online')) then
+        raise exception 'pandit listed online without offering it';
+    end if;
+    begin
+        perform public.create_pandit_booking(
+            (select service_id from public.search_pandits('75201', 'satyanarayan')),
+            ((current_date + 5)::timestamp + time '10:00') at time zone 'America/Chicago',
+            'Family', '2145550101', 'f@example.com', null, null, null, '{email}', 'none',
+            'online');
+        raise exception 'online booking allowed without online price';
+    exception when invalid_parameter_value then null;
+    end;
+end $$;
+
+-- The pandit turns on online poojas with a price; they can't set a bad link.
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+update public.pandits set offers_online = true, video_link = 'https://meet.example.com/ramesh';
+update public.pandit_services set online_price_cents = 15100 where pooja = 'satyanarayan';
+do $$ begin
+    begin
+        update public.pandits set video_link = 'javascript:alert(1)';
+        raise exception 'bad video link accepted';
+    exception when check_violation then null;
+    end;
+end $$;
+
+-- Anyone finds the pandit online from any ZIP (or none), at the online price.
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$
+declare
+    svc uuid := (select service_id from public.search_pandits('10001', 'satyanarayan', null, 'online'));
+    at10 timestamptz := ((current_date + 5)::timestamp + time '10:00') at time zone 'America/Chicago';
+    b public.pandit_bookings;
+begin
+    if svc is null
+       or (select price_cents from public.search_pandits('', 'satyanarayan', null, 'online')) <> 15100
+       or (select price_cents from public.search_pandits('75201', 'satyanarayan')) <> 25100 then
+        raise exception 'online search or prices wrong';
+    end if;
+    if (select min_price_cents from public.pandit_pooja_prices('75201') where pooja = 'satyanarayan') <> 25100
+       or (select min_price_cents from public.pandit_pooja_prices('10001', 'online')
+           where pooja = 'satyanarayan') <> 15100
+       or exists (select 1 from public.pandit_pooja_prices('10001')) then
+        raise exception 'pooja prices wrong';
+    end if;
+    if (select count(*) from public.top_pandits('75201')) <> 1
+       or (select from_price_cents from public.top_pandits('75201')) <> 25100
+       or exists (select 1 from public.top_pandits('10001')) then
+        raise exception 'top pandits wrong';
+    end if;
+
+    -- Online booking: online price, no address needed, sankalp cleaned.
+    b := public.create_pandit_booking(svc, at10, 'Family', '2145550101', 'f@example.com',
+        'ignored when not shipping', null, null, '{email}', 'none', 'online',
+        '[{"name":" Ritesh ","gotra":"Kashyap","relation":"Self"},{"name":""},{"gotra":"x"},
+          {"name":"Priya","extra":"dropped"}]'::jsonb, false);
+    if b.mode <> 'online' or b.price_cents <> 15100 or b.address is not null
+       or b.ship_prasad or b.sankalp <> '[{"name":"Ritesh","gotra":"Kashyap","relation":"Self"},
+                                          {"name":"Priya"}]'::jsonb then
+        raise exception 'online booking wrong: %', row_to_json(b);
+    end if;
+    begin
+        perform public.create_pandit_booking(svc, at10 + interval '1 day', 'F', '2145550101',
+            null, null, null, null, null, 'none', 'online', '[]', true);
+        raise exception 'prasad shipping without an address allowed';
+    exception when invalid_parameter_value then null;
+    end;
+    begin
+        perform public.create_pandit_booking(svc, at10 + interval '1 day', 'F', '2145550101',
+            null, null, null, null, null, 'none', 'home');
+        raise exception 'home booking without an address allowed';
+    exception when invalid_parameter_value then null;
+    end;
+end $$;
+
+-- The pandit sees the sankalp and mode; only they can set the link once accepted.
+reset role;
+update public.pandit_bookings set status = 'accepted' where mode = 'online';
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    if (select sankalp -> 0 ->> 'gotra' from public.pandit_inbox() where mode = 'online') <> 'Kashyap' then
+        raise exception 'pandit cannot see the sankalp';
+    end if;
+    perform public.pandit_set_video_link(
+        (select id from public.pandit_inbox() where mode = 'online'), 'https://zoom.example.com/j/1');
+end $$;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+    perform public.pandit_set_video_link(
+        (select id from public.pandit_bookings limit 1), 'https://evil.example.com');
+end $$;
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if (select b ->> 'video_link' from public.my_pandit_bookings() b where b ->> 'mode' = 'online')
+       <> 'https://zoom.example.com/j/1' then
+        raise exception 'family does not see the pandit''s link, or a stranger changed it';
+    end if;
+end $$;
+
+-- Gotra is saved on a family's birth profile.
+insert into public.birth_profiles (id, user_id, name, gender, relationship, date_of_birth,
+    birth_time, birth_city, latitude, longitude, timezone, gotra)
+values ('p-gotra', '55555555-5555-5555-5555-555555555555', 'Ritesh', 'Male', 'Self',
+    '1988-04-12', '06:30', 'Dallas', 32.77, -96.79, 'America/Chicago', 'Kashyap');
+reset role;

@@ -189,6 +189,9 @@ String refusalText(AppLocalizations l10n, String code) => switch (code) {
   'wrong_status' => l10n.panditWrongStatus,
   'slot_not_offered' || 'slot_out_of_range' => l10n.panditSlotTaken,
   'pandit_unavailable' || 'service_not_found' => l10n.panditUnavailable,
+  'not_offered_online' => l10n.panditNotOnline,
+  'address_required' => l10n.panditAddressNeeded,
+  'video_link_required' || 'bad_link' => l10n.partnerVideoLinkNeeded,
   _ => l10n.panditActionFailed,
 };
 
@@ -234,4 +237,67 @@ Widget? homeLeading(BuildContext context) {
     onPressed: () => context.go('/home'),
     icon: const Icon(Icons.home_rounded),
   );
+}
+
+/// Find pandits for [pooja], at home near [zip] or online.
+String findPanditPath({Pooja? pooja, String? zip, PanditMode? mode}) {
+  final q = {
+    'pooja': ?pooja?.name,
+    if (zip != null && zip.isNotEmpty) 'zip': zip,
+    'mode': ?mode?.name,
+  };
+  return Uri(
+    path: '/pandit/find',
+    queryParameters: q.isEmpty ? null : q,
+  ).toString();
+}
+
+/// Book one pandit for [pooja].
+String bookPanditPath(
+  String panditId,
+  Pooja pooja, {
+  String? zip,
+  PanditMode mode = PanditMode.home,
+}) => Uri(
+  path: '/pandit/book/$panditId',
+  queryParameters: {
+    'pooja': pooja.name,
+    if (zip != null && zip.isNotEmpty) 'zip': zip,
+    'mode': mode.name,
+  },
+).toString();
+
+/// "At my home" / "Online (video)".
+class PanditModeSwitch extends StatelessWidget {
+  final PanditMode mode;
+  final ValueChanged<PanditMode> onChanged;
+
+  const PanditModeSwitch({
+    super.key,
+    required this.mode,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SegmentedButton<PanditMode>(
+      key: const ValueKey('panditMode'),
+      showSelectedIcon: false,
+      segments: [
+        ButtonSegment(
+          value: PanditMode.home,
+          icon: const Icon(Icons.home_outlined),
+          label: Text(l10n.panditAtHome),
+        ),
+        ButtonSegment(
+          value: PanditMode.online,
+          icon: const Icon(Icons.videocam_outlined),
+          label: Text(l10n.panditOnline),
+        ),
+      ],
+      selected: {mode},
+      onSelectionChanged: (s) => onChanged(s.first),
+    );
+  }
 }

@@ -90,6 +90,95 @@ enum PanditBookingStatus {
 
 enum RepeatRule { none, monthly, yearly }
 
+/// Where the pooja happens: the pandit comes to the family's home, or
+/// performs it live on video.
+enum PanditMode {
+  home,
+  online;
+
+  static PanditMode parse(String? value) =>
+      value == 'online' ? PanditMode.online : PanditMode.home;
+}
+
+/// One name the pandit takes in the sankalp, with the family's gotra.
+class SankalpName {
+  final String name;
+  final String? gotra;
+  final String? relation;
+
+  const SankalpName({required this.name, this.gotra, this.relation});
+
+  factory SankalpName.fromJson(Map<String, dynamic> json) => SankalpName(
+    name: json['name'] as String? ?? '',
+    gotra: json['gotra'] as String?,
+    relation: json['relation'] as String?,
+  );
+
+  Map<String, Object> toJson() => {
+    'name': name.trim(),
+    if ((gotra ?? '').trim().isNotEmpty) 'gotra': gotra!.trim(),
+    if ((relation ?? '').trim().isNotEmpty) 'relation': relation!.trim(),
+  };
+
+  /// "Ritesh (Kashyap gotra)".
+  String label(String Function(String gotra) gotraLabel) =>
+      (gotra ?? '').isEmpty ? name : '$name (${gotraLabel(gotra!)})';
+}
+
+/// The lowest price of one pooja among the pandits on offer.
+class PoojaPrice {
+  final Pooja pooja;
+  final int minPriceCents;
+  final int pandits;
+
+  const PoojaPrice(this.pooja, this.minPriceCents, this.pandits);
+}
+
+/// A pandit in "Top pandits near you".
+class TopPandit {
+  final String id;
+  final String name;
+  final List<String> languages;
+  final int? yearsExperience;
+  final double? rating;
+  final int ratingCount;
+  final String? city;
+  final String? state;
+  final double? distanceMiles;
+  final String? photoPath;
+  final int fromPriceCents;
+
+  const TopPandit({
+    required this.id,
+    required this.name,
+    this.languages = const [],
+    this.yearsExperience,
+    this.rating,
+    this.ratingCount = 0,
+    this.city,
+    this.state,
+    this.distanceMiles,
+    this.photoPath,
+    required this.fromPriceCents,
+  });
+
+  factory TopPandit.fromRow(Map<String, dynamic> row) => TopPandit(
+    id: row['id'] as String,
+    name: row['display_name'] as String,
+    languages: _strings(row['languages']),
+    yearsExperience: (row['years_experience'] as num?)?.toInt(),
+    rating: (row['rating_avg'] as num?)?.toDouble(),
+    ratingCount: (row['rating_count'] as num?)?.toInt() ?? 0,
+    city: row['city'] as String?,
+    state: row['state'] as String?,
+    distanceMiles: (row['distance_miles'] as num?)?.toDouble(),
+    photoPath: row['photo_path'] as String?,
+    fromPriceCents: (row['from_price_cents'] as num?)?.toInt() ?? 0,
+  );
+
+  String get place => [city, state].whereType<String>().join(', ');
+}
+
 /// Ways to send booking updates.
 enum ContactChannel { email, sms, whatsapp }
 
@@ -105,7 +194,9 @@ class PanditMatch {
   final String timeZone;
   final String? city;
   final String? state;
-  final double distanceMiles;
+
+  /// Null for online searches without a ZIP code.
+  final double? distanceMiles;
   final String serviceId;
   final int priceCents;
   final int minutes;
@@ -125,7 +216,7 @@ class PanditMatch {
     this.timeZone = 'America/Chicago',
     this.city,
     this.state,
-    this.distanceMiles = 0,
+    this.distanceMiles,
     required this.serviceId,
     required this.priceCents,
     required this.minutes,
@@ -144,7 +235,7 @@ class PanditMatch {
     timeZone: row['time_zone'] as String? ?? 'America/Chicago',
     city: row['city'] as String?,
     state: row['state'] as String?,
-    distanceMiles: (row['distance_miles'] as num?)?.toDouble() ?? 0,
+    distanceMiles: (row['distance_miles'] as num?)?.toDouble(),
     serviceId: row['service_id'] as String,
     priceCents: (row['price_cents'] as num).toInt(),
     minutes: (row['duration_minutes'] as num).toInt(),
@@ -196,12 +287,16 @@ class PanditService {
   final int minutes;
   final bool active;
 
+  /// Price when performed online; null when not offered online.
+  final int? onlinePriceCents;
+
   const PanditService({
     this.id,
     required this.pooja,
     required this.priceCents,
     required this.minutes,
     this.active = true,
+    this.onlinePriceCents,
   });
 
   static PanditService? fromRow(Map<String, dynamic> row) {
@@ -213,6 +308,7 @@ class PanditService {
       priceCents: (row['price_cents'] as num).toInt(),
       minutes: (row['duration_minutes'] as num).toInt(),
       active: row['active'] as bool? ?? true,
+      onlinePriceCents: (row['online_price_cents'] as num?)?.toInt(),
     );
   }
 }
@@ -268,6 +364,12 @@ class PanditProfile {
   final bool refereesChecked;
   final DateTime? submittedAt;
 
+  /// Also performs poojas live on video.
+  final bool offersOnline;
+
+  /// Default meeting link for online poojas.
+  final String? videoLink;
+
   const PanditProfile({
     this.id,
     required this.name,
@@ -311,6 +413,8 @@ class PanditProfile {
     this.addressNote,
     this.refereesChecked = false,
     this.submittedAt,
+    this.offersOnline = false,
+    this.videoLink,
   });
 
   factory PanditProfile.fromRow(Map<String, dynamic> row) => PanditProfile(
@@ -364,6 +468,8 @@ class PanditProfile {
     addressNote: row['address_note'] as String?,
     refereesChecked: row['referees_checked'] as bool? ?? false,
     submittedAt: DateTime.tryParse('${row['submitted_at'] ?? ''}'),
+    offersOnline: row['offers_online'] as bool? ?? false,
+    videoLink: row['video_link'] as String?,
   );
 
   /// Columns the pandit may write themselves.
@@ -501,6 +607,12 @@ class PanditBooking {
   final String? panditNote;
   final String? cancelledBy;
   final bool reviewed;
+  final PanditMode mode;
+
+  /// The pandit's meeting link for an online pooja, once accepted.
+  final String? videoLink;
+  final bool shipPrasad;
+  final List<SankalpName> sankalp;
 
   const PanditBooking({
     required this.id,
@@ -530,6 +642,10 @@ class PanditBooking {
     this.panditNote,
     this.cancelledBy,
     this.reviewed = false,
+    this.mode = PanditMode.home,
+    this.videoLink,
+    this.shipPrasad = false,
+    this.sankalp = const [],
   });
 
   factory PanditBooking.fromRow(Map<String, dynamic> row) {
@@ -563,8 +679,17 @@ class PanditBooking {
       panditNote: row['pandit_note'] as String?,
       cancelledBy: row['cancelled_by'] as String?,
       reviewed: row['reviewed'] as bool? ?? false,
+      mode: PanditMode.parse(row['mode'] as String?),
+      videoLink: row['video_link'] as String?,
+      shipPrasad: row['ship_prasad'] as bool? ?? false,
+      sankalp: [
+        for (final e in row['sankalp'] is List ? row['sankalp'] as List : [])
+          if (e is Map) SankalpName.fromJson(Map<String, dynamic>.from(e)),
+      ],
     );
   }
+
+  bool get isOnline => mode == PanditMode.online;
 
   /// What the pandit receives after the commission.
   int get earningsCents => priceCents - feeCents;
@@ -628,6 +753,12 @@ String formatUsd(int cents) {
     (_) => ',',
   );
   return rest == 0 ? '\$$whole' : '\$$whole.${rest.toString().padLeft(2, '0')}';
+}
+
+/// An https meeting link (Zoom, Google Meet…), as the server accepts.
+bool isMeetingLink(String value) {
+  final v = value.trim();
+  return v.length <= 300 && RegExp(r'^https://\S+$').hasMatch(v);
 }
 
 /// A US ZIP code: exactly five digits.

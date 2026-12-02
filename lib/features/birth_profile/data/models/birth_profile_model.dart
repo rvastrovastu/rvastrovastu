@@ -27,6 +27,10 @@ class BirthProfileModel {
   /// It must not be replaced by the user's current/device location.
   final BirthLocation location;
 
+  /// Family gotra, said in the sankalp when a pandit performs a pooja.
+  /// Optional; null or empty when not given.
+  final String? gotra;
+
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -39,6 +43,7 @@ class BirthProfileModel {
     required this.birthTime,
     this.birthTimeKnown = true,
     required this.location,
+    this.gotra,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -51,6 +56,7 @@ class BirthProfileModel {
     required String birthTime,
     bool birthTimeKnown = true,
     required BirthLocation location,
+    String? gotra,
   }) {
     final now = DateTime.now();
 
@@ -63,6 +69,7 @@ class BirthProfileModel {
       birthTime: birthTime,
       birthTimeKnown: birthTimeKnown,
       location: location,
+      gotra: gotra,
       createdAt: now,
       updatedAt: now,
     );
@@ -131,6 +138,7 @@ class BirthProfileModel {
       birthTime: json['birth_time'] as String? ?? '',
       birthTimeKnown: json['birth_time_known'] as bool? ?? true,
       location: location,
+      gotra: json['gotra'] as String?,
       createdAt: createdAt,
       updatedAt: updatedAt,
     );
@@ -151,6 +159,8 @@ class BirthProfileModel {
       'latitude': location.latitude,
       'longitude': location.longitude,
       'timezone': location.timezone,
+      // Only sent once set, so saving works before the cloud knows gotra.
+      'gotra': ?gotra,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
     };
@@ -165,6 +175,7 @@ class BirthProfileModel {
     String? birthTime,
     bool? birthTimeKnown,
     BirthLocation? location,
+    String? gotra,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -177,9 +188,16 @@ class BirthProfileModel {
       birthTime: birthTime ?? this.birthTime,
       birthTimeKnown: birthTimeKnown ?? this.birthTimeKnown,
       location: location ?? this.location,
+      gotra: gotra ?? this.gotra,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
+  }
+
+  /// The gotra, or null when not given.
+  String? get gotraOrNull {
+    final g = gotra?.trim() ?? '';
+    return g.isEmpty ? null : g;
   }
 
   static String _generateId() {

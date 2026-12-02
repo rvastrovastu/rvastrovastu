@@ -4,7 +4,7 @@
 //   family:  cancel | report
 //   admin:   refund | resolve
 //
-// Body: { booking_id, action, note?, amount_cents? }  →  { status }
+// Body: { booking_id, action, note?, amount_cents?, video_link? }  →  { status }
 // Secrets: STRIPE_SECRET_KEY; optional ADMIN_EMAIL (problem reports).
 //
 // Refund rules (same as consultations): the family gets everything back if
@@ -13,7 +13,17 @@
 // are not refunded.
 
 import Stripe from "npm:stripe@17.7.0";
-import { admin, Booking, caller, cors, json, loadBooking, stripe, tell } from "../_shared/pandit.ts";
+import {
+  admin,
+  Booking,
+  caller,
+  cors,
+  isMeetingLink,
+  json,
+  loadBooking,
+  stripe,
+  tell,
+} from "../_shared/pandit.ts";
 
 const HOUR = 3600_000;
 
@@ -25,7 +35,13 @@ Deno.serve(async (req) => {
   const user = await caller(req);
   if (!user) return json({ error: "unauthorized" }, 401);
 
-  let body: { booking_id?: unknown; action?: unknown; note?: unknown; amount_cents?: unknown };
+  let body: {
+    booking_id?: unknown;
+    action?: unknown;
+    note?: unknown;
+    amount_cents?: unknown;
+    video_link?: unknown;
+  };
   try {
     body = await req.json();
   } catch (_) {
@@ -90,6 +106,15 @@ Deno.serve(async (req) => {
       case "accept": {
         if (!isPandit) return denied();
         if (b.status !== "requested") return stale();
+        // Online poojas need the meeting link the family will join.
+        let videoLink: string | null = null;
+        if (b.mode === "online") {
+          const given = typeof body.video_link === "string" ? body.video_link.trim() : "";
+          videoLink = given || p.video_link || null;
+          if (!videoLink || !isMeetingLink(videoLink)) {
+            return json({ error: "video_link_required" }, 400);
+          }
+        }
         try {
           await pay.paymentIntents.capture(b.payment_intent_id!);
         } catch (error) {
@@ -102,6 +127,7 @@ Deno.serve(async (req) => {
           status: "accepted",
           captured_at: new Date().toISOString(),
           pandit_note: note,
+          ...(videoLink ? { video_link: videoLink } : {}),
         });
         if (!moved) return stale();
         await tell("accepted", moved, p);
@@ -117,6 +143,7 @@ Deno.serve(async (req) => {
       }
       case "on_the_way": {
         if (!isPandit) return denied();
+        if (b.mode === "online") return stale();
         if (now < start - 6 * HOUR) return json({ error: "too_early" }, 409);
         const moved = await move(["accepted"], { status: "on_the_way" });
         if (!moved) return stale();

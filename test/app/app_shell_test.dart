@@ -19,7 +19,7 @@ void main() {
               '/kundali',
               '/festivals',
               '/vastu',
-              '/consult',
+              '/pandit',
             ])
               StatefulShellBranch(
                 routes: [
@@ -65,9 +65,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('/kundali page'), findsOneWidget);
 
-    await tester.tap(find.text(l10n.consultShort));
+    // Book a Pandit is the fifth tab; Consult is inside it now.
+    expect(find.text(l10n.consultShort), findsNothing);
+    await tester.tap(find.text(l10n.navPandit));
     await tester.pumpAndSettle();
-    expect(find.text('/consult page'), findsOneWidget);
+    expect(find.text('/pandit page'), findsOneWidget);
 
     await tester.tap(find.text(l10n.navToday));
     await tester.pumpAndSettle();

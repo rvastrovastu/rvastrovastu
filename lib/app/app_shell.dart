@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import 'onboarding_status.dart';
 
-/// Bottom-tab scaffold for the five main areas. Each tab keeps its own
+/// Bottom-tab scaffold for the five main areas: Today, Kundali, Calendar,
+/// Vastu and Pandit. Each tab keeps its own
 /// navigation stack; detail screens (Dosha, Muhurat, profiles…) open full
 /// screen above the tabs.
 class AppShell extends StatelessWidget {
@@ -49,10 +50,12 @@ class AppShell extends StatelessWidget {
             selectedIcon: const Icon(Icons.home_work),
             label: l10n.vastu,
           ),
+          // Book a Pandit; Talk to a Pandit (consultations) is inside it.
           NavigationDestination(
-            icon: const Icon(Icons.support_agent_outlined),
-            selectedIcon: const Icon(Icons.support_agent),
-            label: l10n.consultShort,
+            key: const ValueKey('navPandit'),
+            icon: const Icon(Icons.temple_hindu_outlined),
+            selectedIcon: const Icon(Icons.temple_hindu),
+            label: l10n.navPandit,
           ),
         ],
       ),

@@ -288,6 +288,19 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
           icon: const Icon(Icons.credit_card_rounded),
           label: Text(l10n.panditPayToSend(formatUsd(b.priceCents))),
         ),
+      if (b.isOnline &&
+          s.isConfirmed &&
+          s != PanditBookingStatus.completed &&
+          b.videoLink != null)
+        FilledButton.icon(
+          key: ValueKey('panditJoinVideo_${b.id}'),
+          onPressed: () => launchUrl(
+            Uri.parse(b.videoLink!),
+            mode: LaunchMode.externalApplication,
+          ),
+          icon: const Icon(Icons.videocam_rounded),
+          label: Text(l10n.panditJoinVideo),
+        ),
       if (s.isConfirmed &&
           s != PanditBookingStatus.completed &&
           b.panditPhone != null)
@@ -314,14 +327,16 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
           s == PanditBookingStatus.expired ||
           (s == PanditBookingStatus.cancelled && b.cancelledBy == 'pandit'))
         FilledButton(
-          onPressed: () =>
-              context.go('/pandit?pooja=${b.poojaKey}&zip=${b.zip}'),
+          onPressed: () => context.go(
+            findPanditPath(pooja: b.pooja, zip: b.zip, mode: b.mode),
+          ),
           child: Text(l10n.panditFindAnother),
         ),
       if (s == PanditBookingStatus.completed)
         OutlinedButton(
-          onPressed: () =>
-              context.go('/pandit?pooja=${b.poojaKey}&zip=${b.zip}'),
+          onPressed: () => context.go(
+            findPanditPath(pooja: b.pooja, zip: b.zip, mode: b.mode),
+          ),
           child: Text(l10n.panditBookAgain),
         ),
       if (const {

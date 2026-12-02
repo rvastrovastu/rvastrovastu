@@ -50,6 +50,7 @@ import '../features/pandit/presentation/live_vidhi_page.dart';
 import '../features/pandit/presentation/my_pandit_bookings_page.dart';
 import '../features/pandit/presentation/partner/partner_join_page.dart';
 import '../features/pandit/presentation/partner/partner_portal_page.dart';
+import '../features/pandit/presentation/pandit_hub_page.dart';
 import '../features/pandit/presentation/partner/partner_widgets.dart';
 
 class AppRouter {
@@ -134,9 +135,68 @@ class AppRouter {
               ),
             ],
           ),
-          // Personal consultations: book, pay and see your bookings.
+          // Book a Pandit, with Talk to a Pandit (the consultations that
+          // were the Consult tab) inside it.
           StatefulShellBranch(
             routes: [
+              GoRoute(
+                path: '/pandit',
+                // Old links (emails, bookmarks) carried the search here.
+                redirect: (context, state) {
+                  final q = state.uri.queryParameters;
+                  if (state.uri.path == '/pandit' &&
+                      (q.containsKey('pooja') || q.containsKey('zip'))) {
+                    return Uri(
+                      path: '/pandit/find',
+                      queryParameters: q,
+                    ).toString();
+                  }
+                  return null;
+                },
+                builder: (context, state) => const PanditHubPage(),
+                routes: [
+                  GoRoute(
+                    path: 'find',
+                    builder: (context, state) {
+                      final q = state.uri.queryParameters;
+                      return FindPanditPage(
+                        key: ValueKey('${q['pooja']}${q['zip']}${q['mode']}'),
+                        initialZip: q['zip'],
+                        initialPooja: Pooja.byName(q['pooja']),
+                        initialMode: q['mode'] == null
+                            ? null
+                            : PanditMode.parse(q['mode']),
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'book/:id',
+                    builder: (context, state) {
+                      final q = state.uri.queryParameters;
+                      return BookPanditPage(
+                        panditId: state.pathParameters['id']!,
+                        pooja: Pooja.byName(q['pooja']) ?? Pooja.satyanarayan,
+                        zip: q['zip'] ?? '',
+                        mode: PanditMode.parse(q['mode']),
+                        match: state.extra is PanditMatch
+                            ? state.extra as PanditMatch
+                            : null,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'bookings',
+                    builder: (context, state) => MyPanditBookingsPage(
+                      highlight: state.uri.queryParameters['id'],
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'vidhi/:id',
+                    builder: (context, state) =>
+                        LiveVidhiPage(bookingId: state.pathParameters['id']!),
+                  ),
+                ],
+              ),
               GoRoute(
                 path: '/consult',
                 builder: (context, state) {
@@ -290,45 +350,6 @@ class AppRouter {
           mode: state.uri.queryParameters['mode'],
           partnerTab: state.uri.queryParameters['tab'] == 'partner',
         ),
-      ),
-      // Book a Pandit (families).
-      GoRoute(
-        path: '/pandit',
-        builder: (context, state) {
-          final q = state.uri.queryParameters;
-          return FindPanditPage(
-            key: ValueKey('${q['pooja']}${q['zip']}'),
-            initialZip: q['zip'],
-            initialPooja: Pooja.byName(q['pooja']),
-          );
-        },
-        routes: [
-          GoRoute(
-            path: 'book/:id',
-            builder: (context, state) {
-              final q = state.uri.queryParameters;
-              return BookPanditPage(
-                panditId: state.pathParameters['id']!,
-                pooja: Pooja.byName(q['pooja']) ?? Pooja.satyanarayan,
-                zip: q['zip'] ?? '',
-                match: state.extra is PanditMatch
-                    ? state.extra as PanditMatch
-                    : null,
-              );
-            },
-          ),
-          GoRoute(
-            path: 'bookings',
-            builder: (context, state) => MyPanditBookingsPage(
-              highlight: state.uri.queryParameters['id'],
-            ),
-          ),
-          GoRoute(
-            path: 'vidhi/:id',
-            builder: (context, state) =>
-                LiveVidhiPage(bookingId: state.pathParameters['id']!),
-          ),
-        ],
       ),
       // The pandits' own side (separate sign-in).
       GoRoute(

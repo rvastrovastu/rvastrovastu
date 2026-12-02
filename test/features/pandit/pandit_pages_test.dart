@@ -9,7 +9,12 @@ import 'package:rv_astro_vastu/features/pandit/presentation/book_pandit_page.dar
 import 'package:rv_astro_vastu/features/pandit/presentation/find_pandit_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/live_vidhi_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/my_pandit_bookings_page.dart';
+import 'package:rv_astro_vastu/features/pandit/presentation/pandit_hub_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/pandit_providers.dart';
+import 'package:rv_astro_vastu/features/pandit/domain/pandit_suggestions.dart';
+import 'package:rv_astro_vastu/features/birth_profile/data/models/birth_profile_model.dart';
+import 'package:rv_astro_vastu/features/birth_profile/domain/entities/birth_location.dart';
+import 'package:rv_astro_vastu/features/birth_profile/presentation/providers/birth_profile_provider.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_join_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_portal_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_widgets.dart';
@@ -39,7 +44,13 @@ PanditBooking _booking(
   PanditBookingStatus status, {
   String id = 'b1',
   int step = 0,
+  PanditMode mode = PanditMode.home,
+  String? videoLink,
+  List<SankalpName> sankalp = const [],
 }) => PanditBooking(
+  mode: mode,
+  videoLink: videoLink,
+  sankalp: sankalp,
   id: id,
   panditId: 'p1',
   panditName: 'Pt Ramesh Sharma',
@@ -73,6 +84,27 @@ class FakeRepo extends PanditRepository {
   DateTime? bookedStart;
   String? bookedService;
   Set<ContactChannel>? bookedContact;
+  PanditMode? searchedMode;
+  PanditMode? bookedMode;
+  String? bookedAddress;
+  bool? bookedPrasad;
+  List<SankalpName>? bookedSankalp;
+  String? acceptedLink;
+  Map<Pooja, PoojaPrice> prices = {
+    Pooja.satyanarayan: const PoojaPrice(Pooja.satyanarayan, 15100, 3),
+  };
+  List<TopPandit> top = [
+    const TopPandit(
+      id: 'p1',
+      name: 'Pt. Ramesh Sharma',
+      rating: 4.9,
+      ratingCount: 37,
+      city: 'Irving',
+      state: 'TX',
+      distanceMiles: 10,
+      fromPriceCents: 15100,
+    ),
+  ];
 
   @override
   Future<PanditRules> rules() async => const PanditRules();
@@ -85,7 +117,34 @@ class FakeRepo extends PanditRepository {
     required String zip,
     required Pooja pooja,
     String? language,
-  }) async => matches;
+    PanditMode mode = PanditMode.home,
+  }) async {
+    searchedMode = mode;
+    return matches;
+  }
+
+  @override
+  Future<Map<Pooja, PoojaPrice>> poojaPrices({
+    required String zip,
+    required PanditMode mode,
+  }) async => prices;
+
+  @override
+  Future<List<TopPandit>> topPandits({
+    required String zip,
+    required PanditMode mode,
+  }) async => top;
+
+  @override
+  Future<List<PanditService>> panditServices(String panditId) async => const [
+    PanditService(
+      id: 's1',
+      pooja: Pooja.satyanarayan,
+      priceCents: 25100,
+      minutes: 120,
+      onlinePriceCents: 15100,
+    ),
+  ];
 
   @override
   Future<(List<WeeklyHours>, Set<DateTime>, List<(DateTime, DateTime)>)>
@@ -115,12 +174,19 @@ class FakeRepo extends PanditRepository {
     required String name,
     required String phone,
     String? email,
-    required String address,
-    required String zip,
+    String? address,
+    String? zip,
     String? notes,
     required Set<ContactChannel> contact,
     required RepeatRule repeat,
+    PanditMode mode = PanditMode.home,
+    List<SankalpName> sankalp = const [],
+    bool shipPrasad = false,
   }) async {
+    bookedMode = mode;
+    bookedAddress = address;
+    bookedPrasad = shipPrasad;
+    bookedSankalp = sankalp;
     bookedService = serviceId;
     bookedStart = start;
     bookedContact = {...contact};
@@ -144,7 +210,9 @@ class FakeRepo extends PanditRepository {
     String action, {
     String? note,
     int? amountCents,
+    String? videoLink,
   }) async {
+    if (action == 'accept') acceptedLink = videoLink;
     actions.add((bookingId, action));
     return action == 'start' ? 'in_progress' : null;
   }
@@ -281,13 +349,64 @@ class FakeAuth extends AuthService {
   }
 }
 
+class _Profiles extends BirthProfilesNotifier {
+  final List<BirthProfileModel> value;
+  _Profiles(this.value);
+
+  @override
+  List<BirthProfileModel> build() => value;
+
+  @override
+  Future<void> updateProfile(BirthProfileModel profile) async {
+    gotraSaved[profile.id] = profile.gotra;
+  }
+}
+
+class _ActiveProfile extends BirthProfileNotifier {
+  final BirthProfileModel? value;
+  _ActiveProfile(this.value);
+
+  @override
+  BirthProfileModel? build() => value;
+}
+
+final gotraSaved = <String, String?>{};
+
+BirthProfileModel _person(
+  String id,
+  String name,
+  String relationship, {
+  String? gotra,
+}) => BirthProfileModel(
+  id: id,
+  name: name,
+  gender: 'Male',
+  relationship: relationship,
+  dateOfBirth: DateTime(1988, 4, 12),
+  birthTime: '06:30',
+  location: const BirthLocation(
+    city: 'Dallas',
+    latitude: 32.77,
+    longitude: -96.79,
+    timezone: 'America/Chicago',
+  ),
+  gotra: gotra,
+  createdAt: DateTime(2026),
+  updatedAt: DateTime(2026),
+);
+
 void main() {
   setUpAll(tzdata.initializeTimeZones);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   late FakeRepo repo;
   late FakeAuth auth;
+  late List<PanditSuggestion> suggestions;
+  late List<BirthProfileModel> family;
   setUp(() {
+    gotraSaved.clear();
+    suggestions = const [];
+    family = const [];
     repo = FakeRepo();
     // Signed in with an account unless a test makes it a guest.
     auth = FakeAuth()
@@ -306,15 +425,33 @@ void main() {
     final router = GoRouter(
       initialLocation: location,
       routes: [
-        GoRoute(path: '/pandit', builder: (_, _) => const FindPanditPage()),
+        GoRoute(path: '/pandit', builder: (_, _) => const PanditHubPage()),
+        GoRoute(
+          path: '/pandit/find',
+          builder: (_, state) {
+            final q = state.uri.queryParameters;
+            return FindPanditPage(
+              initialZip: q['zip'],
+              initialPooja: Pooja.byName(q['pooja']),
+              initialMode: q['mode'] == null
+                  ? null
+                  : PanditMode.parse(q['mode']),
+            );
+          },
+        ),
         GoRoute(
           path: '/pandit/book/:id',
           builder: (_, state) => BookPanditPage(
             panditId: state.pathParameters['id']!,
             pooja: Pooja.satyanarayan,
-            zip: '75201',
+            zip: state.uri.queryParameters['zip'] ?? '75201',
+            mode: PanditMode.parse(state.uri.queryParameters['mode']),
             match: _match,
           ),
+        ),
+        GoRoute(
+          path: '/consult',
+          builder: (_, _) => const Text('consult page'),
         ),
         GoRoute(
           path: '/pandit/bookings',
@@ -363,6 +500,12 @@ void main() {
           ),
           authUserIdProvider.overrideWithValue('u1'),
           authServiceProvider.overrideWithValue(auth),
+          panditSuggestionsProvider.overrideWith((ref) async => suggestions),
+          panditHubBookingsProvider.overrideWith((ref) async => repo.bookings),
+          birthProfilesProvider.overrideWith(() => _Profiles(family)),
+          birthProfileProvider.overrideWith(
+            () => _ActiveProfile(family.firstOrNull),
+          ),
         ],
         child: MaterialApp.router(
           routerConfig: router,
@@ -384,7 +527,7 @@ void main() {
     testWidgets(
       'search by ZIP shows nearby pandits in a dropdown and as cards',
       (tester) async {
-        final l10n = await pump(tester, '/pandit');
+        final l10n = await pump(tester, '/pandit/find');
         await tester.enterText(find.byKey(const ValueKey('panditZip')), '752');
         await tester.tap(find.byKey(const ValueKey('panditSearch')));
         await tester.pump();
@@ -413,7 +556,7 @@ void main() {
 
     testWidgets('no pandits nearby says so', (tester) async {
       repo.matches = [];
-      final l10n = await pump(tester, '/pandit');
+      final l10n = await pump(tester, '/pandit/find');
       await tester.enterText(find.byKey(const ValueKey('panditZip')), '10001');
       await tester.tap(find.byKey(const ValueKey('panditSearch')));
       await tester.pumpAndSettle();
@@ -421,6 +564,140 @@ void main() {
         find.text(l10n.panditNoneFound(l10n.poojaSatyanarayan, 'Dallas, TX')),
         findsOneWidget,
       );
+    });
+
+    testWidgets(
+      'the Pandit tab shows For you, real "from" prices and top pandits',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'pandit_zip': '75201'});
+        suggestions = const [
+          PanditSuggestion(
+            source: SuggestionSource.kundali,
+            reason: SuggestionReason.manglik,
+            pooja: Pooja.navgraha,
+            subject: 'Ritesh',
+          ),
+        ];
+        final l10n = await pump(tester, '/pandit', size: const Size(420, 2600));
+        expect(find.byKey(const ValueKey('panditMode')), findsOneWidget);
+        expect(find.text('75201'), findsOneWidget);
+        expect(find.byKey(const ValueKey('hubForYou_manglik')), findsOneWidget);
+        expect(find.text(l10n.panditSuggestManglik('Ritesh')), findsOneWidget);
+        // Satyanarayan has pandits from $151; the others none yet.
+        expect(find.text(l10n.panditFromPrice('\$151')), findsOneWidget);
+        expect(find.text(l10n.panditNoneYet), findsNWidgets(5));
+        expect(find.byKey(const ValueKey('hubTop_p1')), findsOneWidget);
+
+        // Talk to a Pandit replaces the Consult tab.
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('hubTalkAstrologer')),
+        );
+        await tester.tap(find.byKey(const ValueKey('hubTalkAstrologer')));
+        await tester.pumpAndSettle();
+        expect(find.text('consult page'), findsOneWidget);
+      },
+    );
+
+    testWidgets('a pooja tile opens its pandits near the saved ZIP code', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'pandit_zip': '75201'});
+      await pump(tester, '/pandit', size: const Size(420, 2600));
+      await tester.tap(find.byKey(const ValueKey('hubPooja_satyanarayan')));
+      await tester.pumpAndSettle();
+      expect(find.byType(FindPanditPage), findsOneWidget);
+      expect(find.byKey(const ValueKey('panditCard_p1')), findsOneWidget);
+      expect(repo.searchedMode, PanditMode.home);
+    });
+
+    testWidgets('online search needs no ZIP code', (tester) async {
+      await pump(tester, '/pandit/find?mode=online');
+      expect(find.byKey(const ValueKey('panditZip')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('panditSearch')));
+      await tester.pumpAndSettle();
+      expect(repo.searchedMode, PanditMode.online);
+      expect(find.byKey(const ValueKey('panditCard_p1')), findsOneWidget);
+    });
+
+    testWidgets(
+      'online booking: no address unless prasad is posted; sankalp names '
+      'come from the family and the gotra is saved for next time',
+      (tester) async {
+        family = [
+          _person('a', 'Ritesh', 'Self'),
+          _person('b', 'Priya', 'Spouse'),
+          _person('c', 'Dada', 'Parent', gotra: 'Bharadwaj'),
+        ];
+        await pump(
+          tester,
+          '/pandit/book/p1?mode=online',
+          size: const Size(420, 5000),
+        );
+        expect(find.byKey(const ValueKey('panditAddress')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('panditShipPrasad')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('panditAddress')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('panditShipPrasad')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('panditAddress')), findsNothing);
+
+        // Everyone saved is picked; Priya is left out, a name is added.
+        await tester.enterText(
+          find.byKey(const ValueKey('panditGotra')),
+          'Kashyap',
+        );
+        await tester.tap(find.byKey(const ValueKey('sankalp_b')));
+        await tester.enterText(
+          find.byKey(const ValueKey('sankalpAddName')),
+          'Aarav',
+        );
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('sankalpExtra0')), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('panditTime0')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('panditLocalTime')), findsOneWidget);
+        await tester.enterText(
+          find.byKey(const ValueKey('panditName')),
+          'Ritesh',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('panditPhone')),
+          '214 555 0101',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('panditEmail')),
+          'r@example.com',
+        );
+        await tester.ensureVisible(find.byKey(const ValueKey('panditRequest')));
+        await tester.tap(find.byKey(const ValueKey('panditRequest')));
+        await tester.pumpAndSettle();
+
+        expect(repo.bookedMode, PanditMode.online);
+        expect(repo.bookedAddress, isNull);
+        expect(repo.bookedPrasad, isFalse);
+        expect(
+          [for (final n in repo.bookedSankalp!) (n.name, n.gotra)],
+          [('Ritesh', 'Kashyap'), ('Dada', 'Bharadwaj'), ('Aarav', 'Kashyap')],
+        );
+        // Saved on Ritesh's profile, not on Dada's (has one) or Priya's.
+        expect(gotraSaved, {'a': 'Kashyap'});
+      },
+    );
+
+    testWidgets('an accepted online pooja has a Join video button', (
+      tester,
+    ) async {
+      repo.bookings = [
+        _booking(
+          PanditBookingStatus.accepted,
+          mode: PanditMode.online,
+          videoLink: 'https://zoom.example.com/j/1',
+        ),
+      ];
+      await pump(tester, '/pandit/bookings');
+      expect(find.byKey(const ValueKey('panditJoinVideo_b1')), findsOneWidget);
     });
 
     testWidgets(
@@ -790,6 +1067,50 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('accept_q1')));
       await tester.pumpAndSettle();
       expect(repo.actions, [('q1', 'accept')]);
+    });
+
+    testWidgets('accepting an online pooja asks for the meeting link', (
+      tester,
+    ) async {
+      repo.profile = PanditProfile(
+        id: 'p1',
+        name: 'Pt Ramesh Sharma',
+        phone: '5551234567',
+        zip: '75038',
+        status: PanditStatus.approved,
+        payoutsEnabled: true,
+        hasStripeAccount: true,
+        submittedAt: DateTime(2026, 11, 1),
+        offersOnline: true,
+      );
+      repo.inboxRows = [
+        _booking(
+          PanditBookingStatus.requested,
+          id: 'q2',
+          mode: PanditMode.online,
+          sankalp: const [SankalpName(name: 'Ritesh', gotra: 'Kashyap')],
+        ),
+      ];
+      final l10n = await pump(tester, '/partner');
+      expect(find.textContaining('Ritesh (Kashyap'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('accept_q2')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerVideoLinkField')),
+        'zoom',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerVideoLinkSave')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.partnerVideoLinkNeeded), findsOneWidget);
+      expect(repo.actions, isEmpty);
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerVideoLinkField')),
+        'https://zoom.us/j/123',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerVideoLinkSave')));
+      await tester.pumpAndSettle();
+      expect(repo.actions, [('q2', 'accept')]);
+      expect(repo.acceptedLink, 'https://zoom.us/j/123');
     });
 
     testWidgets('the pandit starts the pooja and moves the live steps', (

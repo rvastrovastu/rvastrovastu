@@ -135,14 +135,68 @@ class PanditRepository {
     required String zip,
     required Pooja pooja,
     String? language,
+    PanditMode mode = PanditMode.home,
   }) => _run(() async {
     final rows = await _plain().rpc(
       'search_pandits',
-      params: {'p_zip': zip, 'p_pooja': pooja.name, 'p_language': language},
+      params: {
+        'p_zip': zip,
+        'p_pooja': pooja.name,
+        'p_language': language,
+        'p_mode': mode.name,
+      },
     );
     return [
       for (final row in rows as List)
         PanditMatch.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  /// The lowest price of each pooja on offer near [zip] (or online).
+  Future<Map<Pooja, PoojaPrice>> poojaPrices({
+    required String zip,
+    required PanditMode mode,
+  }) => _run(() async {
+    final rows = await _plain().rpc(
+      'pandit_pooja_prices',
+      params: {'p_zip': zip, 'p_mode': mode.name},
+    );
+    final prices = <Pooja, PoojaPrice>{};
+    for (final row in (rows as List).cast<Map>()) {
+      final pooja = Pooja.byName(row['pooja'] as String?);
+      if (pooja == null) continue;
+      prices[pooja] = PoojaPrice(
+        pooja,
+        (row['min_price_cents'] as num).toInt(),
+        (row['pandit_count'] as num?)?.toInt() ?? 0,
+      );
+    }
+    return prices;
+  });
+
+  /// The poojas one listed pandit offers (for "Top pandits").
+  Future<List<PanditService>> panditServices(String panditId) => _run(() async {
+    final rows = await _plain()
+        .from('pandit_services')
+        .select()
+        .eq('pandit_id', panditId)
+        .eq('active', true);
+    return [for (final row in rows) ?PanditService.fromRow(row)]
+      ..sort((a, b) => a.pooja.index - b.pooja.index);
+  });
+
+  /// Best-rated pandits near [zip] (or online).
+  Future<List<TopPandit>> topPandits({
+    required String zip,
+    required PanditMode mode,
+  }) => _run(() async {
+    final rows = await _plain().rpc(
+      'top_pandits',
+      params: {'p_zip': zip, 'p_mode': mode.name},
+    );
+    return [
+      for (final row in rows as List)
+        TopPandit.fromRow(Map<String, dynamic>.from(row as Map)),
     ];
   });
 
@@ -202,11 +256,14 @@ class PanditRepository {
     required String name,
     required String phone,
     String? email,
-    required String address,
-    required String zip,
+    String? address,
+    String? zip,
     String? notes,
     required Set<ContactChannel> contact,
     required RepeatRule repeat,
+    PanditMode mode = PanditMode.home,
+    List<SankalpName> sankalp = const [],
+    bool shipPrasad = false,
   }) async {
     final client = await _session();
     return _run(() async {
@@ -218,11 +275,17 @@ class PanditRepository {
           'p_name': name.trim(),
           'p_phone': phone.trim(),
           'p_email': email?.trim(),
-          'p_address': address.trim(),
-          'p_zip': zip.trim(),
+          'p_address': address?.trim(),
+          'p_zip': zip?.trim(),
           'p_notes': notes?.trim(),
           'p_contact_pref': [for (final c in contact) c.name],
           'p_repeat': repeat.name,
+          'p_mode': mode.name,
+          'p_sankalp': [
+            for (final n in sankalp)
+              if (n.name.trim().isNotEmpty) n.toJson(),
+          ],
+          'p_ship_prasad': shipPrasad,
         },
       );
       return (row as Map)['id'] as String;
@@ -276,6 +339,7 @@ class PanditRepository {
     String action, {
     String? note,
     int? amountCents,
+    String? videoLink,
   }) async {
     final client = _plain();
     if (client.auth.currentSession == null) throw const PanditNeedsSignIn();
@@ -287,6 +351,7 @@ class PanditRepository {
           'action': action,
           'note': ?note,
           'amount_cents': ?amountCents,
+          'video_link': ?videoLink,
         },
       );
       return (res.data as Map?)?['status'] as String?;
@@ -356,6 +421,7 @@ class PanditRepository {
       'price_cents': service.priceCents,
       'duration_minutes': service.minutes,
       'active': service.active,
+      'online_price_cents': service.onlinePriceCents,
     }, onConflict: 'pandit_id,pooja'),
   );
 
@@ -411,6 +477,14 @@ class PanditRepository {
         PanditBooking.fromRow(Map<String, dynamic>.from(row as Map)),
     ];
   });
+
+  /// Changes the meeting link of an accepted online booking.
+  Future<void> setVideoLink(String bookingId, String link) => _run(
+    () => _account().rpc(
+      'pandit_set_video_link',
+      params: {'p_booking': bookingId, 'p_link': link.trim()},
+    ),
+  );
 
   Future<void> setVidhiStep(String bookingId, int step) => _run(
     () => _account().rpc(

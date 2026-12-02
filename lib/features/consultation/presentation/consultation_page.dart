@@ -140,6 +140,16 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
 
     return Scaffold(
       appBar: AppBar(
+        // Inside the Pandit tab now: back to Book a Pandit when opened
+        // straight from a link or the tab.
+        leading: GoRouter.of(context).canPop()
+            ? null
+            : IconButton(
+                key: const ValueKey('consultBackToPandit'),
+                tooltip: l10n.panditBookTitle,
+                onPressed: () => context.go('/pandit'),
+                icon: const Icon(Icons.arrow_back_rounded),
+              ),
         title: Text(l10n.consultTitle),
         actions: [
           IconButton(

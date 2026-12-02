@@ -267,11 +267,14 @@ Future<void> _act(
   String id,
   String action, {
   String? note,
+  String? videoLink,
 }) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   try {
-    await ref.read(panditRepositoryProvider).act(id, action, note: note);
+    await ref
+        .read(panditRepositoryProvider)
+        .act(id, action, note: note, videoLink: videoLink);
     messenger.showSnackBar(SnackBar(content: Text(l10n.partnerDone)));
   } on PanditRefused catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(refusalText(l10n, e.code))));
@@ -280,6 +283,111 @@ Future<void> _act(
     messenger.showSnackBar(SnackBar(content: Text(l10n.panditActionFailed)));
   }
   ref.invalidate(panditInboxProvider);
+}
+
+/// Asks for the meeting link of an online pooja; [initial] is the
+/// pandit's saved default.
+Future<String?> _askVideoLink(BuildContext context, String? initial) =>
+    showDialog<String>(
+      context: context,
+      builder: (context) => _VideoLinkDialog(initial: initial),
+    );
+
+class _VideoLinkDialog extends StatefulWidget {
+  final String? initial;
+
+  const _VideoLinkDialog({this.initial});
+
+  @override
+  State<_VideoLinkDialog> createState() => _VideoLinkDialogState();
+}
+
+class _VideoLinkDialogState extends State<_VideoLinkDialog> {
+  late final _controller = TextEditingController(text: widget.initial ?? '');
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.partnerVideoLinkTitle),
+      content: TextField(
+        key: const ValueKey('partnerVideoLinkField'),
+        controller: _controller,
+        keyboardType: TextInputType.url,
+        decoration: InputDecoration(
+          hintText: 'https://zoom.us/j/…',
+          helperText: l10n.partnerVideoLinkHelp,
+          helperMaxLines: 2,
+          errorText: _error,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.panditKeep),
+        ),
+        FilledButton(
+          key: const ValueKey('partnerVideoLinkSave'),
+          onPressed: () {
+            final v = _controller.text.trim();
+            if (!isMeetingLink(v)) {
+              setState(() => _error = l10n.partnerVideoLinkNeeded);
+              return;
+            }
+            Navigator.pop(context, v);
+          },
+          child: Text(l10n.panditSend),
+        ),
+      ],
+    );
+  }
+}
+
+/// Online, prasad by post and the sankalp names, for the pandit's cards.
+List<Widget> _bookingExtras(BuildContext context, PanditBooking b) {
+  final l10n = context.l10n;
+  final theme = Theme.of(context);
+  final small = theme.textTheme.bodySmall;
+  return [
+    if (b.isOnline)
+      Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.videocam_outlined,
+              size: 16,
+              color: AppColors.accent,
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                b.shipPrasad
+                    ? '${l10n.panditOnline} · ${l10n.panditShipPrasad}'
+                    : l10n.panditOnline,
+                style: small?.copyWith(color: AppColors.accent),
+              ),
+            ),
+          ],
+        ),
+      ),
+    if (b.sankalp.isNotEmpty)
+      Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Text(
+          '${l10n.panditSankalp}: '
+          '${b.sankalp.map((n) => n.label(l10n.panditGotraOf)).join(', ')}',
+          style: small,
+        ),
+      ),
+  ];
 }
 
 Future<String?> _askReason(BuildContext context, String title) async {
@@ -406,11 +514,16 @@ class _RequestsTab extends ConsumerWidget {
               ),
               Text(formatSlot(context, b.slotStart, profile.timeZone)),
               Text(
-                '${b.name} · ${[if (b.city != null) b.city!, b.zip].join(' ')}',
+                [
+                  b.name,
+                  if (!b.isOnline)
+                    [if (b.city != null) b.city!, b.zip].join(' '),
+                ].join(' · '),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
+              ..._bookingExtras(context, b),
               if (b.notes != null) ...[
                 const SizedBox(height: 6),
                 Text('“${b.notes}”', style: theme.textTheme.bodySmall),
@@ -471,7 +584,23 @@ class _RequestsTab extends ConsumerWidget {
                   Expanded(
                     child: FilledButton(
                       key: ValueKey('accept_${b.id}'),
-                      onPressed: () => _act(context, ref, b.id, 'accept'),
+                      onPressed: () async {
+                        String? link;
+                        if (b.isOnline) {
+                          link = await _askVideoLink(
+                            context,
+                            profile.videoLink,
+                          );
+                          if (link == null || !context.mounted) return;
+                        }
+                        await _act(
+                          context,
+                          ref,
+                          b.id,
+                          'accept',
+                          videoLink: link,
+                        );
+                      },
                       child: Text(l10n.partnerAccept),
                     ),
                   ),
@@ -523,9 +652,17 @@ class _ScheduleTab extends ConsumerWidget {
               Text(formatSlot(context, b.slotStart, profile.timeZone)),
               const SizedBox(height: 4),
               Text('${b.name} · ${b.phone ?? ''}'),
+              ..._bookingExtras(context, b),
+              if (b.isOnline && b.videoLink != null)
+                Text(
+                  b.videoLink!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               if (b.address != null)
                 Text(
-                  '${b.address}, ${b.zip}',
+                  [b.address!, if (b.zip.isNotEmpty) b.zip].join(', '),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -544,7 +681,40 @@ class _ScheduleTab extends ConsumerWidget {
                           launchUrl(Uri(scheme: 'tel', path: b.phone)),
                       icon: const Icon(Icons.call_rounded),
                     ),
-                  if (b.address != null)
+                  if (b.isOnline) ...[
+                    if (b.videoLink != null)
+                      IconButton.outlined(
+                        tooltip: l10n.partnerOpenVideo,
+                        onPressed: () => launchUrl(
+                          Uri.parse(b.videoLink!),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        icon: const Icon(Icons.videocam_rounded),
+                      ),
+                    TextButton(
+                      key: ValueKey('changeLink_${b.id}'),
+                      onPressed: () async {
+                        final link = await _askVideoLink(context, b.videoLink);
+                        if (link == null || !context.mounted) return;
+                        final messenger = ScaffoldMessenger.of(context);
+                        try {
+                          await ref
+                              .read(panditRepositoryProvider)
+                              .setVideoLink(b.id, link);
+                          messenger.showSnackBar(
+                            SnackBar(content: Text(l10n.partnerDone)),
+                          );
+                        } catch (_) {
+                          messenger.showSnackBar(
+                            SnackBar(content: Text(l10n.panditActionFailed)),
+                          );
+                        }
+                        ref.invalidate(panditInboxProvider);
+                      },
+                      child: Text(l10n.partnerChangeLink),
+                    ),
+                  ],
+                  if (b.address != null && !b.isOnline)
                     IconButton.outlined(
                       tooltip: l10n.partnerDirections,
                       onPressed: () => launchUrl(
@@ -556,7 +726,7 @@ class _ScheduleTab extends ConsumerWidget {
                       ),
                       icon: const Icon(Icons.directions_rounded),
                     ),
-                  if (b.status == PanditBookingStatus.accepted)
+                  if (b.status == PanditBookingStatus.accepted && !b.isOnline)
                     OutlinedButton.icon(
                       key: ValueKey('onTheWay_${b.id}'),
                       onPressed: () => _act(context, ref, b.id, 'on_the_way'),

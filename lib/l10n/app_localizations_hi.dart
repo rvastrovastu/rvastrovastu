@@ -7813,4 +7813,330 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get accountTabPartner => 'पंडित पार्टनर';
+
+  @override
+  String get navPandit => 'पंडित';
+
+  @override
+  String get panditAtHome => 'मेरे घर पर';
+
+  @override
+  String get panditOnline => 'ऑनलाइन (वीडियो)';
+
+  @override
+  String get panditOnlineShort => 'ऑनलाइन';
+
+  @override
+  String get panditHomeNote => 'सत्यापित पंडित जो आपके घर आते हैं।';
+
+  @override
+  String get panditOnlineNote =>
+      'पंडित वीडियो पर लाइव पूजा करते हैं, आपके परिवार के नाम और गोत्र से। कहीं से भी बुक करें।';
+
+  @override
+  String get panditNotOnline => 'ये पंडित यह पूजा ऑनलाइन नहीं करते।';
+
+  @override
+  String get panditAddressNeeded => 'कृपया पता लिखें।';
+
+  @override
+  String get partnerVideoLinkNeeded =>
+      'https:// से शुरू होने वाला मीटिंग लिंक लिखें';
+
+  @override
+  String panditYourLocalTime(String time) {
+    return 'आपका समय: $time';
+  }
+
+  @override
+  String get panditShipPrasad => 'प्रसाद डाक से भेजें';
+
+  @override
+  String get panditShipPrasadNote =>
+      'पूजा के बाद पंडित प्रसाद आपके पते पर भेजते हैं।';
+
+  @override
+  String get panditSankalp => 'संकल्प';
+
+  @override
+  String get panditSankalpNote =>
+      'संकल्प में पंडित जो नाम लेंगे। आपके परिवार की सहेजी प्रोफ़ाइल यहाँ हैं; गोत्र अगली बार के लिए उनमें सहेजा जाता है।';
+
+  @override
+  String get panditSankalpAdd => 'नाम जोड़ें';
+
+  @override
+  String panditGotraOf(String gotra) {
+    return '$gotra गोत्र';
+  }
+
+  @override
+  String get profileGotra => 'गोत्र (वैकल्पिक)';
+
+  @override
+  String get profileGotraHint => 'जैसे कश्यप';
+
+  @override
+  String get profileGotraHelp => 'पंडित बुक करने पर संकल्प में लिया जाता है।';
+
+  @override
+  String get panditJoinVideo => 'वीडियो से जुड़ें';
+
+  @override
+  String get partnerOpenVideo => 'वीडियो खोलें';
+
+  @override
+  String get partnerVideoLinkTitle => 'मीटिंग लिंक';
+
+  @override
+  String get partnerVideoLinkHelp =>
+      'Zoom, Google Meet या कोई भी https लिंक जो परिवार खोल सके।';
+
+  @override
+  String get partnerChangeLink => 'लिंक बदलें';
+
+  @override
+  String get partnerOnlineTitle => 'ऑनलाइन पूजा करें';
+
+  @override
+  String get partnerOnlineNote =>
+      'कहीं के भी परिवार आपको वीडियो पूजा के लिए बुक कर सकते हैं।';
+
+  @override
+  String get partnerOnlinePriceNote =>
+      'जो पूजा आप ऑनलाइन करते हैं, उस पर ऑनलाइन दाम रखें (नीचे पूजा पर टैप करें)।';
+
+  @override
+  String get partnerOnlinePrice => 'ऑनलाइन दाम (वैकल्पिक)';
+
+  @override
+  String get partnerOnlinePriceHelp =>
+      'अगर यह पूजा ऑनलाइन नहीं करते तो खाली छोड़ें।';
+
+  @override
+  String partnerOnlinePriceShort(String price) {
+    return '$price ऑनलाइन';
+  }
+
+  @override
+  String get panditHubNext => 'आपकी अगली पूजा';
+
+  @override
+  String panditHubInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन में',
+      one: 'कल',
+      zero: 'आज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get panditHubDetails => 'विवरण';
+
+  @override
+  String get panditHubSearchHint => 'पूजा खोजें, जैसे सत्यनारायण';
+
+  @override
+  String get panditHubSetZip => 'ZIP कोड';
+
+  @override
+  String get panditHubZipPrompt =>
+      'अपने पास के पंडित और दाम देखने के लिए ZIP कोड लिखें।';
+
+  @override
+  String get panditHubForYou => 'आपके लिए';
+
+  @override
+  String get panditHubForYouNote =>
+      'आपकी कुंडली, कैलेंडर, वास्तु प्लान और परिवार से';
+
+  @override
+  String panditSuggestionSource(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'kundali': 'आपकी कुंडली से',
+      'calendar': 'कैलेंडर से',
+      'vastu': 'आपके वास्तु प्लान से',
+      'family': 'परिवार',
+      'other': 'आपके लिए',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String panditSuggestManglik(String name) {
+    return '$name की कुंडली में मांगलिक दोष। परिवार अक्सर इसके लिए नवग्रह शांति पूजा करवाते हैं।';
+  }
+
+  @override
+  String panditSuggestKaalSarp(String name) {
+    return '$name की कुंडली में काल सर्प दोष। काल सर्प दोष पूजा इसका सामान्य उपाय है।';
+  }
+
+  @override
+  String panditSuggestSadeSati(String name) {
+    return '$name की साढ़े साती चल रही है। इस दौरान अक्सर नवग्रह शांति पूजा की जाती है।';
+  }
+
+  @override
+  String panditSuggestPitra(String name) {
+    return '$name की कुंडली में पितृ दोष के योग। श्राद्ध या पितृ पूजा सामान्य उपाय है।';
+  }
+
+  @override
+  String panditSuggestFestival(String festival, String date) {
+    return '$festival $date को है। पूजा के लिए पंडित बुक करें।';
+  }
+
+  @override
+  String panditSuggestPurnima(String date) {
+    return 'पूर्णिमा $date को है: सत्यनारायण कथा का पारंपरिक दिन।';
+  }
+
+  @override
+  String panditSuggestVastu(String plan) {
+    return 'आपके प्लान \"$plan\" में बड़े वास्तु दोष हैं। वास्तु शांति सामान्य उपाय है।';
+  }
+
+  @override
+  String panditSuggestNamkaran(String name) {
+    return '$name का नामकरण आमतौर पर पहले हफ़्तों में होता है।';
+  }
+
+  @override
+  String panditSuggestAnnaprashan(String name) {
+    return '$name अन्नप्राशन (पहला अन्न) की सामान्य उम्र के पास है।';
+  }
+
+  @override
+  String panditSuggestMundan(String name) {
+    return '$name मुंडन की सामान्य उम्र में है।';
+  }
+
+  @override
+  String panditSuggestUpanayana(String name) {
+    return '$name उपनयन (जनेऊ) की सामान्य उम्र में है।';
+  }
+
+  @override
+  String get panditSeePandits => 'पंडित देखें';
+
+  @override
+  String get panditHubBrowse => 'अवसर से चुनें';
+
+  @override
+  String panditCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'popular': 'लोकप्रिय',
+      'home': 'घर',
+      'family': 'परिवार',
+      'planets': 'ग्रह और दोष',
+      'festivals': 'त्योहार',
+      'remembrance': 'श्राद्ध',
+      'talk': 'पंडित से बात',
+      'other': 'पूजा',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String panditFromPrice(String price) {
+    return '$price से';
+  }
+
+  @override
+  String get panditNoneYet => 'अभी कोई पंडित नहीं';
+
+  @override
+  String get panditHubTopNear => 'आपके पास के शीर्ष पंडित';
+
+  @override
+  String get panditHubTopOnline => 'शीर्ष ऑनलाइन पंडित';
+
+  @override
+  String get panditHubTopEmpty => 'अभी आपके पास कोई पंडित नहीं। ऑनलाइन देखें।';
+
+  @override
+  String get panditHubTopEmptyOnline => 'अभी कोई ऑनलाइन पंडित नहीं।';
+
+  @override
+  String get panditIdVerified => 'पहचान सत्यापित';
+
+  @override
+  String panditPickServiceTitle(String name) {
+    return '$name को बुक करें';
+  }
+
+  @override
+  String get panditHubNoServices => 'इन पंडित की यहाँ कोई पूजा सूचीबद्ध नहीं।';
+
+  @override
+  String get panditHubTalk => 'पंडित से बात करें';
+
+  @override
+  String get panditHubTalkAstrologer => 'हमारे ज्योतिषी से सलाह लें';
+
+  @override
+  String get panditHubTalkAstrologerNote =>
+      'कुंडली, विवाह, करियर या वास्तु: फ़ोन, WhatsApp या वीडियो पर।';
+
+  @override
+  String get panditHubTalkPandit => 'वीडियो पर पंडित से पूछें';
+
+  @override
+  String get panditHubTalkPanditNote =>
+      'मुहूर्त, कौन-सी पूजा करें, सामग्री के सवाल: छोटा वीडियो परामर्श।';
+
+  @override
+  String get panditHubRepeat => 'दोहराएँ और पिछली';
+
+  @override
+  String panditHubDue(String date) {
+    return 'अगली तारीख $date पक्की करने के लिए तैयार';
+  }
+
+  @override
+  String get panditConfirm => 'पक्का करें';
+
+  @override
+  String get panditRateShort => 'रेटिंग दें';
+
+  @override
+  String get panditHubWhy => 'परिवार यहाँ क्यों बुक करते हैं';
+
+  @override
+  String get panditHubTrust1 =>
+      'हर पंडित दिखने से पहले पहचान-सत्यापित होते हैं (सरकारी ID और लाइव सेल्फ़ी)।';
+
+  @override
+  String get panditHubTrust2 =>
+      'आपका कार्ड सिर्फ़ होल्ड होता है; पंडित के स्वीकार करने पर भुगतान। 24 घंटे पहले तक मुफ़्त रद्द।';
+
+  @override
+  String get panditHubTrust3 =>
+      'सामग्री सूची और विधि, कदम-दर-कदम, आपके फ़ोन पर पंडित के साथ लाइव चलती है।';
+
+  @override
+  String get panditHubTrust4 =>
+      'संकल्प के नाम और गोत्र आपकी परिवार प्रोफ़ाइल से आते हैं, दोबारा लिखने की ज़रूरत नहीं।';
+
+  @override
+  String panditLinkNext(String pooja) {
+    return 'आपकी अगली पूजा: $pooja';
+  }
+
+  @override
+  String get panditLinkBookRemedy => 'इसके लिए पंडित बुक करें';
+
+  @override
+  String get panditLinkBookForDay => 'पंडित बुक करें';
+
+  @override
+  String get panditLinkVastuShanti => 'वास्तु शांति बुक करें';
+
+  @override
+  String get panditLinkVastuShantiNote =>
+      'इस प्लान के दोषों के लिए पंडित वास्तु शांति कर सकते हैं, घर पर या ऑनलाइन।';
 }

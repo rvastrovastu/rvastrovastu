@@ -63,7 +63,13 @@ class PartnerSetupTab extends ConsumerWidget {
           ),
         PartnerPayoutsCard(profile: profile),
         const SizedBox(height: 12),
-        PartnerServicesCard(panditId: id, services: services),
+        PartnerOnlineCard(profile: profile),
+        const SizedBox(height: 12),
+        PartnerServicesCard(
+          panditId: id,
+          services: services,
+          online: profile.offersOnline,
+        ),
         const SizedBox(height: 12),
         if (hours != null)
           PartnerHoursCard(panditId: id, hours: hours.$1, daysOff: hours.$2),
@@ -192,14 +198,120 @@ class PartnerPayoutsCardState extends ConsumerState<PartnerPayoutsCard> {
   }
 }
 
+/// Online poojas: on or off, and the default meeting link.
+class PartnerOnlineCard extends ConsumerStatefulWidget {
+  final PanditProfile profile;
+
+  const PartnerOnlineCard({super.key, required this.profile});
+
+  @override
+  ConsumerState<PartnerOnlineCard> createState() => _PartnerOnlineCardState();
+}
+
+class _PartnerOnlineCardState extends ConsumerState<PartnerOnlineCard> {
+  late final _link = TextEditingController(
+    text: widget.profile.videoLink ?? '',
+  );
+  late bool _on = widget.profile.offersOnline;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _link.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final link = _link.text.trim();
+    if (link.isNotEmpty && !isMeetingLink(link)) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.partnerVideoLinkNeeded)),
+      );
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      await ref.read(panditRepositoryProvider).updateFields(
+        widget.profile.id!,
+        {'offers_online': _on, 'video_link': link.isEmpty ? null : link},
+      );
+      ref.invalidate(myPanditProfileProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.partnerSaved)));
+    } catch (error) {
+      debugPrint('[PARTNER] online: $error');
+      messenger.showSnackBar(SnackBar(content: Text(l10n.panditActionFailed)));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SwitchListTile(
+              key: const ValueKey('partnerOffersOnline'),
+              contentPadding: EdgeInsets.zero,
+              secondary: const Icon(Icons.videocam_outlined),
+              title: Text(l10n.partnerOnlineTitle),
+              subtitle: Text(l10n.partnerOnlineNote),
+              value: _on,
+              onChanged: (v) => setState(() => _on = v),
+            ),
+            if (_on)
+              TextField(
+                key: const ValueKey('partnerDefaultLink'),
+                controller: _link,
+                keyboardType: TextInputType.url,
+                decoration: InputDecoration(
+                  labelText: l10n.partnerVideoLinkTitle,
+                  hintText: 'https://zoom.us/j/…',
+                  helperText: l10n.partnerVideoLinkHelp,
+                ),
+              ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton(
+                key: const ValueKey('partnerSaveOnline'),
+                onPressed: _saving ? null : _save,
+                child: Text(l10n.partnerSave),
+              ),
+            ),
+            if (_on)
+              Text(
+                l10n.partnerOnlinePriceNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.textMuted,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class PartnerServicesCard extends ConsumerWidget {
   final String panditId;
   final List<PanditService> services;
+
+  /// The pandit performs online too: each pooja gets an online price.
+  final bool online;
 
   const PartnerServicesCard({
     super.key,
     required this.panditId,
     required this.services,
+    this.online = false,
   });
 
   Future<void> _edit(
@@ -215,6 +327,11 @@ class PartnerServicesCard extends ConsumerWidget {
       text: existing == null
           ? ''
           : (existing.priceCents / 100).toStringAsFixed(0),
+    );
+    final onlinePrice = TextEditingController(
+      text: existing?.onlinePriceCents == null
+          ? ''
+          : (existing!.onlinePriceCents! / 100).toStringAsFixed(0),
     );
     var minutes = existing?.minutes ?? pooja.typicalMinutes;
     var active = existing?.active ?? true;
@@ -254,6 +371,17 @@ class PartnerServicesCard extends ConsumerWidget {
                   prefixText: '\$ ',
                 ),
               ),
+              if (online)
+                TextField(
+                  key: const ValueKey('partnerOnlinePrice'),
+                  controller: onlinePrice,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: l10n.partnerOnlinePrice,
+                    helperText: l10n.partnerOnlinePriceHelp,
+                    prefixText: '\$ ',
+                  ),
+                ),
               const SizedBox(height: 8),
               DropdownButtonFormField<int>(
                 initialValue: minutes,
@@ -308,14 +436,20 @@ class PartnerServicesCard extends ConsumerWidget {
       ),
     );
     final dollars = double.tryParse(price.text.trim());
+    final onlineText = onlinePrice.text.trim();
+    final onlineDollars = double.tryParse(onlineText);
     price.dispose();
+    onlinePrice.dispose();
     if (result == null || !context.mounted) return;
     final repo = ref.read(panditRepositoryProvider);
     try {
       if (result == 'remove') {
         await repo.removeService(panditId, pooja);
       } else {
-        if (dollars == null || dollars < 10) {
+        if (dollars == null ||
+            dollars < 10 ||
+            (onlineText.isNotEmpty &&
+                (onlineDollars == null || onlineDollars < 10))) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text(l10n.partnerPriceInvalid)));
@@ -328,6 +462,12 @@ class PartnerServicesCard extends ConsumerWidget {
             priceCents: (dollars * 100).round(),
             minutes: minutes,
             active: active,
+            // Kept as it was when online is off; cleared when left empty.
+            onlinePriceCents: !online
+                ? existing?.onlinePriceCents
+                : onlineDollars == null
+                ? null
+                : (onlineDollars * 100).round(),
           ),
         );
       }
@@ -370,11 +510,29 @@ class PartnerServicesCard extends ConsumerWidget {
                   '${durationLabel(l10n, s.minutes)} · '
                   '${l10n.partnerNet(formatUsd((s.priceCents * (100 - rules.commissionPct) / 100).round()))}',
                 ),
-                trailing: Text(
-                  formatUsd(s.priceCents),
-                  style: TextStyle(
-                    color: s.active ? AppColors.primary : AppColors.textMuted,
-                  ),
+                trailing: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      formatUsd(s.priceCents),
+                      style: TextStyle(
+                        color: s.active
+                            ? AppColors.primary
+                            : AppColors.textMuted,
+                      ),
+                    ),
+                    if (online && s.onlinePriceCents != null)
+                      Text(
+                        l10n.partnerOnlinePriceShort(
+                          formatUsd(s.onlinePriceCents!),
+                        ),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.accent,
+                        ),
+                      ),
+                  ],
                 ),
                 onTap: () => _edit(context, ref, s),
               ),

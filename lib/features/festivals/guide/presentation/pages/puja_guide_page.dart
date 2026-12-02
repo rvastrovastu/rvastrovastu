@@ -1,3 +1,5 @@
+import '../../../../pandit/domain/pandit_suggestions.dart';
+import '../../../../pandit/presentation/widgets/pandit_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -40,6 +42,17 @@ class PujaGuidePage extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.festivalName(id.name)),
+          actions: [
+            if (poojaForObservance(id) case final pooja?)
+              Consumer(
+                builder: (context, ref, _) => IconButton(
+                  key: const ValueKey('guideBookPandit'),
+                  tooltip: l10n.panditLinkBookForDay,
+                  onPressed: () => openPanditsFor(context, ref, pooja),
+                  icon: const Icon(Icons.temple_hindu_outlined),
+                ),
+              ),
+          ],
           bottom: TabBar(
             tabs: [
               for (final tab in const ['about', 'vidhi', 'aarti'])

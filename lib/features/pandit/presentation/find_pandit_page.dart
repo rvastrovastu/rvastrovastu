@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
@@ -10,23 +9,28 @@ import '../domain/pandit.dart';
 import 'pandit_providers.dart';
 import 'widgets/pandit_widgets.dart';
 
-/// Book a Pandit, step 1: ZIP code, pooja and language, then the pandits
-/// who serve that area, in a dropdown and as cards.
+/// Book a Pandit, step 1: at home or online, ZIP code, pooja and language,
+/// then the pandits on offer, in a dropdown and as cards.
 class FindPanditPage extends ConsumerStatefulWidget {
   final String? initialZip;
   final Pooja? initialPooja;
+  final PanditMode? initialMode;
 
-  const FindPanditPage({super.key, this.initialZip, this.initialPooja});
+  const FindPanditPage({
+    super.key,
+    this.initialZip,
+    this.initialPooja,
+    this.initialMode,
+  });
 
   @override
   ConsumerState<FindPanditPage> createState() => _FindPanditPageState();
 }
 
 class _FindPanditPageState extends ConsumerState<FindPanditPage> {
-  static const _zipKey = 'pandit_zip';
-
   final _zip = TextEditingController();
   late Pooja _pooja = widget.initialPooja ?? Pooja.satyanarayan;
+  late PanditMode _mode = widget.initialMode ?? ref.read(panditModeProvider);
   String? _language;
   PanditQuery? _query;
 
@@ -34,12 +38,17 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
   void initState() {
     super.initState();
     final zip = widget.initialZip;
+    final online = _mode == PanditMode.online;
     if (zip != null && isUsZip(zip)) {
       _zip.text = zip;
-      _query = (zip: zip, pooja: _pooja, language: null);
-    } else {
-      SharedPreferences.getInstance().then((prefs) {
-        final saved = prefs.getString(_zipKey);
+    }
+    if (online || isUsZip(_zip.text)) {
+      if (widget.initialPooja != null || widget.initialZip != null) {
+        _query = (zip: _zip.text, pooja: _pooja, language: null, mode: _mode);
+      }
+    }
+    if (_zip.text.isEmpty) {
+      ref.read(savedPanditZipProvider.future).then((saved) {
         if (mounted && saved != null && _zip.text.isEmpty) {
           setState(() => _zip.text = saved);
         }
@@ -55,21 +64,29 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
 
   void _search() {
     final zip = _zip.text.trim();
-    if (!isUsZip(zip)) {
+    final online = _mode == PanditMode.online;
+    if (!online && !isUsZip(zip)) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.panditZipInvalid)));
       return;
     }
     FocusScope.of(context).unfocus();
-    SharedPreferences.getInstance().then((p) => p.setString(_zipKey, zip));
-    setState(() => _query = (zip: zip, pooja: _pooja, language: _language));
+    if (isUsZip(zip)) ref.read(savedPanditZipProvider.notifier).set(zip);
+    setState(
+      () => _query = (
+        zip: isUsZip(zip) ? zip : '',
+        pooja: _pooja,
+        language: _language,
+        mode: _mode,
+      ),
+    );
   }
 
   void _open(PanditMatch match) {
     final q = _query!;
     context.push(
-      '/pandit/book/${match.id}?pooja=${q.pooja.name}&zip=${q.zip}',
+      bookPanditPath(match.id, q.pooja, zip: q.zip, mode: q.mode),
       extra: match,
     );
   }
@@ -98,19 +115,37 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
         children: [
           Text(l10n.panditFindIntro, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
-          TextField(
-            key: const ValueKey('panditZip'),
-            controller: _zip,
-            keyboardType: TextInputType.number,
-            maxLength: 5,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (_) => _search(),
-            decoration: InputDecoration(
-              labelText: l10n.panditZipLabel,
-              prefixIcon: const Icon(Icons.location_on_outlined),
-              counterText: '',
+          PanditModeSwitch(
+            mode: _mode,
+            onChanged: (m) => setState(() {
+              _mode = m;
+              _query = null;
+            }),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            _mode == PanditMode.online
+                ? l10n.panditOnlineNote
+                : l10n.panditHomeNote,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: AppColors.textMuted,
             ),
           ),
+          const SizedBox(height: 12),
+          if (_mode == PanditMode.home)
+            TextField(
+              key: const ValueKey('panditZip'),
+              controller: _zip,
+              keyboardType: TextInputType.number,
+              maxLength: 5,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _search(),
+              decoration: InputDecoration(
+                labelText: l10n.panditZipLabel,
+                prefixIcon: const Icon(Icons.location_on_outlined),
+                counterText: '',
+              ),
+            ),
           const SizedBox(height: 12),
           DropdownButtonFormField<Pooja>(
             key: const ValueKey('panditPooja'),
@@ -182,7 +217,10 @@ class _Results extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final async = ref.watch(panditSearchProvider(query));
-    final place = ref.watch(zipPlaceProvider(query.zip)).value;
+    final online = query.mode == PanditMode.online;
+    final place = online
+        ? l10n.panditOnlineShort
+        : ref.watch(zipPlaceProvider(query.zip)).value;
 
     return async.when(
       loading: () => const Padding(
@@ -297,7 +335,8 @@ class _PanditCard extends StatelessWidget {
                     Text(
                       [
                         if (match.place.isNotEmpty) match.place,
-                        l10n.panditMilesAway(match.distanceMiles.round()),
+                        if (match.distanceMiles case final miles?)
+                          l10n.panditMilesAway(miles.round()),
                         if (match.yearsExperience != null)
                           l10n.panditYears(match.yearsExperience!),
                       ].join(' · '),

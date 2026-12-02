@@ -1,3 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../pandit/domain/pandit_suggestions.dart';
+import '../../../pandit/presentation/widgets/pandit_links.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -128,12 +132,31 @@ class ObservanceTile extends StatelessWidget {
             ),
           ),
           subtitle: Text(subtitle),
-          trailing: days >= 0 && days <= 7
-              ? Chip(
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (days >= 0 && days <= 7)
+                Chip(
                   label: Text(relativeDayLabel(l10n, today, observance.date)),
                   visualDensity: VisualDensity.compact,
-                )
-              : null,
+                ),
+              if (days >= 0 && poojaForObservance(observance.id) != null)
+                Consumer(
+                  builder: (context, ref, _) => IconButton(
+                    key: ValueKey(
+                      'observanceBook_${observance.id.name}_${observance.date.day}',
+                    ),
+                    tooltip: l10n.panditLinkBookForDay,
+                    onPressed: () => openPanditsFor(
+                      context,
+                      ref,
+                      poojaForObservance(observance.id)!,
+                    ),
+                    icon: const Icon(Icons.temple_hindu_outlined, size: 20),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

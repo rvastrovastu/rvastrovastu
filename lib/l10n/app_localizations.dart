@@ -10175,6 +10175,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pandit partner'**
   String get accountTabPartner;
+
+  /// No description provided for @navPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit'**
+  String get navPandit;
+
+  /// No description provided for @panditAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At my home'**
+  String get panditAtHome;
+
+  /// No description provided for @panditOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online (video)'**
+  String get panditOnline;
+
+  /// No description provided for @panditOnlineShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get panditOnlineShort;
+
+  /// No description provided for @panditHomeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified pandits who come to your home.'**
+  String get panditHomeNote;
+
+  /// No description provided for @panditOnlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A pandit performs the pooja live on video, in your family\'s names and gotra. Book from anywhere.'**
+  String get panditOnlineNote;
+
+  /// No description provided for @panditNotOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'This pandit doesn\'t do this pooja online.'**
+  String get panditNotOnline;
+
+  /// No description provided for @panditAddressNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add the address.'**
+  String get panditAddressNeeded;
+
+  /// No description provided for @partnerVideoLinkNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meeting link that starts with https://'**
+  String get partnerVideoLinkNeeded;
+
+  /// No description provided for @panditYourLocalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time: {time}'**
+  String panditYourLocalTime(String time);
+
+  /// No description provided for @panditShipPrasad.
+  ///
+  /// In en, this message translates to:
+  /// **'Send prasad by post'**
+  String get panditShipPrasad;
+
+  /// No description provided for @panditShipPrasadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The pandit posts the prasad to your address after the pooja.'**
+  String get panditShipPrasadNote;
+
+  /// No description provided for @panditSankalp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp'**
+  String get panditSankalp;
+
+  /// No description provided for @panditSankalpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Names the pandit says in the sankalp. Your saved family profiles are listed; the gotra is saved on them for next time.'**
+  String get panditSankalpNote;
+
+  /// No description provided for @panditSankalpAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get panditSankalpAdd;
+
+  /// No description provided for @panditGotraOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{gotra} gotra'**
+  String panditGotraOf(String gotra);
+
+  /// No description provided for @profileGotra.
+  ///
+  /// In en, this message translates to:
+  /// **'Gotra (optional)'**
+  String get profileGotra;
+
+  /// No description provided for @profileGotraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kashyap'**
+  String get profileGotraHint;
+
+  /// No description provided for @profileGotraHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Said in the sankalp when you book a pandit.'**
+  String get profileGotraHelp;
+
+  /// No description provided for @panditJoinVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Join video'**
+  String get panditJoinVideo;
+
+  /// No description provided for @partnerOpenVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video'**
+  String get partnerOpenVideo;
+
+  /// No description provided for @partnerVideoLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting link'**
+  String get partnerVideoLinkTitle;
+
+  /// No description provided for @partnerVideoLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom, Google Meet or any https link the family can open.'**
+  String get partnerVideoLinkHelp;
+
+  /// No description provided for @partnerChangeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Change link'**
+  String get partnerChangeLink;
+
+  /// No description provided for @partnerOnlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Perform poojas online'**
+  String get partnerOnlineTitle;
+
+  /// No description provided for @partnerOnlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families anywhere can book you for a pooja on video.'**
+  String get partnerOnlineNote;
+
+  /// No description provided for @partnerOnlinePriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an online price on each pooja you perform online (tap the pooja below).'**
+  String get partnerOnlinePriceNote;
+
+  /// No description provided for @partnerOnlinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Online price (optional)'**
+  String get partnerOnlinePrice;
+
+  /// No description provided for @partnerOnlinePriceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if you don\'t do this pooja online.'**
+  String get partnerOnlinePriceHelp;
+
+  /// No description provided for @partnerOnlinePriceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} online'**
+  String partnerOnlinePriceShort(String price);
+
+  /// No description provided for @panditHubNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next pooja'**
+  String get panditHubNext;
+
+  /// No description provided for @panditHubInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{today} =1{tomorrow} other{in {count} days}}'**
+  String panditHubInDays(int count);
+
+  /// No description provided for @panditHubDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get panditHubDetails;
+
+  /// No description provided for @panditHubSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a pooja, e.g. Satyanarayan'**
+  String get panditHubSearchHint;
+
+  /// No description provided for @panditHubSetZip.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP code'**
+  String get panditHubSetZip;
+
+  /// No description provided for @panditHubZipPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your ZIP code to see pandits and prices near you.'**
+  String get panditHubZipPrompt;
+
+  /// No description provided for @panditHubForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get panditHubForYou;
+
+  /// No description provided for @panditHubForYouNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Kundali, Calendar, Vastu plans and family'**
+  String get panditHubForYouNote;
+
+  /// No description provided for @panditSuggestionSource.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, kundali{FROM YOUR KUNDALI} calendar{FROM THE CALENDAR} vastu{FROM YOUR VASTU PLAN} family{FAMILY} other{FOR YOU}}'**
+  String panditSuggestionSource(String source);
+
+  /// No description provided for @panditSuggestManglik.
+  ///
+  /// In en, this message translates to:
+  /// **'Manglik dosha in {name}\'s chart. Families often do a Navgraha Shanti puja for it.'**
+  String panditSuggestManglik(String name);
+
+  /// No description provided for @panditSuggestKaalSarp.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaal Sarp dosha in {name}\'s chart. A Kaal Sarp dosh puja is the usual remedy.'**
+  String panditSuggestKaalSarp(String name);
+
+  /// No description provided for @panditSuggestSadeSati.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in Sade Sati. A Navgraha Shanti puja is often done during it.'**
+  String panditSuggestSadeSati(String name);
+
+  /// No description provided for @panditSuggestPitra.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitru dosha signs in {name}\'s chart. A Shraddh or pitru puja is the usual remedy.'**
+  String panditSuggestPitra(String name);
+
+  /// No description provided for @panditSuggestFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'{festival} is on {date}. Book a pandit for the puja.'**
+  String panditSuggestFestival(String festival, String date);
+
+  /// No description provided for @panditSuggestPurnima.
+  ///
+  /// In en, this message translates to:
+  /// **'Purnima is on {date}: the traditional day for Satyanarayan katha.'**
+  String panditSuggestPurnima(String date);
+
+  /// No description provided for @panditSuggestVastu.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan \"{plan}\" has major Vastu issues. Vastu Shanti is the usual remedy.'**
+  String panditSuggestVastu(String plan);
+
+  /// No description provided for @panditSuggestNamkaran.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s naming ceremony is usually done in the first weeks.'**
+  String panditSuggestNamkaran(String name);
+
+  /// No description provided for @panditSuggestAnnaprashan.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is near the usual age for Annaprashan, the first rice.'**
+  String panditSuggestAnnaprashan(String name);
+
+  /// No description provided for @panditSuggestMundan.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at the usual age for Mundan.'**
+  String panditSuggestMundan(String name);
+
+  /// No description provided for @panditSuggestUpanayana.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at the usual age for Upanayana (sacred thread).'**
+  String panditSuggestUpanayana(String name);
+
+  /// No description provided for @panditSeePandits.
+  ///
+  /// In en, this message translates to:
+  /// **'See pandits'**
+  String get panditSeePandits;
+
+  /// No description provided for @panditHubBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by occasion'**
+  String get panditHubBrowse;
+
+  /// No description provided for @panditCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, popular{Popular} home{Home} family{Family} planets{Planets & dosha} festivals{Festivals} remembrance{Remembrance} talk{Talk to a pandit} other{Poojas}}'**
+  String panditCategory(String category);
+
+  /// No description provided for @panditFromPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'from {price}'**
+  String panditFromPrice(String price);
+
+  /// No description provided for @panditNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits yet'**
+  String get panditNoneYet;
+
+  /// No description provided for @panditHubTopNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Top pandits near you'**
+  String get panditHubTopNear;
+
+  /// No description provided for @panditHubTopOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Top pandits online'**
+  String get panditHubTopOnline;
+
+  /// No description provided for @panditHubTopEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits listed near you yet. Try Online.'**
+  String get panditHubTopEmpty;
+
+  /// No description provided for @panditHubTopEmptyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits online yet.'**
+  String get panditHubTopEmptyOnline;
+
+  /// No description provided for @panditIdVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'ID verified'**
+  String get panditIdVerified;
+
+  /// No description provided for @panditPickServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {name}'**
+  String panditPickServiceTitle(String name);
+
+  /// No description provided for @panditHubNoServices.
+  ///
+  /// In en, this message translates to:
+  /// **'This pandit has no poojas listed here.'**
+  String get panditHubNoServices;
+
+  /// No description provided for @panditHubTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a Pandit'**
+  String get panditHubTalk;
+
+  /// No description provided for @panditHubTalkAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Consult our astrologer'**
+  String get panditHubTalkAstrologer;
+
+  /// No description provided for @panditHubTalkAstrologerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundali, marriage, career or Vastu, by phone, WhatsApp or video.'**
+  String get panditHubTalkAstrologerNote;
+
+  /// No description provided for @panditHubTalkPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a pandit on video'**
+  String get panditHubTalkPandit;
+
+  /// No description provided for @panditHubTalkPanditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurat, which pooja to do, samagri questions: a short video consultation.'**
+  String get panditHubTalkPanditNote;
+
+  /// No description provided for @panditHubRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat and past'**
+  String get panditHubRepeat;
+
+  /// No description provided for @panditHubDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next date {date} is ready to confirm'**
+  String panditHubDue(String date);
+
+  /// No description provided for @panditConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get panditConfirm;
+
+  /// No description provided for @panditRateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get panditRateShort;
+
+  /// No description provided for @panditHubWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why families book here'**
+  String get panditHubWhy;
+
+  /// No description provided for @panditHubTrust1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pandit is ID-verified (government ID and a live selfie) before they appear.'**
+  String get panditHubTrust1;
+
+  /// No description provided for @panditHubTrust2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card is only held; you pay when the pandit accepts. Free cancellation up to 24 hours before.'**
+  String get panditHubTrust2;
+
+  /// No description provided for @panditHubTrust3.
+  ///
+  /// In en, this message translates to:
+  /// **'The samagri checklist and the vidhi, step by step, follow the pandit live on your phone.'**
+  String get panditHubTrust3;
+
+  /// No description provided for @panditHubTrust4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp names and gotra come from your family profiles, so you never type them twice.'**
+  String get panditHubTrust4;
+
+  /// No description provided for @panditLinkNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next pooja: {pooja}'**
+  String panditLinkNext(String pooja);
+
+  /// No description provided for @panditLinkBookRemedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a pandit for this'**
+  String get panditLinkBookRemedy;
+
+  /// No description provided for @panditLinkBookForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a pandit'**
+  String get panditLinkBookForDay;
+
+  /// No description provided for @panditLinkVastuShanti.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Vastu Shanti'**
+  String get panditLinkVastuShanti;
+
+  /// No description provided for @panditLinkVastuShantiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A pandit can do Vastu Shanti for the issues in this plan, at home or online.'**
+  String get panditLinkVastuShantiNote;
 }
 
 class _AppLocalizationsDelegate
