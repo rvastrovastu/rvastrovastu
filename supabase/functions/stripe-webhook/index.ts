@@ -13,7 +13,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17.7.0";
-import { Booking, loadBooking, tell } from "../_shared/pandit.ts";
+import { Booking, canReceivePayouts, loadBooking, tell } from "../_shared/pandit.ts";
 import { applyIdentity } from "../_shared/identity.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", {
@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
   if (event.type === "account.updated") {
     const account = event.data.object as Stripe.Account;
     await admin().from("pandits")
-      .update({ payouts_enabled: !!account.charges_enabled && !!account.payouts_enabled })
+      .update({ payouts_enabled: canReceivePayouts(account) })
       .eq("stripe_account_id", account.id);
     return new Response(JSON.stringify({ received: true }), {
       headers: { "Content-Type": "application/json" },

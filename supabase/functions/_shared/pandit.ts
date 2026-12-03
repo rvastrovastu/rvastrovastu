@@ -103,6 +103,56 @@ export interface Pandit {
   video_link?: string | null;
 }
 
+/** Stripe API version for the v2 endpoints (Accounts v2, account links). */
+export const STRIPE_V2_VERSION = "2026-11-18.endive";
+
+/** Stripe's reason for a failed v2 request. */
+export class StripeV2Error extends Error {
+  constructor(readonly status: number, readonly code: string, message: string) {
+    super(message);
+  }
+}
+
+/**
+ * Calls a Stripe v2 endpoint (JSON in and out). New Connect platforms must
+ * create connected accounts with Accounts v2; the v1 SDK has no helpers
+ * for it, so this is a plain request.
+ */
+export async function stripeV2<T = Record<string, unknown>>(
+  path: string,
+  body?: Record<string, unknown>,
+  method: "GET" | "POST" = body ? "POST" : "GET",
+): Promise<T> {
+  const key = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
+  const res = await fetch(`https://api.stripe.com${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Stripe-Version": STRIPE_V2_VERSION,
+      ...(body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = (data as { error?: { code?: string; message?: string } }).error ?? {};
+    throw new StripeV2Error(res.status, err.code ?? "unknown", err.message ?? `HTTP ${res.status}`);
+  }
+  return data as T;
+}
+
+/**
+ * Whether a pandit's Stripe account can be paid: it receives transfers
+ * from bookings (destination charges) and pays out to their bank. Works
+ * for v2 recipient accounts and older v1 Express accounts alike.
+ */
+export function canReceivePayouts(account: {
+  capabilities?: { transfers?: string } | null;
+  payouts_enabled?: boolean | null;
+}): boolean {
+  return account.capabilities?.transfers === "active" && account.payouts_enabled !== false;
+}
+
 /** An https meeting link (Zoom, Google Meet…), as the database accepts. */
 export function isMeetingLink(value: string): boolean {
   return /^https:\/\/\S+$/.test(value) && value.length <= 300;

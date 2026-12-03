@@ -1,6 +1,8 @@
-// Pandit payouts through Stripe Connect (Express accounts). Stripe does
-// the identity and bank checks, pays out to the pandit's bank and sends
-// their 1099 tax forms.
+// Pandit payouts through Stripe Connect. Each pandit gets an Accounts v2
+// account with the Recipient configuration (receives transfers from
+// bookings, which are destination charges) and the Express dashboard.
+// Stripe does the identity and bank checks, pays out to the pandit's bank
+// and sends their 1099 tax forms.
 //
 //   onboard   → { url }  Stripe's sign-up page (creates the account first time)
 //   status    → { payouts_enabled }  re-reads the account after sign-up
@@ -8,7 +10,17 @@
 //
 // Body: { action }. Secrets: STRIPE_SECRET_KEY; optional PANDIT_APP_URL.
 
-import { admin, APP_URL, caller, cors, json, stripe } from "../_shared/pandit.ts";
+import {
+  admin,
+  APP_URL,
+  caller,
+  canReceivePayouts,
+  cors,
+  json,
+  stripe,
+  StripeV2Error,
+  stripeV2,
+} from "../_shared/pandit.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -30,8 +42,9 @@ Deno.serve(async (req) => {
   if (!pandit) return json({ error: "not_a_pandit" }, 403);
 
   async function refresh(accountId: string) {
+    // v1 reads work for v2 accounts too.
     const account = await pay!.accounts.retrieve(accountId);
-    const ready = !!account.charges_enabled && !!account.payouts_enabled;
+    const ready = canReceivePayouts(account);
     await db.from("pandits").update({ payouts_enabled: ready }).eq("id", pandit.id);
     return ready;
   }
@@ -40,26 +53,37 @@ Deno.serve(async (req) => {
     if (action === "onboard") {
       let accountId: string = pandit.stripe_account_id;
       if (!accountId) {
-        const account = await pay.accounts.create({
-          type: "express",
-          country: "US",
-          email: pandit.email ?? user.email ?? undefined,
-          business_type: "individual",
-          capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
-          business_profile: {
-            mcc: "8661", // religious organizations
-            product_description: "Hindu pooja and ceremony services booked through RV Astro Vastu",
+        const account = await stripeV2<{ id: string }>("/v2/core/accounts", {
+          contact_email: pandit.email ?? user.email ?? undefined,
+          display_name: pandit.display_name ?? undefined,
+          dashboard: "express",
+          identity: { country: "us", entity_type: "individual" },
+          configuration: {
+            recipient: {
+              capabilities: { stripe_balance: { stripe_transfers: { requested: true } } },
+            },
+          },
+          // Express dashboard needs the platform to collect fees and carry
+          // losses; with destination charges the platform does both anyway.
+          defaults: {
+            currency: "usd",
+            responsibilities: { fees_collector: "application", losses_collector: "application" },
           },
           metadata: { pandit_id: pandit.id },
         });
         accountId = account.id;
         await db.from("pandits").update({ stripe_account_id: accountId }).eq("id", pandit.id);
       }
-      const link = await pay.accountLinks.create({
+      const link = await stripeV2<{ url: string }>("/v2/core/account_links", {
         account: accountId,
-        type: "account_onboarding",
-        refresh_url: `${APP_URL}#/partner?payouts=retry`,
-        return_url: `${APP_URL}#/partner?payouts=done`,
+        use_case: {
+          type: "account_onboarding",
+          account_onboarding: {
+            configurations: ["recipient"],
+            refresh_url: `${APP_URL}#/partner?payouts=retry`,
+            return_url: `${APP_URL}#/partner?payouts=done`,
+          },
+        },
       });
       return json({ url: link.url });
     }
@@ -75,6 +99,11 @@ Deno.serve(async (req) => {
     return json({ error: "unknown_action" }, 400);
   } catch (error) {
     console.error("[CONNECT]", action, error);
-    return json({ error: "failed" }, 500);
+    // Stripe's code (e.g. connect_profile_not_submitted) helps find setup
+    // problems in the Stripe dashboard.
+    const code = error instanceof StripeV2Error
+      ? error.code
+      : (error as { code?: string; raw?: { code?: string } })?.code ?? undefined;
+    return json({ error: "failed", stripe_code: code }, 500);
   }
 });
