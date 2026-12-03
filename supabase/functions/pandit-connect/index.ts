@@ -78,8 +78,8 @@ Deno.serve(async (req) => {
         account: accountId,
         use_case: {
           type: "account_onboarding",
+          // Stripe picks the account's configurations (recipient) itself.
           account_onboarding: {
-            configurations: ["recipient"],
             refresh_url: `${APP_URL}#/partner?payouts=retry`,
             return_url: `${APP_URL}#/partner?payouts=done`,
           },
