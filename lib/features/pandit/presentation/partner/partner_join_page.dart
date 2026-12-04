@@ -101,6 +101,16 @@ class _WizardState extends ConsumerState<_Wizard> {
   // Step 1–2
   late final _phone = TextEditingController(text: p?.phone);
   late final _legal = TextEditingController(text: p?.legalName);
+
+  /// Name and date of birth are fixed once the ID check has passed.
+  bool get _idLocked =>
+      p?.idStatus == IdStatus.verified || p?.idStatus == IdStatus.review;
+
+  /// The home address has been checked; changing it means a new proof.
+  bool get _addressChecked =>
+      p?.addressStatus == AddressStatus.idMatch ||
+      p?.addressStatus == AddressStatus.submitted ||
+      p?.addressStatus == AddressStatus.verified;
   late final _display = TextEditingController(text: p?.name);
   late DateTime? _dob = p?.dateOfBirth;
   late final _street = TextEditingController(text: p?.street);
@@ -583,7 +593,13 @@ class _WizardState extends ConsumerState<_Wizard> {
       TextFormField(
         key: const ValueKey('joinLegal'),
         controller: _legal,
-        decoration: InputDecoration(labelText: l10n.joinLegalName),
+        // Checked against the ID: fixed once verified.
+        readOnly: _idLocked,
+        decoration: InputDecoration(
+          labelText: l10n.joinLegalName,
+          helperText: _idLocked ? l10n.joinIdLocked : null,
+          suffixIcon: _idLocked ? const Icon(Icons.lock_outline) : null,
+        ),
         validator: _required,
       ),
       _gap,
@@ -599,17 +615,19 @@ class _WizardState extends ConsumerState<_Wizard> {
       _gap,
       OutlinedButton.icon(
         key: const ValueKey('joinDob'),
-        onPressed: () async {
-          final now = DateTime.now();
-          final picked = await showDatePicker(
-            context: context,
-            initialDate: _dob ?? DateTime(now.year - 35),
-            firstDate: DateTime(1930),
-            lastDate: DateTime(now.year - 18, now.month, now.day),
-          );
-          if (picked != null) setState(() => _dob = picked);
-        },
-        icon: const Icon(Icons.cake_outlined),
+        onPressed: _idLocked
+            ? null
+            : () async {
+                final now = DateTime.now();
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: _dob ?? DateTime(now.year - 35),
+                  firstDate: DateTime(1930),
+                  lastDate: DateTime(now.year - 18, now.month, now.day),
+                );
+                if (picked != null) setState(() => _dob = picked);
+              },
+        icon: Icon(_idLocked ? Icons.lock_outline : Icons.cake_outlined),
         label: Text(
           _dob == null
               ? l10n.joinDob
@@ -618,6 +636,15 @@ class _WizardState extends ConsumerState<_Wizard> {
       ),
       const SizedBox(height: 20),
       Text(l10n.joinHomeAddress, style: Theme.of(context).textTheme.titleSmall),
+      if (_addressChecked)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            l10n.joinAddressRecheck,
+            key: const ValueKey('joinAddressRecheck'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
       _gap,
       TextFormField(
         key: const ValueKey('joinStreet'),

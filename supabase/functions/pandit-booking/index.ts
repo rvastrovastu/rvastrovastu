@@ -21,6 +21,7 @@ import {
   isMeetingLink,
   json,
   loadBooking,
+  refundBooking,
   stripe,
   tell,
 } from "../_shared/pandit.ts";
@@ -86,15 +87,7 @@ Deno.serve(async (req) => {
   }
 
   async function refund(amount: number) {
-    if (!b.payment_intent_id || amount <= 0) return 0;
-    const r = await pay!.refunds.create({
-      payment_intent: b.payment_intent_id,
-      amount,
-      reverse_transfer: true,
-      refund_application_fee: true,
-      metadata: { booking_id: b.id },
-    });
-    return r.amount;
+    return await refundBooking(db, pay!, b, amount);
   }
 
   const denied = () => json({ error: "not_allowed" }, 403);

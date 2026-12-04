@@ -614,6 +614,10 @@ class PanditBooking {
   final bool shipPrasad;
   final List<SankalpName> sankalp;
 
+  /// When the pandit's share was sent (24 hours after the pooja).
+  final DateTime? paidOutAt;
+  final int? payoutCents;
+
   const PanditBooking({
     required this.id,
     this.panditId,
@@ -646,6 +650,8 @@ class PanditBooking {
     this.videoLink,
     this.shipPrasad = false,
     this.sankalp = const [],
+    this.paidOutAt,
+    this.payoutCents,
   });
 
   factory PanditBooking.fromRow(Map<String, dynamic> row) {
@@ -682,6 +688,8 @@ class PanditBooking {
       mode: PanditMode.parse(row['mode'] as String?),
       videoLink: row['video_link'] as String?,
       shipPrasad: row['ship_prasad'] as bool? ?? false,
+      paidOutAt: DateTime.tryParse('${row['paid_out_at'] ?? ''}'),
+      payoutCents: (row['payout_cents'] as num?)?.toInt(),
       sankalp: [
         for (final e in row['sankalp'] is List ? row['sankalp'] as List : [])
           if (e is Map) SankalpName.fromJson(Map<String, dynamic>.from(e)),

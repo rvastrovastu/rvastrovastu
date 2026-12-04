@@ -12,6 +12,7 @@ import '../../../../core/storage/personal_data_reset.dart';
 import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../../membership/domain/legal_links.dart';
 import '../../../pandit/presentation/partner/partner_widgets.dart';
+import '../../data/auth_service.dart' show AccountDeletionBlocked;
 import '../../domain/auth_errors.dart';
 import '../../../membership/domain/membership.dart';
 import '../../../membership/presentation/providers/membership_provider.dart';
@@ -187,6 +188,32 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       ref
         ..invalidate(birthProfilesProvider)
         ..invalidate(birthProfileProvider);
+    } on AccountDeletionBlocked catch (blocked) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          key: const ValueKey('accountDeleteBlocked'),
+          title: Text(l10n.accountDeleteBlockedTitle),
+          content: Text(
+            [
+              if (blocked.reasons.contains('upcoming_bookings'))
+                l10n.accountDeleteBlockedBookings,
+              if (blocked.reasons.contains('upcoming_poojas'))
+                l10n.accountDeleteBlockedPoojas,
+              if (blocked.reasons.contains('payouts_pending'))
+                l10n.accountDeleteBlockedPayouts,
+            ].join('\n\n'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(MaterialLocalizations.of(context).okButtonLabel),
+            ),
+          ],
+        ),
+      );
+      return;
     } catch (error) {
       debugPrint('[ACCOUNT] delete failed: $error');
       messenger.showSnackBar(SnackBar(content: Text(l10n.accountDeleteFailed)));

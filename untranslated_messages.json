@@ -316,7 +316,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "es": [
@@ -636,7 +645,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "gu": [
@@ -956,7 +974,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "kn": [
@@ -1276,7 +1303,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "ml": [
@@ -1596,7 +1632,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "mr": [
@@ -1916,7 +1961,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "pa": [
@@ -2236,7 +2290,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "ta": [
@@ -2556,7 +2619,16 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ],
 
   "te": [
@@ -2876,6 +2948,15 @@
     "panditLinkBookRemedy",
     "panditLinkBookForDay",
     "panditLinkVastuShanti",
-    "panditLinkVastuShantiNote"
+    "panditLinkVastuShantiNote",
+    "partnerPaidOut",
+    "partnerPayoutAfter",
+    "joinIdLocked",
+    "joinAddressRecheck",
+    "panditTooManyHolds",
+    "accountDeleteBlockedTitle",
+    "accountDeleteBlockedBookings",
+    "accountDeleteBlockedPoojas",
+    "accountDeleteBlockedPayouts"
   ]
 }

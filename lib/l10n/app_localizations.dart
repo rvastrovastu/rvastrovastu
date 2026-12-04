@@ -9081,7 +9081,7 @@ abstract class AppLocalizations {
   /// No description provided for @partnerPayoutsOn.
   ///
   /// In en, this message translates to:
-  /// **'Payouts are on. Money from each pooja goes to your bank through Stripe.'**
+  /// **'Payouts are on. Your share of each pooja is sent 24 hours after it (unless the family reports a problem), then Stripe pays it to your bank.'**
   String get partnerPayoutsOn;
 
   /// No description provided for @partnerPayoutsOff.
@@ -9237,7 +9237,7 @@ abstract class AppLocalizations {
   /// No description provided for @partnerPayoutNote.
   ///
   /// In en, this message translates to:
-  /// **'Amounts after the platform commission. Stripe pays out to your bank on its usual schedule.'**
+  /// **'Amounts after the platform commission. Each pooja\'s share is sent 24 hours after it; Stripe then pays out to your bank on its usual schedule.'**
   String get partnerPayoutNote;
 
   /// No description provided for @partnerHistory.
@@ -10661,6 +10661,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A pandit can do Vastu Shanti for the issues in this plan, at home or online.'**
   String get panditLinkVastuShantiNote;
+
+  /// No description provided for @partnerPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment sent'**
+  String get partnerPaidOut;
+
+  /// No description provided for @partnerPayoutAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid 24 hours after the pooja'**
+  String get partnerPayoutAfter;
+
+  /// No description provided for @joinIdLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your verified ID, so it can\'t be changed here. Contact us if it\'s wrong.'**
+  String get joinIdLocked;
+
+  /// No description provided for @joinAddressRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address has been checked. If you change it, you\'ll need to send a new proof of address, and your profile is reviewed again before families see it.'**
+  String get joinAddressRecheck;
+
+  /// No description provided for @panditTooManyHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have two bookings waiting for payment. Pay for one or wait a few minutes, then try again.'**
+  String get panditTooManyHolds;
+
+  /// No description provided for @accountDeleteBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account can\'t be deleted yet'**
+  String get accountDeleteBlockedTitle;
+
+  /// No description provided for @accountDeleteBlockedBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a pooja booked that hasn\'t happened yet. Cancel it under Pandit → My bookings, or wait until it\'s done, then delete your account.'**
+  String get accountDeleteBlockedBookings;
+
+  /// No description provided for @accountDeleteBlockedPoojas.
+  ///
+  /// In en, this message translates to:
+  /// **'As a pandit you have poojas coming up or requests waiting. Finish, decline or cancel them first.'**
+  String get accountDeleteBlockedPoojas;
+
+  /// No description provided for @accountDeleteBlockedPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Money for a recent pooja is still on its way to you (it\'s sent 24 hours after the pooja). Try again once it has arrived.'**
+  String get accountDeleteBlockedPayouts;
 }
 
 class _AppLocalizationsDelegate

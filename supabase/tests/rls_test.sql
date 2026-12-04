@@ -592,3 +592,128 @@ insert into public.birth_profiles (id, user_id, name, gender, relationship, date
 values ('p-gotra', '55555555-5555-5555-5555-555555555555', 'Ritesh', 'Male', 'Self',
     '1988-04-12', '06:30', 'Dallas', 32.77, -96.79, 'America/Chicago', 'Kashyap');
 reset role;
+
+-- ---------- Hardening (20261204) ----------
+-- Reviews don't say who wrote them.
+set role anon;
+do $$ begin
+    begin
+        perform user_id from public.pandit_reviews limit 1;
+        raise exception 'anyone can see who wrote a review';
+    exception when insufficient_privilege then null;
+    end;
+    if not exists (select rating, comment from public.pandit_reviews) then
+        raise exception 'reviews no longer readable';
+    end if;
+end $$;
+reset role;
+
+-- A verified pandit can't change the name or birth date on their ID; a
+-- new address needs a new proof and takes them off the list for review.
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    begin
+        update public.pandits set legal_name = 'Someone Else';
+        raise exception 'verified legal name changed';
+    exception when insufficient_privilege then null;
+    end;
+    update public.pandits set bio = 'Still editable';
+    update public.pandits set zip = '75039';
+end $$;
+reset role;
+do $$ begin
+    if (select address_status || '/' || status from public.pandits
+        where user_id = '44444444-4444-4444-4444-444444444444') <> 'not_started/pending' then
+        raise exception 'address change did not ask for a new review';
+    end if;
+end $$;
+-- An admin puts them back (as after checking the new proof).
+update public.pandits set address_status = 'verified', status = 'approved', zip = '75038'
+    where user_id = '44444444-4444-4444-4444-444444444444';
+
+-- At most two unpaid holds per account.
+set role authenticated;
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$
+declare
+    svc uuid := (select service_id from public.search_pandits('75201', 'satyanarayan'));
+    d date := current_date + 8;
+begin
+    perform public.create_pandit_booking(svc, (d::timestamp + time '09:00') at time zone 'America/Chicago',
+        'F', '2145550101', null, '1 Main St', '75201', null, '{email}', 'none');
+    perform public.create_pandit_booking(svc, (d::timestamp + time '12:00') at time zone 'America/Chicago',
+        'F', '2145550101', null, '1 Main St', '75201', null, '{email}', 'none');
+    begin
+        perform public.create_pandit_booking(svc, (d::timestamp + time '15:00') at time zone 'America/Chicago',
+            'F', '2145550101', null, '1 Main St', '75201', null, '{email}', 'none');
+        raise exception 'third unpaid hold allowed';
+    exception when invalid_parameter_value then null;
+    end;
+end $$;
+reset role;
+
+-- Deleting accounts: blocked while poojas are coming up or money is on its
+-- way; afterwards both sides keep their (anonymized) bookings.
+update public.pandit_bookings set status = 'accepted', captured_at = now(),
+    slot_start = now() + interval '3 days', slot_end = now() + interval '3 days 2 hours'
+    where id = (select id from public.pandit_bookings where mode = 'online' limit 1);
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    if not ('upcoming_poojas' = any (public.account_deletion_blockers())) then
+        raise exception 'pandit with an upcoming pooja not blocked';
+    end if;
+    begin
+        perform public.delete_my_account();
+        raise exception 'pandit deleted with an upcoming pooja';
+    exception when raise_exception then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if not ('upcoming_bookings' = any (public.account_deletion_blockers())) then
+        raise exception 'family with an upcoming pooja not blocked';
+    end if;
+end $$;
+reset role;
+-- The pooja happened and the pandit was paid.
+update public.pandit_bookings set status = 'completed', paid_out_at = now(),
+    slot_start = now() - interval '3 days', slot_end = now() - interval '3 days' + interval '2 hours'
+    where status in ('accepted', 'on_the_way', 'in_progress', 'requested', 'completed');
+update public.pandit_bookings set paid_out_at = now() where captured_at is not null;
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    if cardinality(public.account_deletion_blockers()) > 0 then
+        raise exception 'pandit still blocked: %', public.account_deletion_blockers();
+    end if;
+    perform public.delete_my_account();
+end $$;
+reset role;
+do $$ begin
+    if exists (select 1 from public.pandits where user_id = '44444444-4444-4444-4444-444444444444')
+       or not exists (select 1 from public.pandit_bookings where pandit_id is null) then
+        raise exception 'pandit not deleted, or bookings went with them';
+    end if;
+end $$;
+set role authenticated;
+set request.jwt.claim.sub = '55555555-5555-5555-5555-555555555555';
+do $$ begin
+    if (select count(*) from public.my_pandit_bookings()) = 0 then
+        raise exception 'family lost their bookings when the pandit left';
+    end if;
+    perform public.delete_my_account();
+end $$;
+reset role;
+do $$ begin
+    if exists (select 1 from public.pandit_bookings where name <> 'Deleted account'
+               and user_id is null and created_at > now() - interval '1 day'
+               and phone <> 'deleted') then
+        raise exception 'family details left behind';
+    end if;
+    if exists (select 1 from public.pandit_bookings
+               where user_id = '55555555-5555-5555-5555-555555555555') then
+        raise exception 'bookings still linked to the deleted family';
+    end if;
+end $$;

@@ -84,6 +84,11 @@ export interface Booking {
   payment_intent_id: string | null;
   captured_at: string | null;
   refunded_cents: number;
+  /** Set once the pandit's share was sent (after the pooja). */
+  paid_out_at?: string | null;
+  transfer_id?: string | null;
+  payout_cents?: number | null;
+  payout_reversed_cents?: number;
   issue: string | null;
   issue_status: string | null;
 }
@@ -101,6 +106,119 @@ export interface Pandit {
   status: string;
   offers_online?: boolean;
   video_link?: string | null;
+}
+
+/**
+ * The pandit's share of what the family finally paid: the price less
+ * refunds, less the platform's commission in the same proportion.
+ */
+export function panditShare(b: Pick<Booking, "price_cents" | "fee_cents" | "refunded_cents">): number {
+  if (b.price_cents <= 0) return 0;
+  const kept = Math.max(0, b.price_cents - b.refunded_cents);
+  return Math.max(0, Math.round(kept * (b.price_cents - b.fee_cents) / b.price_cents));
+}
+
+/** How much of a refund comes back from the pandit once they were paid. */
+export function reversalFor(
+  b: Pick<Booking, "price_cents" | "fee_cents" | "payout_cents" | "payout_reversed_cents">,
+  refund: number,
+): number {
+  const paid = (b.payout_cents ?? 0) - (b.payout_reversed_cents ?? 0);
+  if (paid <= 0 || b.price_cents <= 0) return 0;
+  return Math.min(paid, Math.round(refund * (b.price_cents - b.fee_cents) / b.price_cents));
+}
+
+/**
+ * Sends the pandit their share after the pooja (a separate transfer from
+ * the family's charge). Safe to call twice: Stripe's idempotency key and
+ * the paid_out_at check stop a second transfer. Bookings made before this
+ * change were destination charges, already paid when captured.
+ */
+export async function payPandit(
+  db: SupabaseClient,
+  pay: Stripe,
+  b: Booking,
+  p: Pandit,
+): Promise<Booking | null> {
+  if (b.paid_out_at || !b.captured_at || !b.payment_intent_id || !p.stripe_account_id) {
+    return null;
+  }
+  const pi = await pay.paymentIntents.retrieve(b.payment_intent_id);
+  let amount = 0;
+  let transferId: string | null = null;
+  if (pi.transfer_data?.destination) {
+    transferId = "destination_charge";
+    amount = panditShare(b);
+  } else {
+    amount = panditShare(b);
+    if (amount > 0) {
+      const charge = typeof pi.latest_charge === "string"
+        ? pi.latest_charge
+        : pi.latest_charge?.id;
+      const transfer = await pay.transfers.create({
+        amount,
+        currency: "usd",
+        destination: p.stripe_account_id,
+        ...(charge ? { source_transaction: charge } : {}),
+        transfer_group: `pandit_booking_${b.id}`,
+        metadata: { booking_id: b.id },
+      }, { idempotencyKey: `pandit-payout-${b.id}` });
+      transferId = transfer.id;
+    }
+  }
+  const { data } = await db.from("pandit_bookings").update({
+    paid_out_at: new Date().toISOString(),
+    transfer_id: transferId,
+    payout_cents: amount,
+  }).eq("id", b.id).is("paid_out_at", null).select("*");
+  return (data?.[0] as Booking | undefined) ?? null;
+}
+
+/**
+ * Refunds [amount] to the family. Before the pandit was paid it is a plain
+ * refund; afterwards the pandit's part comes back from their transfer.
+ * Returns the amount refunded.
+ */
+export async function refundBooking(
+  db: SupabaseClient,
+  pay: Stripe,
+  b: Booking,
+  amount: number,
+): Promise<number> {
+  if (!b.payment_intent_id || amount <= 0) return 0;
+  const pi = await pay.paymentIntents.retrieve(b.payment_intent_id);
+  if (pi.transfer_data?.destination) {
+    // Older destination-charge booking.
+    const r = await pay.refunds.create({
+      payment_intent: b.payment_intent_id,
+      amount,
+      reverse_transfer: true,
+      refund_application_fee: true,
+      metadata: { booking_id: b.id },
+    });
+    return r.amount;
+  }
+  const r = await pay.refunds.create({
+    payment_intent: b.payment_intent_id,
+    amount,
+    metadata: { booking_id: b.id },
+  });
+  const back = reversalFor(b, r.amount);
+  if (back > 0 && b.transfer_id && b.transfer_id.startsWith("tr_")) {
+    try {
+      await pay.transfers.createReversal(b.transfer_id, {
+        amount: back,
+        metadata: { booking_id: b.id, refund_id: r.id },
+      });
+      await db.from("pandit_bookings")
+        .update({ payout_reversed_cents: (b.payout_reversed_cents ?? 0) + back })
+        .eq("id", b.id);
+    } catch (error) {
+      // The pandit's Stripe balance can't cover it; the admin follows up.
+      console.error("[PANDIT] transfer reversal", b.id, (error as Error).message);
+    }
+  }
+  return r.amount;
 }
 
 /** Stripe API version for the v2 endpoints (Accounts v2, account links). */
@@ -175,8 +293,11 @@ function sankalpLine(b: Booking): string {
 export async function loadBooking(db: SupabaseClient, id: string) {
   const { data: booking } = await db.from("pandit_bookings").select("*").eq("id", id).maybeSingle();
   if (!booking) return null;
+  // The pandit's account may have been deleted since (past bookings stay).
+  if (!booking.pandit_id) return null;
   const { data: pandit } = await db.from("pandits").select("*").eq("id", booking.pandit_id)
-    .single();
+    .maybeSingle();
+  if (!pandit) return null;
   return { booking: booking as Booking, pandit: pandit as Pandit };
 }
 
@@ -214,7 +335,7 @@ export async function tell(
   event:
     | "requested" | "accepted" | "declined" | "expired" | "cancelled_by_family"
     | "cancelled_by_pandit" | "on_the_way" | "completed" | "reminder"
-    | "due" | "issue",
+    | "due" | "issue" | "paid_out",
   b: Booking,
   p: Pandit,
   extra: { refund?: number; hours?: number } = {},
@@ -286,6 +407,15 @@ export async function tell(
         subject: `${p.display_name} is on the way`,
         text: `${p.display_name} is on the way for your ${what}. Phone: ${p.phone}.`,
         link: familyLink(b),
+      });
+      break;
+    case "paid_out":
+      if (!b.payout_cents) break;
+      await notify(toPandit(p), {
+        subject: `Payment sent: ${what}, ${at}`,
+        text: `${money(b.payout_cents)} for the ${what} on ${at} is on its way to your bank ` +
+          `through Stripe (usually 2 business days).`,
+        link: panditLink(b),
       });
       break;
     case "completed":

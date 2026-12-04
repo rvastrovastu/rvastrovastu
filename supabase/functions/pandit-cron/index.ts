@@ -4,10 +4,13 @@
 //   2. Reminders 24 hours and 2 hours before the pooja.
 //   3. Monthly / yearly bookings: create the next date and ask the family
 //      to confirm and pay.
+//   4. Payouts: 24 hours after a pooja with no open problem, the pandit's
+//      share is transferred (and a pooja the pandit didn't mark done is
+//      marked complete).
 //
 // Deploy without JWT checks: supabase functions deploy pandit-cron --no-verify-jwt
 
-import { admin, Booking, json, loadBooking, stripe, tell } from "../_shared/pandit.ts";
+import { admin, Booking, json, loadBooking, payPandit, stripe, tell } from "../_shared/pandit.ts";
 
 const SECRET = Deno.env.get("PANDIT_CRON_SECRET") ?? "";
 const HOUR = 3600_000;
@@ -19,7 +22,7 @@ Deno.serve(async (req) => {
   const db = admin();
   const pay = stripe();
   const now = new Date();
-  const report = { expired: 0, reminded: 0, repeats: 0 };
+  const report = { expired: 0, reminded: 0, repeats: 0, paid: 0 };
 
   // 1. Unanswered requests.
   const { data: late } = await db.from("pandit_bookings").select("id")
@@ -68,6 +71,37 @@ Deno.serve(async (req) => {
     const loaded = await loadBooking(db, row.id);
     if (loaded) await tell("due", loaded.booking, loaded.pandit);
     report.repeats++;
+  }
+
+  // 4. Payouts, 24 hours after the pooja unless a problem is open.
+  if (pay) {
+    const { data: done } = await db.from("pandit_bookings").select("id")
+      .is("paid_out_at", null)
+      .not("captured_at", "is", null)
+      .lt("slot_end", new Date(now.getTime() - 24 * HOUR).toISOString())
+      .in("status", ["accepted", "on_the_way", "in_progress", "completed", "cancelled"])
+      .or("issue_status.is.null,issue_status.neq.open")
+      .limit(50);
+    for (const { id } of done ?? []) {
+      try {
+        const loaded = await loadBooking(db, id);
+        if (!loaded) continue;
+        let b = loaded.booking;
+        if (["accepted", "on_the_way", "in_progress"].includes(b.status)) {
+          const { data } = await db.from("pandit_bookings").update({ status: "completed" })
+            .eq("id", id).eq("status", b.status).select("*");
+          if (!data?.length) continue;
+          b = data[0] as Booking;
+        }
+        const paid = await payPandit(db, pay, b, loaded.pandit);
+        if (paid) {
+          await tell("paid_out", paid, loaded.pandit);
+          report.paid++;
+        }
+      } catch (error) {
+        console.error("[CRON] payout", id, (error as Error).message);
+      }
+    }
   }
 
   return json(report);

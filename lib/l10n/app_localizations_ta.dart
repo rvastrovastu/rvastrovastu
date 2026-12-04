@@ -7302,7 +7302,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get partnerPayoutsOn =>
-      'Payouts are on. Money from each pooja goes to your bank through Stripe.';
+      'Payouts are on. Your share of each pooja is sent 24 hours after it (unless the family reports a problem), then Stripe pays it to your bank.';
 
   @override
   String partnerPayoutsOff(int keep) {
@@ -7388,7 +7388,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get partnerPayoutNote =>
-      'Amounts after the platform commission. Stripe pays out to your bank on its usual schedule.';
+      'Amounts after the platform commission. Each pooja\'s share is sent 24 hours after it; Stripe then pays out to your bank on its usual schedule.';
 
   @override
   String get partnerHistory => 'History';
@@ -8245,4 +8245,37 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get panditLinkVastuShantiNote =>
       'A pandit can do Vastu Shanti for the issues in this plan, at home or online.';
+
+  @override
+  String get partnerPaidOut => 'Payment sent';
+
+  @override
+  String get partnerPayoutAfter => 'Paid 24 hours after the pooja';
+
+  @override
+  String get joinIdLocked =>
+      'Matches your verified ID, so it can\'t be changed here. Contact us if it\'s wrong.';
+
+  @override
+  String get joinAddressRecheck =>
+      'Your address has been checked. If you change it, you\'ll need to send a new proof of address, and your profile is reviewed again before families see it.';
+
+  @override
+  String get panditTooManyHolds =>
+      'You already have two bookings waiting for payment. Pay for one or wait a few minutes, then try again.';
+
+  @override
+  String get accountDeleteBlockedTitle => 'Your account can\'t be deleted yet';
+
+  @override
+  String get accountDeleteBlockedBookings =>
+      'You have a pooja booked that hasn\'t happened yet. Cancel it under Pandit → My bookings, or wait until it\'s done, then delete your account.';
+
+  @override
+  String get accountDeleteBlockedPoojas =>
+      'As a pandit you have poojas coming up or requests waiting. Finish, decline or cancel them first.';
+
+  @override
+  String get accountDeleteBlockedPayouts =>
+      'Money for a recent pooja is still on its way to you (it\'s sent 24 hours after the pooja). Try again once it has arrived.';
 }

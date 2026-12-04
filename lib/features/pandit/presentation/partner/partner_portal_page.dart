@@ -869,10 +869,18 @@ class _EarningsTab extends ConsumerWidget {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text('${poojaLabel(l10n, b.pooja)} · ${b.name}'),
-            subtitle: Text(formatSlot(context, b.slotStart, profile.timeZone)),
+            subtitle: Text(
+              [
+                formatSlot(context, b.slotStart, profile.timeZone),
+                if (b.status == PanditBookingStatus.completed)
+                  b.paidOutAt != null
+                      ? l10n.partnerPaidOut
+                      : l10n.partnerPayoutAfter,
+              ].join(' · '),
+            ),
             trailing: b.status == PanditBookingStatus.completed
                 ? Text(
-                    formatUsd(net(b)),
+                    formatUsd(b.payoutCents ?? net(b)),
                     style: const TextStyle(color: AppColors.success),
                   )
                 : StatusChip(b.status),

@@ -42,10 +42,12 @@ class _FakeAuth extends AuthService {
 
   int deletions = 0;
   bool failDelete = false;
+  List<String>? blockers;
 
   @override
   Future<void> deleteAccount() async {
     if (failDelete) throw StateError('offline');
+    if (blockers != null) throw AccountDeletionBlocked(blockers!);
     deletions++;
     signedInEmail = null;
   }
@@ -325,6 +327,41 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(l10n.accountDeleteFailed), findsOneWidget);
+      expect(find.text('onboarding'), findsNothing);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('birth_profiles'), isNotNull);
+    });
+
+    testWidgets('explains what to finish first when deletion is blocked', (
+      tester,
+    ) async {
+      final auth = _FakeAuth()
+        ..signedInEmail = 'ritu@example.com'
+        ..blockers = ['upcoming_bookings', 'payouts_pending'];
+      final l10n = await _pumpRouted(
+        tester,
+        auth: auth,
+        store: FakePurchasesService(),
+      );
+
+      await openDialog(tester, l10n);
+      await tester.tap(find.text(l10n.accountDeleteConfirm));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.accountDeleteBlockedTitle), findsOneWidget);
+      expect(
+        find.textContaining(l10n.accountDeleteBlockedBookings),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(l10n.accountDeleteBlockedPayouts),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(l10n.accountDeleteBlockedPoojas),
+        findsNothing,
+      );
+      expect(auth.deletions, 0);
       expect(find.text('onboarding'), findsNothing);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('birth_profiles'), isNotNull);

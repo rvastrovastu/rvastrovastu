@@ -20,6 +20,8 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const FREE_PER_MONTH = Number(Deno.env.get("AI_FREE_PER_MONTH") ?? "3");
+// All answers in one UTC day, every user together: a ceiling on the AI bill.
+const DAILY_CAP = Number(Deno.env.get("AI_DAILY_CAP") ?? "2000");
 const PREMIUM_PER_DAY = Number(Deno.env.get("AI_PREMIUM_PER_DAY") ?? "30");
 const PACK_PRODUCT = Deno.env.get("AI_PACK_PRODUCT") ?? "rv_ai_questions_10";
 const PACK_SIZE = Number(Deno.env.get("AI_PACK_SIZE") ?? "10");
@@ -221,6 +223,21 @@ async function askGemini(system: string, messages: Message[]) {
   return typeof text === "string" && text.trim() ? { text, model: GEMINI_MODEL } : null;
 }
 
+/**
+ * A salted hash of the caller's network address (never stored in clear).
+ * Guest sessions are free to create, so their free questions are also
+ * counted per network: a new guest session doesn't bring new questions.
+ */
+async function networkHash(req: Request): Promise<string | null> {
+  const ip = (req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-forwarded-for")?.split(",")[0] ??
+    req.headers.get("x-real-ip") ?? "").trim();
+  if (!ip) return null;
+  const salt = Deno.env.get("AI_NET_SALT") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${ip}`));
+  return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -279,7 +296,20 @@ Deno.serve(async (req) => {
     console.error("database", countError ?? packError);
     return json({ error: "database" }, 503);
   }
-  const used = count ?? 0;
+  // Guests: the free questions of every guest session on this network.
+  const guest = !!user.is_anonymous && !premium;
+  const netHash = guest ? await networkHash(req) : null;
+  let netUsed = 0;
+  if (netHash) {
+    const { count: netCount } = await admin
+      .from("ai_questions")
+      .select("id", { count: "exact", head: true })
+      .eq("net_hash", netHash)
+      .eq("from_pack", false)
+      .gte("created_at", since.toISOString());
+    netUsed = netCount ?? 0;
+  }
+  const used = Math.max(count ?? 0, netUsed);
   const freeRemaining = Math.max(0, limit - used);
   const packRemaining = Math.max(0, packs * PACK_SIZE - (packCount ?? 0));
   const status = {
@@ -298,6 +328,17 @@ Deno.serve(async (req) => {
     return json({ error: "bad_question" }, 400);
   }
   const chart = JSON.stringify(body.chart ?? {});
+
+  // Ceiling on everyone's answers today (protects the AI bill).
+  const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const { count: today } = await admin
+    .from("ai_questions")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", dayStart.toISOString());
+  if ((today ?? 0) >= DAILY_CAP) {
+    console.error("[AI] daily cap reached", today);
+    return json({ error: "busy" }, 503);
+  }
   if (chart.length > 8000) return json({ error: "chart_too_large" }, 400);
 
   if (status.remaining <= 0) {
@@ -338,6 +379,7 @@ Deno.serve(async (req) => {
       model: "pending",
       question_length: question.length,
       from_pack: fromPack,
+      net_hash: netHash,
     })
     .select("id")
     .single();
@@ -358,7 +400,17 @@ Deno.serve(async (req) => {
     : recount.gte("created_at", since.toISOString()).eq("from_pack", false);
   const { count: reservedCount, error: recountError } = await recount;
   const allowed = fromPack ? packs * PACK_SIZE : limit;
-  if (recountError || (reservedCount ?? 0) > allowed) {
+  let netReserved = 0;
+  if (netHash && !fromPack) {
+    const { count: n } = await admin
+      .from("ai_questions")
+      .select("id", { count: "exact", head: true })
+      .eq("net_hash", netHash)
+      .eq("from_pack", false)
+      .gte("created_at", since.toISOString());
+    netReserved = n ?? 0;
+  }
+  if (recountError || (reservedCount ?? 0) > allowed || netReserved > limit) {
     await release();
     if (recountError) return json({ error: "database" }, 503);
     return json({ error: premium ? "daily_limit" : "free_limit", ...status }, 402);

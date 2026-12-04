@@ -1,8 +1,8 @@
 // Opens the Stripe page for a pandit booking. The card is only HELD
 // (capture_method: manual); it is charged when the pandit accepts, and the
-// hold is released if they decline or don't answer. The money goes to the
-// pandit's Stripe account minus the platform commission (fee_cents, set by
-// the database from pandit_settings.commission_pct).
+// hold is released if they decline or don't answer. The pandit's share
+// (price minus the commission, fee_cents) is transferred to their Stripe
+// account 24 hours after the pooja unless a problem is reported.
 //
 // Body: { booking_id }  →  { url }
 // Secrets: STRIPE_SECRET_KEY; optional PANDIT_APP_URL.
@@ -59,8 +59,9 @@ Deno.serve(async (req) => {
     metadata: { kind: "pandit", booking_id: booking.id, user_id: user.id },
     payment_intent_data: {
       capture_method: "manual",
-      application_fee_amount: booking.fee_cents,
-      transfer_data: { destination: pandit.stripe_account_id },
+      // The pandit's share is transferred after the pooja (pandit-cron),
+      // not at capture, so a no-show never leaves with the money.
+      transfer_group: `pandit_booking_${booking.id}`,
       metadata: { kind: "pandit", booking_id: booking.id },
       description: `${what} · ${booking.id}`,
     },

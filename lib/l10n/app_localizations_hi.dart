@@ -7198,7 +7198,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get partnerPayoutsOn =>
-      'भुगतान चालू है। हर पूजा का पैसा Stripe से आपके बैंक में जाता है।';
+      'भुगतान चालू है। हर पूजा का आपका हिस्सा पूजा के 24 घंटे बाद भेजा जाता है (अगर परिवार कोई समस्या न बताए), फिर Stripe बैंक में भेजता है।';
 
   @override
   String partnerPayoutsOff(int keep) {
@@ -7284,7 +7284,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get partnerPayoutNote =>
-      'प्लेटफ़ॉर्म कमीशन के बाद की राशि। Stripe अपने सामान्य समय पर बैंक में भेजता है।';
+      'प्लेटफ़ॉर्म कमीशन के बाद की राशि। हर पूजा का हिस्सा 24 घंटे बाद भेजा जाता है; फिर Stripe अपने सामान्य समय पर बैंक में भेजता है।';
 
   @override
   String get partnerHistory => 'इतिहास';
@@ -8139,4 +8139,37 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get panditLinkVastuShantiNote =>
       'इस प्लान के दोषों के लिए पंडित वास्तु शांति कर सकते हैं, घर पर या ऑनलाइन।';
+
+  @override
+  String get partnerPaidOut => 'भुगतान भेजा गया';
+
+  @override
+  String get partnerPayoutAfter => 'पूजा के 24 घंटे बाद भुगतान';
+
+  @override
+  String get joinIdLocked =>
+      'यह आपकी सत्यापित ID से मेल खाता है, इसलिए यहाँ नहीं बदल सकता। गलत हो तो हमसे संपर्क करें।';
+
+  @override
+  String get joinAddressRecheck =>
+      'आपका पता जाँचा जा चुका है। बदलने पर नया पते का प्रमाण भेजना होगा, और परिवारों को दिखने से पहले प्रोफ़ाइल फिर जाँची जाएगी।';
+
+  @override
+  String get panditTooManyHolds =>
+      'आपकी दो बुकिंग पहले से भुगतान का इंतज़ार कर रही हैं। एक का भुगतान करें या कुछ मिनट रुकें, फिर कोशिश करें।';
+
+  @override
+  String get accountDeleteBlockedTitle => 'आपका खाता अभी हटाया नहीं जा सकता';
+
+  @override
+  String get accountDeleteBlockedBookings =>
+      'आपकी एक पूजा बुक है जो अभी हुई नहीं है। पंडित → मेरी बुकिंग में उसे रद्द करें या पूजा होने तक रुकें, फिर खाता हटाएँ।';
+
+  @override
+  String get accountDeleteBlockedPoojas =>
+      'पंडित के रूप में आपकी आने वाली पूजाएँ या अनुरोध बाकी हैं। पहले उन्हें पूरा, अस्वीकार या रद्द करें।';
+
+  @override
+  String get accountDeleteBlockedPayouts =>
+      'हाल की पूजा का पैसा अभी आपके पास आ रहा है (पूजा के 24 घंटे बाद भेजा जाता है)। उसके आने के बाद फिर कोशिश करें।';
 }

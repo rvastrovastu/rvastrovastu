@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_initialization.dart';
@@ -135,13 +135,49 @@ class AuthService {
   Future<void> deleteAccount() async {
     final client = _client;
     if (client == null) throw StateError('Accounts are not configured.');
-    if (client.auth.currentUser == null) return;
-    // Plan pictures are files, which don't go with the account's rows.
+    final user = client.auth.currentUser;
+    if (user == null) return;
+    // Check first, so nothing is removed when the account can't go yet
+    // (a pooja still to come, or a pandit's payout on its way).
+    final blockers = await _deletionBlockers(client);
+    if (blockers.isNotEmpty) throw AccountDeletionBlocked(blockers);
+    // Files don't go with the account's rows: plan pictures, and a
+    // pandit's photo, ID-address proof and certificates.
     await const VastuCloudSync().removeAllImages();
+    for (final bucket in const ['pandit-photos', 'pandit-docs']) {
+      await _removeOwnFiles(client, bucket, user.id);
+    }
     await client.rpc('delete_my_account');
     // The user no longer exists on the server, so only clear this device.
     await client.auth.signOut(scope: SignOutScope.local);
     await signInAnonymously();
+  }
+
+  Future<List<String>> _deletionBlockers(SupabaseClient client) async {
+    try {
+      final rows = await client.rpc('account_deletion_blockers');
+      return [for (final r in rows as List? ?? const []) '$r'];
+    } on PostgrestException catch (e) {
+      // A server without the check yet: delete_my_account still decides.
+      if (e.code == 'PGRST202') return const [];
+      rethrow;
+    }
+  }
+
+  Future<void> _removeOwnFiles(
+    SupabaseClient client,
+    String bucket,
+    String userId,
+  ) async {
+    try {
+      final files = await client.storage.from(bucket).list(path: userId);
+      if (files.isEmpty) return;
+      await client.storage.from(bucket).remove([
+        for (final f in files) '$userId/${f.name}',
+      ]);
+    } catch (error) {
+      debugPrint('[ACCOUNT] remove $bucket files: $error');
+    }
   }
 
   Future<void> signInAnonymously() async {
@@ -177,4 +213,16 @@ class AuthService {
 
     return client.auth.onAuthStateChange;
   }
+}
+
+/// The account can't be deleted yet: [reasons] are `upcoming_bookings`
+/// (the family has a pooja to come), `upcoming_poojas` (the pandit has) or
+/// `payouts_pending` (a pandit's money is still on its way).
+class AccountDeletionBlocked implements Exception {
+  final List<String> reasons;
+
+  const AccountDeletionBlocked(this.reasons);
+
+  @override
+  String toString() => 'AccountDeletionBlocked($reasons)';
 }

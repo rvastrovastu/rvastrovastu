@@ -1011,6 +1011,38 @@ void main() {
       expect(find.byKey(const ValueKey('joinUploadDoc')), findsNothing);
     });
 
+    testWidgets('a verified ID locks the legal name and date of birth', (
+      tester,
+    ) async {
+      repo.profile = _applicant(
+        id: IdStatus.verified,
+        address: AddressStatus.idMatch,
+      );
+      final l10n = await pump(
+        tester,
+        '/partner/join',
+        size: const Size(700, 2400),
+      );
+      for (var i = 0; i < 5; i++) {
+        await tester.tap(find.byTooltip('Back')); // 7 → 2
+        await tester.pumpAndSettle();
+      }
+      expect(find.text(l10n.joinStepOf(2, 8)), findsOneWidget);
+      final legal = tester.widget<TextField>(
+        find.descendant(
+          of: find.byKey(const ValueKey('joinLegal')),
+          matching: find.byType(TextField),
+        ),
+      );
+      expect(legal.readOnly, isTrue);
+      expect(find.text(l10n.joinIdLocked), findsOneWidget);
+      final dob = tester.widget<OutlinedButton>(
+        find.byKey(const ValueKey('joinDob')),
+      );
+      expect(dob.onPressed, isNull);
+      expect(find.byKey(const ValueKey('joinAddressRecheck')), findsOneWidget);
+    });
+
     testWidgets('poojas and hours are required before payouts', (tester) async {
       repo.profile = _applicant(
         id: IdStatus.verified,
