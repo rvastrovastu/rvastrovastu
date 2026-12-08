@@ -8539,4 +8539,36 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get consultWithHouse => 'Book with the RV Astro Vastu astrologer';
+
+  @override
+  String get fabConsultAstro => 'Consult Astro';
+
+  @override
+  String get fabConsultTooltip =>
+      'Book a consultation with an astrologer or pandit';
+
+  @override
+  String get consultPickIntro =>
+      'Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.';
+
+  @override
+  String consultHouseAbout(String price) {
+    return 'Kundli, marriage, career and Vastu · from $price';
+  }
+
+  @override
+  String get consultBookButton => 'Book';
+
+  @override
+  String get consultFilterAll => 'All';
+
+  @override
+  String get consultPanditsTitle => 'Pandits and astrologers';
+
+  @override
+  String get consultNoPandits =>
+      'No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.';
+
+  @override
+  String get consultPanditsError => 'Couldn\'t load pandits and astrologers.';
 }

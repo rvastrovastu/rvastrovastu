@@ -11285,6 +11285,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book with the RV Astro Vastu astrologer'**
   String get consultWithHouse;
+
+  /// No description provided for @fabConsultAstro.
+  ///
+  /// In en, this message translates to:
+  /// **'Consult Astro'**
+  String get fabConsultAstro;
+
+  /// No description provided for @fabConsultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a consultation with an astrologer or pandit'**
+  String get fabConsultTooltip;
+
+  /// No description provided for @consultPickIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.'**
+  String get consultPickIntro;
+
+  /// No description provided for @consultHouseAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli, marriage, career and Vastu · from {price}'**
+  String consultHouseAbout(String price);
+
+  /// No description provided for @consultBookButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get consultBookButton;
+
+  /// No description provided for @consultFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get consultFilterAll;
+
+  /// No description provided for @consultPanditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandits and astrologers'**
+  String get consultPanditsTitle;
+
+  /// No description provided for @consultNoPandits.
+  ///
+  /// In en, this message translates to:
+  /// **'No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.'**
+  String get consultNoPandits;
+
+  /// No description provided for @consultPanditsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load pandits and astrologers.'**
+  String get consultPanditsError;
 }
 
 class _AppLocalizationsDelegate

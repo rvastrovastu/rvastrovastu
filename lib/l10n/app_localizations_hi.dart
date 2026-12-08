@@ -8540,4 +8540,36 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get consultWithHouse => 'RV Astro Vastu ज्योतिषी के साथ बुक करें';
+
+  @override
+  String get fabConsultAstro => 'परामर्श';
+
+  @override
+  String get fabConsultTooltip => 'ज्योतिषी या पंडित जी से परामर्श बुक करें';
+
+  @override
+  String get consultPickIntro =>
+      'ज्योतिषी या पंडित जी चुनें, फिर दिन और समय चुनें। समय आपके समय क्षेत्र में दिखता है।';
+
+  @override
+  String consultHouseAbout(String price) {
+    return 'कुंडली, विवाह, करियर और वास्तु · $price से';
+  }
+
+  @override
+  String get consultBookButton => 'बुक करें';
+
+  @override
+  String get consultFilterAll => 'सभी';
+
+  @override
+  String get consultPanditsTitle => 'पंडित और ज्योतिषी';
+
+  @override
+  String get consultNoPandits =>
+      'अभी कोई अन्य पंडित परामर्श नहीं ले रहे हैं। आप ऊपर RV Astro Vastu ज्योतिषी को बुक कर सकते हैं।';
+
+  @override
+  String get consultPanditsError =>
+      'पंडितों और ज्योतिषियों की सूची लोड नहीं हो सकी।';
 }

@@ -4257,5 +4257,15 @@
   "consultHouseAstrologer": "RV Astro Vastu astrologer",
   "consultHouseAstrologerNote": "Kundli, marriage, career and Vastu · book below",
   "consultOrPandit": "Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.",
-  "consultWithHouse": "Book with the RV Astro Vastu astrologer"
+  "consultWithHouse": "Book with the RV Astro Vastu astrologer",
+  "fabConsultAstro": "Consult Astro",
+  "fabConsultTooltip": "Book a consultation with an astrologer or pandit",
+  "consultPickIntro": "Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.",
+  "consultHouseAbout": "Kundli, marriage, career and Vastu · from {price}",
+  "@consultHouseAbout": {"placeholders": {"price": {"type": "String"}}},
+  "consultBookButton": "Book",
+  "consultFilterAll": "All",
+  "consultPanditsTitle": "Pandits and astrologers",
+  "consultNoPandits": "No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.",
+  "consultPanditsError": "Couldn't load pandits and astrologers."
 }

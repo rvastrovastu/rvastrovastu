@@ -1905,5 +1905,14 @@
   "consultHouseAstrologer": "RV Astro Vastu ज्योतिषी",
   "consultHouseAstrologerNote": "कुंडली, विवाह, करियर और वास्तु · नीचे बुक करें",
   "consultOrPandit": "या कोई पंडित या ज्योतिषी चुनें: उनका अपना समय (आपके समय क्षेत्र में) और दक्षिणा।",
-  "consultWithHouse": "RV Astro Vastu ज्योतिषी के साथ बुक करें"
+  "consultWithHouse": "RV Astro Vastu ज्योतिषी के साथ बुक करें",
+  "fabConsultAstro": "परामर्श",
+  "fabConsultTooltip": "ज्योतिषी या पंडित जी से परामर्श बुक करें",
+  "consultPickIntro": "ज्योतिषी या पंडित जी चुनें, फिर दिन और समय चुनें। समय आपके समय क्षेत्र में दिखता है।",
+  "consultHouseAbout": "कुंडली, विवाह, करियर और वास्तु · {price} से",
+  "consultBookButton": "बुक करें",
+  "consultFilterAll": "सभी",
+  "consultPanditsTitle": "पंडित और ज्योतिषी",
+  "consultNoPandits": "अभी कोई अन्य पंडित परामर्श नहीं ले रहे हैं। आप ऊपर RV Astro Vastu ज्योतिषी को बुक कर सकते हैं।",
+  "consultPanditsError": "पंडितों और ज्योतिषियों की सूची लोड नहीं हो सकी।"
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'app_shell.dart';
 import '../features/compatibility/presentation/pages/compatibility_page.dart';
 import '../features/consultation/domain/consultation.dart';
+import '../features/consultation/presentation/book_consultation_page.dart';
 import '../features/consultation/presentation/consultation_page.dart';
 import '../features/consultation/presentation/my_consultations_page.dart';
 import '../features/dosha/presentation/pages/dosha_page.dart';
@@ -199,15 +200,29 @@ class AppRouter {
               ),
               GoRoute(
                 path: '/consult',
-                builder: (context, state) {
-                  final topic = state.uri.queryParameters['topic'];
-                  return ConsultationPage(
-                    // A new topic from a link starts a fresh form.
-                    key: ValueKey(topic),
-                    initialTopic: ConsultationTopic.values.asNameMap()[topic],
-                  );
-                },
+                // Old links with a topic go straight to the house form.
+                redirect: (context, state) =>
+                    state.uri.path == '/consult' &&
+                        state.uri.queryParameters.containsKey('topic')
+                    ? Uri(
+                        path: houseConsultPath,
+                        queryParameters: state.uri.queryParameters,
+                      ).toString()
+                    : null,
+                builder: (context, state) => const BookConsultationPage(),
                 routes: [
+                  GoRoute(
+                    path: 'house',
+                    builder: (context, state) {
+                      final topic = state.uri.queryParameters['topic'];
+                      return ConsultationPage(
+                        // A new topic from a link starts a fresh form.
+                        key: ValueKey(topic),
+                        initialTopic: ConsultationTopic.values
+                            .asNameMap()[topic],
+                      );
+                    },
+                  ),
                   GoRoute(
                     path: 'bookings',
                     builder: (context, state) => const MyConsultationsPage(),

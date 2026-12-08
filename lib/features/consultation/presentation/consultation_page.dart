@@ -13,13 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/data/auth_service.dart';
 import '../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../home/presentation/widgets/app_drawer.dart' show supportEmail;
-import '../../pandit/data/pandit_repository.dart' show PanditRepository;
-import '../../pandit/domain/pandit.dart'
-    show PanditCountry, PanditMatch, PanditMode, Pooja;
-import '../../pandit/presentation/pandit_providers.dart'
-    show consultPanditsProvider;
-import '../../pandit/presentation/widgets/pandit_widgets.dart'
-    show bookPanditPath, durationLabel, initialOf, priceText, zoneLabel;
+import '../../pandit/presentation/widgets/pandit_widgets.dart' show zoneLabel;
 import '../data/consultation_repository.dart';
 import '../domain/consultation.dart';
 import 'consultation_providers.dart';
@@ -144,17 +138,7 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
 
     return Scaffold(
       appBar: AppBar(
-        // Inside the Pandit tab now: back to Book a Pandit when opened
-        // straight from a link or the tab.
-        leading: GoRouter.of(context).canPop()
-            ? null
-            : IconButton(
-                key: const ValueKey('consultBackToPandit'),
-                tooltip: l10n.panditBookTitle,
-                onPressed: () => context.go('/pandit'),
-                icon: const Icon(Icons.arrow_back_rounded),
-              ),
-        title: Text(l10n.consultTitle),
+        title: Text(l10n.consultHouseAstrologer),
         actions: [
           IconButton(
             tooltip: l10n.consultMyBookings,
@@ -171,7 +155,6 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
             children: [
               const _Hero(),
               const SizedBox(height: 20),
-              const _ChooseWho(),
               _SectionTitle(l10n.consultTopicTitle),
               const SizedBox(height: 10),
               Builder(
@@ -522,7 +505,7 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
       ),
     );
     if (go == true && mounted) {
-      context.push('/account?next=${Uri.encodeComponent('/consult')}');
+      context.push('/account?next=${Uri.encodeComponent('/consult/house')}');
     }
   }
 
