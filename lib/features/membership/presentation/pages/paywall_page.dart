@@ -12,6 +12,7 @@ import '../../domain/membership.dart';
 import '../providers/membership_provider.dart';
 import '../widgets/premium_gate.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
+import '../../../../core/config/app_edition.dart';
 
 /// Premium plans, one-time add-ons and restore. [highlight] is the feature
 /// that brought the user here, if any.
@@ -69,9 +70,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       (p) => p.period == _selected,
       orElse: () => plans.first,
     );
-    final outcome = await ref
-        .read(membershipProvider.notifier)
-        .buyPlan(plan);
+    final outcome = await ref.read(membershipProvider.notifier).buyPlan(plan);
     final premium = ref.read(membershipProvider).value?.premium ?? false;
     if (outcome == PurchaseOutcome.purchased && !premium) {
       // The store completed the purchase, but RevenueCat did not activate the
@@ -159,7 +158,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
             if (membership?.premium ?? false)
               _ActiveCard(membership: membership!, onManage: _open)
             else ...[
-              for (final feature in _benefits) _BenefitRow(feature: feature),
+              for (final feature
+                  in AppEdition.pooja ? _poojaBenefits : _benefits)
+                _BenefitRow(feature: feature),
               const SizedBox(height: 18),
               if (!service.isAvailable)
                 _Banner(
@@ -207,11 +208,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 ),
               ),
             ],
-            if (addOns.isNotEmpty && !(membership?.premium ?? false)) ...[
+            // The chart reports are not sold in the App Store pooja app.
+            if (!AppEdition.pooja &&
+                addOns.isNotEmpty &&
+                !(membership?.premium ?? false)) ...[
               const SizedBox(height: 18),
               Text(l10n.premiumAddOnsTitle, style: theme.textTheme.titleLarge),
               const SizedBox(height: 2),
-              Text(l10n.premiumAddOnsSubtitle, style: theme.textTheme.bodySmall),
+              Text(
+                l10n.premiumAddOnsSubtitle,
+                style: theme.textTheme.bodySmall,
+              ),
               const SizedBox(height: 10),
               for (final offer in addOns)
                 _AddOnTile(
@@ -274,6 +281,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ? context.l10n.premiumContinue
         : context.l10n.premiumStartTrial(trial.toString());
   }
+
+  /// What Premium adds in the App Store pooja app (no chart features).
+  static const _poojaBenefits = [
+    PremiumFeature.vastuRemedies,
+    PremiumFeature.pujaVidhi,
+    PremiumFeature.muhuratPlanner,
+    PremiumFeature.unlimitedProfiles,
+  ];
 
   static const _benefits = [
     PremiumFeature.aiAstrologer,
@@ -346,9 +361,9 @@ class _BenefitRow extends StatelessWidget {
               children: [
                 Text(
                   l10n.premiumFeatureName(feature.name),
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 Text(
                   l10n.premiumFeatureDescription(feature.name),

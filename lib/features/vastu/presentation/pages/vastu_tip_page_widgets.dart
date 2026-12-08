@@ -252,6 +252,8 @@ class _ExpertCta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Consultations are not part of the App Store pooja app.
+    if (AppEdition.pooja) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
 

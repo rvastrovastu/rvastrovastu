@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/config/app_edition.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -232,8 +233,15 @@ class ReviewTile extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final locale = l10n.localeName;
-    final about = review.pooja != null
-        ? poojaLabel(l10n, Pooja.values.asNameMap()[review.pooja])
+    final pooja = Pooja.values.asNameMap()[review.pooja];
+    // The App Store pooja app names only the poojas it offers, never a
+    // consultation topic (a review from a consultation shows no label).
+    final about = AppEdition.pooja
+        ? (pooja != null && Pooja.offered.contains(pooja)
+              ? poojaLabel(l10n, pooja)
+              : null)
+        : review.pooja != null
+        ? poojaLabel(l10n, pooja)
         : review.topic != null
         ? l10n.consultTopic(review.topic!)
         : null;

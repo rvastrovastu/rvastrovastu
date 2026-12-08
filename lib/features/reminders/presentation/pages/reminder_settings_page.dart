@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/reminder_settings.dart';
 import '../providers/reminder_providers.dart';
+import '../../../../core/config/app_edition.dart';
 
 class ReminderSettingsPage extends ConsumerWidget {
   const ReminderSettingsPage({super.key});
@@ -121,48 +122,48 @@ class _SettingsList extends ConsumerWidget {
                 title: Text(l10n.remindersVratsTitle),
                 subtitle: Text(l10n.remindersVratsSubtitle),
                 value: settings.vratsEnabled,
-                onChanged: (value) => _save(
-                  context,
-                  ref,
-                  settings.copyWith(vratsEnabled: value),
-                ),
+                onChanged: (value) =>
+                    _save(context, ref, settings.copyWith(vratsEnabled: value)),
               ),
-              SwitchListTile(
-                key: const ValueKey('checkInSwitch'),
-                secondary: const Icon(Icons.nightlight_round),
-                title: Text(l10n.remindersCheckInTitle),
-                subtitle: Text(l10n.remindersCheckInSubtitle),
-                value: settings.checkInEnabled,
-                onChanged: (value) => _save(
-                  context,
-                  ref,
-                  settings.copyWith(checkInEnabled: value),
+              // Chart-based reminders: not in the App Store pooja app.
+              if (!AppEdition.pooja) ...[
+                SwitchListTile(
+                  key: const ValueKey('checkInSwitch'),
+                  secondary: const Icon(Icons.nightlight_round),
+                  title: Text(l10n.remindersCheckInTitle),
+                  subtitle: Text(l10n.remindersCheckInSubtitle),
+                  value: settings.checkInEnabled,
+                  onChanged: (value) => _save(
+                    context,
+                    ref,
+                    settings.copyWith(checkInEnabled: value),
+                  ),
                 ),
-              ),
-              SwitchListTile(
-                key: const ValueKey('transitsSwitch'),
-                secondary: const Icon(Icons.public_rounded),
-                title: Text(l10n.remindersTransitsTitle),
-                subtitle: Text(l10n.remindersTransitsSubtitle),
-                value: settings.transitsEnabled,
-                onChanged: (value) => _save(
-                  context,
-                  ref,
-                  settings.copyWith(transitsEnabled: value),
+                SwitchListTile(
+                  key: const ValueKey('transitsSwitch'),
+                  secondary: const Icon(Icons.public_rounded),
+                  title: Text(l10n.remindersTransitsTitle),
+                  subtitle: Text(l10n.remindersTransitsSubtitle),
+                  value: settings.transitsEnabled,
+                  onChanged: (value) => _save(
+                    context,
+                    ref,
+                    settings.copyWith(transitsEnabled: value),
+                  ),
                 ),
-              ),
-              SwitchListTile(
-                key: const ValueKey('dashaSwitch'),
-                secondary: const Icon(Icons.timeline_rounded),
-                title: Text(l10n.remindersDashaTitle),
-                subtitle: Text(l10n.remindersDashaSubtitle),
-                value: settings.dashaEnabled,
-                onChanged: (value) => _save(
-                  context,
-                  ref,
-                  settings.copyWith(dashaEnabled: value),
+                SwitchListTile(
+                  key: const ValueKey('dashaSwitch'),
+                  secondary: const Icon(Icons.timeline_rounded),
+                  title: Text(l10n.remindersDashaTitle),
+                  subtitle: Text(l10n.remindersDashaSubtitle),
+                  value: settings.dashaEnabled,
+                  onChanged: (value) => _save(
+                    context,
+                    ref,
+                    settings.copyWith(dashaEnabled: value),
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),

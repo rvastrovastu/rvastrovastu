@@ -206,7 +206,7 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
               prefixIcon: const Icon(Icons.local_fire_department_outlined),
             ),
             items: [
-              for (final p in Pooja.values)
+              for (final p in Pooja.offered)
                 DropdownMenuItem(value: p, child: Text(poojaLabel(l10n, p))),
             ],
             onChanged: (p) => setState(() => _pooja = p ?? _pooja),

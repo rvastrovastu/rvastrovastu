@@ -96,6 +96,7 @@ flutter:
   assets:
     - assets/fonts/NotoSansDevanagari.ttf
     - assets/images/logo.png
+    - assets/images/logo_pooja.png
     - assets/places/cities.tsv
     - assets/places/regions.tsv
     - assets/places/countries.tsv

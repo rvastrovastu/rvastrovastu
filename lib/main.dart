@@ -9,6 +9,14 @@ import 'core/telemetry/telemetry.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // On iPhone only the App Store app "RV Vastu: Pandit & Pooja" ships
+  // (lib/main_pooja.dart, built with tools/build_ios.sh). A release build of
+  // this full app for iOS stops here instead of reaching App Review.
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS && kReleaseMode) {
+    runApp(const _WrongIosBuild());
+    return;
+  }
+
   // Release builds: many logs print birth details, places and names. Keep
   // only the store and payment diagnostics, which hold no personal data.
   if (kReleaseMode) {
@@ -43,3 +51,25 @@ Future<void> main() async {
 
 /// Log prefixes still printed in release builds (see main).
 const _releaseLogTags = ['[PURCHASE]', '[STORE]', '[PAYWALL]', '[MEMBERSHIP]'];
+
+/// Shown when the full app was built for iOS by mistake.
+class _WrongIosBuild extends StatelessWidget {
+  const _WrongIosBuild();
+
+  @override
+  Widget build(BuildContext context) => const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: Scaffold(
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'This is the Android build. Build the iPhone app with '
+            'tools/build_ios.sh.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    ),
+  );
+}

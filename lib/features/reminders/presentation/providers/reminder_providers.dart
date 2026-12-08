@@ -35,6 +35,7 @@ import '../../data/reminder_settings_storage.dart';
 import '../../domain/entities/reminder_settings.dart';
 import '../../domain/usecases/plan_reminders.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/dasha_birth_instant.dart';
+import '../../../../core/config/app_edition.dart';
 
 final reminderSettingsStorageProvider = Provider<ReminderSettingsStorage>(
   (ref) => const ReminderSettingsStorage(),
@@ -107,7 +108,16 @@ class ReminderScheduler {
   }
 
   Future<void> _sync() async {
-    final settings = await ref.read(reminderSettingsStorageProvider).load();
+    final saved = await ref.read(reminderSettingsStorageProvider).load();
+    // The App Store pooja app has no chart reminders: only the morning
+    // Panchang, festivals and vrats.
+    final settings = AppEdition.pooja
+        ? saved.copyWith(
+            transitsEnabled: false,
+            checkInEnabled: false,
+            dashaEnabled: false,
+          )
+        : saved;
 
     // Never touch the plugin before the user has made a choice.
     if (!settings.configured) return;
@@ -181,7 +191,9 @@ class ReminderScheduler {
     // The user's own daily Rashifal for each morning, when there is a
     // profile.
     final rashifal = <DateTime, Rashifal>{};
-    if (settings.morningEnabled && panchangDays.isNotEmpty) {
+    if (!AppEdition.pooja &&
+        settings.morningEnabled &&
+        panchangDays.isNotEmpty) {
       try {
         final sign = await ref.read(userMoonSignProvider.future);
         if (sign != null) {
@@ -201,7 +213,7 @@ class ReminderScheduler {
 
     // The user's own morning briefing: their reading, best hour, today's
     // small remedy and Rahu Kaal.
-    final personal = settings.morningEnabled
+    final personal = settings.morningEnabled && !AppEdition.pooja
         ? await _personalBriefings(
             l10n,
             location,
@@ -241,9 +253,7 @@ class ReminderScheduler {
       if (profile == null || kundali == null) return const [];
 
       final timeline = ref.read(
-        dashaTimelineProvider(
-          dashaBirthDataFor(profile, kundali),
-        ),
+        dashaTimelineProvider(dashaBirthDataFor(profile, kundali)),
       );
       final limit = now.add(PlanReminders.transitHorizon);
 
@@ -308,9 +318,7 @@ class ReminderScheduler {
       final moons = ref.read(moonRepositoryProvider);
       final sunTimes = ref.read(sunTimesRepositoryProvider);
       final timeline = ref.read(
-        dashaTimelineProvider(
-          dashaBirthDataFor(profile, kundali),
-        ),
+        dashaTimelineProvider(dashaBirthDataFor(profile, kundali)),
       );
       final birthNakshatra = nakshatraIndexOf(kundali.moonLongitude);
       final clock = DateFormat.jm(l10n.localeName);
@@ -425,9 +433,9 @@ class ReminderScheduler {
       if (report == null) return const [];
       var premium = false;
       try {
-        premium = (await ref.read(membershipProvider.future)).canUse(
-          PremiumFeature.transitAlerts,
-        );
+        premium = (await ref.read(
+          membershipProvider.future,
+        )).canUse(PremiumFeature.transitAlerts);
       } catch (_) {}
       return [
         for (final i in report.upcoming)

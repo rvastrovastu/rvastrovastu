@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/config/app_edition.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
@@ -41,7 +42,10 @@ final panditSuggestionsProvider =
     FutureProvider.autoDispose<List<PanditSuggestion>>((ref) async {
       final profile = ref.watch(birthProfileProvider);
       final family = ref.watch(birthProfilesProvider);
-      final doshaFuture = ref.watch(doshaReportProvider.future);
+      // The App Store pooja app has no charts: no dosha suggestions.
+      final doshaFuture = AppEdition.pooja
+          ? null
+          : ref.watch(doshaReportProvider.future);
       final calendarFuture = ref.watch(upcomingAllFestivalsProvider.future);
       final plansFuture = ref.watch(vastuLayoutsProvider.future);
 
@@ -53,7 +57,7 @@ final panditSuggestionsProvider =
         }
       }
 
-      final dosha = await safe(doshaFuture);
+      final dosha = doshaFuture == null ? null : await safe(doshaFuture);
       final calendar = await safe(calendarFuture);
       final plans = await safe(plansFuture);
       return panditSuggestions(
@@ -126,6 +130,12 @@ enum PoojaCategory {
   final List<Pooja> poojas;
 
   const PoojaCategory(this.poojas);
+
+  /// The occasions this app shows. The App Store pooja app leaves out the
+  /// planet shanti poojas and consultations.
+  static List<PoojaCategory> get shown => AppEdition.pooja
+      ? const [popular, home, family, festivals, remembrance]
+      : values;
 }
 
 /// The Pandit tab: the next pooja, at home or online, search, "For you",
@@ -305,10 +315,10 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
               height: 40,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                itemCount: PoojaCategory.values.length,
+                itemCount: PoojaCategory.shown.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, i) {
-                  final c = PoojaCategory.values[i];
+                  final c = PoojaCategory.shown[i];
                   return ChoiceChip(
                     key: ValueKey('hubCategory_${c.name}'),
                     selected: c == _category,
@@ -345,39 +355,42 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
             // ---- Top pandits
             if (hasArea) _TopPandits(area: area),
 
-            // ---- Talk to a Pandit (was the Consult tab)
-            const SizedBox(height: 20),
-            Text(l10n.panditHubTalk, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Card(
-              margin: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  ListTile(
-                    key: const ValueKey('hubTalkAstrologer'),
-                    leading: const Icon(Icons.support_agent_rounded),
-                    title: Text(l10n.panditHubTalkAstrologer),
-                    subtitle: Text(l10n.panditHubTalkAstrologerNote),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push('/consult'),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    key: const ValueKey('hubTalkPandit'),
-                    leading: const Icon(Icons.videocam_outlined),
-                    title: Text(l10n.panditHubTalkPandit),
-                    subtitle: Text(l10n.panditHubTalkPanditNote),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push(
-                      findPanditPath(
-                        pooja: Pooja.consultation,
-                        mode: PanditMode.online,
+            // ---- Talk to a Pandit (was the Consult tab). Not in the App
+            // Store pooja app.
+            if (!AppEdition.pooja) ...[
+              const SizedBox(height: 20),
+              Text(l10n.panditHubTalk, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Card(
+                margin: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    ListTile(
+                      key: const ValueKey('hubTalkAstrologer'),
+                      leading: const Icon(Icons.support_agent_rounded),
+                      title: Text(l10n.panditHubTalkAstrologer),
+                      subtitle: Text(l10n.panditHubTalkAstrologerNote),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/consult'),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      key: const ValueKey('hubTalkPandit'),
+                      leading: const Icon(Icons.videocam_outlined),
+                      title: Text(l10n.panditHubTalkPandit),
+                      subtitle: Text(l10n.panditHubTalkPanditNote),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(
+                        findPanditPath(
+                          pooja: Pooja.consultation,
+                          mode: PanditMode.online,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
 
             // ---- Repeat and past
             if (due.isNotEmpty || toRate.isNotEmpty || lastDone.isNotEmpty) ...[
@@ -593,7 +606,7 @@ class _PoojaSearch extends StatelessWidget {
       optionsBuilder: (value) {
         final q = value.text.trim().toLowerCase();
         if (q.isEmpty) return const Iterable<Pooja>.empty();
-        return Pooja.values.where(
+        return Pooja.offered.where(
           (p) =>
               poojaLabel(l10n, p).toLowerCase().contains(q) ||
               p.name.toLowerCase().contains(q),

@@ -1,6 +1,8 @@
 /// What a free account can and can't do, and what the paid tiers unlock.
 library;
 
+import '../../../core/config/app_edition.dart';
+
 /// Features reserved for members. Anything not listed here is free.
 enum PremiumFeature {
   navamsa,
@@ -62,8 +64,13 @@ class StoreIds {
   /// Consumable: [aiPackSize] more AI astrologer questions.
   static const aiQuestionPack = 'rv_ai_questions_10';
 
-  /// Consumable: one detailed Vastu report for one property.
-  static const vastuReport = 'rv_vastu_report';
+  /// Consumable: one detailed Vastu report for one property. The App Store
+  /// pooja app is a separate App Store Connect app, so it has its own id
+  /// (product ids can't be shared between apps). Its Premium products only
+  /// need to start with [monthly] / [yearly], e.g. rv_premium_monthly_pooja.
+  static const vastuReport = AppEdition.pooja
+      ? 'rv_vastu_report_pooja'
+      : 'rv_vastu_report';
 
   static String entitlementFor(AddOn addOn) => switch (addOn) {
     AddOn.kundliPdf => kundliPdfEntitlement,

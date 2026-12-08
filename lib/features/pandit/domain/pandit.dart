@@ -1,6 +1,8 @@
 /// Book a Pandit: poojas, pandits, their hours and bookings.
 library;
 
+import '../../../core/config/app_edition.dart';
+
 /// Poojas a pandit can be booked for. The names match the `pooja` column.
 enum Pooja {
   satyanarayan(120),
@@ -28,6 +30,15 @@ enum Pooja {
   const Pooja(this.typicalMinutes);
 
   static Pooja? byName(String? name) => values.asNameMap()[name];
+
+  /// Poojas families can search for and book in this app. The App Store
+  /// pooja app leaves out the planet shanti poojas and consultations.
+  static List<Pooja> get offered => AppEdition.pooja
+      ? [
+          for (final p in values)
+            if (p != navgraha && p != kaalSarp && p != consultation) p,
+        ]
+      : values;
 }
 
 /// Languages a pandit can perform in, with their own names.

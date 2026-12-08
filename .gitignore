@@ -116,3 +116,4 @@ staging.json
 
 .vercel
 .env*.local
+release-ios.json

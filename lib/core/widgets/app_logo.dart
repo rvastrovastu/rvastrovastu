@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../config/app_edition.dart';
 
 /// The RV Astro Vastu emblem. With [glow], a soft marigold halo sits
 /// behind it, used on the splash, onboarding and welcome screens.
 class AppLogo extends StatelessWidget {
-  static const asset = 'assets/images/logo.png';
+  /// The App Store pooja app has its own mark (no zodiac wheel).
+  static const asset = AppEdition.pooja
+      ? 'assets/images/logo_pooja.png'
+      : 'assets/images/logo.png';
 
   final double size;
   final bool glow;
@@ -19,7 +23,7 @@ class AppLogo extends StatelessWidget {
       width: size,
       height: size,
       filterQuality: FilterQuality.medium,
-      semanticLabel: 'RV Astro Vastu',
+      semanticLabel: AppEdition.displayName,
       // Tests and broken bundles still get a sensible placeholder.
       errorBuilder: (context, error, stack) =>
           Icon(Icons.auto_awesome, size: size * 0.6, color: AppColors.primary),
