@@ -1,8 +1,39 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:swisseph/swisseph.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
+
+/// Keeps the Swiss Ephemeris library to one user at a time.
+///
+/// The C library keeps global state (ephemeris files, observer position,
+/// sidereal mode), so a calculation on a background isolate running at the
+/// same moment as one on the main isolate corrupts both (NaN sunrise
+/// times: "Infinity or NaN toInt"). Background jobs go through
+/// [runExclusive], one after another, and [loadSwissEph] waits until none
+/// is running before main-isolate code uses the library.
+abstract final class SwissEphGate {
+  static Future<void> _tail = Future.value();
+
+  /// Runs [job], which uses the library on another isolate, after any
+  /// earlier job has finished.
+  static Future<T> runExclusive<T>(Future<T> Function() job) {
+    final previous = _tail;
+    final done = Completer<void>();
+    _tail = done.future;
+    return previous.then((_) => job()).whenComplete(done.complete);
+  }
+
+  /// Completes when no background job is running or waiting.
+  static Future<void> idle() async {
+    while (true) {
+      final tail = _tail;
+      await tail;
+      if (identical(tail, _tail)) return;
+    }
+  }
+}
 
 /// Where the web build serves the package's WebAssembly module
 /// (swisseph.js + swisseph.wasm), relative to the app's base href. Null is
@@ -18,6 +49,7 @@ const webEphemerisPaths = <String?>[null, 'swisseph', 'assets/swisseph'];
 /// Moshier ephemeris, the same as the phone builds (no .se1 files are
 /// bundled), so charts match across platforms.
 Future<SwissEph> loadSwissEph() async {
+  await SwissEphGate.idle();
   if (kIsWeb) return _loadWeb();
   if (Platform.isIOS) {
     final appDirectory = File(Platform.resolvedExecutable).parent;

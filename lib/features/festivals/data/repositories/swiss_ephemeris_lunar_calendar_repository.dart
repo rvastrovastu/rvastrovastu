@@ -41,17 +41,20 @@ class SwissEphemerisLunarCalendarRepository implements LunarCalendarRepository {
   }) async {
     if (!kIsWeb) {
       try {
-        return await Isolate.run(() async {
-          // Each isolate has its own copy of the time zone database.
-          tzdata.initializeTimeZones();
-          return _calculateHere(
-            fromDate: fromDate,
-            toDate: toDate,
-            latitude: latitude,
-            longitude: longitude,
-            timezone: timezone,
-          );
-        });
+        // Never at the same time as another use of the library.
+        return await SwissEphGate.runExclusive(
+          () => Isolate.run(() async {
+            // Each isolate has its own copy of the time zone database.
+            tzdata.initializeTimeZones();
+            return _calculateHere(
+              fromDate: fromDate,
+              toDate: toDate,
+              latitude: latitude,
+              longitude: longitude,
+              timezone: timezone,
+            );
+          }),
+        );
       } catch (error) {
         debugPrint('[FESTIVALS] background calculation failed: $error');
       }

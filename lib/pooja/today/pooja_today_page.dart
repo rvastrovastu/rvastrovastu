@@ -56,6 +56,7 @@ class PoojaTodayPage extends ConsumerWidget {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
+          ref.invalidate(dailyPanchangProvider);
           ref.invalidate(panditHubBookingsProvider);
           ref.invalidate(familyDatesProvider);
         },
@@ -166,7 +167,7 @@ class _PanchangCard extends ConsumerWidget {
       );
       body = panchang.when(
         loading: () => const LinearProgressIndicator(),
-        error: (_, _) => Text(t.panchangNoPlace),
+        error: (_, _) => Text(t.panchangError),
         data: (p) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

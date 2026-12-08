@@ -45,6 +45,8 @@ class PoojaText {
   String get panchangMore => 'Full Panchang and timings';
   String get panchangNoPlace =>
       'Allow location to see today\'s Panchang for your city.';
+  String get panchangError =>
+      "Couldn't work out today's Panchang. Pull down to try again.";
   String get upNext => 'Up next';
   String get followLive => 'Follow live';
   String get bookingDetails => 'Details';
@@ -218,6 +220,9 @@ class _PoojaTextHi extends PoojaText {
   @override
   String get panchangNoPlace =>
       'अपने शहर का पंचांग देखने के लिए लोकेशन की अनुमति दें।';
+  @override
+  String get panchangError =>
+      'आज का पंचांग नहीं निकल पाया। फिर से कोशिश करने के लिए नीचे खींचें।';
   @override
   String get upNext => 'अगली पूजा';
   @override
