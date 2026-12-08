@@ -17,6 +17,7 @@ import {
   Booking,
   caller,
   cors,
+  familyZone,
   json,
   Pandit,
   POOJAS,
@@ -84,7 +85,7 @@ Deno.serve(async (req) => {
         unit_amount: booking.price_cents,
         product_data: {
           name: `${what} with ${pandit.display_name}`,
-          description: when(booking.slot_start, pandit.time_zone),
+          description: when(booking.slot_start, familyZone(booking, pandit)),
         },
       },
     }],

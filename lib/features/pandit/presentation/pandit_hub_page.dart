@@ -393,7 +393,11 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
                     title: Text(poojaLabel(l10n, b.pooja)),
                     subtitle: Text(
                       l10n.panditHubDue(
-                        formatSlot(context, b.slotStart, b.panditTimeZone),
+                        formatSlot(
+                          context,
+                          b.slotStart,
+                          bookingZone(b, ref.watch(viewerTimeZoneProvider)),
+                        ),
                       ),
                     ),
                     trailing: FilledButton(
@@ -495,13 +499,13 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
   }
 }
 
-class _NextPoojaCard extends StatelessWidget {
+class _NextPoojaCard extends ConsumerWidget {
   final PanditBooking booking;
 
   const _NextPoojaCard({required this.booking});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final b = booking;
@@ -541,7 +545,11 @@ class _NextPoojaCard extends StatelessWidget {
             Text(poojaLabel(l10n, b.pooja), style: theme.textTheme.titleLarge),
             Text(
               [
-                formatSlot(context, b.slotStart, b.panditTimeZone),
+                formatSlot(
+                  context,
+                  b.slotStart,
+                  bookingZone(b, ref.watch(viewerTimeZoneProvider)),
+                ),
                 if (b.panditName != null) b.panditName!,
                 if (b.isOnline) l10n.panditOnlineShort,
               ].join(' · '),

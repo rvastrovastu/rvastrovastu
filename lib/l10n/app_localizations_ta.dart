@@ -8619,4 +8619,31 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get accountDeleteBlockedCommission =>
       'You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account.';
+
+  @override
+  String panditTimesYours(String zone) {
+    return 'Times are in your time zone: $zone';
+  }
+
+  @override
+  String panditPanditTime(String time) {
+    return 'Pandit\'s time: $time';
+  }
+
+  @override
+  String get consultWhoTitle => 'Who would you like to talk to?';
+
+  @override
+  String get consultHouseAstrologer => 'RV Astro Vastu astrologer';
+
+  @override
+  String get consultHouseAstrologerNote =>
+      'Kundli, marriage, career and Vastu · book below';
+
+  @override
+  String get consultOrPandit =>
+      'Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.';
+
+  @override
+  String get consultWithHouse => 'Book with the RV Astro Vastu astrologer';
 }

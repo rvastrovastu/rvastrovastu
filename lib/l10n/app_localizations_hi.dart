@@ -8513,4 +8513,31 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get accountDeleteBlockedCommission =>
       'पूरी हुई पूजाओं का कमीशन अभी बाकी है। पार्टनर → सेटअप में चुकाएँ, फिर खाता हटाएँ।';
+
+  @override
+  String panditTimesYours(String zone) {
+    return 'समय आपके समय क्षेत्र में है: $zone';
+  }
+
+  @override
+  String panditPanditTime(String time) {
+    return 'पंडित जी का समय: $time';
+  }
+
+  @override
+  String get consultWhoTitle => 'आप किससे बात करना चाहेंगे?';
+
+  @override
+  String get consultHouseAstrologer => 'RV Astro Vastu ज्योतिषी';
+
+  @override
+  String get consultHouseAstrologerNote =>
+      'कुंडली, विवाह, करियर और वास्तु · नीचे बुक करें';
+
+  @override
+  String get consultOrPandit =>
+      'या कोई पंडित या ज्योतिषी चुनें: उनका अपना समय (आपके समय क्षेत्र में) और दक्षिणा।';
+
+  @override
+  String get consultWithHouse => 'RV Astro Vastu ज्योतिषी के साथ बुक करें';
 }

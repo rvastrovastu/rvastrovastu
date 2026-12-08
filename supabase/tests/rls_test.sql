@@ -993,3 +993,29 @@ do $$ begin
     end if;
 end $$;
 reset role;
+
+-- The family's time zone is kept for messages about online poojas.
+set role authenticated;
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$
+declare
+    svc uuid := (select id from public.pandit_services where pooja = 'ganesh');
+    b public.pandit_bookings;
+begin
+    b := public.create_pandit_booking(svc,
+        ((current_date + 5)::timestamp + time '10:00') at time zone 'Asia/Kolkata',
+        'Kulkarni', '+19725550100', null, null, null, null, '{email}', 'none',
+        'online', '[]'::jsonb, false, 'America/New_York');
+    if b.family_time_zone is distinct from 'America/New_York' or b.mode <> 'online'
+       or b.price_cents <> 51100 then
+        raise exception 'family zone not kept: %', row_to_json(b);
+    end if;
+    b := public.create_pandit_booking(svc,
+        ((current_date + 6)::timestamp + time '10:00') at time zone 'Asia/Kolkata',
+        'Kulkarni', '+19725550100', null, null, null, null, '{email}', 'none',
+        'online', '[]'::jsonb, false, 'Mars/Base');
+    if b.family_time_zone is not null then
+        raise exception 'unknown zone kept';
+    end if;
+end $$;
+reset role;

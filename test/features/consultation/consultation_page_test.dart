@@ -1,0 +1,117 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:rv_astro_vastu/core/location/device_time_zone.dart';
+import 'package:rv_astro_vastu/features/birth_profile/data/models/birth_profile_model.dart';
+import 'package:rv_astro_vastu/features/birth_profile/presentation/providers/birth_profile_provider.dart';
+import 'package:rv_astro_vastu/features/consultation/presentation/consultation_page.dart';
+import 'package:rv_astro_vastu/features/consultation/presentation/consultation_providers.dart';
+import 'package:rv_astro_vastu/features/pandit/domain/pandit.dart';
+import 'package:rv_astro_vastu/features/pandit/presentation/pandit_providers.dart';
+import 'package:rv_astro_vastu/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+
+class _NoProfile extends BirthProfileNotifier {
+  @override
+  BirthProfileModel? build() => null;
+}
+
+const _joshi = PanditMatch(
+  id: 'p7',
+  name: 'Pt. Vinayak Joshi',
+  rating: 4.9,
+  ratingCount: 41,
+  timeZone: 'Asia/Kolkata',
+  serviceId: 's7',
+  priceCents: 110000,
+  minutes: 30,
+  currency: 'inr',
+  country: PanditCountry.india,
+);
+
+void main() {
+  setUpAll(tzdata.initializeTimeZones);
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  Future<(AppLocalizations, GoRouter)> pump(
+    WidgetTester tester, {
+    required String zone,
+    List<PanditMatch> pandits = const [_joshi],
+  }) async {
+    tester.view.physicalSize = const Size(420, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = GoRouter(
+      initialLocation: '/consult',
+      routes: [
+        GoRoute(path: '/consult', builder: (_, _) => const ConsultationPage()),
+        GoRoute(
+          path: '/pandit/book/:id',
+          builder: (_, s) => Text('book ${s.pathParameters['id']}'),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          deviceTimeZoneProvider.overrideWith((ref) async => zone),
+          consultPanditsProvider.overrideWith((ref) async => pandits),
+          consultationPricesProvider.overrideWith((ref) async => false),
+          consultationSlotsProvider.overrideWith(
+            (ref) async => ConsultationAvailability(
+              now: DateTime.utc(2026, 12, 8, 12),
+              taken: const {},
+            ),
+          ),
+          birthProfileProvider.overrideWith(_NoProfile.new),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(ConsultationPage));
+    return (AppLocalizations.of(context), router);
+  }
+
+  testWidgets('families choose the house astrologer or a pandit', (
+    tester,
+  ) async {
+    final (l10n, router) = await pump(tester, zone: 'America/Chicago');
+    expect(find.text(l10n.consultWhoTitle), findsOneWidget);
+    expect(find.byKey(const ValueKey('consultHouse')), findsOneWidget);
+    expect(find.textContaining('₹1,100'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('consultPandit_p7')));
+    await tester.pumpAndSettle();
+    expect(find.text('book p7'), findsOneWidget);
+    expect(router.state.uri.queryParameters['mode'], 'online');
+  });
+
+  testWidgets('no pandits: just the house astrologer, as before', (
+    tester,
+  ) async {
+    final (l10n, _) = await pump(tester, zone: 'America/Chicago', pandits: []);
+    expect(find.text(l10n.consultWhoTitle), findsNothing);
+  });
+
+  testWidgets('times show in IST in India', (tester) async {
+    await pump(tester, zone: 'Asia/Kolkata');
+    expect(find.textContaining('IST · Kolkata'), findsOneWidget);
+  });
+
+  testWidgets('times show in US time in the US', (tester) async {
+    await pump(tester, zone: 'America/New_York');
+    expect(find.textContaining('New York'), findsOneWidget);
+  });
+}

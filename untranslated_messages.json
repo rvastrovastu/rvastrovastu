@@ -413,7 +413,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "es": [
@@ -830,7 +837,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "gu": [
@@ -1247,7 +1261,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "kn": [
@@ -1664,7 +1685,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "ml": [
@@ -2081,7 +2109,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "mr": [
@@ -2498,7 +2533,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "pa": [
@@ -2915,7 +2957,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "ta": [
@@ -3332,7 +3381,14 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ],
 
   "te": [
@@ -3749,6 +3805,13 @@
     "adminNoUpi",
     "adminPaidDirect",
     "adminViewId",
-    "accountDeleteBlockedCommission"
+    "accountDeleteBlockedCommission",
+    "panditTimesYours",
+    "panditPanditTime",
+    "consultWhoTitle",
+    "consultHouseAstrologer",
+    "consultHouseAstrologerNote",
+    "consultOrPandit",
+    "consultWithHouse"
   ]
 }

@@ -85,6 +85,8 @@ export interface Booking {
   /** India: the family pays the pandit (UPI or cash); no card is involved. */
   pay_direct?: boolean;
   price_confirmed_at?: string | null;
+  /** The family's time zone, for messages about online poojas. */
+  family_time_zone?: string | null;
   status: string;
   respond_by: string | null;
   payment_intent_id: string | null;
@@ -375,7 +377,25 @@ function toPandit(p: Pandit) {
   return { name: p.display_name, email: p.email, phone: p.phone, channels: p.contact_pref };
 }
 
-/** Messages for each step. Families see times in the pandit's zone (the pooja is local). */
+/**
+ * The zone a family's messages give times in: their own for an online
+ * pooja or consultation (IST in India, their US zone in the US), the
+ * pandit's for a pooja at a place (it happens there).
+ */
+export function familyZone(b: Pick<Booking, "mode" | "family_time_zone">, p: Pick<Pandit, "time_zone">): string {
+  const own = b.family_time_zone;
+  if (b.mode === "online" && own) {
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: own });
+      return own;
+    } catch (_) {
+      // Unknown zone: the pandit's.
+    }
+  }
+  return p.time_zone;
+}
+
+/** Messages for each step: the pandit's local time for the pandit, the family's zone for the family (see familyZone). */
 export async function tell(
   event:
     | "requested" | "accepted" | "declined" | "expired" | "cancelled_by_family"
@@ -385,7 +405,9 @@ export async function tell(
   p: Pandit,
   extra: { refund?: number; hours?: number } = {},
 ) {
+  // The pandit's own time for the pandit; the family's for the family.
   const at = when(b.slot_start, p.time_zone);
+  const atFamily = when(b.slot_start, familyZone(b, p));
   const what = pooja(b);
   switch (event) {
     case "requested":
@@ -406,7 +428,7 @@ export async function tell(
       });
       await notify(toFamily(b), {
         subject: `Request sent to ${p.display_name}`,
-        text: `Your ${what} request for ${at} was sent to ${p.display_name}. ` +
+        text: `Your ${what} request for ${atFamily} was sent to ${p.display_name}. ` +
           (direct(b)
             ? "Nothing to pay now: the pandit confirms the price when accepting, " +
               "and you pay them directly (UPI or cash) after the pooja."
@@ -417,7 +439,7 @@ export async function tell(
     case "accepted":
       await notify(toFamily(b), {
         subject: `Confirmed: ${what} with ${p.display_name}`,
-        text: `${p.display_name} accepted your ${what} on ${at}. ` +
+        text: `${p.display_name} accepted your ${what} on ${atFamily}. ` +
           (direct(b)
             ? `Price: ${priceOf(b)}, paid to the pandit after the pooja` +
               (p.upi_id ? ` (UPI: ${p.upi_id})` : "") + "."
@@ -432,7 +454,7 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `${p.display_name} can't make it`,
         text: `${p.display_name} ${event === "declined" ? "is not available" : "did not answer in time"} ` +
-          `for your ${what} on ${at}. ` +
+          `for your ${what} on ${atFamily}. ` +
           (direct(b) ? "" : "The hold on your card was released. ") +
           `Please choose another pandit.`,
         link: findLink(b),
@@ -446,7 +468,7 @@ export async function tell(
       });
       await notify(toFamily(b), {
         subject: `Booking cancelled`,
-        text: `Your ${what} on ${at} is cancelled. ` +
+        text: `Your ${what} on ${atFamily} is cancelled. ` +
           (direct(b) ? "Nothing was paid through the app." :
             extra.refund ? `${money(extra.refund, b.currency)} will be refunded in 5–10 days.` :
             b.captured_at ? "As it was within the free-cancellation window, no refund is due." :
@@ -457,7 +479,7 @@ export async function tell(
     case "cancelled_by_pandit":
       await notify(toFamily(b), {
         subject: `${p.display_name} cancelled your booking`,
-        text: `${p.display_name} had to cancel your ${what} on ${at}. ` +
+        text: `${p.display_name} had to cancel your ${what} on ${atFamily}. ` +
           (direct(b) ? "" : `You get a full refund. `) +
           `Please choose another pandit.`,
         link: findLink(b),
@@ -489,7 +511,7 @@ export async function tell(
     case "reminder":
       await notify(toFamily(b), {
         subject: `Reminder: ${what} ${extra.hours === 2 ? "in 2 hours" : "tomorrow"}`,
-        text: `Reminder: ${what} with ${p.display_name} on ${at}. Keep the samagri ready; ` +
+        text: `Reminder: ${what} with ${p.display_name} on ${atFamily}. Keep the samagri ready; ` +
           `the checklist is in the app.` +
           (online(b) && b.video_link ? ` Join online: ${b.video_link}` : ""),
         link: familyLink(b),
@@ -505,8 +527,8 @@ export async function tell(
       break;
     case "due":
       await notify(toFamily(b), {
-        subject: `Your ${b.repeat} ${what} on ${at}`,
-        text: `Your ${b.repeat} ${what} with ${p.display_name} is next on ${at}. ` +
+        subject: `Your ${b.repeat} ${what} on ${atFamily}`,
+        text: `Your ${b.repeat} ${what} with ${p.display_name} is next on ${atFamily}. ` +
           (direct(b) ? `Confirm to send the request.` : `Confirm and pay to send the request.`),
         link: familyLink(b),
       });

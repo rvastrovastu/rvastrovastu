@@ -13,6 +13,13 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/data/auth_service.dart';
 import '../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../home/presentation/widgets/app_drawer.dart' show supportEmail;
+import '../../pandit/data/pandit_repository.dart' show PanditRepository;
+import '../../pandit/domain/pandit.dart'
+    show PanditCountry, PanditMatch, PanditMode, Pooja;
+import '../../pandit/presentation/pandit_providers.dart'
+    show consultPanditsProvider;
+import '../../pandit/presentation/widgets/pandit_widgets.dart'
+    show bookPanditPath, durationLabel, initialOf, priceText, zoneLabel;
 import '../data/consultation_repository.dart';
 import '../domain/consultation.dart';
 import 'consultation_providers.dart';
@@ -124,10 +131,7 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
       for (final slot in slots) {
         final local = tz.TZDateTime.from(slot, zone);
         byDay
-            .putIfAbsent(
-              DateTime(local.year, local.month, local.day),
-              () => [],
-            )
+            .putIfAbsent(DateTime(local.year, local.month, local.day), () => [])
             .add(slot);
       }
     }
@@ -167,6 +171,7 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
             children: [
               const _Hero(),
               const SizedBox(height: 20),
+              const _ChooseWho(),
               _SectionTitle(l10n.consultTopicTitle),
               const SizedBox(height: 10),
               Builder(
@@ -197,22 +202,22 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  for (final (i, minutes) in ConsultationConfig.lengths.indexed)
-                    ...[
-                      if (i > 0) const SizedBox(width: 10),
-                      Expanded(
-                        child: _LengthCard(
-                          minutes: minutes,
-                          price: ConsultationConfig.priceLabel(
-                            minutes,
-                            phone: _phone.text,
-                            deviceZone: deviceZone,
-                          ),
-                          selected: minutes == _minutes,
-                          onTap: () => setState(() => _minutes = minutes),
+                  for (final (i, minutes)
+                      in ConsultationConfig.lengths.indexed) ...[
+                    if (i > 0) const SizedBox(width: 10),
+                    Expanded(
+                      child: _LengthCard(
+                        minutes: minutes,
+                        price: ConsultationConfig.priceLabel(
+                          minutes,
+                          phone: _phone.text,
+                          deviceZone: deviceZone,
                         ),
+                        selected: minutes == _minutes,
+                        onTap: () => setState(() => _minutes = minutes),
                       ),
-                    ],
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 20),
@@ -254,7 +259,7 @@ class _ConsultationPageState extends ConsumerState<ConsultationPage> {
                 _SectionTitle(l10n.consultTimeTitle),
                 const SizedBox(height: 4),
                 Text(
-                  l10n.consultTimeNote(zone.name),
+                  l10n.consultTimeNote(zoneLabel(zone.name)),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,
                   ),

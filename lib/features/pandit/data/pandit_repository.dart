@@ -162,7 +162,9 @@ class PanditRepository {
     required Pooja pooja,
     String? language,
     PanditMode mode = PanditMode.home,
-    PanditCountry country = PanditCountry.us,
+
+    /// Online pandits of this country; null for any country.
+    PanditCountry? country = PanditCountry.us,
   }) => _run(() async {
     final rows = await _plain().rpc(
       'search_pandits',
@@ -171,7 +173,7 @@ class PanditRepository {
         'p_pooja': pooja.name,
         'p_language': language,
         'p_mode': mode.name,
-        'p_country': country.code,
+        'p_country': country?.code,
       },
     );
     return [
@@ -295,6 +297,9 @@ class PanditRepository {
     PanditMode mode = PanditMode.home,
     List<SankalpName> sankalp = const [],
     bool shipPrasad = false,
+
+    /// The family's time zone, for messages about online poojas.
+    String? familyZone,
   }) async {
     final client = await _session();
     return _run(() async {
@@ -317,6 +322,7 @@ class PanditRepository {
               if (n.name.trim().isNotEmpty) n.toJson(),
           ],
           'p_ship_prasad': shipPrasad,
+          'p_family_zone': ?familyZone,
         },
       );
       return (row as Map)['id'] as String;

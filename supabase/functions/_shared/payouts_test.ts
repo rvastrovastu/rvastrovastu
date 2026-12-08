@@ -3,6 +3,7 @@
 import {
   Booking,
   commissionFor,
+  familyZone,
   money,
   Pandit,
   panditShare,
@@ -185,4 +186,12 @@ Deno.test("pay-direct bookings are never paid out or refunded through Stripe", a
   // deno-lint-ignore no-explicit-any
   assertEquals(await refundBooking(db as any, pay as any, b, 5000), 0);
   assertEquals(calls.length, 0);
+});
+
+Deno.test("families get online times in their own zone, place poojas in the pandit's", () => {
+  const p = { time_zone: "America/Chicago" };
+  assertEquals(familyZone({ mode: "online", family_time_zone: "Asia/Kolkata" }, p), "Asia/Kolkata");
+  assertEquals(familyZone({ mode: "home", family_time_zone: "Asia/Kolkata" }, p), "America/Chicago");
+  assertEquals(familyZone({ mode: "online", family_time_zone: null }, p), "America/Chicago");
+  assertEquals(familyZone({ mode: "online", family_time_zone: "Mars/Base" }, p), "America/Chicago");
 });

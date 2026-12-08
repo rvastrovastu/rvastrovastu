@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/location/device_time_zone.dart';
 import '../../auth/presentation/providers/auth_provider.dart';
@@ -110,6 +111,37 @@ class PanditCountryNotifier extends AsyncNotifier<PanditCountry> {
 /// The country chosen now (the US until it's known).
 PanditCountry currentPanditCountry(WidgetRef ref) =>
     ref.watch(panditCountryProvider).value ?? PanditCountry.us;
+
+/// The family's own time zone, for times of online poojas and
+/// consultations: the phone's setting, else India's for the India tab,
+/// else US Central.
+final viewerTimeZoneProvider = Provider<String>((ref) {
+  final device = ref.watch(deviceTimeZoneProvider).value;
+  if (device != null) {
+    for (final name in {device, canonicalZone(device)}) {
+      try {
+        tz.getLocation(name);
+        return name;
+      } catch (_) {}
+    }
+  }
+  return ref.watch(panditCountryProvider).value == PanditCountry.india
+      ? 'Asia/Kolkata'
+      : 'America/Chicago';
+});
+
+/// Pandits and astrologers who take consultations online, in any country.
+final consultPanditsProvider = FutureProvider.autoDispose<List<PanditMatch>>(
+  (ref) => ref
+      .watch(panditRepositoryProvider)
+      .search(
+        zip: '',
+        pooja: Pooja.consultation,
+        mode: PanditMode.online,
+        country: null,
+      ),
+  retry: panditRetry,
+);
 
 /// The postal code the family searched with last, saved on this device:
 /// the ZIP for the US, the PIN for India (each kept separately).

@@ -87,6 +87,7 @@ class FakeRepo extends PanditRepository {
   Set<ContactChannel>? bookedContact;
   PanditMode? searchedMode;
   PanditCountry? searchedCountry;
+  String? bookedZone;
   String? searchedZip;
   int? acceptedPrice;
   bool sendsDirect = false;
@@ -139,7 +140,7 @@ class FakeRepo extends PanditRepository {
     required Pooja pooja,
     String? language,
     PanditMode mode = PanditMode.home,
-    PanditCountry country = PanditCountry.us,
+    PanditCountry? country = PanditCountry.us,
   }) async {
     searchedMode = mode;
     searchedCountry = country;
@@ -219,8 +220,10 @@ class FakeRepo extends PanditRepository {
     PanditMode mode = PanditMode.home,
     List<SankalpName> sankalp = const [],
     bool shipPrasad = false,
+    String? familyZone,
   }) async {
     bookedMode = mode;
+    bookedZone = familyZone;
     bookedAddress = address;
     bookedPrasad = shipPrasad;
     bookedSankalp = sankalp;
@@ -668,6 +671,8 @@ void main() {
       'online booking: no address unless prasad is posted; sankalp names '
       'come from the family and the gotra is saved for next time',
       (tester) async {
+        // The family is in India, the pandit in Dallas: times show in IST.
+        deviceZone = 'Asia/Kolkata';
         family = [
           _person('a', 'Ritesh', 'Self'),
           _person('b', 'Priya', 'Spouse'),
@@ -703,6 +708,17 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('panditTime0')));
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('panditLocalTime')), findsOneWidget);
+        expect(
+          find.textContaining('IST · Kolkata'),
+          findsOneWidget,
+          reason: 'online times are in the family\'s zone',
+        );
+        expect(
+          tester
+              .widget<Text>(find.byKey(const ValueKey('panditLocalTime')))
+              .data,
+          matches(RegExp('C[SD]T')),
+        );
         await tester.enterText(
           find.byKey(const ValueKey('panditName')),
           'Ritesh',
@@ -1366,6 +1382,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('panditRequest')));
       await tester.pumpAndSettle();
       expect(repo.bookedService, 's7');
+      expect(repo.bookedZone, isNotNull);
       expect(find.text(l10n.panditRequestSentDirect), findsOneWidget);
     });
 

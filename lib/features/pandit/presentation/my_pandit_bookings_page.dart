@@ -304,9 +304,10 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
     final theme = Theme.of(context);
     final b = widget.booking;
     final s = b.status;
+    final zone = bookingZone(b, ref.watch(viewerTimeZoneProvider));
     final respondBy = b.respondBy == null
         ? ''
-        : formatSlot(context, b.respondBy!, b.panditTimeZone);
+        : formatSlot(context, b.respondBy!, zone);
     final direct = b.payDirect;
     final String note = switch (s) {
       PanditBookingStatus.due => direct ? '' : l10n.panditDueNote,
@@ -448,7 +449,7 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
               style: theme.textTheme.bodyMedium,
             ),
             Text(
-              formatSlot(context, b.slotStart, b.panditTimeZone),
+              formatSlot(context, b.slotStart, zone),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textSecondary,
               ),

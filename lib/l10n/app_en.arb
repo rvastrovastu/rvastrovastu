@@ -4248,5 +4248,14 @@
   "adminPaidDirect": "paid to the pandit",
   "adminViewId": "View ID ({type})",
   "@adminViewId": {"placeholders": {"type": {"type": "String"}}},
-  "accountDeleteBlockedCommission": "You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account."
+  "accountDeleteBlockedCommission": "You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account.",
+  "panditTimesYours": "Times are in your time zone: {zone}",
+  "@panditTimesYours": {"placeholders": {"zone": {"type": "String"}}},
+  "panditPanditTime": "Pandit's time: {time}",
+  "@panditPanditTime": {"placeholders": {"time": {"type": "String"}}},
+  "consultWhoTitle": "Who would you like to talk to?",
+  "consultHouseAstrologer": "RV Astro Vastu astrologer",
+  "consultHouseAstrologerNote": "Kundli, marriage, career and Vastu · book below",
+  "consultOrPandit": "Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.",
+  "consultWithHouse": "Book with the RV Astro Vastu astrologer"
 }

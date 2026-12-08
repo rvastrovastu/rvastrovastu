@@ -89,7 +89,11 @@ class PanditTodayCard extends ConsumerWidget {
           title: Text(l10n.panditLinkNext(poojaLabel(l10n, next.pooja))),
           subtitle: Text(
             [
-              formatSlot(context, next.slotStart, next.panditTimeZone),
+              formatSlot(
+                context,
+                next.slotStart,
+                bookingZone(next, ref.watch(viewerTimeZoneProvider)),
+              ),
               if (next.panditName != null) next.panditName!,
               if (next.isOnline) l10n.panditOnlineShort,
             ].join(' · '),

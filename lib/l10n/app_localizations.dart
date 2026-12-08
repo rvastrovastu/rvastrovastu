@@ -11243,6 +11243,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account.'**
   String get accountDeleteBlockedCommission;
+
+  /// No description provided for @panditTimesYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in your time zone: {zone}'**
+  String panditTimesYours(String zone);
+
+  /// No description provided for @panditPanditTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit\'s time: {time}'**
+  String panditPanditTime(String time);
+
+  /// No description provided for @consultWhoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who would you like to talk to?'**
+  String get consultWhoTitle;
+
+  /// No description provided for @consultHouseAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu astrologer'**
+  String get consultHouseAstrologer;
+
+  /// No description provided for @consultHouseAstrologerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli, marriage, career and Vastu · book below'**
+  String get consultHouseAstrologerNote;
+
+  /// No description provided for @consultOrPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.'**
+  String get consultOrPandit;
+
+  /// No description provided for @consultWithHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Book with the RV Astro Vastu astrologer'**
+  String get consultWithHouse;
 }
 
 class _AppLocalizationsDelegate

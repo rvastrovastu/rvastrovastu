@@ -1898,5 +1898,12 @@
   "adminNoUpi": "अभी UPI ID नहीं",
   "adminPaidDirect": "पंडित को सीधे भुगतान",
   "adminViewId": "ID देखें ({type})",
-  "accountDeleteBlockedCommission": "पूरी हुई पूजाओं का कमीशन अभी बाकी है। पार्टनर → सेटअप में चुकाएँ, फिर खाता हटाएँ।"
+  "accountDeleteBlockedCommission": "पूरी हुई पूजाओं का कमीशन अभी बाकी है। पार्टनर → सेटअप में चुकाएँ, फिर खाता हटाएँ।",
+  "panditTimesYours": "समय आपके समय क्षेत्र में है: {zone}",
+  "panditPanditTime": "पंडित जी का समय: {time}",
+  "consultWhoTitle": "आप किससे बात करना चाहेंगे?",
+  "consultHouseAstrologer": "RV Astro Vastu ज्योतिषी",
+  "consultHouseAstrologerNote": "कुंडली, विवाह, करियर और वास्तु · नीचे बुक करें",
+  "consultOrPandit": "या कोई पंडित या ज्योतिषी चुनें: उनका अपना समय (आपके समय क्षेत्र में) और दक्षिणा।",
+  "consultWithHouse": "RV Astro Vastu ज्योतिषी के साथ बुक करें"
 }

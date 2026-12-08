@@ -57,6 +57,28 @@ Color bookingStatusColor(PanditBookingStatus s) => switch (s) {
   _ => AppColors.primary,
 };
 
+/// Where a booking's times are shown to the family: their own zone for an
+/// online pooja or consultation, the pandit's for a pooja at a place (it
+/// happens there).
+String bookingZone(PanditBooking b, String viewerZone) =>
+    b.isOnline ? viewerZone : b.panditTimeZone;
+
+/// The time zone a name stands for, or US Central when it is unknown.
+tz.Location zoneOf(String name) {
+  try {
+    return tz.getLocation(name);
+  } catch (_) {
+    return tz.getLocation('America/Chicago');
+  }
+}
+
+/// "IST · Kolkata" or "CST · Chicago".
+String zoneLabel(String name) {
+  final zone = zoneOf(name);
+  final city = zone.name.split('/').last.replaceAll('_', ' ');
+  return '${tz.TZDateTime.now(zone).timeZoneName} · $city';
+}
+
 /// "Sat, Dec 5 · 10:00 AM CST" in [zone].
 String formatSlot(BuildContext context, DateTime utc, String zone) {
   final locale = context.l10n.localeName;

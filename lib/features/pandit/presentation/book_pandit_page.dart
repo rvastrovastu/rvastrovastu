@@ -232,6 +232,7 @@ class _BookFormState extends ConsumerState<_BookForm> {
         mode: widget.mode,
         sankalp: _sankalp(profiles),
         shipPrasad: _online && _shipPrasad,
+        familyZone: ref.read(viewerTimeZoneProvider),
       );
       await _rememberGotra(profiles);
       final url = await repo.checkout(id);
@@ -287,8 +288,16 @@ class _BookFormState extends ConsumerState<_BookForm> {
     final profiles = ref.watch(birthProfilesProvider);
     _initSankalp(profiles);
     final needsAddress = !_online || _shipPrasad;
+    // Online: times in the family's own zone (IST in India, their US zone
+    // in the US). At a place: the pandit's zone, where the pooja happens.
+    final viewerZone = ref.watch(viewerTimeZoneProvider);
+    final display = _online ? zoneOf(viewerZone) : _zone;
+    final otherZone = _online ? _zone : zoneOf(viewerZone);
+    final zonesDiffer =
+        tz.TZDateTime.now(display).timeZoneOffset !=
+        tz.TZDateTime.now(otherZone).timeZoneOffset;
 
-    final days = switch (availability.value) {
+    final pandit = switch (availability.value) {
       (final hours, final off, final busy) => panditSlots(
         now: DateTime.now(),
         zone: _zone,
@@ -301,6 +310,17 @@ class _BookFormState extends ConsumerState<_BookForm> {
       ),
       null => const <(DateTime, List<DateTime>)>[],
     };
+    // Grouped by the calendar day in the zone shown.
+    final byDay = <DateTime, List<DateTime>>{};
+    for (final (_, slots) in pandit) {
+      for (final s in slots) {
+        final local = tz.TZDateTime.from(s, display);
+        byDay
+            .putIfAbsent(DateTime(local.year, local.month, local.day), () => [])
+            .add(s);
+      }
+    }
+    final days = [for (final d in byDay.keys.toList()..sort()) (d, byDay[d]!)];
     final dayIndex = days.isEmpty ? 0 : _day.clamp(0, days.length - 1);
     final times = days.isEmpty ? const <DateTime>[] : days[dayIndex].$2;
     if (_slot != null && !times.contains(_slot)) _slot = null;
@@ -409,16 +429,25 @@ class _BookFormState extends ConsumerState<_BookForm> {
             const SizedBox(height: 16),
             Text(l10n.panditChooseDay, style: theme.textTheme.titleMedium),
             Text(
-              l10n.panditTimesIn(_zone.currentTimeZone.abbreviation),
+              _online
+                  ? l10n.panditTimesYours(zoneLabel(display.name))
+                  : l10n.panditTimesIn(zoneLabel(_zone.name)),
+              key: const ValueKey('panditTimesZone'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textMuted,
               ),
             ),
-            if (_online && _slot != null)
+            if (zonesDiffer && _slot != null)
               Text(
-                l10n.panditYourLocalTime(
-                  DateFormat.MMMEd(locale).add_jm().format(_slot!.toLocal()),
-                ),
+                () {
+                  final other = tz.TZDateTime.from(_slot!, otherZone);
+                  final text =
+                      '${DateFormat.MMMEd(locale).add_jm().format(other)} '
+                      '${other.timeZoneName}';
+                  return _online
+                      ? l10n.panditPanditTime(text)
+                      : l10n.panditYourLocalTime(text);
+                }(),
                 key: const ValueKey('panditLocalTime'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: AppColors.accent,
@@ -466,7 +495,7 @@ class _BookFormState extends ConsumerState<_BookForm> {
                       label: Text(
                         DateFormat.jm(
                           locale,
-                        ).format(tz.TZDateTime.from(t, _zone)),
+                        ).format(tz.TZDateTime.from(t, display)),
                       ),
                     ),
                 ],
@@ -694,7 +723,7 @@ class _BookFormState extends ConsumerState<_BookForm> {
                   children: [
                     if (_slot != null)
                       Text(
-                        formatSlot(context, _slot!, m.timeZone),
+                        formatSlot(context, _slot!, display.name),
                         style: theme.textTheme.titleSmall,
                       ),
                     const SizedBox(height: 4),

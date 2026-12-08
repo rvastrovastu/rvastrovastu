@@ -424,3 +424,98 @@ class _ModeOption extends StatelessWidget {
     );
   }
 }
+
+/// Who to talk to: the RV Astro Vastu astrologer (this page), or one of the
+/// pandits and astrologers who take consultations online, booked through
+/// Book a Pandit with their own times and prices.
+class _ChooseWho extends ConsumerWidget {
+  const _ChooseWho();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final pandits =
+        ref.watch(consultPanditsProvider).value ?? const <PanditMatch>[];
+    if (pandits.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(l10n.consultWhoTitle),
+        const SizedBox(height: 10),
+        Card(
+          key: const ValueKey('consultHouse'),
+          margin: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: AppColors.primary, width: 1.5),
+          ),
+          child: ListTile(
+            leading: const Icon(
+              Icons.support_agent_rounded,
+              color: AppColors.primary,
+            ),
+            title: Text(l10n.consultHouseAstrologer),
+            subtitle: Text(l10n.consultHouseAstrologerNote),
+            trailing: const Icon(
+              Icons.check_circle_rounded,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l10n.consultOrPandit,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 6),
+        for (final m in pandits.take(8))
+          Card(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              key: ValueKey('consultPandit_${m.id}'),
+              leading: CircleAvatar(
+                backgroundColor: AppColors.surfaceLight,
+                foregroundImage: switch (const PanditRepository().photoUrl(
+                  m.photoPath,
+                )) {
+                  final String url => NetworkImage(url),
+                  null => null,
+                },
+                child: Text(
+                  initialOf(m.name),
+                  style: const TextStyle(color: AppColors.primary),
+                ),
+              ),
+              title: Text(m.name),
+              subtitle: Text(
+                [
+                  if (m.rating != null && m.ratingCount > 0)
+                    '★ ${m.rating!.toStringAsFixed(1)}',
+                  m.country == PanditCountry.india
+                      ? l10n.panditCountryIndia
+                      : l10n.panditCountryUs,
+                  '${priceText(l10n, m.priceCents, m.currency)} · '
+                      '${durationLabel(l10n, m.minutes)}',
+                ].join(' · '),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(
+                bookPanditPath(
+                  m.id,
+                  Pooja.consultation,
+                  mode: PanditMode.online,
+                ),
+                extra: m,
+              ),
+            ),
+          ),
+        const SizedBox(height: 20),
+        _SectionTitle(l10n.consultWithHouse),
+        const SizedBox(height: 4),
+      ],
+    );
+  }
+}
