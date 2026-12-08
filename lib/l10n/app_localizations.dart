@@ -11339,6 +11339,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load pandits and astrologers.'**
   String get consultPanditsError;
+
+  /// No description provided for @reviewStars1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get reviewStars1;
+
+  /// No description provided for @reviewStars2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get reviewStars2;
+
+  /// No description provided for @reviewStars3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewStars3;
+
+  /// No description provided for @reviewStars4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get reviewStars4;
+
+  /// No description provided for @reviewStars5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get reviewStars5;
+
+  /// No description provided for @reviewEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your review'**
+  String get reviewEditTitle;
+
+  /// No description provided for @reviewRateConsultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your consultation?'**
+  String get reviewRateConsultTitle;
+
+  /// No description provided for @reviewRateConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your consultation'**
+  String get reviewRateConsult;
+
+  /// No description provided for @reviewConsultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell other families about your consultation (optional)'**
+  String get reviewConsultHint;
+
+  /// No description provided for @reviewYourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get reviewYourRating;
+
+  /// No description provided for @reviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get reviewEdit;
+
+  /// No description provided for @reviewThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your review!'**
+  String get reviewThanks;
+
+  /// No description provided for @reviewEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'edited'**
+  String get reviewEdited;
+
+  /// No description provided for @reviewReplyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply from {name}'**
+  String reviewReplyFrom(String name);
+
+  /// No description provided for @reviewSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} reviews'**
+  String reviewSeeAll(int count);
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings and reviews'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String reviewCount(int count);
+
+  /// No description provided for @reviewHowRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings come from families after a completed pooja or consultation: 1 to 5 stars, one review per booking. Reviews can be edited for 60 days.'**
+  String get reviewHowRated;
+
+  /// No description provided for @reviewClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews can only be changed for 60 days.'**
+  String get reviewClosed;
+
+  /// No description provided for @reviewNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get reviewNone;
+
+  /// No description provided for @partnerReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get partnerReviews;
+
+  /// No description provided for @partnerReviewsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet. Families can rate you after a completed pooja.'**
+  String get partnerReviewsEmpty;
+
+  /// No description provided for @partnerReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get partnerReply;
+
+  /// No description provided for @partnerEditReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reply'**
+  String get partnerEditReply;
+
+  /// No description provided for @partnerReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank the family or answer politely. Everyone can see your reply.'**
+  String get partnerReplyHint;
+
+  /// No description provided for @partnerReviewHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden by RV Astro Vastu: not shown to families and not counted in your rating.'**
+  String get partnerReviewHidden;
+
+  /// No description provided for @adminReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get adminReviews;
+
+  /// No description provided for @adminHideReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get adminHideReview;
+
+  /// No description provided for @adminShowReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get adminShowReview;
+
+  /// No description provided for @adminHideReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why hide it? (abuse, personal details, not about the service)'**
+  String get adminHideReason;
+
+  /// No description provided for @adminHiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get adminHiddenLabel;
+
+  /// No description provided for @adminReplyHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply as RV Astro Vastu'**
+  String get adminReplyHouse;
 }
 
 class _AppLocalizationsDelegate

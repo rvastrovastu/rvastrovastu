@@ -225,6 +225,7 @@ String refusalText(AppLocalizations l10n, String code) => switch (code) {
   'utr_used' => l10n.partnerUtrUsed,
   'too_many_pending' => l10n.partnerTooManyPending,
   'bad_amount' => l10n.partnerAmountInvalid,
+  'review_closed' => l10n.reviewClosed,
   _ => l10n.panditActionFailed,
 };
 

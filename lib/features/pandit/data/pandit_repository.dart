@@ -272,15 +272,127 @@ class PanditRepository {
     );
   });
 
-  Future<List<PanditReview>> reviews(String panditId) => _run(() async {
+  static const _reviewColumns =
+      'rating, comment, created_at, reviewer_name, pooja, updated_at, '
+      'reply, replied_at';
+
+  /// A pandit's reviews, newest first (hidden ones are never returned).
+  Future<List<PanditReview>> reviews(String panditId, {int limit = 50}) =>
+      _run(() async {
+        final rows = await _plain()
+            .from('pandit_reviews')
+            .select(_reviewColumns)
+            .eq('pandit_id', panditId)
+            .order('created_at', ascending: false)
+            .limit(limit);
+        return [for (final row in rows) PanditReview.fromRow(row)];
+      });
+
+  /// Reviews of consultations with the RV Astro Vastu astrologer.
+  Future<List<PanditReview>> houseReviews({int limit = 50}) => _run(() async {
     final rows = await _plain()
-        .from('pandit_reviews')
-        .select('rating, comment, created_at')
-        .eq('pandit_id', panditId)
+        .from('consultation_reviews')
+        .select(
+          'id, rating, comment, created_at, reviewer_name, topic, '
+          'updated_at, reply, replied_at',
+        )
         .order('created_at', ascending: false)
-        .limit(20);
+        .limit(limit);
     return [for (final row in rows) PanditReview.fromRow(row)];
   });
+
+  /// The RV Astro Vastu astrologer's average and number of reviews.
+  Future<RatingSummary> houseRating() => _run(() async {
+    final rows = await _plain().rpc('house_rating') as List;
+    return rows.isEmpty
+        ? const RatingSummary()
+        : RatingSummary.fromRow(Map<String, dynamic>.from(rows.first as Map));
+  });
+
+  /// The family's own reviews; empty without a session.
+  Future<List<MyReview>> myReviews() => _run(() async {
+    final client = _plain();
+    if (client.auth.currentSession == null) return const <MyReview>[];
+    final rows = await client.rpc('my_reviews') as List;
+    return [
+      for (final row in rows)
+        MyReview.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  /// Writes the family's review of a completed booking or consultation,
+  /// or changes it (for [reviewEditDays] days).
+  Future<void> saveReview(
+    ReviewKind kind,
+    String id, {
+    required int rating,
+    String? comment,
+  }) async {
+    final client = await _session();
+    await _run(
+      () => client.rpc(
+        kind == ReviewKind.pandit
+            ? 'save_pandit_review'
+            : 'save_consultation_review',
+        params: {
+          kind == ReviewKind.pandit ? 'p_booking' : 'p_request': id,
+          'p_rating': rating,
+          'p_comment': comment?.trim(),
+        },
+      ),
+    );
+  }
+
+  /// The signed-in pandit's reviews, hidden ones included (marked).
+  Future<List<PanditReview>> partnerReviews() => _run(() async {
+    final rows = await _account().rpc('pandit_my_reviews') as List;
+    return [
+      for (final row in rows)
+        PanditReview.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  /// The pandit's public answer to a review (empty removes it).
+  Future<void> replyToReview(String bookingId, String reply) => _run(
+    () => _account().rpc(
+      'pandit_reply_review',
+      params: {'p_booking': bookingId, 'p_reply': reply.trim()},
+    ),
+  );
+
+  /// Admin: every review, newest first, hidden ones included.
+  Future<List<AdminReview>> adminReviews() => _run(() async {
+    final rows = await _account().rpc('admin_reviews') as List;
+    return [
+      for (final row in rows)
+        AdminReview.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  /// Admin: hide a review (it stops counting) or show it again.
+  Future<void> adminHideReview(
+    AdminReview review, {
+    required bool hidden,
+    String? reason,
+  }) => _run(
+    () => _account().rpc(
+      'admin_hide_review',
+      params: {
+        'p_kind': review.kind.name,
+        'p_id': review.id,
+        'p_hidden': hidden,
+        'p_reason': reason,
+      },
+    ),
+  );
+
+  /// Admin: RV Astro Vastu's answer to a consultation review.
+  Future<void> adminReplyHouseReview(String id, String reply) => _run(
+    () => _account().rpc(
+      'admin_reply_consultation_review',
+      params: {'p_id': id, 'p_reply': reply.trim()},
+    ),
+  );
 
   /// Creates the booking (price from the server) and returns its id.
   Future<String> book({
@@ -404,18 +516,12 @@ class PanditRepository {
     PanditBooking booking, {
     required int rating,
     String? comment,
-  }) async {
-    final client = await _session();
-    await _run(
-      () => client.from('pandit_reviews').insert({
-        'booking_id': booking.id,
-        'pandit_id': booking.panditId,
-        'rating': rating,
-        if (comment != null && comment.trim().isNotEmpty)
-          'comment': comment.trim(),
-      }),
-    );
-  }
+  }) => saveReview(
+    ReviewKind.pandit,
+    booking.id,
+    rating: rating,
+    comment: comment,
+  );
 
   // ------------------------------------------------------------- pandits
 

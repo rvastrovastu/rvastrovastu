@@ -18,6 +18,7 @@ import 'package:rv_astro_vastu/features/birth_profile/domain/entities/birth_loca
 import 'package:rv_astro_vastu/features/birth_profile/presentation/providers/birth_profile_provider.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_join_page.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_portal_page.dart';
+import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_reviews.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/partner/partner_widgets.dart';
 import 'package:rv_astro_vastu/features/auth/data/auth_service.dart';
 import 'package:rv_astro_vastu/features/auth/presentation/providers/auth_provider.dart';
@@ -197,13 +198,47 @@ class FakeRepo extends PanditRepository {
   );
 
   @override
-  Future<List<PanditReview>> reviews(String panditId) async => [
-    PanditReview(
-      rating: 5,
-      comment: 'Beautiful katha',
-      createdAt: DateTime(2026, 11),
-    ),
-  ];
+  Future<List<PanditReview>> reviews(String panditId, {int limit = 50}) async =>
+      [
+        PanditReview(
+          rating: 5,
+          comment: 'Beautiful katha',
+          createdAt: DateTime(2026, 11),
+          reviewerName: 'Meera S.',
+          pooja: 'satyanarayan',
+          reply: 'Thank you, Meera ji',
+        ),
+      ];
+
+  List<MyReview> mine = [];
+  final savedReviews = <(ReviewKind, String, int, String?)>[];
+  List<PanditReview> partnerReviewRows = [];
+  final replies = <(String, String)>[];
+
+  @override
+  Future<List<MyReview>> myReviews() async => mine;
+
+  @override
+  Future<void> saveReview(
+    ReviewKind kind,
+    String id, {
+    required int rating,
+    String? comment,
+  }) async {
+    savedReviews.add((kind, id, rating, comment));
+    mine = [
+      for (final r in mine)
+        if (r.id != id) r,
+      MyReview(kind: kind, id: id, rating: rating, comment: comment),
+    ];
+  }
+
+  @override
+  Future<List<PanditReview>> partnerReviews() async => partnerReviewRows;
+
+  @override
+  Future<void> replyToReview(String bookingId, String reply) async =>
+      replies.add((bookingId, reply));
 
   @override
   Future<String> book({
@@ -838,6 +873,60 @@ void main() {
       expect(repo.actions, [('r', 'cancel')]);
     });
 
+    testWidgets('a completed pooja can be rated, then the rating edited', (
+      tester,
+    ) async {
+      repo.bookings = [_booking(PanditBookingStatus.completed, id: 'c')];
+      final l10n = await pump(
+        tester,
+        '/pandit/bookings',
+        size: const Size(420, 2400),
+      );
+      await tester.tap(find.byKey(const ValueKey('panditRate_c')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.reviewStars5), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('star4')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.reviewStars4), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const ValueKey('reviewComment')),
+        'On time and patient',
+      );
+      await tester.tap(find.byKey(const ValueKey('reviewSend')));
+      await tester.pumpAndSettle();
+      expect(repo.savedReviews, [
+        (ReviewKind.pandit, 'c', 4, 'On time and patient'),
+      ]);
+      // Now the card shows the rating with Edit, not Rate.
+      expect(find.byKey(const ValueKey('panditRate_c')), findsNothing);
+      expect(find.textContaining(l10n.reviewYourRating), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('reviewEdit_c')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.reviewEditTitle), findsOneWidget);
+      expect(find.text('On time and patient'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('star2')));
+      await tester.tap(find.byKey(const ValueKey('reviewSend')));
+      await tester.pumpAndSettle();
+      expect(repo.savedReviews.last.$3, 2);
+    });
+
+    testWidgets('a pandit\'s profile shows named reviews with replies', (
+      tester,
+    ) async {
+      repo.bookMatch = _match;
+      final l10n = await pump(
+        tester,
+        '/pandit/book/p1?zip=75201',
+        size: const Size(420, 3000),
+      );
+      expect(find.textContaining('Meera S.'), findsOneWidget);
+      expect(find.text('Thank you, Meera ji'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('panditAllReviews')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('allReviews')), findsOneWidget);
+      expect(find.text(l10n.reviewHowRated), findsOneWidget);
+    });
+
     testWidgets('the family sees the samagri and the pandit\'s current step', (
       tester,
     ) async {
@@ -1160,6 +1249,56 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('accept_q1')));
       await tester.pumpAndSettle();
       expect(repo.actions, [('q1', 'accept')]);
+    });
+
+    testWidgets('the pandit sees reviews, hidden ones marked, and replies', (
+      tester,
+    ) async {
+      repo.profile = PanditProfile(
+        id: 'p1',
+        name: 'Pt Ramesh Sharma',
+        phone: '5551234567',
+        zip: '75038',
+        status: PanditStatus.approved,
+        payoutsEnabled: true,
+        hasStripeAccount: true,
+        submittedAt: DateTime(2026, 11, 1),
+      );
+      repo.partnerReviewRows = [
+        PanditReview(
+          id: 'b1',
+          rating: 4,
+          comment: 'Very good',
+          createdAt: DateTime(2026, 11, 20),
+          reviewerName: 'Asha K.',
+        ),
+        PanditReview(
+          id: 'b2',
+          rating: 1,
+          comment: 'rude words',
+          createdAt: DateTime(2026, 11, 10),
+          hidden: true,
+        ),
+      ];
+      final l10n = await pump(tester, '/partner', size: const Size(420, 1800));
+      final tab = find.widgetWithText(Tab, l10n.partnerReviews);
+      await tester.ensureVisible(tab);
+      await tester.pumpAndSettle();
+      await tester.tap(tab);
+      await tester.pumpAndSettle();
+      expect(find.byType(PartnerReviewsTab), findsOneWidget);
+      expect(find.text(l10n.partnerReviewHidden), findsOneWidget);
+      // Only the shown review counts: 4.0 from 1 review.
+      expect(find.text('4.0'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('partnerReply_b1')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerReplyText')),
+        'Thank you, Asha ji',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerReplySend')));
+      await tester.pumpAndSettle();
+      expect(repo.replies, [('b1', 'Thank you, Asha ji')]);
     });
 
     testWidgets('accepting an online pooja asks for the meeting link', (

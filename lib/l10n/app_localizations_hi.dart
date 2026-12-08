@@ -8572,4 +8572,112 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get consultPanditsError =>
       'पंडितों और ज्योतिषियों की सूची लोड नहीं हो सकी।';
+
+  @override
+  String get reviewStars1 => 'खराब';
+
+  @override
+  String get reviewStars2 => 'ठीक-ठाक';
+
+  @override
+  String get reviewStars3 => 'अच्छा';
+
+  @override
+  String get reviewStars4 => 'बहुत अच्छा';
+
+  @override
+  String get reviewStars5 => 'उत्कृष्ट';
+
+  @override
+  String get reviewEditTitle => 'अपनी समीक्षा बदलें';
+
+  @override
+  String get reviewRateConsultTitle => 'आपका परामर्श कैसा रहा?';
+
+  @override
+  String get reviewRateConsult => 'अपने परामर्श को रेट करें';
+
+  @override
+  String get reviewConsultHint =>
+      'अन्य परिवारों को अपने परामर्श के बारे में बताएँ (वैकल्पिक)';
+
+  @override
+  String get reviewYourRating => 'आपकी रेटिंग';
+
+  @override
+  String get reviewEdit => 'बदलें';
+
+  @override
+  String get reviewThanks => 'आपकी समीक्षा के लिए धन्यवाद!';
+
+  @override
+  String get reviewEdited => 'बदला गया';
+
+  @override
+  String reviewReplyFrom(String name) {
+    return '$name का जवाब';
+  }
+
+  @override
+  String reviewSeeAll(int count) {
+    return 'सभी $count समीक्षाएँ देखें';
+  }
+
+  @override
+  String get reviewsTitle => 'रेटिंग और समीक्षाएँ';
+
+  @override
+  String reviewCount(int count) {
+    return '$count समीक्षाएँ';
+  }
+
+  @override
+  String get reviewHowRated =>
+      'रेटिंग परिवार पूजा या परामर्श पूरा होने के बाद देते हैं: 1 से 5 स्टार, हर बुकिंग पर एक समीक्षा। समीक्षा 60 दिन तक बदली जा सकती है।';
+
+  @override
+  String get reviewClosed => 'समीक्षा केवल 60 दिन तक बदली जा सकती है।';
+
+  @override
+  String get reviewNone => 'अभी कोई समीक्षा नहीं।';
+
+  @override
+  String get partnerReviews => 'समीक्षाएँ';
+
+  @override
+  String get partnerReviewsEmpty =>
+      'अभी कोई समीक्षा नहीं। पूजा पूरी होने के बाद परिवार आपको रेट कर सकते हैं।';
+
+  @override
+  String get partnerReply => 'जवाब दें';
+
+  @override
+  String get partnerEditReply => 'जवाब बदलें';
+
+  @override
+  String get partnerReplyHint =>
+      'परिवार को धन्यवाद दें या विनम्रता से जवाब दें। आपका जवाब सभी देख सकते हैं।';
+
+  @override
+  String get partnerReviewHidden =>
+      'RV Astro Vastu द्वारा छिपाई गई: परिवारों को नहीं दिखती और आपकी रेटिंग में नहीं गिनी जाती।';
+
+  @override
+  String get adminReviews => 'समीक्षाएँ';
+
+  @override
+  String get adminHideReview => 'छिपाएँ';
+
+  @override
+  String get adminShowReview => 'फिर दिखाएँ';
+
+  @override
+  String get adminHideReason =>
+      'क्यों छिपा रहे हैं? (अपशब्द, निजी जानकारी, सेवा से संबंधित नहीं)';
+
+  @override
+  String get adminHiddenLabel => 'छिपी हुई';
+
+  @override
+  String get adminReplyHouse => 'RV Astro Vastu के रूप में जवाब दें';
 }

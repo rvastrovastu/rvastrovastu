@@ -10,6 +10,7 @@ import '../data/pandit_repository.dart';
 import '../domain/pandit.dart';
 import 'pandit_providers.dart';
 import 'widgets/pandit_widgets.dart';
+import 'widgets/review_widgets.dart';
 
 /// The family's pandit bookings, with what can be done at each step:
 /// pay (or, in India, send the request and later pay the pandit by UPI),
@@ -214,50 +215,30 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
     if (ok == true) await _guard(() => _repo.act(b.id, 'cancel'));
   }
 
-  Future<void> _rate() async {
+  Future<void> _rate([MyReview? mine]) async {
     final l10n = context.l10n;
-    var stars = 5;
-    final comment = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setLocal) => AlertDialog(
-          title: Text(l10n.panditRateTitle(widget.booking.panditName ?? '')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              StarPicker(
-                value: stars,
-                onChanged: (v) => setLocal(() => stars = v),
-              ),
-              TextField(
-                controller: comment,
-                maxLines: 3,
-                maxLength: 1000,
-                decoration: InputDecoration(hintText: l10n.panditRateHint),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(l10n.panditLater),
-            ),
-            FilledButton(
-              key: const ValueKey('panditSendRating'),
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(l10n.panditSend),
-            ),
-          ],
-        ),
-      ),
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await showReviewDialog(
+      context,
+      title: l10n.panditRateTitle(widget.booking.panditName ?? ''),
+      hint: l10n.panditRateHint,
+      rating: mine?.rating,
+      comment: mine?.comment,
     );
-    final text = comment.text;
-    comment.dispose();
-    if (ok == true) {
-      await _guard(
-        () => _repo.review(widget.booking, rating: stars, comment: text),
+    if (result == null) return;
+    var saved = false;
+    await _guard(() async {
+      await _repo.saveReview(
+        ReviewKind.pandit,
+        widget.booking.id,
+        rating: result.$1,
+        comment: result.$2,
       );
+      saved = true;
+    });
+    ref.invalidate(myReviewsProvider);
+    if (saved) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.reviewThanks)));
     }
   }
 
@@ -309,6 +290,10 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
         ? ''
         : formatSlot(context, b.respondBy!, zone);
     final direct = b.payDirect;
+    MyReview? mine;
+    for (final r in ref.watch(myReviewsProvider).value ?? const <MyReview>[]) {
+      if (r.kind == ReviewKind.pandit && r.id == b.id) mine = r;
+    }
     final String note = switch (s) {
       PanditBookingStatus.due => direct ? '' : l10n.panditDueNote,
       PanditBookingStatus.pendingPayment =>
@@ -380,7 +365,7 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
           icon: const Icon(Icons.auto_stories_outlined),
           label: Text(l10n.panditSamagriAndVidhi),
         ),
-      if (s == PanditBookingStatus.completed && !b.reviewed)
+      if (s == PanditBookingStatus.completed && mine == null && !b.reviewed)
         FilledButton.icon(
           key: ValueKey('panditRate_${b.id}'),
           onPressed: _busy ? null : _rate,
@@ -467,6 +452,11 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
               const SizedBox(height: 6),
               Text(note, style: theme.textTheme.bodySmall),
             ],
+            if (mine != null)
+              YourReviewLine(
+                review: mine,
+                onEdit: _busy ? null : () => _rate(mine),
+              ),
             if (payPandit)
               Row(
                 children: [

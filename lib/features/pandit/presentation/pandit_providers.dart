@@ -205,6 +205,30 @@ final panditReviewsProvider = FutureProvider.autoDispose
       retry: panditRetry,
     );
 
+/// Reviews of the RV Astro Vastu astrologer's consultations.
+final houseReviewsProvider = FutureProvider.autoDispose<List<PanditReview>>(
+  (ref) => ref.watch(panditRepositoryProvider).houseReviews(),
+  retry: panditRetry,
+);
+
+/// The RV Astro Vastu astrologer's rating.
+final houseRatingProvider = FutureProvider.autoDispose<RatingSummary>(
+  (ref) => ref.watch(panditRepositoryProvider).houseRating(),
+  retry: panditRetry,
+);
+
+/// The family's own reviews, to show "Your rating" and offer an edit.
+final myReviewsProvider = FutureProvider.autoDispose<List<MyReview>>(
+  (ref) => ref.watch(panditRepositoryProvider).myReviews(),
+  retry: panditRetry,
+);
+
+/// The signed-in pandit's reviews, for the partner portal.
+final partnerReviewsProvider = FutureProvider.autoDispose<List<PanditReview>>(
+  (ref) => ref.watch(panditRepositoryProvider).partnerReviews(),
+  retry: panditRetry,
+);
+
 typedef PanditAvailability = (
   List<WeeklyHours> hours,
   Set<DateTime> daysOff,

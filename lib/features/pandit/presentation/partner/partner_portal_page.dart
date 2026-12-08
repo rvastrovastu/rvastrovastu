@@ -14,6 +14,7 @@ import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
 import 'partner_india.dart';
+import 'partner_reviews.dart';
 import 'partner_setup_tab.dart';
 import 'partner_widgets.dart';
 
@@ -198,7 +199,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
           );
         }
         return DefaultTabController(
-          length: 4,
+          length: 5,
           initialIndex: 0,
           child: Scaffold(
             appBar: AppBar(
@@ -212,6 +213,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
                   Tab(text: l10n.partnerSchedule),
                   Tab(text: l10n.partnerSetup),
                   Tab(text: l10n.partnerEarnings),
+                  Tab(text: l10n.partnerReviews),
                 ],
               ),
             ),
@@ -221,6 +223,7 @@ class _PartnerPortalPageState extends ConsumerState<PartnerPortalPage> {
                 _ScheduleTab(profile: profile),
                 PartnerSetupTab(profile: profile),
                 _EarningsTab(profile: profile),
+                PartnerReviewsTab(profile: profile),
               ],
             ),
           ),

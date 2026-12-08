@@ -9,6 +9,7 @@ import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
+import 'admin_reviews_tab.dart';
 
 final _adminPanditsProvider = FutureProvider.autoDispose<List<PanditProfile>>(
   (ref) => ref.watch(panditRepositoryProvider).adminPandits(),
@@ -55,20 +56,27 @@ class AdminPanditsPage extends ConsumerWidget {
       );
     }
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.adminTitle),
           bottom: TabBar(
+            isScrollable: true,
             tabs: [
               Tab(text: l10n.adminPandits),
               Tab(text: l10n.adminIssues),
               Tab(text: l10n.adminCommission),
+              Tab(text: l10n.adminReviews),
             ],
           ),
         ),
         body: const TabBarView(
-          children: [_PanditsTab(), _IssuesTab(), _CommissionTab()],
+          children: [
+            _PanditsTab(),
+            _IssuesTab(),
+            _CommissionTab(),
+            AdminReviewsTab(),
+          ],
         ),
       ),
     );

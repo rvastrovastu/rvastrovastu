@@ -8678,4 +8678,118 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get consultPanditsError => 'Couldn\'t load pandits and astrologers.';
+
+  @override
+  String get reviewStars1 => 'Poor';
+
+  @override
+  String get reviewStars2 => 'Fair';
+
+  @override
+  String get reviewStars3 => 'Good';
+
+  @override
+  String get reviewStars4 => 'Very good';
+
+  @override
+  String get reviewStars5 => 'Excellent';
+
+  @override
+  String get reviewEditTitle => 'Edit your review';
+
+  @override
+  String get reviewRateConsultTitle => 'How was your consultation?';
+
+  @override
+  String get reviewRateConsult => 'Rate your consultation';
+
+  @override
+  String get reviewConsultHint =>
+      'Tell other families about your consultation (optional)';
+
+  @override
+  String get reviewYourRating => 'Your rating';
+
+  @override
+  String get reviewEdit => 'Edit';
+
+  @override
+  String get reviewThanks => 'Thank you for your review!';
+
+  @override
+  String get reviewEdited => 'edited';
+
+  @override
+  String reviewReplyFrom(String name) {
+    return 'Reply from $name';
+  }
+
+  @override
+  String reviewSeeAll(int count) {
+    return 'See all $count reviews';
+  }
+
+  @override
+  String get reviewsTitle => 'Ratings and reviews';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewHowRated =>
+      'Ratings come from families after a completed pooja or consultation: 1 to 5 stars, one review per booking. Reviews can be edited for 60 days.';
+
+  @override
+  String get reviewClosed => 'Reviews can only be changed for 60 days.';
+
+  @override
+  String get reviewNone => 'No reviews yet.';
+
+  @override
+  String get partnerReviews => 'Reviews';
+
+  @override
+  String get partnerReviewsEmpty =>
+      'No reviews yet. Families can rate you after a completed pooja.';
+
+  @override
+  String get partnerReply => 'Reply';
+
+  @override
+  String get partnerEditReply => 'Edit reply';
+
+  @override
+  String get partnerReplyHint =>
+      'Thank the family or answer politely. Everyone can see your reply.';
+
+  @override
+  String get partnerReviewHidden =>
+      'Hidden by RV Astro Vastu: not shown to families and not counted in your rating.';
+
+  @override
+  String get adminReviews => 'Reviews';
+
+  @override
+  String get adminHideReview => 'Hide';
+
+  @override
+  String get adminShowReview => 'Show again';
+
+  @override
+  String get adminHideReason =>
+      'Why hide it? (abuse, personal details, not about the service)';
+
+  @override
+  String get adminHiddenLabel => 'Hidden';
+
+  @override
+  String get adminReplyHouse => 'Reply as RV Astro Vastu';
 }

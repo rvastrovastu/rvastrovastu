@@ -866,21 +866,151 @@ class PanditBooking {
 }
 
 /// A family's rating of a completed pooja.
+/// A review a family wrote after a completed pooja (pandit reviews) or a
+/// consultation with the RV Astro Vastu astrologer. Who wrote it is shown
+/// only as a first name and initial.
 class PanditReview {
   final int rating;
   final String? comment;
   final DateTime createdAt;
 
+  /// "Meera S."; null for reviews from before names were kept.
+  final String? reviewerName;
+
+  /// The pooja's name ([Pooja.name]) or the consultation topic.
+  final String? pooja;
+  final String? topic;
+  final DateTime? updatedAt;
+
+  /// The pandit's (or RV Astro Vastu's) public answer.
+  final String? reply;
+  final DateTime? repliedAt;
+
+  /// The booking (pandit reviews) or review id (consultations), for the
+  /// pandit's and admin's lists.
+  final String? id;
+
+  /// Only in the pandit's own list: an admin hid it from families.
+  final bool hidden;
+
   const PanditReview({
     required this.rating,
     this.comment,
     required this.createdAt,
+    this.reviewerName,
+    this.pooja,
+    this.topic,
+    this.updatedAt,
+    this.reply,
+    this.repliedAt,
+    this.id,
+    this.hidden = false,
   });
 
   factory PanditReview.fromRow(Map<String, dynamic> row) => PanditReview(
     rating: (row['rating'] as num).toInt(),
     comment: row['comment'] as String?,
     createdAt: DateTime.parse(row['created_at'] as String),
+    reviewerName: row['reviewer_name'] as String?,
+    pooja: row['pooja'] as String?,
+    topic: row['topic'] as String?,
+    updatedAt: _time(row['updated_at']),
+    reply: row['reply'] as String?,
+    repliedAt: _time(row['replied_at']),
+    id: (row['booking_id'] ?? row['id']) as String?,
+    hidden: row['hidden'] as bool? ?? false,
+  );
+
+  static DateTime? _time(Object? v) => v is String ? DateTime.parse(v) : null;
+}
+
+/// An average of 1–5 stars over [count] reviews; null average when none.
+class RatingSummary {
+  final double? average;
+  final int count;
+
+  const RatingSummary({this.average, this.count = 0});
+
+  factory RatingSummary.fromRow(Map<String, dynamic> row) => RatingSummary(
+    average: (row['rating_avg'] as num?)?.toDouble(),
+    count: (row['rating_count'] as num?)?.toInt() ?? 0,
+  );
+}
+
+/// What a review is about: a pandit booking or a house consultation.
+enum ReviewKind { pandit, consultation }
+
+/// How long a family can still change their review.
+const reviewEditDays = 60;
+
+/// The family's own review of a booking or consultation.
+class MyReview {
+  final ReviewKind kind;
+
+  /// The booking or consultation request id.
+  final String id;
+  final int rating;
+  final String? comment;
+  final bool editable;
+
+  const MyReview({
+    required this.kind,
+    required this.id,
+    required this.rating,
+    this.comment,
+    this.editable = true,
+  });
+
+  factory MyReview.fromRow(Map<String, dynamic> row) => MyReview(
+    kind: row['kind'] == 'consultation'
+        ? ReviewKind.consultation
+        : ReviewKind.pandit,
+    id: row['id'] as String,
+    rating: (row['rating'] as num).toInt(),
+    comment: row['comment'] as String?,
+    editable: row['editable'] as bool? ?? false,
+  );
+}
+
+/// A review in the admin's list, with who it's about.
+class AdminReview {
+  final ReviewKind kind;
+  final String id;
+  final String? subject;
+  final int rating;
+  final String? comment;
+  final String? reviewerName;
+  final DateTime createdAt;
+  final bool hidden;
+  final String? hiddenReason;
+  final String? reply;
+
+  const AdminReview({
+    required this.kind,
+    required this.id,
+    this.subject,
+    required this.rating,
+    this.comment,
+    this.reviewerName,
+    required this.createdAt,
+    this.hidden = false,
+    this.hiddenReason,
+    this.reply,
+  });
+
+  factory AdminReview.fromRow(Map<String, dynamic> row) => AdminReview(
+    kind: row['kind'] == 'consultation'
+        ? ReviewKind.consultation
+        : ReviewKind.pandit,
+    id: row['id'] as String,
+    subject: row['subject'] as String?,
+    rating: (row['rating'] as num).toInt(),
+    comment: row['comment'] as String?,
+    reviewerName: row['reviewer_name'] as String?,
+    createdAt: DateTime.parse(row['created_at'] as String),
+    hidden: row['hidden'] as bool? ?? false,
+    hiddenReason: row['hidden_reason'] as String?,
+    reply: row['reply'] as String?,
   );
 }
 

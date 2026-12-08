@@ -9,9 +9,15 @@ import '../../pandit/data/pandit_repository.dart' show PanditRepository;
 import '../../pandit/domain/pandit.dart'
     show PanditCountry, PanditMatch, PanditMode, Pooja;
 import '../../pandit/presentation/pandit_providers.dart'
-    show consultPanditsProvider, viewerTimeZoneProvider;
+    show
+        consultPanditsProvider,
+        houseRatingProvider,
+        houseReviewsProvider,
+        viewerTimeZoneProvider;
 import '../../pandit/presentation/widgets/pandit_widgets.dart'
     show bookPanditPath, durationLabel, initialOf, priceText, zoneLabel;
+import '../../pandit/presentation/widgets/review_widgets.dart'
+    show showAllReviews;
 import '../domain/consultation.dart';
 import 'consultation_providers.dart';
 
@@ -43,6 +49,8 @@ class _BookConsultationPageState extends ConsumerState<BookConsultationPage> {
     ref.watch(consultationPricesProvider);
     final viewerZone = ref.watch(viewerTimeZoneProvider);
     final panditsAsync = ref.watch(consultPanditsProvider);
+    final house = ref.watch(houseRatingProvider).value;
+    final houseReviews = ref.watch(houseReviewsProvider).value;
     final all = panditsAsync.value ?? const <PanditMatch>[];
     final countries = {for (final m in all) m.country};
     final shown = _country == null
@@ -113,9 +121,28 @@ class _BookConsultationPageState extends ConsumerState<BookConsultationPage> {
                   ConsultationConfig.lengths
                       .map((m) => durationLabel(l10n, m))
                       .join(' · '),
+                  if (house != null && house.count > 0)
+                    '★ ${house.average!.toStringAsFixed(1)} '
+                        '(${house.count})',
                 ],
                 onBook: () => context.push(houseConsultPath),
               ),
+              if (house != null && house.count > 0)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    key: const ValueKey('houseReviews'),
+                    onPressed: houseReviews == null
+                        ? null
+                        : () => showAllReviews(
+                            context,
+                            summary: house,
+                            reviews: houseReviews,
+                            replierName: 'RV Astro Vastu',
+                          ),
+                    child: Text(l10n.reviewSeeAll(house.count)),
+                  ),
+                ),
               const SizedBox(height: 22),
               Text(
                 l10n.consultPanditsTitle,

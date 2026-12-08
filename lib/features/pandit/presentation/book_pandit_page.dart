@@ -15,6 +15,7 @@ import '../domain/pandit.dart';
 import '../domain/pandit_slots.dart';
 import 'pandit_providers.dart';
 import 'widgets/pandit_widgets.dart';
+import 'widgets/review_widgets.dart';
 
 /// Book a Pandit, step 2: the pandit's profile and reviews, a free day and
 /// time, and the family's details. Sends the request after holding the
@@ -408,21 +409,40 @@ class _BookFormState extends ConsumerState<_BookForm> {
             ),
             if (reviews.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(l10n.panditReviews, style: theme.textTheme.titleMedium),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.panditReviews,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
+                  if (m.rating != null && m.ratingCount > 0)
+                    RatingLabel(rating: m.rating, count: m.ratingCount),
+                ],
+              ),
               for (final r in reviews.take(3))
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Text(
-                    '★' * r.rating,
-                    style: const TextStyle(color: AppColors.primary),
+                ReviewTile(review: r, replierName: m.name, short: true),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  key: const ValueKey('panditAllReviews'),
+                  onPressed: () => showAllReviews(
+                    context,
+                    summary: RatingSummary(
+                      average: m.rating,
+                      count: m.ratingCount > 0 ? m.ratingCount : reviews.length,
+                    ),
+                    reviews: reviews,
+                    replierName: m.name,
                   ),
-                  title: Text(
-                    r.comment ?? '',
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
+                  child: Text(
+                    l10n.reviewSeeAll(
+                      m.ratingCount > 0 ? m.ratingCount : reviews.length,
+                    ),
                   ),
-                  subtitle: Text(DateFormat.yMMM(locale).format(r.createdAt)),
                 ),
+              ),
             ],
 
             // ---- When

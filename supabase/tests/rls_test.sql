@@ -1019,3 +1019,253 @@ begin
     end if;
 end $$;
 reset role;
+
+-- ---------- Reviews (20261210) ----------
+-- 7777 = the Pune pandit, 8888 = a family who booked them, 1111 = a stranger.
+reset role;
+update public.pandit_bookings
+set status = 'completed', name = 'meera  shah'
+where user_id = '88888888-8888-8888-8888-888888888888';
+do $$ begin
+    if public.review_display_name('ritesh kumar vyas') <> 'Ritesh V.'
+       or public.review_display_name(' Asha ') <> 'Asha'
+       or public.review_display_name('') is not null then
+        raise exception 'review_display_name wrong';
+    end if;
+end $$;
+
+set role authenticated;
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$
+declare
+    bks uuid[] := array(select id from public.pandit_bookings
+                        where user_id = '88888888-8888-8888-8888-888888888888'
+                        order by created_at);
+    bk uuid := bks[1];
+begin
+    -- An older app build inserts directly; it can't set the reply or hide it.
+    insert into public.pandit_reviews (booking_id, pandit_id, rating, reply, hidden)
+        select id, pandit_id, 3, 'fake reply', true
+        from public.pandit_bookings where id = bks[2];
+    -- The new app saves through save_pandit_review, then edits.
+    perform public.save_pandit_review(bk, 5, 'Wonderful');
+    perform public.save_pandit_review(bk, 2, '  Came late  ');
+    if (select rating from public.my_reviews() where id = bk) <> 2
+       or (select comment from public.my_reviews() where id = bk) <> 'Came late'
+       or not (select editable from public.my_reviews() where id = bk) then
+        raise exception 'review not edited: %', (select row_to_json(m) from public.my_reviews() m where id = bk);
+    end if;
+    begin
+        perform public.save_pandit_review(bk, 6, null);
+        raise exception 'six stars accepted';
+    exception when invalid_parameter_value then
+        if sqlerrm <> 'bad_rating' then raise; end if;
+    end;
+    begin
+        perform public.save_pandit_review(bk, 5, repeat('x', 1001));
+        raise exception 'long review accepted';
+    exception when invalid_parameter_value then null;
+    end;
+    -- The family can't answer for the pandit, hide reviews or edit them directly.
+    begin
+        perform public.pandit_reply_review(bk, 'Thanks');
+        raise exception 'family replied as the pandit';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        perform public.admin_hide_review('pandit', bk, true);
+        raise exception 'family hid a review';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        update public.pandit_reviews set reply = 'fake', hidden = true;
+        raise exception 'review updated directly';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+do $$ begin
+    if exists (select 1 from public.pandit_reviews where hidden or reply is not null) then
+        raise exception 'old-build insert set hidden or reply';
+    end if;
+    if (select count(*) from public.pandit_reviews where reviewer_name = 'Meera S.'
+        and pooja is not null) <> 2 then
+        raise exception 'review name or pooja missing';
+    end if;
+    if (select rating_avg from public.pandits
+        where user_id = '77777777-7777-7777-7777-777777777777') <> 2.5
+       or (select rating_count from public.pandits
+           where user_id = '77777777-7777-7777-7777-777777777777') <> 2 then
+        raise exception 'rating did not follow the edit';
+    end if;
+end $$;
+
+-- A stranger can't review someone else's booking.
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+do $$ begin
+    begin
+        perform public.save_pandit_review(
+            (select booking_id from public.pandit_reviews limit 1), 5, null);
+        raise exception 'stranger reviewed a booking';
+    exception when insufficient_privilege then null;
+    end;
+    if exists (select 1 from public.pandit_my_reviews()) then
+        raise exception 'stranger saw a pandit''s review list';
+    end if;
+end $$;
+
+-- The pandit answers; everyone sees the answer.
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    if (select count(*) from public.pandit_my_reviews()) <> 2 then
+        raise exception 'pandit_my_reviews wrong';
+    end if;
+    perform public.pandit_reply_review(
+        (select booking_id from public.pandit_my_reviews() where rating = 2),
+        'Sorry, traffic. Thank you!');
+end $$;
+reset role;
+set role anon;
+do $$ begin
+    if (select reply from public.pandit_reviews where rating = 2) <> 'Sorry, traffic. Thank you!'
+       or (select replied_at from public.pandit_reviews where rating = 2) is null then
+        raise exception 'reply not shown';
+    end if;
+end $$;
+reset role;
+
+-- The admin hides one: gone from the page and the rating, still in the
+-- pandit's own list (marked); shown again, it counts again.
+set role authenticated;
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+do $$ begin
+    perform public.admin_hide_review('pandit',
+        (select id from public.admin_reviews() where kind = 'pandit' and rating = 2),
+        true, 'Personal details');
+end $$;
+reset role;
+set role anon;
+do $$ begin
+    if (select count(*) from public.pandit_reviews) <> 1 then
+        raise exception 'hidden review shown';
+    end if;
+end $$;
+reset role;
+do $$ begin
+    if (select rating_count from public.pandits
+        where user_id = '77777777-7777-7777-7777-777777777777') <> 1 then
+        raise exception 'hidden review still counted';
+    end if;
+end $$;
+set role authenticated;
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    if not (select hidden from public.pandit_my_reviews() where rating = 2) then
+        raise exception 'pandit not told the review is hidden';
+    end if;
+end $$;
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+do $$ begin
+    perform public.admin_hide_review('pandit',
+        (select id from public.admin_reviews() where kind = 'pandit' and rating = 2), false);
+end $$;
+reset role;
+do $$ begin
+    if (select rating_count from public.pandits
+        where user_id = '77777777-7777-7777-7777-777777777777') <> 2 then
+        raise exception 'shown review not counted';
+    end if;
+end $$;
+
+-- Consultations with the RV Astro Vastu astrologer: only after it's done.
+insert into public.consultation_requests
+    (user_id, topic, duration_minutes, slot_start, mode, name, phone, status)
+values
+    ('88888888-8888-8888-8888-888888888888', 'marriage', 30,
+     date_trunc('hour', now()) + interval '5 days', 'video', 'meera shah',
+     '+1 972 555 0100', 'confirmed');
+set role authenticated;
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$ begin
+    begin
+        perform public.save_consultation_review(
+            (select id from public.consultation_requests where topic = 'marriage'), 5, 'Great');
+        raise exception 'consultation reviewed before it happened';
+    exception when invalid_parameter_value then
+        if sqlerrm <> 'not_completed' then raise; end if;
+    end;
+end $$;
+reset role;
+update public.consultation_requests set status = 'completed' where topic = 'marriage';
+set role authenticated;
+do $$
+declare
+    req uuid := (select id from public.consultation_requests where topic = 'marriage');
+begin
+    perform public.save_consultation_review(req, 5, 'Clear and kind advice');
+    if (select rating from public.my_reviews() where id = req) <> 5 then
+        raise exception 'consultation review not saved';
+    end if;
+    begin
+        insert into public.consultation_reviews (request_id, rating) values (req, 1);
+        raise exception 'consultation review inserted directly';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+do $$ begin
+    begin
+        perform public.save_consultation_review(
+            (select id from public.consultation_reviews limit 1), 1, null);
+        raise exception 'stranger reviewed a consultation';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+set role anon;
+do $$ begin
+    if (select rating_count from public.house_rating()) <> 1
+       or (select rating_avg from public.house_rating()) <> 5 then
+        raise exception 'house rating wrong';
+    end if;
+    if (select reviewer_name from public.consultation_reviews) <> 'Meera S.' then
+        raise exception 'consultation reviewer name wrong';
+    end if;
+    begin
+        perform user_id from public.consultation_reviews;
+        raise exception 'anyone can see who wrote a consultation review';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+
+-- RV Astro Vastu replies; after 60 days the review can't be changed.
+set role authenticated;
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+do $$ begin
+    perform public.admin_reply_consultation_review(
+        (select id from public.admin_reviews() where kind = 'consultation'), 'Thank you!');
+end $$;
+reset role;
+update public.consultation_reviews set created_at = now() - interval '61 days';
+set role authenticated;
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$ begin
+    if (select editable from public.my_reviews() where kind = 'consultation') then
+        raise exception 'old review still editable';
+    end if;
+    begin
+        perform public.save_consultation_review(
+            (select id from public.consultation_requests where topic = 'marriage'), 1, null);
+        raise exception 'old review changed';
+    exception when invalid_parameter_value then
+        if sqlerrm <> 'review_closed' then raise; end if;
+    end;
+end $$;
+reset role;
+do $$ begin
+    if (select reply from public.consultation_reviews) <> 'Thank you!' then
+        raise exception 'house reply not saved';
+    end if;
+end $$;
