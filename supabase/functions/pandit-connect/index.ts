@@ -40,6 +40,8 @@ Deno.serve(async (req) => {
   const db = admin();
   const { data: pandit } = await db.from("pandits").select("*").eq("user_id", user.id).maybeSingle();
   if (!pandit) return json({ error: "not_a_pandit" }, 403);
+  // Pandits in India are paid by families directly (UPI), not through Stripe.
+  if (pandit.country === "IN") return json({ error: "not_available_in_country" }, 409);
 
   async function refresh(accountId: string) {
     // v1 reads work for v2 accounts too.

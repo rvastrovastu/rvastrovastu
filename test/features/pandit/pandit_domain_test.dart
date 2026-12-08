@@ -265,4 +265,94 @@ void main() {
     expect(p.isSubmitted, isTrue);
     expect(p.toWrite().containsKey('id_status'), isFalse);
   });
+
+  test('rupees use the Indian grouping', () {
+    expect(formatInr(210000), '₹2,100');
+    expect(formatInr(12345650), '₹1,23,456.50');
+    expect(formatInr(10000000000), '₹10,00,00,000');
+    expect(formatInr(9900), '₹99');
+    expect(formatMoney(25100, 'usd'), '\$251');
+    expect(formatMoney(210000, 'inr'), '₹2,100');
+  });
+
+  test('PIN codes, UPI IDs and UTRs', () {
+    expect(isIndianPin('411001'), isTrue);
+    expect(isIndianPin('011001'), isFalse);
+    expect(isIndianPin('75201'), isFalse);
+    expect(PanditCountry.ofPostalCode('75201'), PanditCountry.us);
+    expect(PanditCountry.ofPostalCode('411001'), PanditCountry.india);
+    expect(PanditCountry.ofPostalCode('abc'), isNull);
+    expect(PanditCountry.forTimeZone('Asia/Kolkata'), PanditCountry.india);
+    expect(PanditCountry.forTimeZone('America/Chicago'), PanditCountry.us);
+    expect(isUpiId('vjoshi@okaxis'), isTrue);
+    expect(isUpiId('not a upi'), isFalse);
+    expect(isUtr('4123 4567 8901'), isTrue);
+    expect(isUtr('12'), isFalse);
+    expect(milesToKm(5), 8);
+  });
+
+  test('a UPI link carries the payee, amount and note', () {
+    final link = upiPayLink(
+      upi: 'rvastrovastu@okicici',
+      name: 'RV Astro Vastu',
+      amountCents: 31500,
+      note: 'Commission',
+    );
+    expect(link.scheme, 'upi');
+    expect(link.host, 'pay');
+    expect(link.queryParameters, {
+      'pa': 'rvastrovastu@okicici',
+      'pn': 'RV Astro Vastu',
+      'am': '315.00',
+      'cu': 'INR',
+      'tn': 'Commission',
+    });
+  });
+
+  test('India rows: price on request, pay direct, commission', () {
+    final match = PanditMatch.fromRow({
+      'id': 'p7',
+      'display_name': 'Pt. Joshi',
+      'service_id': 's7',
+      'price_cents': null,
+      'duration_minutes': 120,
+      'price_on_request': true,
+      'currency': 'inr',
+      'country': 'IN',
+    });
+    expect(match.priceCents, isNull);
+    expect(match.priceOnRequest, isTrue);
+    expect(match.country, PanditCountry.india);
+
+    final booking = PanditBooking.fromRow({
+      'id': 'd1',
+      'pooja': 'satyanarayan',
+      'slot_start': '2026-12-10T04:30:00Z',
+      'slot_end': '2026-12-10T06:30:00Z',
+      'status': 'requested',
+      'price_cents': null,
+      'currency': 'inr',
+      'pay_direct': true,
+    });
+    expect(booking.payDirect, isTrue);
+    expect(booking.priceKnown, isFalse);
+    expect(booking.priceLabel, isNull);
+
+    final profile = PanditProfile.fromRow({
+      'display_name': 'Pt. Joshi',
+      'phone': '+919800000001',
+      'zip': null,
+      'pin': '411038',
+      'country': 'IN',
+      'upi_id': 'vjoshi@okaxis',
+      'status': 'approved',
+    });
+    expect(profile.isListed, isTrue);
+    expect(profile.postalCode, '411038');
+    expect(profile.toWrite()['zip'], isNull);
+    expect(profile.toWrite()['pin'], '411038');
+
+    const c = PanditCommission(dueCents: 31500, payToUpi: 'rv@okicici');
+    expect(c.upiLink(31500)!.queryParameters['am'], '315.00');
+  });
 }

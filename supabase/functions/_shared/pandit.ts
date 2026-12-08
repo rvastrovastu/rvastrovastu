@@ -77,8 +77,14 @@ export interface Booking {
   sankalp?: { name: string; gotra?: string; relation?: string }[];
   contact_pref: string[];
   repeat: string;
-  price_cents: number;
-  fee_cents: number;
+  /** Null while a pay-direct request waits for the pandit's price. */
+  price_cents: number | null;
+  fee_cents: number | null;
+  /** "usd" (card, through Stripe) or "inr" (paid to the pandit directly). */
+  currency?: string;
+  /** India: the family pays the pandit (UPI or cash); no card is involved. */
+  pay_direct?: boolean;
+  price_confirmed_at?: string | null;
   status: string;
   respond_by: string | null;
   payment_intent_id: string | null;
@@ -106,6 +112,10 @@ export interface Pandit {
   status: string;
   offers_online?: boolean;
   video_link?: string | null;
+  /** "US" or "IN". */
+  country?: string;
+  /** India: where families pay the pandit. */
+  upi_id?: string | null;
 }
 
 /**
@@ -113,9 +123,10 @@ export interface Pandit {
  * refunds, less the platform's commission in the same proportion.
  */
 export function panditShare(b: Pick<Booking, "price_cents" | "fee_cents" | "refunded_cents">): number {
-  if (b.price_cents <= 0) return 0;
-  const kept = Math.max(0, b.price_cents - b.refunded_cents);
-  return Math.max(0, Math.round(kept * (b.price_cents - b.fee_cents) / b.price_cents));
+  const price = b.price_cents ?? 0;
+  if (price <= 0) return 0;
+  const kept = Math.max(0, price - b.refunded_cents);
+  return Math.max(0, Math.round(kept * (price - (b.fee_cents ?? 0)) / price));
 }
 
 /** How much of a refund comes back from the pandit once they were paid. */
@@ -124,8 +135,9 @@ export function reversalFor(
   refund: number,
 ): number {
   const paid = (b.payout_cents ?? 0) - (b.payout_reversed_cents ?? 0);
-  if (paid <= 0 || b.price_cents <= 0) return 0;
-  return Math.min(paid, Math.round(refund * (b.price_cents - b.fee_cents) / b.price_cents));
+  const price = b.price_cents ?? 0;
+  if (paid <= 0 || price <= 0) return 0;
+  return Math.min(paid, Math.round(refund * (price - (b.fee_cents ?? 0)) / price));
 }
 
 /**
@@ -140,7 +152,8 @@ export async function payPandit(
   b: Booking,
   p: Pandit,
 ): Promise<Booking | null> {
-  if (b.paid_out_at || !b.captured_at || !b.payment_intent_id || !p.stripe_account_id) {
+  if (b.pay_direct || b.paid_out_at || !b.captured_at || !b.payment_intent_id ||
+    !p.stripe_account_id) {
     return null;
   }
   const pi = await pay.paymentIntents.retrieve(b.payment_intent_id);
@@ -185,7 +198,7 @@ export async function refundBooking(
   b: Booking,
   amount: number,
 ): Promise<number> {
-  if (!b.payment_intent_id || amount <= 0) return 0;
+  if (b.pay_direct || !b.payment_intent_id || amount <= 0) return 0;
   const pi = await pay.paymentIntents.retrieve(b.payment_intent_id);
   if (pi.transfer_data?.destination) {
     // Older destination-charge booking.
@@ -281,7 +294,24 @@ const online = (b: Booking) => b.mode === "online";
 /** Where the pooja happens, for messages. */
 function where(b: Booking): string {
   if (online(b)) return "online (video)";
-  return b.zip ? `near ZIP ${b.zip}` : "at the family's home";
+  if (!b.zip) return "at the family's home";
+  return b.zip.length === 6 ? `near PIN ${b.zip}` : `near ZIP ${b.zip}`;
+}
+
+/** The pandit answers within respond_hours, and at least 2 hours before the pooja. */
+export function respondBy(now: number, slotStart: string, respondHours: number): string {
+  return new Date(Math.min(now + respondHours * 3600_000, Date.parse(slotStart) - 2 * 3600_000))
+    .toISOString();
+}
+
+/** The lowest and highest price a pandit may confirm, in the smallest unit. */
+export function priceRange(currency: string | undefined): [number, number] {
+  return currency === "inr" ? [10000, 50000000] : [1000, 1000000];
+}
+
+/** The platform's commission on [price] at [pct] percent, rounded like the database. */
+export function commissionFor(price: number, pct: number): number {
+  return Math.round(price * pct / 100);
 }
 
 /** The sankalp names, e.g. "Ritesh (Kashyap gotra), Priya". */
@@ -313,7 +343,22 @@ export function when(iso: string, timeZone: string): string {
   });
 }
 
-export const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+/** "$251.00" or "₹2,100" (rupees in the Indian grouping, no paise when whole). */
+export function money(cents: number | null | undefined, currency = "usd"): string {
+  if (cents == null) return currency === "inr" ? "price to be confirmed" : "$0.00";
+  if (currency === "inr") {
+    const rupees = cents / 100;
+    return `₹${rupees.toLocaleString("en-IN", {
+      minimumFractionDigits: Number.isInteger(rupees) ? 0 : 2,
+      maximumFractionDigits: 2,
+    })}`;
+  }
+  return `$${(cents / 100).toFixed(2)}`;
+}
+
+/** The booking's price, e.g. "₹2,100" or "price to be confirmed". */
+const priceOf = (b: Booking) => money(b.price_cents, b.currency);
+const direct = (b: Booking) => !!b.pay_direct;
 
 const pooja = (b: Booking) => POOJAS[b.pooja] ?? b.pooja;
 
@@ -347,7 +392,12 @@ export async function tell(
       await notify(toPandit(p), {
         subject: `New booking request: ${what}, ${at}`,
         text: `New request from ${b.name}: ${what} on ${at} ${where(b)}, ` +
-          `${money(b.price_cents)} (you receive ${money(b.price_cents - b.fee_cents)}). ` +
+          (direct(b)
+            ? (b.price_cents == null
+              ? "price on request: confirm your price when you accept. "
+              : `${priceOf(b)} (you can confirm a different price when you accept). `) +
+              "The family pays you directly after the pooja. "
+            : `${priceOf(b)} (you receive ${money((b.price_cents ?? 0) - (b.fee_cents ?? 0))}). `) +
           `Please accept or decline by ${when(b.respond_by ?? b.slot_start, p.time_zone)}.` +
           (online(b) && !p.video_link ? " Add your meeting link when you accept." : "") +
           (b.ship_prasad ? " The family asked for prasad by post." : "") +
@@ -357,7 +407,10 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `Request sent to ${p.display_name}`,
         text: `Your ${what} request for ${at} was sent to ${p.display_name}. ` +
-          `Your card is only held; you are charged when the pandit accepts.`,
+          (direct(b)
+            ? "Nothing to pay now: the pandit confirms the price when accepting, " +
+              "and you pay them directly (UPI or cash) after the pooja."
+            : `Your card is only held; you are charged when the pandit accepts.`),
         link: familyLink(b),
       });
       break;
@@ -365,7 +418,11 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `Confirmed: ${what} with ${p.display_name}`,
         text: `${p.display_name} accepted your ${what} on ${at}. ` +
-          `${money(b.price_cents)} was charged. Pandit's phone: ${p.phone}.` +
+          (direct(b)
+            ? `Price: ${priceOf(b)}, paid to the pandit after the pooja` +
+              (p.upi_id ? ` (UPI: ${p.upi_id})` : "") + "."
+            : `${priceOf(b)} was charged.`) +
+          ` Pandit's phone: ${p.phone}.` +
           (online(b) && b.video_link ? ` Join the pooja online: ${b.video_link}` : ""),
         link: familyLink(b),
       });
@@ -375,7 +432,9 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `${p.display_name} can't make it`,
         text: `${p.display_name} ${event === "declined" ? "is not available" : "did not answer in time"} ` +
-          `for your ${what} on ${at}. The hold on your card was released. Please choose another pandit.`,
+          `for your ${what} on ${at}. ` +
+          (direct(b) ? "" : "The hold on your card was released. ") +
+          `Please choose another pandit.`,
         link: findLink(b),
       });
       break;
@@ -388,7 +447,8 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `Booking cancelled`,
         text: `Your ${what} on ${at} is cancelled. ` +
-          (extra.refund ? `${money(extra.refund)} will be refunded in 5–10 days.` :
+          (direct(b) ? "Nothing was paid through the app." :
+            extra.refund ? `${money(extra.refund, b.currency)} will be refunded in 5–10 days.` :
             b.captured_at ? "As it was within the free-cancellation window, no refund is due." :
             "The hold on your card was released."),
         link: familyLink(b),
@@ -398,7 +458,8 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `${p.display_name} cancelled your booking`,
         text: `${p.display_name} had to cancel your ${what} on ${at}. ` +
-          `You get a full refund. Please choose another pandit.`,
+          (direct(b) ? "" : `You get a full refund. `) +
+          `Please choose another pandit.`,
         link: findLink(b),
       });
       break;
@@ -446,7 +507,7 @@ export async function tell(
       await notify(toFamily(b), {
         subject: `Your ${b.repeat} ${what} on ${at}`,
         text: `Your ${b.repeat} ${what} with ${p.display_name} is next on ${at}. ` +
-          `Confirm and pay to send the request.`,
+          (direct(b) ? `Confirm to send the request.` : `Confirm and pay to send the request.`),
         link: familyLink(b),
       });
       break;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,7 +12,8 @@ import 'pandit_providers.dart';
 import 'widgets/pandit_widgets.dart';
 
 /// The family's pandit bookings, with what can be done at each step:
-/// pay, cancel, call the pandit, follow the live vidhi, rate, report.
+/// pay (or, in India, send the request and later pay the pandit by UPI),
+/// cancel, call the pandit, follow the live vidhi, rate, report.
 class MyPanditBookingsPage extends ConsumerStatefulWidget {
   /// Booking to show first (from a notification link).
   final String? highlight;
@@ -137,8 +139,45 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
 
   Future<void> _pay() => _guard(() async {
     final url = await _repo.checkout(widget.booking.id);
+    if (url == null) {
+      // Paid to the pandit directly: the request was sent.
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.panditRequestSentDirect)),
+        );
+      }
+      return;
+    }
     await launchUrl(url, mode: LaunchMode.externalApplication);
   });
+
+  /// Opens the family's UPI app to pay the pandit the confirmed price.
+  Future<void> _payPandit() async {
+    final b = widget.booking;
+    final upi = b.panditUpiId;
+    if (upi == null) return;
+    final opened = await launchUrl(
+      upiPayLink(
+        upi: upi,
+        name: b.panditName ?? 'Pandit',
+        amountCents: b.priceCents,
+        note: poojaLabel(context.l10n, b.pooja),
+      ),
+      mode: LaunchMode.externalApplication,
+    ).catchError((_) => false);
+    if (!opened) await _copyUpi();
+  }
+
+  Future<void> _copyUpi() async {
+    final upi = widget.booking.panditUpiId;
+    if (upi == null) return;
+    await Clipboard.setData(ClipboardData(text: upi));
+    if (mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.panditUpiCopied)));
+    }
+  }
 
   Future<void> _cancel() async {
     final l10n = context.l10n;
@@ -153,7 +192,9 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
       builder: (context) => AlertDialog(
         title: Text(l10n.panditCancelTitle),
         content: Text(
-          refundable
+          b.payDirect
+              ? l10n.panditCancelDirect
+              : refundable
               ? l10n.panditCancelRefund
               : l10n.panditCancelNoRefund(rules.freeCancelHours),
         ),
@@ -263,30 +304,52 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
     final theme = Theme.of(context);
     final b = widget.booking;
     final s = b.status;
+    final respondBy = b.respondBy == null
+        ? ''
+        : formatSlot(context, b.respondBy!, b.panditTimeZone);
+    final direct = b.payDirect;
     final String note = switch (s) {
-      PanditBookingStatus.due => l10n.panditDueNote,
-      PanditBookingStatus.pendingPayment => l10n.panditPendingNote,
-      PanditBookingStatus.requested => l10n.panditRequestedNote(
-        b.respondBy == null
-            ? ''
-            : formatSlot(context, b.respondBy!, b.panditTimeZone),
-      ),
+      PanditBookingStatus.due => direct ? '' : l10n.panditDueNote,
+      PanditBookingStatus.pendingPayment =>
+        direct ? '' : l10n.panditPendingNote,
+      PanditBookingStatus.requested when direct =>
+        l10n.panditRequestedDirectNote(respondBy),
+      PanditBookingStatus.requested => l10n.panditRequestedNote(respondBy),
+      PanditBookingStatus.accepted ||
+      PanditBookingStatus.onTheWay ||
+      PanditBookingStatus.inProgress when direct =>
+        l10n.panditAcceptedDirectNote(b.priceLabel ?? ''),
       PanditBookingStatus.accepted => l10n.panditAcceptedNote,
       PanditBookingStatus.onTheWay => l10n.panditOnTheWayNote,
       PanditBookingStatus.declined ||
+      PanditBookingStatus.expired when direct => l10n.panditNotAvailableNote,
+      PanditBookingStatus.declined ||
       PanditBookingStatus.expired => l10n.panditReleasedNote,
       PanditBookingStatus.cancelled when b.refundedCents > 0 =>
-        l10n.panditRefundedNote(formatUsd(b.refundedCents)),
+        l10n.panditRefundedNote(formatMoney(b.refundedCents, b.currency)),
       _ => '',
     };
+    final payPandit =
+        direct && b.panditUpiId != null && b.priceKnown && (s.isConfirmed);
     final buttons = <Widget>[
       if (s == PanditBookingStatus.due ||
           s == PanditBookingStatus.pendingPayment)
         FilledButton.icon(
           key: ValueKey('panditPay_${b.id}'),
           onPressed: _busy ? null : _pay,
-          icon: const Icon(Icons.credit_card_rounded),
-          label: Text(l10n.panditPayToSend(formatUsd(b.priceCents))),
+          icon: Icon(direct ? Icons.send_rounded : Icons.credit_card_rounded),
+          label: Text(
+            direct || !b.priceKnown
+                ? l10n.panditSendRequest
+                : l10n.panditPayToSend(formatMoney(b.priceCents, b.currency)),
+          ),
+        ),
+      if (payPandit)
+        FilledButton.icon(
+          key: ValueKey('panditPayUpi_${b.id}'),
+          onPressed: _payPandit,
+          icon: const Icon(Icons.currency_rupee_rounded),
+          label: Text(l10n.panditPayByUpi(b.priceLabel ?? '')),
         ),
       if (b.isOnline &&
           s.isConfirmed &&
@@ -380,7 +443,7 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
             Text(
               [
                 if (b.panditName != null) b.panditName!,
-                formatUsd(b.priceCents),
+                b.priceLabel ?? l10n.panditPriceToConfirm,
               ].join(' · '),
               style: theme.textTheme.bodyMedium,
             ),
@@ -403,6 +466,25 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
               const SizedBox(height: 6),
               Text(note, style: theme.textTheme.bodySmall),
             ],
+            if (payPandit)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.panditUpiOfPandit(b.panditUpiId!),
+                      key: ValueKey('panditUpi_${b.id}'),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.panditCopyUpi,
+                    onPressed: _copyUpi,
+                    icon: const Icon(Icons.copy_rounded, size: 18),
+                  ),
+                ],
+              ),
             if (b.issueStatus != null)
               Text(
                 b.issueStatus == 'open'

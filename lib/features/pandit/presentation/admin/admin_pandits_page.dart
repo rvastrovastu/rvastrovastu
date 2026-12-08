@@ -21,8 +21,21 @@ final _adminIssuesProvider =
       retry: panditRetry,
     );
 
-/// For the app owner (listed in `app_admins`): approve or suspend pandits
-/// and settle reported problems with a refund.
+final _adminDuesProvider =
+    FutureProvider.autoDispose<Map<String, PanditCommission>>(
+      (ref) => ref.watch(panditRepositoryProvider).adminPanditDues(),
+      retry: panditRetry,
+    );
+
+final _adminCommissionProvider =
+    FutureProvider.autoDispose<List<CommissionPayment>>(
+      (ref) => ref.watch(panditRepositoryProvider).adminCommissionPayments(),
+      retry: panditRetry,
+    );
+
+/// For the app owner (listed in `app_admins`): approve or suspend pandits,
+/// settle reported problems with a refund, and confirm the commission
+/// Indian pandits pay by UPI.
 class AdminPanditsPage extends ConsumerWidget {
   const AdminPanditsPage({super.key});
 
@@ -42,7 +55,7 @@ class AdminPanditsPage extends ConsumerWidget {
       );
     }
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.adminTitle),
@@ -50,10 +63,13 @@ class AdminPanditsPage extends ConsumerWidget {
             tabs: [
               Tab(text: l10n.adminPandits),
               Tab(text: l10n.adminIssues),
+              Tab(text: l10n.adminCommission),
             ],
           ),
         ),
-        body: const TabBarView(children: [_PanditsTab(), _IssuesTab()]),
+        body: const TabBarView(
+          children: [_PanditsTab(), _IssuesTab(), _CommissionTab()],
+        ),
       ),
     );
   }
@@ -116,8 +132,12 @@ class _PanditsTab extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final async = ref.watch(_adminPanditsProvider);
+    final dues = ref.watch(_adminDuesProvider).value ?? const {};
     return RefreshIndicator(
-      onRefresh: () => ref.refresh(_adminPanditsProvider.future),
+      onRefresh: () {
+        ref.invalidate(_adminDuesProvider);
+        return ref.refresh(_adminPanditsProvider.future);
+      },
       child: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => ListView(
@@ -173,7 +193,10 @@ class _PanditsTab extends ConsumerWidget {
                       Text('${p.phone} · ${p.email ?? ''}'),
                       Text(
                         [
-                          'ZIP ${p.zip} (${p.radiusMiles} mi)',
+                          if (p.country == PanditCountry.india)
+                            '🇮🇳 PIN ${p.pin ?? ''} (${milesToKm(p.radiusMiles.toDouble())} km)'
+                          else
+                            'ZIP ${p.zip} (${p.radiusMiles} mi)',
                           if (p.yearsExperience != null)
                             l10n.panditYears(p.yearsExperience!),
                           p.languages
@@ -184,16 +207,38 @@ class _PanditsTab extends ConsumerWidget {
                       ),
                       if (p.bio != null)
                         Text(p.bio!, style: theme.textTheme.bodySmall),
-                      Text(
-                        p.payoutsEnabled
-                            ? l10n.adminPayoutsReady
-                            : l10n.adminPayoutsNotReady,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: p.payoutsEnabled
-                              ? AppColors.success
-                              : AppColors.textMuted,
+                      if (p.country == PanditCountry.india) ...[
+                        Text(
+                          p.upiId == null ? l10n.adminNoUpi : 'UPI: ${p.upiId}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: p.upiId == null
+                                ? AppColors.textMuted
+                                : AppColors.success,
+                          ),
                         ),
-                      ),
+                        if (dues[p.id] case final PanditCommission d
+                            when d.owedCents > 0)
+                          Text(
+                            l10n.adminOwes(
+                              formatInr(d.owedCents - d.confirmedCents),
+                            ),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: d.blocked
+                                  ? AppColors.error
+                                  : AppColors.warning,
+                            ),
+                          ),
+                      ] else
+                        Text(
+                          p.payoutsEnabled
+                              ? l10n.adminPayoutsReady
+                              : l10n.adminPayoutsNotReady,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: p.payoutsEnabled
+                                ? AppColors.success
+                                : AppColors.textMuted,
+                          ),
+                        ),
                       RatingLabel(rating: p.rating, count: p.ratingCount),
                       _Verification(profile: p),
                       const SizedBox(height: 8),
@@ -260,7 +305,7 @@ class _IssuesTab extends ConsumerWidget {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(
             prefixText: '\$ ',
-            helperText: l10n.adminRefundMax(formatUsd(left)),
+            helperText: l10n.adminRefundMax(formatMoney(left, 'usd')),
           ),
         ),
         actions: [
@@ -334,8 +379,22 @@ class _IssuesTab extends ConsumerWidget {
                         style: theme.textTheme.bodySmall,
                       ),
                       Text(
-                        '${row['status']} · ${formatUsd((row['price_cents'] as num).toInt())}'
-                        '${(row['refunded_cents'] as num) > 0 ? ' · ${l10n.adminRefunded(formatUsd((row['refunded_cents'] as num).toInt()))}' : ''}',
+                        [
+                          '${row['status']}',
+                          if (row['price_cents'] case final num price)
+                            formatMoney(
+                              price.toInt(),
+                              row['currency'] as String? ?? 'usd',
+                            ),
+                          if (row['pay_direct'] == true) l10n.adminPaidDirect,
+                          if ((row['refunded_cents'] as num? ?? 0) > 0)
+                            l10n.adminRefunded(
+                              formatMoney(
+                                (row['refunded_cents'] as num).toInt(),
+                                row['currency'] as String? ?? 'usd',
+                              ),
+                            ),
+                        ].join(' · '),
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 6),
@@ -522,11 +581,19 @@ class _Verification extends ConsumerWidget {
               p.idNote ?? '',
             ),
           ),
+          if (p.idDocPath != null)
+            TextButton.icon(
+              key: ValueKey('idDoc_${p.id}'),
+              onPressed: () => _open(ref, p.idDocPath!),
+              icon: const Icon(Icons.badge_outlined, size: 18),
+              label: Text(l10n.adminViewId(p.idDocType ?? '')),
+            ),
           if (p.idStatus == IdStatus.review)
             Wrap(
               spacing: 8,
               children: [
                 OutlinedButton(
+                  key: ValueKey('idOk_${p.id}'),
                   onPressed: () =>
                       _review(context, ref, identity: IdStatus.verified),
                   child: Text(l10n.adminAcceptId),
@@ -606,6 +673,179 @@ class _Verification extends ConsumerWidget {
               label: Text(l10n.adminCertificate),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Commission Indian pandits reported paying by UPI: confirm when the money
+/// arrived in the platform's account, reject when it didn't.
+class _CommissionTab extends ConsumerWidget {
+  const _CommissionTab();
+
+  Future<void> _decide(
+    BuildContext context,
+    WidgetRef ref,
+    CommissionPayment pay, {
+    required bool confirm,
+  }) async {
+    final l10n = context.l10n;
+    String? note;
+    if (!confirm) {
+      final controller = TextEditingController();
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.adminRejectPayment),
+          content: TextField(
+            controller: controller,
+            decoration: InputDecoration(hintText: l10n.adminRejectHint),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l10n.panditKeep),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.partnerConfirm),
+            ),
+          ],
+        ),
+      );
+      note = controller.text.trim();
+      controller.dispose();
+      if (ok != true) return;
+    }
+    try {
+      await ref
+          .read(panditRepositoryProvider)
+          .decideCommissionPayment(pay.id, confirm: confirm, note: note);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.panditActionFailed)));
+      }
+    }
+    ref.invalidate(_adminCommissionProvider);
+    ref.invalidate(_adminDuesProvider);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final async = ref.watch(_adminCommissionProvider);
+    return RefreshIndicator(
+      onRefresh: () => ref.refresh(_adminCommissionProvider.future),
+      child: async.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => ListView(
+          children: [
+            PanditMessage(
+              icon: Icons.cloud_off_rounded,
+              text: l10n.panditLoadFailed,
+            ),
+          ],
+        ),
+        data: (payments) => ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
+          children: [
+            Text(
+              l10n.adminCommissionNote,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.textMuted,
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (payments.isEmpty)
+              PanditMessage(
+                icon: Icons.receipt_long_outlined,
+                text: l10n.adminNoPayments,
+              ),
+            for (final pay in payments)
+              Card(
+                key: ValueKey('commission_${pay.id}'),
+                margin: const EdgeInsets.only(bottom: 10),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              pay.panditName ?? '—',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                          Text(
+                            formatInr(pay.amountCents),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SelectableText(
+                        'UTR ${pay.utr} · '
+                        '${DateFormat.yMMMd(l10n.localeName).add_jm().format(pay.createdAt.toLocal())}',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      if (pay.panditDueCents != null)
+                        Text(
+                          l10n.adminStillDue(formatInr(pay.panditDueCents!)),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: pay.panditBlocked
+                                ? AppColors.error
+                                : AppColors.textSecondary,
+                          ),
+                        ),
+                      if (pay.note != null)
+                        Text('“${pay.note}”', style: theme.textTheme.bodySmall),
+                      const SizedBox(height: 8),
+                      if (pay.status == 'submitted')
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            FilledButton(
+                              key: ValueKey('confirmPay_${pay.id}'),
+                              onPressed: () =>
+                                  _decide(context, ref, pay, confirm: true),
+                              child: Text(l10n.adminConfirmPayment),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  _decide(context, ref, pay, confirm: false),
+                              child: Text(l10n.adminRejectPayment),
+                            ),
+                            if (pay.panditPhone != null)
+                              IconButton(
+                                tooltip: l10n.panditCall,
+                                onPressed: () => launchUrl(
+                                  Uri(scheme: 'tel', path: pay.panditPhone),
+                                ),
+                                icon: const Icon(Icons.call_rounded),
+                              ),
+                          ],
+                        )
+                      else
+                        Text(
+                          l10n.partnerPaymentStatus(pay.status),
+                          style: TextStyle(
+                            color: pay.status == 'confirmed'
+                                ? AppColors.success
+                                : AppColors.warning,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

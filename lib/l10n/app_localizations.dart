@@ -10715,6 +10715,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money for a recent pooja is still on its way to you (it\'s sent 24 hours after the pooja). Try again once it has arrived.'**
   String get accountDeleteBlockedPayouts;
+
+  /// No description provided for @panditCountryUs.
+  ///
+  /// In en, this message translates to:
+  /// **'USA'**
+  String get panditCountryUs;
+
+  /// No description provided for @panditCountryIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'India'**
+  String get panditCountryIndia;
+
+  /// No description provided for @panditPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get panditPinLabel;
+
+  /// No description provided for @panditPinOrCity.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code or city'**
+  String get panditPinOrCity;
+
+  /// No description provided for @panditPinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 6-digit PIN code, or pick a city from the list.'**
+  String get panditPinInvalid;
+
+  /// No description provided for @panditPostalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That ZIP or PIN code doesn\'t match this pandit\'s country.'**
+  String get panditPostalInvalid;
+
+  /// No description provided for @panditHubSetPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set PIN or city'**
+  String get panditHubSetPin;
+
+  /// No description provided for @panditHubPinPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your PIN code or city to see pandits near you and their prices.'**
+  String get panditHubPinPrompt;
+
+  /// No description provided for @panditKmAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String panditKmAway(int km);
+
+  /// No description provided for @panditPriceOnRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request'**
+  String get panditPriceOnRequest;
+
+  /// No description provided for @panditPriceToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Price to be confirmed'**
+  String get panditPriceToConfirm;
+
+  /// No description provided for @panditPayDirectShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No online payment: the pandit confirms the price, and you pay them directly (UPI or cash) after the pooja.'**
+  String get panditPayDirectShort;
+
+  /// No description provided for @panditHow2Direct.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your request: nothing to pay now. The pandit confirms the price, and you pay them directly by UPI or cash after the pooja.'**
+  String get panditHow2Direct;
+
+  /// No description provided for @panditDirectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay now. The pandit answers within {hours} hours and confirms the price; you pay them directly (UPI or cash) after the pooja. You can cancel any time before.'**
+  String panditDirectNote(int hours);
+
+  /// No description provided for @panditSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get panditSendRequest;
+
+  /// No description provided for @panditRequestSentDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The pandit will confirm the price; you pay them directly after the pooja.'**
+  String get panditRequestSentDirect;
+
+  /// No description provided for @panditRequestedDirectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the pandit to accept and confirm the price (by {time}). Nothing to pay now.'**
+  String panditRequestedDirectNote(String time);
+
+  /// No description provided for @panditAcceptedDirectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed for {price}. Pay the pandit directly after the pooja, by UPI or cash.'**
+  String panditAcceptedDirectNote(String price);
+
+  /// No description provided for @panditNotAvailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The pandit isn\'t available for this time. Please choose another pandit.'**
+  String get panditNotAvailableNote;
+
+  /// No description provided for @panditCancelDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking? The pandit will be told the time is free again.'**
+  String get panditCancelDirect;
+
+  /// No description provided for @panditPayByUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {price} by UPI'**
+  String panditPayByUpi(String price);
+
+  /// No description provided for @panditUpiOfPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit\'s UPI ID: {upi}'**
+  String panditUpiOfPandit(String upi);
+
+  /// No description provided for @panditCopyUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy UPI ID'**
+  String get panditCopyUpi;
+
+  /// No description provided for @panditUpiCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID copied'**
+  String get panditUpiCopied;
+
+  /// No description provided for @partnerCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get partnerCountry;
+
+  /// No description provided for @partnerIndiaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'In India, families pay you directly (UPI or cash) after the pooja. You pay the RV Astro Vastu commission by UPI.'**
+  String get partnerIndiaNote;
+
+  /// No description provided for @partnerBasePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN code'**
+  String get partnerBasePin;
+
+  /// No description provided for @partnerRadiusKm.
+  ///
+  /// In en, this message translates to:
+  /// **'I travel up to {km} km'**
+  String partnerRadiusKm(int km);
+
+  /// No description provided for @partnerStepUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID added'**
+  String get partnerStepUpi;
+
+  /// No description provided for @partnerUpiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your UPI ID'**
+  String get partnerUpiTitle;
+
+  /// No description provided for @partnerUpiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families pay you here after the pooja. Each completed pooja adds a {pct}% commission, which you pay to RV Astro Vastu by UPI.'**
+  String partnerUpiNote(int pct);
+
+  /// No description provided for @partnerUpiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get partnerUpiLabel;
+
+  /// No description provided for @partnerUpiInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a UPI ID like name@okicici.'**
+  String get partnerUpiInvalid;
+
+  /// No description provided for @partnerPriceOnRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request'**
+  String get partnerPriceOnRequest;
+
+  /// No description provided for @partnerPriceOnRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You quote the price for each booking when you accept it.'**
+  String get partnerPriceOnRequestNote;
+
+  /// No description provided for @partnerPriceOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price between ₹100 and ₹5,00,000.'**
+  String get partnerPriceOutOfRange;
+
+  /// No description provided for @partnerPriceNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your price to accept.'**
+  String get partnerPriceNeeded;
+
+  /// No description provided for @partnerConfirmPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your price'**
+  String get partnerConfirmPriceTitle;
+
+  /// No description provided for @partnerConfirmPriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The family pays you this amount directly after the pooja.'**
+  String get partnerConfirmPriceNote;
+
+  /// No description provided for @partnerCommissionOnPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission {pct}%: {amount}'**
+  String partnerCommissionOnPrice(int pct, String amount);
+
+  /// No description provided for @partnerDirectPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price {price}, paid to you by the family. You can change it when accepting.'**
+  String partnerDirectPrice(String price);
+
+  /// No description provided for @partnerDirectQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request: set your price when you accept.'**
+  String get partnerDirectQuote;
+
+  /// No description provided for @partnerDirectEarningsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families pay you directly after each pooja. The commission is shown above.'**
+  String get partnerDirectEarningsNote;
+
+  /// No description provided for @partnerPaidDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to you by the family'**
+  String get partnerPaidDirect;
+
+  /// No description provided for @partnerCommissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission due'**
+  String get partnerCommissionTitle;
+
+  /// No description provided for @partnerCommissionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of each completed pooja. Pay within {days} days, and keep it under {limit}, to stay listed.'**
+  String partnerCommissionHow(int pct, String limit, int days);
+
+  /// No description provided for @partnerCommissionNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due. Thank you!'**
+  String get partnerCommissionNothing;
+
+  /// No description provided for @partnerCommissionPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} waiting for confirmation'**
+  String partnerCommissionPending(String amount);
+
+  /// No description provided for @partnerCommissionPayBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay by {date} to stay listed.'**
+  String partnerCommissionPayBy(String date);
+
+  /// No description provided for @partnerCommissionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are hidden from search until the commission is paid.'**
+  String get partnerCommissionBlocked;
+
+  /// No description provided for @partnerCommissionPayTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay to UPI ID {upi}'**
+  String partnerCommissionPayTo(String upi);
+
+  /// No description provided for @partnerCommissionPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now by UPI'**
+  String get partnerCommissionPayNow;
+
+  /// No description provided for @partnerCommissionUpiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu commission'**
+  String get partnerCommissionUpiNote;
+
+  /// No description provided for @partnerReportPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve paid'**
+  String get partnerReportPayment;
+
+  /// No description provided for @partnerUtrHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'After paying, enter the amount and the UPI transaction ID (UTR, 12 digits) from your UPI app.'**
+  String get partnerUtrHelp;
+
+  /// No description provided for @partnerAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get partnerAmountLabel;
+
+  /// No description provided for @partnerAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount you paid.'**
+  String get partnerAmountInvalid;
+
+  /// No description provided for @partnerUtrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI transaction ID (UTR)'**
+  String get partnerUtrLabel;
+
+  /// No description provided for @partnerUtrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the UTR from your UPI app (usually 12 digits).'**
+  String get partnerUtrInvalid;
+
+  /// No description provided for @partnerUtrUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This UTR was already entered.'**
+  String get partnerUtrUsed;
+
+  /// No description provided for @partnerTooManyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 3 payments waiting for confirmation. Please wait until we check them.'**
+  String get partnerTooManyPending;
+
+  /// No description provided for @partnerSendUtr.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get partnerSendUtr;
+
+  /// No description provided for @partnerPaymentReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! We\'ll confirm your payment shortly.'**
+  String get partnerPaymentReported;
+
+  /// No description provided for @partnerPaymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, confirmed{Confirmed} rejected{Not received} other{Waiting}}'**
+  String partnerPaymentStatus(String status);
+
+  /// No description provided for @joinStepUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get joinStepUpi;
+
+  /// No description provided for @joinUpiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families pay you directly at this UPI ID. You can change it later in Setup.'**
+  String get joinUpiNote;
+
+  /// No description provided for @joinMissingUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your UPI ID so families can pay you.'**
+  String get joinMissingUpi;
+
+  /// No description provided for @joinIdUploadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a clear photo of your Aadhaar, PAN, voter ID, passport or driving licence. We check it by hand, usually within 2 days.'**
+  String get joinIdUploadNote;
+
+  /// No description provided for @joinIdTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID type'**
+  String get joinIdTypeLabel;
+
+  /// No description provided for @joinIdType.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, aadhaar{Aadhaar card} pan{PAN card} voter{Voter ID} passport{Passport} driving{Driving licence} other{ID}}'**
+  String joinIdType(String type);
+
+  /// No description provided for @joinIdShowsAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'This ID shows my current home address'**
+  String get joinIdShowsAddress;
+
+  /// No description provided for @joinIdUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload ID photo'**
+  String get joinIdUpload;
+
+  /// No description provided for @joinIdUploadAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a different photo'**
+  String get joinIdUploadAgain;
+
+  /// No description provided for @joinIdUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'ID received. We\'ll check it soon, usually within 2 days.'**
+  String get joinIdUploaded;
+
+  /// No description provided for @joinIdVerifiedManual.
+  ///
+  /// In en, this message translates to:
+  /// **'ID verified.'**
+  String get joinIdVerifiedManual;
+
+  /// No description provided for @joinIdPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID is stored privately. Only you and our verification team can see it.'**
+  String get joinIdPrivate;
+
+  /// No description provided for @joinAddressIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a proof of your home address: Aadhaar, an electricity or phone bill, a rent agreement or a bank statement.'**
+  String get joinAddressIndia;
+
+  /// No description provided for @adminCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get adminCommission;
+
+  /// No description provided for @adminCommissionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian pandits pay commission by UPI and enter the UTR. Check your bank or UPI app, then confirm.'**
+  String get adminCommissionNote;
+
+  /// No description provided for @adminNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No commission payments yet.'**
+  String get adminNoPayments;
+
+  /// No description provided for @adminConfirmPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get adminConfirmPayment;
+
+  /// No description provided for @adminRejectPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not received'**
+  String get adminRejectPayment;
+
+  /// No description provided for @adminStillDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Still due after this: {amount}'**
+  String adminStillDue(String amount);
+
+  /// No description provided for @adminOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes {amount} in commission'**
+  String adminOwes(String amount);
+
+  /// No description provided for @adminNoUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'No UPI ID yet'**
+  String get adminNoUpi;
+
+  /// No description provided for @adminPaidDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'paid to the pandit'**
+  String get adminPaidDirect;
+
+  /// No description provided for @adminViewId.
+  ///
+  /// In en, this message translates to:
+  /// **'View ID ({type})'**
+  String adminViewId(String type);
+
+  /// No description provided for @accountDeleteBlockedCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account.'**
+  String get accountDeleteBlockedCommission;
 }
 
 class _AppLocalizationsDelegate

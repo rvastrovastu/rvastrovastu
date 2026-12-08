@@ -149,41 +149,22 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
 
   Future<void> _editZip() async {
     final l10n = context.l10n;
-    final controller = TextEditingController(
-      text: ref.read(savedPanditZipProvider).value ?? '',
-    );
+    final country = currentPanditCountry(ref);
+    final india = country == PanditCountry.india;
     final zip = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.panditZipLabel),
-        content: TextField(
-          key: const ValueKey('hubZipField'),
-          controller: controller,
-          autofocus: true,
-          keyboardType: TextInputType.number,
-          maxLength: 5,
-          decoration: const InputDecoration(counterText: ''),
-          onSubmitted: (v) => Navigator.pop(context, v.trim()),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.panditKeep),
-          ),
-          FilledButton(
-            key: const ValueKey('hubZipSave'),
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: Text(l10n.partnerSave),
-          ),
-        ],
+      builder: (context) => _PlaceDialog(
+        india: india,
+        initial: ref.read(savedPanditZipProvider).value ?? '',
       ),
     );
-    controller.dispose();
     if (zip == null || !mounted) return;
-    if (!isUsZip(zip)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.panditZipInvalid)));
+    if (!country.isPostalCode(zip)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(india ? l10n.panditPinInvalid : l10n.panditZipInvalid),
+        ),
+      );
       return;
     }
     await ref.read(savedPanditZipProvider.notifier).set(zip);
@@ -194,10 +175,12 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final mode = ref.watch(panditModeProvider);
-    final zip = ref.watch(savedPanditZipProvider).value ?? '';
+    final country = currentPanditCountry(ref);
+    final saved = ref.watch(savedPanditZipProvider).value ?? '';
+    final zip = country.isPostalCode(saved) ? saved : '';
     final online = mode == PanditMode.online;
-    final area = (zip: zip, mode: mode);
-    final hasArea = online || isUsZip(zip);
+    final area = (zip: zip, mode: mode, country: country);
+    final hasArea = online || zip.isNotEmpty;
     final prices = hasArea
         ? ref.watch(poojaPricesProvider(area)).value ?? const {}
         : const <Pooja, PoojaPrice>{};
@@ -252,7 +235,12 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
               const SizedBox(height: 16),
             ],
 
-            // ---- At home or online, search, ZIP
+            // ---- USA or India, at home or online, search, ZIP / PIN
+            PanditCountrySwitch(
+              country: country,
+              onChanged: (c) => ref.read(panditCountryProvider.notifier).set(c),
+            ),
+            const SizedBox(height: 8),
             PanditModeSwitch(
               mode: mode,
               onChanged: (m) => ref.read(panditModeProvider.notifier).set(m),
@@ -270,7 +258,13 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
                     ),
                     onPressed: _editZip,
                     icon: const Icon(Icons.location_on_outlined, size: 18),
-                    label: Text(zip.isEmpty ? l10n.panditHubSetZip : zip),
+                    label: Text(
+                      zip.isNotEmpty
+                          ? zip
+                          : country == PanditCountry.india
+                          ? l10n.panditHubSetPin
+                          : l10n.panditHubSetZip,
+                    ),
                   ),
                 ],
               ],
@@ -279,13 +273,26 @@ class _PanditHubPageState extends ConsumerState<PanditHubPage> {
             Text(
               online
                   ? l10n.panditOnlineNote
-                  : zip.isEmpty
-                  ? l10n.panditHubZipPrompt
-                  : l10n.panditHomeNote,
+                  : zip.isNotEmpty
+                  ? l10n.panditHomeNote
+                  : country == PanditCountry.india
+                  ? l10n.panditHubPinPrompt
+                  : l10n.panditHubZipPrompt,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textMuted,
               ),
             ),
+            if (country.paysDirect)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  l10n.panditPayDirectShort,
+                  key: const ValueKey('hubPayDirect'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.accent,
+                  ),
+                ),
+              ),
 
             // ---- For you
             const _ForYou(),
@@ -763,9 +770,15 @@ class _PoojaTile extends StatelessWidget {
               if (showPrice) ...[
                 const SizedBox(height: 4),
                 Text(
-                  price == null
-                      ? l10n.panditNoneYet
-                      : l10n.panditFromPrice(formatUsd(price!.minPriceCents)),
+                  switch (price) {
+                    null => l10n.panditNoneYet,
+                    PoojaPrice(
+                      minPriceCents: final int cents,
+                      :final currency,
+                    ) =>
+                      l10n.panditFromPrice(formatMoney(cents, currency)),
+                    _ => l10n.panditPriceOnRequest,
+                  },
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: price == null
                         ? AppColors.textMuted
@@ -796,7 +809,7 @@ class _TopPandits extends ConsumerWidget {
     final online = area.mode == PanditMode.online;
     final offered = [
       for (final s in services)
-        if (!online || s.onlinePriceCents != null) s,
+        if (!online || s.onlinePriceCents != null || s.priceOnRequest) s,
     ];
     final pooja = await showModalBottomSheet<Pooja>(
       context: context,
@@ -819,7 +832,11 @@ class _TopPandits extends ConsumerWidget {
                 title: Text(poojaLabel(l10n, s.pooja)),
                 subtitle: Text(durationLabel(l10n, s.minutes)),
                 trailing: Text(
-                  formatUsd(online ? s.onlinePriceCents! : s.priceCents),
+                  priceText(
+                    l10n,
+                    online ? s.onlinePriceCents : s.priceCents,
+                    p.currency,
+                  ),
                 ),
                 onTap: () => Navigator.pop(context, s.pooja),
               ),
@@ -906,8 +923,10 @@ class _TopPandits extends ConsumerWidget {
                               [
                                 if (p.place.isNotEmpty) p.place,
                                 if (!online && p.distanceMiles != null)
-                                  l10n.panditMilesAway(
-                                    p.distanceMiles!.round(),
+                                  distanceText(
+                                    l10n,
+                                    p.distanceMiles!,
+                                    p.country,
                                   ),
                               ].join(' · '),
                               maxLines: 1,
@@ -919,7 +938,7 @@ class _TopPandits extends ConsumerWidget {
                             const Spacer(),
                             Text(
                               '${l10n.panditIdVerified} · '
-                              '${l10n.panditFromPrice(formatUsd(p.fromPriceCents))}',
+                              '${p.fromPriceCents == null ? l10n.panditPriceOnRequest : l10n.panditFromPrice(formatMoney(p.fromPriceCents!, p.currency))}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelSmall?.copyWith(
@@ -935,6 +954,68 @@ class _TopPandits extends ConsumerWidget {
               },
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// The ZIP code (US) or PIN / city (India) the family searches near. Owns
+/// its text field so it outlives the closing animation.
+class _PlaceDialog extends StatefulWidget {
+  final bool india;
+  final String initial;
+
+  const _PlaceDialog({required this.india, required this.initial});
+
+  @override
+  State<_PlaceDialog> createState() => _PlaceDialogState();
+}
+
+class _PlaceDialogState extends State<_PlaceDialog> {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(widget.india ? l10n.panditPinOrCity : l10n.panditZipLabel),
+      content: widget.india
+          ? SizedBox(
+              width: 360,
+              child: SingleChildScrollView(
+                child: IndiaPlaceField(
+                  controller: _controller,
+                  autofocus: true,
+                  onSubmitted: (v) => Navigator.pop(context, v.trim()),
+                  onPicked: (pin) => Navigator.pop(context, pin),
+                ),
+              ),
+            )
+          : TextField(
+              key: const ValueKey('hubZipField'),
+              controller: _controller,
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              maxLength: 5,
+              decoration: const InputDecoration(counterText: ''),
+              onSubmitted: (v) => Navigator.pop(context, v.trim()),
+            ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.panditKeep),
+        ),
+        FilledButton(
+          key: const ValueKey('hubZipSave'),
+          onPressed: () => Navigator.pop(context, _controller.text.trim()),
+          child: Text(l10n.partnerSave),
+        ),
       ],
     );
   }

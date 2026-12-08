@@ -7,6 +7,8 @@
 //   4. Payouts: 24 hours after a pooja with no open problem, the pandit's
 //      share is transferred (and a pooja the pandit didn't mark done is
 //      marked complete).
+//   5. Pandits paid directly (India): 24 hours after a pooja with no open
+//      problem, it is marked complete, so its commission becomes due.
 //
 // Deploy without JWT checks: supabase functions deploy pandit-cron --no-verify-jwt
 
@@ -22,7 +24,7 @@ Deno.serve(async (req) => {
   const db = admin();
   const pay = stripe();
   const now = new Date();
-  const report = { expired: 0, reminded: 0, repeats: 0, paid: 0 };
+  const report = { expired: 0, reminded: 0, repeats: 0, paid: 0, completed: 0 };
 
   // 1. Unanswered requests.
   const { data: late } = await db.from("pandit_bookings").select("id")
@@ -102,6 +104,22 @@ Deno.serve(async (req) => {
         console.error("[CRON] payout", id, (error as Error).message);
       }
     }
+  }
+
+  // 5. Pay-direct poojas the pandit didn't mark done.
+  const { data: past } = await db.from("pandit_bookings").select("id, status")
+    .eq("pay_direct", true)
+    .lt("slot_end", new Date(now.getTime() - 24 * HOUR).toISOString())
+    .in("status", ["accepted", "on_the_way", "in_progress"])
+    .or("issue_status.is.null,issue_status.neq.open")
+    .limit(100);
+  for (const { id, status } of past ?? []) {
+    const { data } = await db.from("pandit_bookings").update({ status: "completed" })
+      .eq("id", id).eq("status", status).select("id");
+    if (!data?.length) continue;
+    const loaded = await loadBooking(db, id);
+    if (loaded) await tell("completed", loaded.booking, loaded.pandit);
+    report.completed++;
   }
 
   return json(report);

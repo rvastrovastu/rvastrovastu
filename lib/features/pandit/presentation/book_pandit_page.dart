@@ -48,6 +48,7 @@ class BookPanditPage extends ConsumerWidget {
         pooja: pooja,
         language: null,
         mode: mode,
+        country: PanditCountry.ofPostalCode(zip) ?? currentPanditCountry(ref),
       )),
     );
     final found = async.value?.where((m) => m.id == panditId).firstOrNull;
@@ -118,6 +119,9 @@ class _BookFormState extends ConsumerState<_BookForm> {
   bool _sankalpReady = false;
 
   bool get _online => widget.mode == PanditMode.online;
+
+  /// India: no card; the family pays the pandit after the pooja.
+  bool get _direct => widget.match.country.paysDirect;
 
   /// Picks every saved family member (up to 12) and their gotra, once the
   /// profiles have loaded.
@@ -219,7 +223,9 @@ class _BookFormState extends ConsumerState<_BookForm> {
         phone: _phone.text,
         email: _email.text,
         address: needsAddress ? _address.text : null,
-        zip: needsAddress || isUsZip(_zip.text) ? _zip.text : null,
+        zip: needsAddress || widget.match.country.isPostalCode(_zip.text)
+            ? _zip.text
+            : null,
         notes: _notes.text,
         contact: _contact,
         repeat: _repeat,
@@ -232,6 +238,13 @@ class _BookFormState extends ConsumerState<_BookForm> {
       ref.invalidate(myPanditBookingsProvider);
       if (!mounted) return;
       context.go('/pandit/bookings?id=$id');
+      if (url == null) {
+        // Paid to the pandit directly: the request is already sent.
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.panditRequestSentDirect)),
+        );
+        return;
+      }
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } on PanditSlotTaken {
       ref.invalidate(panditAvailabilityProvider(widget.match.id));
@@ -323,7 +336,7 @@ class _BookFormState extends ConsumerState<_BookForm> {
                         if (_online) l10n.panditOnlineShort,
                         if (m.place.isNotEmpty) m.place,
                         if (!_online && m.distanceMiles != null)
-                          l10n.panditMilesAway(m.distanceMiles!.round()),
+                          distanceText(l10n, m.distanceMiles!, m.country),
                         if (m.yearsExperience != null)
                           l10n.panditYears(m.yearsExperience!),
                       ].join(' · '),
@@ -331,6 +344,15 @@ class _BookFormState extends ConsumerState<_BookForm> {
                         color: AppColors.textSecondary,
                       ),
                     ),
+                    if (_direct) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.panditPayDirectShort,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.accent,
+                        ),
+                      ),
+                    ],
                     if (m.languages.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(
@@ -347,10 +369,13 @@ class _BookFormState extends ConsumerState<_BookForm> {
                     const Divider(height: 24),
                     Row(
                       children: [
-                        Text(
-                          formatUsd(m.priceCents),
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: AppColors.primary,
+                        Flexible(
+                          child: Text(
+                            priceText(l10n, m.priceCents, m.currency),
+                            key: const ValueKey('panditBookPrice'),
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              color: AppColors.primary,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -518,13 +543,16 @@ class _BookFormState extends ConsumerState<_BookForm> {
                 key: const ValueKey('panditBookZip'),
                 controller: _zip,
                 keyboardType: TextInputType.number,
-                maxLength: 5,
+                maxLength: m.country == PanditCountry.india ? 6 : 5,
                 decoration: InputDecoration(
-                  labelText: l10n.panditZipLabel,
+                  labelText: postalLabel(l10n, m.country),
                   counterText: '',
                 ),
-                validator: (v) =>
-                    isUsZip(v ?? '') ? null : l10n.panditZipInvalid,
+                validator: (v) => m.country.isPostalCode(v ?? '')
+                    ? null
+                    : (m.country == PanditCountry.india
+                          ? l10n.panditPinInvalid
+                          : l10n.panditZipInvalid),
               ),
             ],
 
@@ -670,14 +698,21 @@ class _BookFormState extends ConsumerState<_BookForm> {
                         style: theme.textTheme.titleSmall,
                       ),
                     const SizedBox(height: 4),
-                    Text(l10n.panditHoldNote(rules.respondHours)),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.panditCancelRule(rules.freeCancelHours),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
+                    if (_direct)
+                      Text(
+                        l10n.panditDirectNote(rules.respondHours),
+                        key: const ValueKey('panditDirectNote'),
+                      )
+                    else ...[
+                      Text(l10n.panditHoldNote(rules.respondHours)),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.panditCancelRule(rules.freeCancelHours),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
@@ -692,7 +727,13 @@ class _BookFormState extends ConsumerState<_BookForm> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.send_rounded),
-              label: Text(l10n.panditRequestButton(formatUsd(m.priceCents))),
+              label: Text(
+                _direct || m.priceCents == null
+                    ? l10n.panditSendRequest
+                    : l10n.panditRequestButton(
+                        formatMoney(m.priceCents!, m.currency),
+                      ),
+              ),
             ),
           ],
         ),

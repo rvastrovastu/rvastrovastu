@@ -7,6 +7,7 @@ import '../../../auth/data/auth_service.dart';
 import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
+import '../widgets/pandit_widgets.dart';
 
 /// US time zones a pandit can work in.
 const usTimeZones = <String, String>{
@@ -41,9 +42,20 @@ class _PartnerProfileFormState extends ConsumerState<PartnerProfileForm> {
   late final _years = TextEditingController(
     text: widget.existing?.yearsExperience?.toString(),
   );
-  late final _zip = TextEditingController(text: widget.existing?.zip);
+  late PanditCountry _country =
+      widget.existing?.country ??
+      ref.read(panditCountryProvider).value ??
+      PanditCountry.us;
+  late final _zip = TextEditingController(text: widget.existing?.postalCode);
   late double _radius = (widget.existing?.radiusMiles ?? 25).toDouble();
-  late String _zone = widget.existing?.timeZone ?? 'America/Chicago';
+  late String _zone =
+      widget.existing?.timeZone ??
+      (_country == PanditCountry.india ? 'Asia/Kolkata' : 'America/Chicago');
+
+  bool get _india => _country == PanditCountry.india;
+
+  /// The country can change until the application is sent.
+  bool get _countryOpen => !(widget.existing?.isSubmitted ?? false);
   late final Set<String> _languages = {...?widget.existing?.languages};
   late final Set<ContactChannel> _contact = {
     ...(widget.existing?.contact ?? ContactChannel.values),
@@ -88,9 +100,11 @@ class _PartnerProfileFormState extends ConsumerState<PartnerProfileForm> {
           if (_languages.contains(l)) l,
       ],
       yearsExperience: int.tryParse(_years.text.trim()),
-      zip: _zip.text,
+      country: _country,
+      zip: _india ? '' : _zip.text,
+      pin: _india ? _zip.text.trim() : null,
       radiusMiles: _radius.round(),
-      timeZone: _zone,
+      timeZone: _india ? 'Asia/Kolkata' : _zone,
     );
     setState(() => _saving = true);
     final repo = ref.read(panditRepositoryProvider);
@@ -166,20 +180,49 @@ class _PartnerProfileFormState extends ConsumerState<PartnerProfileForm> {
             decoration: InputDecoration(labelText: l10n.partnerYears),
           ),
           const SizedBox(height: 8),
+          if (_countryOpen) ...[
+            Text(l10n.partnerCountry, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 4),
+            PanditCountrySwitch(
+              country: _country,
+              onChanged: (c) => setState(() {
+                _country = c;
+                _zip.clear();
+                _zone = c == PanditCountry.india
+                    ? 'Asia/Kolkata'
+                    : 'America/Chicago';
+              }),
+            ),
+            if (_india)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  l10n.partnerIndiaNote,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.accent,
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
+          ],
           TextFormField(
             key: const ValueKey('partnerZip'),
             controller: _zip,
             keyboardType: TextInputType.number,
-            maxLength: 5,
+            maxLength: _india ? 6 : 5,
             decoration: InputDecoration(
-              labelText: l10n.partnerBaseZip,
+              labelText: _india ? l10n.partnerBasePin : l10n.partnerBaseZip,
               counterText: '',
             ),
-            validator: (v) => isUsZip(v ?? '') ? null : l10n.panditZipInvalid,
+            validator: (v) => _country.isPostalCode(v ?? '')
+                ? null
+                : (_india ? l10n.panditPinInvalid : l10n.panditZipInvalid),
           ),
           const SizedBox(height: 8),
           Text(
-            l10n.partnerRadius(_radius.round()),
+            _india
+                ? l10n.partnerRadiusKm(milesToKm(_radius))
+                : l10n.partnerRadius(_radius.round()),
             style: theme.textTheme.bodyMedium,
           ),
           Slider(
@@ -187,18 +230,22 @@ class _PartnerProfileFormState extends ConsumerState<PartnerProfileForm> {
             min: 5,
             max: 150,
             divisions: 29,
-            label: '${_radius.round()}',
+            label: _india ? '${milesToKm(_radius)} km' : '${_radius.round()}',
             onChanged: (v) => setState(() => _radius = v),
           ),
-          DropdownButtonFormField<String>(
-            initialValue: _zone,
-            decoration: InputDecoration(labelText: l10n.partnerTimeZone),
-            items: [
-              for (final MapEntry(:key, :value) in usTimeZones.entries)
-                DropdownMenuItem(value: key, child: Text(value)),
-            ],
-            onChanged: (v) => setState(() => _zone = v ?? _zone),
-          ),
+          // India has one time zone (IST).
+          if (!_india)
+            DropdownButtonFormField<String>(
+              initialValue: usTimeZones.containsKey(_zone)
+                  ? _zone
+                  : 'America/Chicago',
+              decoration: InputDecoration(labelText: l10n.partnerTimeZone),
+              items: [
+                for (final MapEntry(:key, :value) in usTimeZones.entries)
+                  DropdownMenuItem(value: key, child: Text(value)),
+              ],
+              onChanged: (v) => setState(() => _zone = v ?? _zone),
+            ),
           const SizedBox(height: 12),
           Text(l10n.partnerLanguages, style: theme.textTheme.titleSmall),
           Wrap(

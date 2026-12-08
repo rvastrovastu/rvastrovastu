@@ -1,6 +1,17 @@
 // deno test --allow-env supabase/functions/_shared/payouts_test.ts
 // (with the repo's import map for jsr:/npm: specifiers)
-import { Booking, Pandit, panditShare, payPandit, refundBooking, reversalFor } from "./pandit.ts";
+import {
+  Booking,
+  commissionFor,
+  money,
+  Pandit,
+  panditShare,
+  payPandit,
+  priceRange,
+  refundBooking,
+  respondBy,
+  reversalFor,
+} from "./pandit.ts";
 
 function assertEquals(actual: unknown, expected: unknown, msg = "") {
   const a = JSON.stringify(actual), e = JSON.stringify(expected);
@@ -140,4 +151,38 @@ Deno.test("refund after payout: the pandit's part comes back", async () => {
   const rev = calls.find((c) => c.op === "reversal")!;
   assertEquals([rev.args[0], (rev.args[1] as { amount: number }).amount], ["tr_1", 8500]);
   assertEquals(updates[0].payout_reversed_cents, 8500);
+});
+
+// ---------- India: rupees, paid directly ----------
+
+Deno.test("money shows rupees in the Indian grouping", () => {
+  assertEquals(money(210000, "inr"), "₹2,100");
+  assertEquals(money(12345678, "inr"), "₹1,23,456.78");
+  assertEquals(money(null, "inr"), "price to be confirmed");
+  assertEquals(money(25100), "$251.00");
+});
+
+Deno.test("commission and price ranges follow the currency", () => {
+  assertEquals(commissionFor(210000, 15), 31500);
+  assertEquals(commissionFor(25100, 15), 3765);
+  assertEquals(priceRange("inr"), [10000, 50000000]);
+  assertEquals(priceRange("usd"), [1000, 1000000]);
+});
+
+Deno.test("the pandit answers within the hours, and 2 hours before the pooja", () => {
+  const now = Date.parse("2026-12-08T00:00:00Z");
+  assertEquals(respondBy(now, "2026-12-10T00:00:00Z", 12), "2026-12-08T12:00:00.000Z");
+  assertEquals(respondBy(now, "2026-12-08T06:00:00Z", 12), "2026-12-08T04:00:00.000Z");
+});
+
+Deno.test("pay-direct bookings are never paid out or refunded through Stripe", async () => {
+  const b = { ...base, pay_direct: true, price_cents: null, fee_cents: null } as unknown as Booking;
+  assertEquals(panditShare(b), 0);
+  const { db } = fakeDb({});
+  const { pay, calls } = fakeStripe();
+  // deno-lint-ignore no-explicit-any
+  assertEquals(await payPandit(db as any, pay as any, b, pandit), null);
+  // deno-lint-ignore no-explicit-any
+  assertEquals(await refundBooking(db as any, pay as any, b, 5000), 0);
+  assertEquals(calls.length, 0);
 });

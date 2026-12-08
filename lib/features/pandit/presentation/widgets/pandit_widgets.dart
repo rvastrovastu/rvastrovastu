@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -7,6 +8,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/pandit.dart';
+import '../pandit_providers.dart';
 
 String poojaLabel(AppLocalizations l10n, Pooja? pooja) => switch (pooja) {
   Pooja.satyanarayan => l10n.poojaSatyanarayan,
@@ -194,8 +196,66 @@ String refusalText(AppLocalizations l10n, String code) => switch (code) {
   'too_many_holds' => l10n.panditTooManyHolds,
   'address_required' => l10n.panditAddressNeeded,
   'video_link_required' || 'bad_link' => l10n.partnerVideoLinkNeeded,
+  'price_required' => l10n.partnerPriceNeeded,
+  'price_out_of_range' => l10n.partnerPriceOutOfRange,
+  'bad_postal_code' => l10n.panditPostalInvalid,
+  'bad_utr' => l10n.partnerUtrInvalid,
+  'utr_used' => l10n.partnerUtrUsed,
+  'too_many_pending' => l10n.partnerTooManyPending,
+  'bad_amount' => l10n.partnerAmountInvalid,
   _ => l10n.panditActionFailed,
 };
+
+/// "$251", "₹2,100", or "Price on request" when the pandit quotes it.
+String priceText(AppLocalizations l10n, int? cents, String currency) =>
+    cents == null ? l10n.panditPriceOnRequest : formatMoney(cents, currency);
+
+/// "5 mi away" in the US, "8 km away" in India.
+String distanceText(
+  AppLocalizations l10n,
+  double miles,
+  PanditCountry country,
+) => country == PanditCountry.india
+    ? l10n.panditKmAway(milesToKm(miles))
+    : l10n.panditMilesAway(miles.round());
+
+/// "ZIP code" or "PIN code".
+String postalLabel(AppLocalizations l10n, PanditCountry country) =>
+    country == PanditCountry.india ? l10n.panditPinLabel : l10n.panditZipLabel;
+
+/// USA / India on the Pandit tab.
+class PanditCountrySwitch extends StatelessWidget {
+  final PanditCountry country;
+  final ValueChanged<PanditCountry> onChanged;
+
+  const PanditCountrySwitch({
+    super.key,
+    required this.country,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SegmentedButton<PanditCountry>(
+      key: const ValueKey('panditCountry'),
+      showSelectedIcon: false,
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      segments: [
+        ButtonSegment(
+          value: PanditCountry.us,
+          label: Text(l10n.panditCountryUs),
+        ),
+        ButtonSegment(
+          value: PanditCountry.india,
+          label: Text(l10n.panditCountryIndia),
+        ),
+      ],
+      selected: {country},
+      onSelectionChanged: (s) => onChanged(s.first),
+    );
+  }
+}
 
 /// "45 min", "2 hr", "1½ hr".
 String durationLabel(AppLocalizations l10n, int minutes) {
@@ -300,6 +360,80 @@ class PanditModeSwitch extends StatelessWidget {
       ],
       selected: {mode},
       onSelectionChanged: (s) => onChanged(s.first),
+    );
+  }
+}
+
+/// India: a PIN code or a city / area to search by. Typing a name lists
+/// matching places; picking one fills in its PIN.
+class IndiaPlaceField extends ConsumerStatefulWidget {
+  final TextEditingController controller;
+  final ValueChanged<String>? onSubmitted;
+
+  /// Called with the PIN of a picked place.
+  final ValueChanged<String>? onPicked;
+  final bool autofocus;
+
+  const IndiaPlaceField({
+    super.key,
+    required this.controller,
+    this.onSubmitted,
+    this.onPicked,
+    this.autofocus = false,
+  });
+
+  @override
+  ConsumerState<IndiaPlaceField> createState() => _IndiaPlaceFieldState();
+}
+
+class _IndiaPlaceFieldState extends ConsumerState<IndiaPlaceField> {
+  String _query = '';
+  String? _pickedLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final typing = _query.trim().length >= 2 && !isIndianPin(_query);
+    final places = typing
+        ? ref.watch(indiaPlacesProvider(_query.trim())).value ?? const []
+        : const <IndiaPlace>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextField(
+          key: const ValueKey('panditPinField'),
+          controller: widget.controller,
+          autofocus: widget.autofocus,
+          textInputAction: TextInputAction.search,
+          onChanged: (v) => setState(() {
+            _query = v;
+            _pickedLabel = null;
+          }),
+          onSubmitted: widget.onSubmitted,
+          decoration: InputDecoration(
+            labelText: l10n.panditPinOrCity,
+            helperText: _pickedLabel,
+            prefixIcon: const Icon(Icons.location_on_outlined),
+          ),
+        ),
+        for (final (i, p) in places.take(6).indexed)
+          ListTile(
+            key: ValueKey('indiaPlace$i'),
+            dense: true,
+            leading: const Icon(Icons.place_outlined, size: 20),
+            title: Text(p.label, overflow: TextOverflow.ellipsis),
+            trailing: Text(p.pin),
+            onTap: () {
+              widget.controller.text = p.pin;
+              setState(() {
+                _query = p.pin;
+                _pickedLabel = p.label;
+              });
+              widget.onPicked?.call(p.pin);
+            },
+          ),
+      ],
     );
   }
 }

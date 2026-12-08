@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/location/device_time_zone.dart';
 import '../../auth/presentation/providers/auth_provider.dart';
 import '../data/pandit_repository.dart';
 import '../domain/pandit.dart';
@@ -31,12 +32,14 @@ final panditRulesProvider = FutureProvider<PanditRules>((ref) async {
   }
 });
 
-/// What the family searched for. [zip] may be empty for online poojas.
+/// What the family searched for. [zip] is a US ZIP or an Indian PIN, and
+/// may be empty for online poojas; [country] picks online pandits.
 typedef PanditQuery = ({
   String zip,
   Pooja pooja,
   String? language,
   PanditMode mode,
+  PanditCountry country,
 });
 
 final panditSearchProvider = FutureProvider.autoDispose
@@ -48,19 +51,21 @@ final panditSearchProvider = FutureProvider.autoDispose
             pooja: q.pooja,
             language: q.language,
             mode: q.mode,
+            country: q.country,
           ),
       retry: panditRetry,
     );
 
-/// Where the family looks: a ZIP code (may be empty) and home or online.
-typedef PanditArea = ({String zip, PanditMode mode});
+/// Where the family looks: a ZIP or PIN (may be empty), home or online,
+/// and the country.
+typedef PanditArea = ({String zip, PanditMode mode, PanditCountry country});
 
 /// "From $151" for each pooja on offer.
 final poojaPricesProvider = FutureProvider.autoDispose
     .family<Map<Pooja, PoojaPrice>, PanditArea>(
       (ref, a) => ref
           .watch(panditRepositoryProvider)
-          .poojaPrices(zip: a.zip, mode: a.mode),
+          .poojaPrices(zip: a.zip, mode: a.mode, country: a.country),
       retry: panditRetry,
     );
 
@@ -69,27 +74,80 @@ final topPanditsProvider = FutureProvider.autoDispose
     .family<List<TopPandit>, PanditArea>(
       (ref, a) => ref
           .watch(panditRepositoryProvider)
-          .topPandits(zip: a.zip, mode: a.mode),
+          .topPandits(zip: a.zip, mode: a.mode, country: a.country),
       retry: panditRetry,
     );
 
-/// The ZIP code the family searched with last, saved on this device.
+/// USA or India on the Pandit tab: chosen by the family, else India for
+/// devices on Indian time. Saved on this device.
+final panditCountryProvider =
+    AsyncNotifierProvider<PanditCountryNotifier, PanditCountry>(
+      PanditCountryNotifier.new,
+    );
+
+class PanditCountryNotifier extends AsyncNotifier<PanditCountry> {
+  static const key = 'pandit_country';
+
+  @override
+  Future<PanditCountry> build() async {
+    final saved = (await SharedPreferences.getInstance()).getString(key);
+    if (saved != null) return PanditCountry.parse(saved);
+    String? zone;
+    try {
+      zone = await ref
+          .watch(deviceTimeZoneProvider.future)
+          .timeout(const Duration(seconds: 2));
+    } catch (_) {}
+    return PanditCountry.forTimeZone(zone);
+  }
+
+  Future<void> set(PanditCountry country) async {
+    state = AsyncData(country);
+    await (await SharedPreferences.getInstance()).setString(key, country.code);
+  }
+}
+
+/// The country chosen now (the US until it's known).
+PanditCountry currentPanditCountry(WidgetRef ref) =>
+    ref.watch(panditCountryProvider).value ?? PanditCountry.us;
+
+/// The postal code the family searched with last, saved on this device:
+/// the ZIP for the US, the PIN for India (each kept separately).
 final savedPanditZipProvider = AsyncNotifierProvider<SavedPanditZip, String?>(
   SavedPanditZip.new,
 );
 
 class SavedPanditZip extends AsyncNotifier<String?> {
   static const key = 'pandit_zip';
+  static const pinKey = 'pandit_pin';
 
   @override
-  Future<String?> build() async =>
-      (await SharedPreferences.getInstance()).getString(key);
+  Future<String?> build() async {
+    // The US until the country is known; rebuilt when it is.
+    final country = ref.watch(panditCountryProvider).value ?? PanditCountry.us;
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(country == PanditCountry.india ? pinKey : key);
+  }
 
-  Future<void> set(String zip) async {
-    state = AsyncData(zip);
-    await (await SharedPreferences.getInstance()).setString(key, zip);
+  /// Saves a ZIP or PIN under its own country (and switches to it).
+  Future<void> set(String code) async {
+    final country = PanditCountry.ofPostalCode(code);
+    if (country == null) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(country == PanditCountry.india ? pinKey : key, code);
+    if (ref.read(panditCountryProvider).value != country) {
+      await ref.read(panditCountryProvider.notifier).set(country);
+    }
+    state = AsyncData(code);
   }
 }
+
+/// Places in India for a typed city, area or PIN.
+final indiaPlacesProvider = FutureProvider.autoDispose
+    .family<List<IndiaPlace>, String>((ref, query) {
+      if (query.trim().length < 2) return const [];
+      return ref.watch(panditRepositoryProvider).indiaPlaces(query);
+    });
 
 /// At my home or online, as last chosen on the Pandit tab.
 final panditModeProvider = NotifierProvider<PanditModeNotifier, PanditMode>(
@@ -174,6 +232,18 @@ final myPanditServicesProvider = FutureProvider.autoDispose
 final myPanditHoursProvider = FutureProvider.autoDispose
     .family<(List<WeeklyHours>, Set<DateTime>), String>(
       (ref, id) => ref.watch(panditRepositoryProvider).myHours(id),
+      retry: panditRetry,
+    );
+
+/// India: the signed-in pandit's commission due.
+final myCommissionProvider = FutureProvider.autoDispose<PanditCommission>(
+  (ref) => ref.watch(panditRepositoryProvider).myCommission(),
+  retry: panditRetry,
+);
+
+final myCommissionPaymentsProvider = FutureProvider.autoDispose
+    .family<List<CommissionPayment>, String>(
+      (ref, id) => ref.watch(panditRepositoryProvider).myCommissionPayments(id),
       retry: panditRetry,
     );
 

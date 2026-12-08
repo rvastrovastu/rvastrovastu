@@ -125,13 +125,88 @@ class SankalpName {
       (gotra ?? '').isEmpty ? name : '$name (${gotraLabel(gotra!)})';
 }
 
+/// Where a pandit works. In the US families pay by card through the app;
+/// in India they pay the pandit directly (UPI or cash) and prices are in
+/// rupees.
+enum PanditCountry {
+  us('US', 'usd'),
+  india('IN', 'inr');
+
+  /// "US" / "IN", as the database stores it.
+  final String code;
+
+  /// "usd" / "inr".
+  final String currency;
+
+  const PanditCountry(this.code, this.currency);
+
+  static PanditCountry parse(String? code) =>
+      code == 'IN' ? PanditCountry.india : PanditCountry.us;
+
+  /// Families pay the pandit themselves; nothing is charged in the app.
+  bool get paysDirect => this == PanditCountry.india;
+
+  /// A 5-digit ZIP in the US, a 6-digit PIN in India.
+  bool isPostalCode(String value) =>
+      this == PanditCountry.us ? isUsZip(value) : isIndianPin(value);
+
+  /// The lowest and highest price a pandit may set, in cents / paise.
+  (int, int) get priceRange =>
+      this == PanditCountry.us ? (1000, 1000000) : (10000, 50000000);
+
+  /// India for devices set to Indian time, the US otherwise.
+  static PanditCountry forTimeZone(String? zone) =>
+      const {'Asia/Kolkata', 'Asia/Calcutta'}.contains(zone)
+      ? PanditCountry.india
+      : PanditCountry.us;
+
+  /// The country of a postal code, or null when it is neither.
+  static PanditCountry? ofPostalCode(String value) => isUsZip(value)
+      ? PanditCountry.us
+      : isIndianPin(value)
+      ? PanditCountry.india
+      : null;
+}
+
+/// A place in India for the search box: its PIN, area and district.
+class IndiaPlace {
+  final String pin;
+  final String? area;
+  final String? district;
+  final String? state;
+
+  const IndiaPlace({required this.pin, this.area, this.district, this.state});
+
+  factory IndiaPlace.fromRow(Map<String, dynamic> row) => IndiaPlace(
+    pin: row['pin'] as String,
+    area: row['area'] as String?,
+    district: row['district'] as String?,
+    state: row['state'] as String?,
+  );
+
+  /// "Kothrud, Pune, MH".
+  String get label => [
+    area,
+    if (district != null && district != area) district,
+    state,
+  ].whereType<String>().join(', ');
+}
+
 /// The lowest price of one pooja among the pandits on offer.
 class PoojaPrice {
   final Pooja pooja;
-  final int minPriceCents;
-  final int pandits;
 
-  const PoojaPrice(this.pooja, this.minPriceCents, this.pandits);
+  /// Null when every pandit quotes this pooja on request.
+  final int? minPriceCents;
+  final int pandits;
+  final String currency;
+
+  const PoojaPrice(
+    this.pooja,
+    this.minPriceCents,
+    this.pandits, [
+    this.currency = 'usd',
+  ]);
 }
 
 /// A pandit in "Top pandits near you".
@@ -146,7 +221,11 @@ class TopPandit {
   final String? state;
   final double? distanceMiles;
   final String? photoPath;
-  final int fromPriceCents;
+
+  /// Null when all their poojas are priced on request.
+  final int? fromPriceCents;
+  final String currency;
+  final PanditCountry country;
 
   const TopPandit({
     required this.id,
@@ -160,6 +239,8 @@ class TopPandit {
     this.distanceMiles,
     this.photoPath,
     required this.fromPriceCents,
+    this.currency = 'usd',
+    this.country = PanditCountry.us,
   });
 
   factory TopPandit.fromRow(Map<String, dynamic> row) => TopPandit(
@@ -173,7 +254,9 @@ class TopPandit {
     state: row['state'] as String?,
     distanceMiles: (row['distance_miles'] as num?)?.toDouble(),
     photoPath: row['photo_path'] as String?,
-    fromPriceCents: (row['from_price_cents'] as num?)?.toInt() ?? 0,
+    fromPriceCents: (row['from_price_cents'] as num?)?.toInt(),
+    currency: row['currency'] as String? ?? 'usd',
+    country: PanditCountry.parse(row['country'] as String?),
   );
 
   String get place => [city, state].whereType<String>().join(', ');
@@ -198,12 +281,17 @@ class PanditMatch {
   /// Null for online searches without a ZIP code.
   final double? distanceMiles;
   final String serviceId;
-  final int priceCents;
+
+  /// Null when the pandit quotes the price on request (India).
+  final int? priceCents;
   final int minutes;
 
   /// Path in the public pandit-photos bucket.
   final String? photoPath;
   final String? qualification;
+  final bool priceOnRequest;
+  final String currency;
+  final PanditCountry country;
 
   const PanditMatch({
     required this.id,
@@ -222,6 +310,9 @@ class PanditMatch {
     required this.minutes,
     this.photoPath,
     this.qualification,
+    this.priceOnRequest = false,
+    this.currency = 'usd',
+    this.country = PanditCountry.us,
   });
 
   factory PanditMatch.fromRow(Map<String, dynamic> row) => PanditMatch(
@@ -237,10 +328,13 @@ class PanditMatch {
     state: row['state'] as String?,
     distanceMiles: (row['distance_miles'] as num?)?.toDouble(),
     serviceId: row['service_id'] as String,
-    priceCents: (row['price_cents'] as num).toInt(),
+    priceCents: (row['price_cents'] as num?)?.toInt(),
     minutes: (row['duration_minutes'] as num).toInt(),
     photoPath: row['photo_path'] as String?,
     qualification: row['qualification'] as String?,
+    priceOnRequest: row['price_on_request'] as bool? ?? false,
+    currency: row['currency'] as String? ?? 'usd',
+    country: PanditCountry.parse(row['country'] as String?),
   );
 
   String get place => [city, state].whereType<String>().join(', ');
@@ -283,12 +377,18 @@ class WeeklyHours {
 class PanditService {
   final String? id;
   final Pooja pooja;
-  final int priceCents;
+
+  /// Null when the price is given on request (India only).
+  final int? priceCents;
   final int minutes;
   final bool active;
 
-  /// Price when performed online; null when not offered online.
+  /// Price when performed online; null when not offered online (or, with
+  /// [priceOnRequest], quoted on request).
   final int? onlinePriceCents;
+
+  /// India: the pandit quotes the price for each booking when accepting.
+  final bool priceOnRequest;
 
   const PanditService({
     this.id,
@@ -297,6 +397,7 @@ class PanditService {
     required this.minutes,
     this.active = true,
     this.onlinePriceCents,
+    this.priceOnRequest = false,
   });
 
   static PanditService? fromRow(Map<String, dynamic> row) {
@@ -305,10 +406,11 @@ class PanditService {
     return PanditService(
       id: row['id'] as String?,
       pooja: pooja,
-      priceCents: (row['price_cents'] as num).toInt(),
+      priceCents: (row['price_cents'] as num?)?.toInt(),
       minutes: (row['duration_minutes'] as num).toInt(),
       active: row['active'] as bool? ?? true,
       onlinePriceCents: (row['online_price_cents'] as num?)?.toInt(),
+      priceOnRequest: row['price_on_request'] as bool? ?? false,
     );
   }
 }
@@ -325,7 +427,20 @@ class PanditProfile {
   final List<ContactChannel> contact;
   final List<String> languages;
   final int? yearsExperience;
+
+  /// US ZIP code (empty in India).
   final String zip;
+
+  /// India: 6-digit PIN code.
+  final String? pin;
+  final PanditCountry country;
+
+  /// India: where families pay the pandit.
+  final String? upiId;
+
+  /// India: the uploaded ID an admin checks.
+  final String? idDocPath;
+  final String? idDocType;
   final int radiusMiles;
   final String timeZone;
   final PanditStatus status;
@@ -380,6 +495,11 @@ class PanditProfile {
     this.languages = const [],
     this.yearsExperience,
     required this.zip,
+    this.pin,
+    this.country = PanditCountry.us,
+    this.upiId,
+    this.idDocPath,
+    this.idDocType,
     this.radiusMiles = 25,
     this.timeZone = 'America/Chicago',
     this.status = PanditStatus.pending,
@@ -429,7 +549,12 @@ class PanditProfile {
     ],
     languages: _strings(row['languages']),
     yearsExperience: (row['years_experience'] as num?)?.toInt(),
-    zip: row['zip'] as String,
+    zip: row['zip'] as String? ?? '',
+    pin: row['pin'] as String?,
+    country: PanditCountry.parse(row['country'] as String?),
+    upiId: row['upi_id'] as String?,
+    idDocPath: row['id_doc_path'] as String?,
+    idDocType: row['id_doc_type'] as String?,
     radiusMiles: (row['service_radius_miles'] as num?)?.toInt() ?? 25,
     timeZone: row['time_zone'] as String? ?? 'America/Chicago',
     status:
@@ -481,13 +606,24 @@ class PanditProfile {
     'contact_pref': [for (final c in contact) c.name],
     'languages': languages,
     'years_experience': yearsExperience,
-    'zip': zip.trim(),
+    'country': country.code,
+    'zip': country == PanditCountry.us ? zip.trim() : null,
+    'pin': country == PanditCountry.india ? pin?.trim() : null,
     'service_radius_miles': radiusMiles,
     'time_zone': timeZone,
   };
 
-  /// Can appear in search: approved and able to receive payments.
-  bool get isListed => status == PanditStatus.approved && payoutsEnabled;
+  /// Can appear in search: approved and able to be paid (Stripe payouts
+  /// in the US, a UPI ID in India).
+  bool get isListed =>
+      status == PanditStatus.approved &&
+      (country == PanditCountry.india ? upiId != null : payoutsEnabled);
+
+  /// The ZIP or PIN of their home.
+  String get postalCode => country == PanditCountry.india ? (pin ?? '') : zip;
+
+  /// India: verified by an admin from an uploaded ID instead of Stripe.
+  bool get usesIdUpload => country == PanditCountry.india;
 
   bool get isSubmitted => submittedAt != null;
 
@@ -618,6 +754,18 @@ class PanditBooking {
   final DateTime? paidOutAt;
   final int? payoutCents;
 
+  /// "usd" or "inr".
+  final String currency;
+
+  /// India: the family pays the pandit directly (UPI or cash); no card.
+  final bool payDirect;
+
+  /// False while a pay-direct request waits for the pandit's price.
+  final bool priceKnown;
+
+  /// India: where to pay the pandit, once they accepted.
+  final String? panditUpiId;
+
   const PanditBooking({
     required this.id,
     this.panditId,
@@ -652,6 +800,10 @@ class PanditBooking {
     this.sankalp = const [],
     this.paidOutAt,
     this.payoutCents,
+    this.currency = 'usd',
+    this.payDirect = false,
+    this.priceKnown = true,
+    this.panditUpiId,
   });
 
   factory PanditBooking.fromRow(Map<String, dynamic> row) {
@@ -690,6 +842,10 @@ class PanditBooking {
       shipPrasad: row['ship_prasad'] as bool? ?? false,
       paidOutAt: DateTime.tryParse('${row['paid_out_at'] ?? ''}'),
       payoutCents: (row['payout_cents'] as num?)?.toInt(),
+      currency: row['currency'] as String? ?? 'usd',
+      payDirect: row['pay_direct'] as bool? ?? false,
+      priceKnown: row['price_cents'] != null,
+      panditUpiId: row['pandit_upi_id'] as String?,
       sankalp: [
         for (final e in row['sankalp'] is List ? row['sankalp'] as List : [])
           if (e is Map) SankalpName.fromJson(Map<String, dynamic>.from(e)),
@@ -701,6 +857,10 @@ class PanditBooking {
 
   /// What the pandit receives after the commission.
   int get earningsCents => priceCents - feeCents;
+
+  /// "$251" or "₹2,100" (null when the price is still to be quoted).
+  String? get priceLabel =>
+      priceKnown ? formatMoney(priceCents, currency) : null;
 
   int get minutes => slotEnd.difference(slotStart).inMinutes;
 }
@@ -752,6 +912,169 @@ class PanditRules {
   );
 }
 
+/// What an Indian pandit owes the platform in commission, and where to pay.
+class PanditCommission {
+  /// Commission on every completed pooja paid directly.
+  final int owedCents;
+  final int confirmedCents;
+
+  /// Reported payments an admin hasn't confirmed yet.
+  final int pendingCents;
+
+  /// What to pay now.
+  final int dueCents;
+  final DateTime? oldestUnpaid;
+
+  /// Hidden from search until they pay.
+  final bool blocked;
+  final int limitCents;
+  final int dueDays;
+  final String? payToUpi;
+  final String? payToName;
+  final double commissionPct;
+
+  const PanditCommission({
+    this.owedCents = 0,
+    this.confirmedCents = 0,
+    this.pendingCents = 0,
+    this.dueCents = 0,
+    this.oldestUnpaid,
+    this.blocked = false,
+    this.limitCents = 100000,
+    this.dueDays = 15,
+    this.payToUpi,
+    this.payToName,
+    this.commissionPct = 15,
+  });
+
+  factory PanditCommission.fromRow(Map<String, dynamic> row) =>
+      PanditCommission(
+        owedCents: (row['owed_cents'] as num?)?.toInt() ?? 0,
+        confirmedCents: (row['confirmed_cents'] as num?)?.toInt() ?? 0,
+        pendingCents: (row['pending_cents'] as num?)?.toInt() ?? 0,
+        dueCents: (row['due_cents'] as num?)?.toInt() ?? 0,
+        oldestUnpaid: DateTime.tryParse('${row['oldest_unpaid'] ?? ''}'),
+        blocked: row['blocked'] as bool? ?? false,
+        limitCents: (row['due_limit_cents'] as num?)?.toInt() ?? 100000,
+        dueDays: (row['due_days'] as num?)?.toInt() ?? 15,
+        payToUpi: row['pay_to_upi'] as String?,
+        payToName: row['pay_to_name'] as String?,
+        commissionPct: (row['commission_pct'] as num?)?.toDouble() ?? 15,
+      );
+
+  /// The date by which the oldest unpaid commission must be paid.
+  DateTime? get payBy => oldestUnpaid?.add(Duration(days: dueDays));
+
+  /// A UPI payment link (opens PhonePe, Google Pay, Paytm…) for [amountCents].
+  Uri? upiLink(int amountCents, {String? note}) => payToUpi == null
+      ? null
+      : upiPayLink(
+          upi: payToUpi!,
+          name: payToName ?? 'RV Astro Vastu',
+          amountCents: amountCents,
+          note: note,
+        );
+}
+
+/// A commission payment the pandit reported (UPI transaction ID).
+class CommissionPayment {
+  final String id;
+  final DateTime createdAt;
+  final int amountCents;
+  final String utr;
+
+  /// submitted | confirmed | rejected.
+  final String status;
+  final String? note;
+
+  /// Admin list only.
+  final String? panditId;
+  final String? panditName;
+  final String? panditPhone;
+  final int? panditDueCents;
+  final bool panditBlocked;
+
+  const CommissionPayment({
+    required this.id,
+    required this.createdAt,
+    required this.amountCents,
+    required this.utr,
+    required this.status,
+    this.note,
+    this.panditId,
+    this.panditName,
+    this.panditPhone,
+    this.panditDueCents,
+    this.panditBlocked = false,
+  });
+
+  factory CommissionPayment.fromRow(Map<String, dynamic> row) =>
+      CommissionPayment(
+        id: row['id'] as String,
+        createdAt: DateTime.parse(row['created_at'] as String),
+        amountCents: (row['amount_cents'] as num).toInt(),
+        utr: row['utr'] as String,
+        status: row['status'] as String? ?? 'submitted',
+        note: row['note'] as String?,
+        panditId: row['pandit_id'] as String?,
+        panditName: row['pandit_name'] as String?,
+        panditPhone: row['pandit_phone'] as String?,
+        panditDueCents: (row['pandit_due_cents'] as num?)?.toInt(),
+        panditBlocked: row['pandit_blocked'] as bool? ?? false,
+      );
+}
+
+/// A UPI payment link: `upi://pay?pa=…&pn=…&am=2100.00&cu=INR&tn=…`.
+Uri upiPayLink({
+  required String upi,
+  required String name,
+  required int amountCents,
+  String? note,
+}) => Uri(
+  scheme: 'upi',
+  host: 'pay',
+  queryParameters: {
+    'pa': upi,
+    'pn': name,
+    'am': (amountCents / 100).toStringAsFixed(2),
+    'cu': 'INR',
+    if (note != null && note.isNotEmpty) 'tn': note,
+  },
+);
+
+/// A UPI ID such as name@okicici, as the server accepts.
+bool isUpiId(String value) => RegExp(
+  r'^[a-zA-Z0-9._-]{2,64}@[a-zA-Z][a-zA-Z0-9.-]{1,32}$',
+).hasMatch(value.trim());
+
+/// A UPI transaction ID (UTR): 6–35 letters or digits, spaces ignored.
+bool isUtr(String value) =>
+    RegExp(r'^[A-Za-z0-9]{6,35}$').hasMatch(value.replaceAll(' ', ''));
+
+/// "$251", "$251.50", "₹2,100" or "₹1,23,456.50".
+String formatMoney(int cents, String currency) =>
+    currency == 'inr' ? formatInr(cents) : formatUsd(cents);
+
+/// Rupees in the Indian grouping: "₹2,100", "₹1,23,456.50".
+String formatInr(int paise) {
+  final rupees = paise ~/ 100;
+  final rest = paise % 100;
+  final digits = rupees.toString();
+  final String whole;
+  if (digits.length <= 3) {
+    whole = digits;
+  } else {
+    final head = digits.substring(0, digits.length - 3);
+    final tail = digits.substring(digits.length - 3);
+    whole =
+        '${head.replaceAllMapped(RegExp(r'\B(?=(\d{2})+(?!\d))'), (_) => ',')},$tail';
+  }
+  return rest == 0 ? '₹$whole' : '₹$whole.${rest.toString().padLeft(2, '0')}';
+}
+
+/// Kilometres from miles, for distances in India.
+int milesToKm(double miles) => (miles * 1.609344).round();
+
 /// "$251" or "$251.50".
 String formatUsd(int cents) {
   final dollars = cents ~/ 100;
@@ -771,6 +1094,10 @@ bool isMeetingLink(String value) {
 
 /// A US ZIP code: exactly five digits.
 bool isUsZip(String value) => RegExp(r'^\d{5}$').hasMatch(value.trim());
+
+/// An Indian PIN code: six digits, not starting with 0.
+bool isIndianPin(String value) =>
+    RegExp(r'^[1-9]\d{5}$').hasMatch(value.trim());
 
 List<String> _strings(Object? value) =>
     value is List ? [for (final v in value) '$v'] : const [];

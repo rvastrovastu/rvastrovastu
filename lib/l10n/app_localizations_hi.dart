@@ -8172,4 +8172,345 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get accountDeleteBlockedPayouts =>
       'हाल की पूजा का पैसा अभी आपके पास आ रहा है (पूजा के 24 घंटे बाद भेजा जाता है)। उसके आने के बाद फिर कोशिश करें।';
+
+  @override
+  String get panditCountryUs => 'अमेरिका';
+
+  @override
+  String get panditCountryIndia => 'भारत';
+
+  @override
+  String get panditPinLabel => 'पिन कोड';
+
+  @override
+  String get panditPinOrCity => 'पिन कोड या शहर';
+
+  @override
+  String get panditPinInvalid =>
+      '6 अंकों का पिन कोड लिखें, या सूची से शहर चुनें।';
+
+  @override
+  String get panditPostalInvalid =>
+      'यह ZIP या पिन कोड इस पंडित के देश का नहीं है।';
+
+  @override
+  String get panditHubSetPin => 'पिन या शहर चुनें';
+
+  @override
+  String get panditHubPinPrompt =>
+      'अपने पास के पंडित और उनकी दक्षिणा देखने के लिए पिन कोड या शहर चुनें।';
+
+  @override
+  String panditKmAway(int km) {
+    return '$km कि.मी. दूर';
+  }
+
+  @override
+  String get panditPriceOnRequest => 'दक्षिणा पूछकर';
+
+  @override
+  String get panditPriceToConfirm => 'दक्षिणा तय होनी है';
+
+  @override
+  String get panditPayDirectShort =>
+      'ऑनलाइन भुगतान नहीं: पंडित जी दक्षिणा तय करते हैं, और आप पूजा के बाद सीधे उन्हें (UPI या नकद) देते हैं।';
+
+  @override
+  String get panditHow2Direct =>
+      'अनुरोध भेजें: अभी कुछ भुगतान नहीं। पंडित जी दक्षिणा तय करते हैं, और आप पूजा के बाद UPI या नकद से सीधे उन्हें देते हैं।';
+
+  @override
+  String panditDirectNote(int hours) {
+    return 'अभी कुछ भुगतान नहीं। पंडित जी $hours घंटे में जवाब देकर दक्षिणा तय करेंगे; आप पूजा के बाद सीधे उन्हें (UPI या नकद) देंगे। पहले कभी भी रद्द कर सकते हैं।';
+  }
+
+  @override
+  String get panditSendRequest => 'अनुरोध भेजें';
+
+  @override
+  String get panditRequestSentDirect =>
+      'अनुरोध भेज दिया। पंडित जी दक्षिणा तय करेंगे; आप पूजा के बाद सीधे उन्हें देंगे।';
+
+  @override
+  String panditRequestedDirectNote(String time) {
+    return 'पंडित जी के स्वीकार करने और दक्षिणा तय करने की प्रतीक्षा ($time तक)। अभी कुछ भुगतान नहीं।';
+  }
+
+  @override
+  String panditAcceptedDirectNote(String price) {
+    return '$price पर पक्का। पूजा के बाद UPI या नकद से सीधे पंडित जी को दें।';
+  }
+
+  @override
+  String get panditNotAvailableNote =>
+      'पंडित जी इस समय उपलब्ध नहीं हैं। कृपया दूसरे पंडित चुनें।';
+
+  @override
+  String get panditCancelDirect =>
+      'यह बुकिंग रद्द करें? पंडित जी को बता दिया जाएगा कि समय फिर खाली है।';
+
+  @override
+  String panditPayByUpi(String price) {
+    return 'UPI से $price दें';
+  }
+
+  @override
+  String panditUpiOfPandit(String upi) {
+    return 'पंडित जी की UPI ID: $upi';
+  }
+
+  @override
+  String get panditCopyUpi => 'UPI ID कॉपी करें';
+
+  @override
+  String get panditUpiCopied => 'UPI ID कॉपी हो गई';
+
+  @override
+  String get partnerCountry => 'देश';
+
+  @override
+  String get partnerIndiaNote =>
+      'भारत में परिवार पूजा के बाद सीधे आपको (UPI या नकद) भुगतान करते हैं। RV Astro Vastu का कमीशन आप UPI से देते हैं।';
+
+  @override
+  String get partnerBasePin => 'आपका पिन कोड';
+
+  @override
+  String partnerRadiusKm(int km) {
+    return 'मैं $km कि.मी. तक जाता हूँ';
+  }
+
+  @override
+  String get partnerStepUpi => 'UPI ID जोड़ी';
+
+  @override
+  String get partnerUpiTitle => 'आपकी UPI ID';
+
+  @override
+  String partnerUpiNote(int pct) {
+    return 'परिवार पूजा के बाद यहाँ भुगतान करते हैं। हर पूरी पूजा पर $pct% कमीशन जुड़ता है, जो आप UPI से RV Astro Vastu को देते हैं।';
+  }
+
+  @override
+  String get partnerUpiLabel => 'UPI ID';
+
+  @override
+  String get partnerUpiInvalid => 'name@okicici जैसी UPI ID लिखें।';
+
+  @override
+  String get partnerPriceOnRequest => 'दक्षिणा पूछकर';
+
+  @override
+  String get partnerPriceOnRequestNote =>
+      'हर बुकिंग स्वीकार करते समय आप दक्षिणा बताएँगे।';
+
+  @override
+  String get partnerPriceOutOfRange =>
+      '₹100 से ₹5,00,000 के बीच दक्षिणा लिखें।';
+
+  @override
+  String get partnerPriceNeeded => 'स्वीकार करने के लिए दक्षिणा तय करें।';
+
+  @override
+  String get partnerConfirmPriceTitle => 'अपनी दक्षिणा तय करें';
+
+  @override
+  String get partnerConfirmPriceNote =>
+      'परिवार पूजा के बाद यह राशि सीधे आपको देगा।';
+
+  @override
+  String partnerCommissionOnPrice(int pct, String amount) {
+    return 'कमीशन $pct%: $amount';
+  }
+
+  @override
+  String partnerDirectPrice(String price) {
+    return 'आपकी दक्षिणा $price, परिवार सीधे आपको देगा। स्वीकार करते समय बदल सकते हैं।';
+  }
+
+  @override
+  String get partnerDirectQuote =>
+      'दक्षिणा पूछकर: स्वीकार करते समय अपनी दक्षिणा तय करें।';
+
+  @override
+  String get partnerDirectEarningsNote =>
+      'हर पूजा के बाद परिवार सीधे आपको भुगतान करते हैं। कमीशन ऊपर दिखाया है।';
+
+  @override
+  String get partnerPaidDirect => 'परिवार ने सीधे दिया';
+
+  @override
+  String get partnerCommissionTitle => 'बकाया कमीशन';
+
+  @override
+  String partnerCommissionHow(int pct, String limit, int days) {
+    return 'हर पूरी पूजा का $pct%। सूची में बने रहने के लिए $days दिनों में दें, और $limit से कम रखें।';
+  }
+
+  @override
+  String get partnerCommissionNothing => 'कुछ बकाया नहीं। धन्यवाद!';
+
+  @override
+  String partnerCommissionPending(String amount) {
+    return '$amount की पुष्टि बाकी';
+  }
+
+  @override
+  String partnerCommissionPayBy(String date) {
+    return 'सूची में बने रहने के लिए $date तक भुगतान करें।';
+  }
+
+  @override
+  String get partnerCommissionBlocked =>
+      'कमीशन चुकाने तक आप खोज में नहीं दिखेंगे।';
+
+  @override
+  String partnerCommissionPayTo(String upi) {
+    return 'UPI ID $upi पर भुगतान करें';
+  }
+
+  @override
+  String get partnerCommissionPayNow => 'अभी UPI से दें';
+
+  @override
+  String get partnerCommissionUpiNote => 'RV Astro Vastu कमीशन';
+
+  @override
+  String get partnerReportPayment => 'मैंने भुगतान कर दिया';
+
+  @override
+  String get partnerUtrHelp =>
+      'भुगतान के बाद, राशि और अपने UPI ऐप से UPI ट्रांज़ैक्शन ID (UTR, 12 अंक) लिखें।';
+
+  @override
+  String get partnerAmountLabel => 'भुगतान की गई राशि';
+
+  @override
+  String get partnerAmountInvalid => 'भुगतान की गई राशि लिखें।';
+
+  @override
+  String get partnerUtrLabel => 'UPI ट्रांज़ैक्शन ID (UTR)';
+
+  @override
+  String get partnerUtrInvalid => 'अपने UPI ऐप से UTR लिखें (आमतौर पर 12 अंक)।';
+
+  @override
+  String get partnerUtrUsed => 'यह UTR पहले ही दर्ज है।';
+
+  @override
+  String get partnerTooManyPending =>
+      'आपके 3 भुगतान पुष्टि की प्रतीक्षा में हैं। कृपया जाँच होने तक रुकें।';
+
+  @override
+  String get partnerSendUtr => 'भेजें';
+
+  @override
+  String get partnerPaymentReported =>
+      'धन्यवाद! हम जल्द ही आपके भुगतान की पुष्टि करेंगे।';
+
+  @override
+  String partnerPaymentStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'confirmed': 'पुष्टि हुई',
+      'rejected': 'नहीं मिला',
+      'other': 'प्रतीक्षा में',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get joinStepUpi => 'भुगतान';
+
+  @override
+  String get joinUpiNote =>
+      'परिवार इसी UPI ID पर सीधे भुगतान करते हैं। बाद में सेटअप में बदल सकते हैं।';
+
+  @override
+  String get joinMissingUpi =>
+      'अपनी UPI ID जोड़ें ताकि परिवार आपको भुगतान कर सकें।';
+
+  @override
+  String get joinIdUploadNote =>
+      'अपने आधार, पैन, वोटर ID, पासपोर्ट या ड्राइविंग लाइसेंस की साफ़ फ़ोटो अपलोड करें। हम इसे हाथ से जाँचते हैं, आमतौर पर 2 दिनों में।';
+
+  @override
+  String get joinIdTypeLabel => 'ID का प्रकार';
+
+  @override
+  String joinIdType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'aadhaar': 'आधार कार्ड',
+      'pan': 'पैन कार्ड',
+      'voter': 'वोटर ID',
+      'passport': 'पासपोर्ट',
+      'driving': 'ड्राइविंग लाइसेंस',
+      'other': 'ID',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get joinIdShowsAddress => 'इस ID पर मेरा वर्तमान घर का पता है';
+
+  @override
+  String get joinIdUpload => 'ID फ़ोटो अपलोड करें';
+
+  @override
+  String get joinIdUploadAgain => 'दूसरी फ़ोटो अपलोड करें';
+
+  @override
+  String get joinIdUploaded =>
+      'ID मिल गई। हम जल्द जाँचेंगे, आमतौर पर 2 दिनों में।';
+
+  @override
+  String get joinIdVerifiedManual => 'ID सत्यापित।';
+
+  @override
+  String get joinIdPrivate =>
+      'आपकी ID निजी रूप से रखी जाती है। सिर्फ आप और हमारी जाँच टीम इसे देख सकते हैं।';
+
+  @override
+  String get joinAddressIndia =>
+      'घर के पते का प्रमाण अपलोड करें: आधार, बिजली या फ़ोन बिल, किराया अनुबंध या बैंक स्टेटमेंट।';
+
+  @override
+  String get adminCommission => 'कमीशन';
+
+  @override
+  String get adminCommissionNote =>
+      'भारतीय पंडित UPI से कमीशन देकर UTR लिखते हैं। अपना बैंक या UPI ऐप देखें, फिर पुष्टि करें।';
+
+  @override
+  String get adminNoPayments => 'अभी कोई कमीशन भुगतान नहीं।';
+
+  @override
+  String get adminConfirmPayment => 'मिल गया';
+
+  @override
+  String get adminRejectPayment => 'नहीं मिला';
+
+  @override
+  String adminStillDue(String amount) {
+    return 'इसके बाद बकाया: $amount';
+  }
+
+  @override
+  String adminOwes(String amount) {
+    return 'कमीशन बकाया: $amount';
+  }
+
+  @override
+  String get adminNoUpi => 'अभी UPI ID नहीं';
+
+  @override
+  String get adminPaidDirect => 'पंडित को सीधे भुगतान';
+
+  @override
+  String adminViewId(String type) {
+    return 'ID देखें ($type)';
+  }
+
+  @override
+  String get accountDeleteBlockedCommission =>
+      'पूरी हुई पूजाओं का कमीशन अभी बाकी है। पार्टनर → सेटअप में चुकाएँ, फिर खाता हटाएँ।';
 }

@@ -717,3 +717,279 @@ do $$ begin
         raise exception 'bookings still linked to the deleted family';
     end if;
 end $$;
+
+-- ============ Pandits in India ============
+-- 7777 = a pandit in Pune, 8888 = a family in Pune; 6666 is still the admin.
+insert into auth.users values
+    ('77777777-7777-7777-7777-777777777777', false),
+    ('88888888-8888-8888-8888-888888888888', false);
+update public.pandit_settings set upi_id = 'rvastrovastu@okicici', upi_name = 'RV Astro Vastu';
+
+-- Places: a city name or the first digits of a PIN.
+do $$ begin
+    if (select pin from public.india_places('pune') limit 1) <> '411001'
+       or not exists (select 1 from public.india_places('4110'))
+       or exists (select 1 from public.india_places('p')) then
+        raise exception 'india_places wrong';
+    end if;
+    if (select country from public.postal_point('411038')) <> 'IN'
+       or (select country from public.postal_point('75201')) <> 'US' then
+        raise exception 'postal_point wrong';
+    end if;
+end $$;
+
+set role authenticated;
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    -- India needs a PIN, not a ZIP.
+    begin
+        insert into public.pandits (display_name, phone, country, zip, languages)
+            values ('Pt. Joshi', '+919800000001', 'IN', '75201', '{hi,mr}');
+        raise exception 'Indian pandit without a PIN';
+    exception when check_violation then null;
+    end;
+end $$;
+insert into public.pandits (display_name, phone, country, pin, languages, time_zone,
+        legal_name, date_of_birth, street, city, state, training, current_work, referees,
+        offers_online)
+    values ('Pt. Joshi', '+919800000001', 'IN', '411038', '{hi,mr}', 'Asia/Kolkata',
+        'Vinayak Joshi', '1975-06-01', '12 Karve Road, Kothrud', 'Pune', 'MH', 'gurukul',
+        'independent', '[{"name":"A","phone":"1","relation":"x"},{"name":"B","phone":"2","relation":"y"}]',
+        true);
+insert into public.pandit_hours (pandit_id, weekday, start_minute, end_minute)
+    select public.my_pandit_id(), d, 360, 1260 from generate_series(1, 7) d;
+-- The pandit sets their own prices in rupees, or quotes on request.
+insert into public.pandit_services (pandit_id, pooja, price_on_request, duration_minutes)
+    values (public.my_pandit_id(), 'satyanarayan', true, 120);
+insert into public.pandit_services (pandit_id, pooja, price_cents, online_price_cents, duration_minutes)
+    values (public.my_pandit_id(), 'ganesh', 110000, 51100, 60);
+do $$ begin
+    begin
+        insert into public.pandit_services (pandit_id, pooja, price_cents, duration_minutes)
+            values (public.my_pandit_id(), 'havan', 5000, 60);   -- ₹50: too low
+        raise exception 'price under ₹100 allowed';
+    exception when invalid_parameter_value then null;
+    end;
+    begin
+        insert into public.pandit_services (pandit_id, pooja, price_on_request, price_cents, duration_minutes)
+            values (public.my_pandit_id(), 'havan', true, 50000, 60);
+        raise exception 'on request with a price allowed';
+    exception when check_violation then null;
+    end;
+    -- ID by upload: only into their own folder.
+    begin
+        perform public.pandit_submit_id_doc('55555555-5555-5555-5555-555555555555/id.jpg', 'aadhaar', true);
+        raise exception 'ID from another folder accepted';
+    exception when invalid_parameter_value then null;
+    end;
+    if public.pandit_submit_id_doc('77777777-7777-7777-7777-777777777777/id-aadhaar.jpg',
+            'aadhaar', true) <> 'review' then
+        raise exception 'ID upload not recorded';
+    end if;
+    if (select address_status from public.pandits) <> 'submitted' then
+        raise exception 'ID upload not recorded';
+    end if;
+    -- No UPI ID yet: can't be submitted.
+    begin
+        perform public.pandit_submit_application();
+        raise exception 'submitted without a UPI ID';
+    exception when invalid_parameter_value then
+        if sqlerrm <> 'incomplete:upi' then raise; end if;
+    end;
+    begin
+        update public.pandits set upi_id = 'not a upi id';
+        raise exception 'bad UPI ID accepted';
+    exception when check_violation then null;
+    end;
+end $$;
+update public.pandits set upi_id = 'vjoshi@okaxis';
+select public.pandit_submit_application();
+
+-- Admin checks the ID and address and approves.
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+do $$
+declare
+    pid uuid := (select id from public.admin_pandits() where country = 'IN');
+begin
+    perform public.admin_review_pandit(pid, p_address_status => 'verified',
+        p_referees_checked => true, p_id_status => 'verified');
+    perform public.admin_set_pandit_status(pid, 'approved');
+end $$;
+
+-- A family in Pune finds them; Delhi, a US ZIP and US online search don't.
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$
+declare
+    m record;
+begin
+    select * into m from public.search_pandits('411001', 'satyanarayan', null, 'home', 'IN');
+    if m.id is null or m.currency <> 'inr' or not m.price_on_request or m.price_cents is not null
+       or m.city <> 'Pune' or m.distance_miles > 10 then
+        raise exception 'Pune search wrong: %', row_to_json(m);
+    end if;
+    if exists (select 1 from public.search_pandits('110001', 'satyanarayan', null, 'home', 'IN'))
+       or exists (select 1 from public.search_pandits('75201', 'satyanarayan'))
+       or exists (select 1 from public.search_pandits(null, 'ganesh', null, 'online')) then
+        raise exception 'Indian pandit shown where they don''t serve';
+    end if;
+    if (select price_cents from public.search_pandits(null, 'ganesh', null, 'online', 'IN')) <> 51100 then
+        raise exception 'online price wrong';
+    end if;
+    if (select min_price_cents from public.pandit_pooja_prices('411001', 'home', 'IN')
+        where pooja = 'ganesh') <> 110000
+       or (select min_price_cents from public.pandit_pooja_prices('411001', 'home', 'IN')
+           where pooja = 'satyanarayan') is not null
+       or (select currency from public.top_pandits('411001', 'home', 'IN') limit 1) <> 'inr' then
+        raise exception 'pooja prices / top pandits wrong';
+    end if;
+end $$;
+
+-- Booking a quoted pooja: no price yet, paid directly, in rupees.
+do $$
+declare
+    svc uuid := (select service_id from public.search_pandits('411001', 'satyanarayan', null, 'home', 'IN'));
+    at10 timestamptz := ((current_date + 3)::timestamp + time '10:00') at time zone 'Asia/Kolkata';
+    b public.pandit_bookings;
+begin
+    begin
+        perform public.create_pandit_booking(svc, at10, 'Kulkarni', '+919800000002', null,
+            '5 FC Road, Pune', '75201', null, '{email}', 'none');
+        raise exception 'US ZIP accepted for a pooja in India';
+    exception when invalid_parameter_value then null;
+    end;
+    b := public.create_pandit_booking(svc, at10, 'Kulkarni', '+919800000002', 'k@example.com',
+        '5 FC Road, Pune', '411004', null, '{email}', 'none');
+    if not b.pay_direct or b.currency <> 'inr' or b.price_cents is not null
+       or b.fee_cents is not null or b.status <> 'pending_payment' then
+        raise exception 'pay-direct booking wrong: %', row_to_json(b);
+    end if;
+    if (select pandit_upi_id from (select (j ->> 'pandit_upi_id') as pandit_upi_id
+            from public.my_pandit_bookings() j) x limit 1) is not null then
+        raise exception 'UPI ID shown before the pandit accepted';
+    end if;
+end $$;
+
+-- Sent to the pandit (pandit-checkout), who can't accept without a price.
+reset role;
+update public.pandit_bookings set status = 'requested', respond_by = now() + interval '12 hours'
+    where pay_direct;
+do $$ begin
+    begin
+        update public.pandit_bookings set status = 'accepted' where pay_direct;
+        raise exception 'accepted without a price';
+    exception when check_violation then null;
+    end;
+end $$;
+-- pandit-booking accept: ₹2,100 confirmed, commission 15%.
+update public.pandit_bookings set status = 'accepted', price_cents = 210000, fee_cents = 31500,
+    price_confirmed_at = now() where pay_direct;
+set role authenticated;
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    if not (select pay_direct from public.pandit_inbox() limit 1)
+       or (select currency from public.pandit_inbox() limit 1) <> 'inr'
+       or (select city from public.pandit_inbox() limit 1) <> 'Pune' then
+        raise exception 'inbox missing pay-direct details';
+    end if;
+end $$;
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$ begin
+    if (select j ->> 'pandit_upi_id' from public.my_pandit_bookings() j limit 1) <> 'vjoshi@okaxis' then
+        raise exception 'family can''t see where to pay';
+    end if;
+end $$;
+
+-- The pooja is done: ₹315 commission due, recent and under the limit.
+reset role;
+update public.pandit_bookings set status = 'completed',
+    slot_start = now() - interval '2 days', slot_end = now() - interval '2 days' + interval '2 hours'
+    where pay_direct;
+set role authenticated;
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    if (select due_cents from public.my_commission()) <> 31500
+       or (select blocked from public.my_commission())
+       or (select pay_to_upi from public.my_commission()) <> 'rvastrovastu@okicici' then
+        raise exception 'commission due wrong: %', (select row_to_json(c) from public.my_commission() c);
+    end if;
+    if 'commission_due' <> all (public.account_deletion_blockers()) then
+        raise exception 'pandit could leave with commission unpaid';
+    end if;
+end $$;
+
+-- Unpaid for over 15 days: hidden from search, can't be booked.
+reset role;
+update public.pandit_bookings set slot_start = now() - interval '20 days',
+    slot_end = now() - interval '20 days' + interval '2 hours' where pay_direct;
+set role authenticated;
+set request.jwt.claim.sub = '88888888-8888-8888-8888-888888888888';
+do $$ begin
+    if exists (select 1 from public.search_pandits('411001', 'ganesh', null, 'home', 'IN')) then
+        raise exception 'pandit with overdue commission still listed';
+    end if;
+    begin
+        perform public.create_pandit_booking(
+            (select id from public.pandit_services where pooja = 'ganesh'),
+            ((current_date + 4)::timestamp + time '10:00') at time zone 'Asia/Kolkata',
+            'Kulkarni', '+919800000002', null, '5 FC Road, Pune', '411004', null, '{email}', 'none');
+        raise exception 'overdue pandit booked';
+    exception when no_data_found then null;
+    end;
+    -- Families can't report or read commission payments.
+    begin
+        perform public.pandit_report_commission_payment(31500, '412345678901');
+        raise exception 'family reported a commission payment';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+
+-- The pandit pays by UPI and enters the UTR: listed again while it's checked.
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    begin
+        perform public.pandit_report_commission_payment(31500, '12');
+        raise exception 'bad UTR accepted';
+    exception when invalid_parameter_value then null;
+    end;
+    perform public.pandit_report_commission_payment(31500, '4123 4567 8901');
+    if (select due_cents from public.my_commission()) <> 0
+       or (select blocked from public.my_commission())
+       or (select pending_cents from public.my_commission()) <> 31500 then
+        raise exception 'pending payment not counted';
+    end if;
+    begin
+        perform public.pandit_report_commission_payment(31500, '412345678901');
+        raise exception 'same UTR used twice';
+    exception when invalid_parameter_value then
+        if sqlerrm <> 'utr_used' then raise; end if;
+    end;
+    if (select count(*) from public.admin_commission_payments()) <> 0 then
+        raise exception 'pandit saw the admin payment list';
+    end if;
+end $$;
+
+-- The admin confirms it once; the debt is settled.
+set request.jwt.claim.sub = '66666666-6666-6666-6666-666666666666';
+do $$
+declare
+    pay uuid := (select id from public.admin_commission_payments() where status = 'submitted');
+begin
+    if public.admin_decide_commission_payment(pay, true) <> 'confirmed' then
+        raise exception 'payment not confirmed';
+    end if;
+    begin
+        perform public.admin_decide_commission_payment(pay, false, 'twice');
+        raise exception 'payment decided twice';
+    exception when invalid_parameter_value then null;
+    end;
+    if (select due_cents from public.admin_pandit_dues()) <> 0 then
+        raise exception 'admin dues wrong';
+    end if;
+end $$;
+set request.jwt.claim.sub = '77777777-7777-7777-7777-777777777777';
+do $$ begin
+    if 'commission_due' = any (public.account_deletion_blockers()) then
+        raise exception 'paid-up pandit still blocked';
+    end if;
+end $$;
+reset role;

@@ -203,6 +203,8 @@ class _AccountPageState extends ConsumerState<AccountPage> {
                 l10n.accountDeleteBlockedPoojas,
               if (blocked.reasons.contains('payouts_pending'))
                 l10n.accountDeleteBlockedPayouts,
+              if (blocked.reasons.contains('commission_due'))
+                l10n.accountDeleteBlockedCommission,
             ].join('\n\n'),
           ),
           actions: [

@@ -31,6 +31,8 @@ Deno.serve(async (req) => {
   const db = admin();
   const { data: pandit } = await db.from("pandits").select("*").eq("user_id", user.id).maybeSingle();
   if (!pandit) return json({ error: "not_a_pandit" }, 403);
+  // Pandits in India upload an ID for an admin to check instead.
+  if (pandit.country === "IN") return json({ error: "not_available_in_country" }, 409);
 
   try {
     if (action === "start") {

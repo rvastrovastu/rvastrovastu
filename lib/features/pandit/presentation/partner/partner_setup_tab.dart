@@ -8,10 +8,12 @@ import '../../../../core/theme/app_colors.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
+import 'partner_india.dart';
 import 'partner_profile_form.dart';
 
-/// Everything a pandit sets up once: payouts, poojas and prices, weekly
-/// hours, days off and the profile.
+/// Everything a pandit sets up once: payouts (in India: their UPI ID and
+/// the commission due), poojas and prices, weekly hours, days off and the
+/// profile.
 class PartnerSetupTab extends ConsumerWidget {
   final PanditProfile profile;
 
@@ -23,11 +25,15 @@ class PartnerSetupTab extends ConsumerWidget {
     final id = profile.id!;
     final services = ref.watch(myPanditServicesProvider(id)).value ?? const [];
     final hours = ref.watch(myPanditHoursProvider(id)).value;
+    final india = profile.country == PanditCountry.india;
     final checklist = [
       (l10n.partnerStepProfile, true),
       (l10n.partnerStepPoojas, services.isNotEmpty),
       (l10n.partnerStepHours, (hours?.$1 ?? const []).isNotEmpty),
-      (l10n.partnerStepPayouts, profile.payoutsEnabled),
+      if (india)
+        (l10n.partnerStepUpi, profile.upiId != null)
+      else
+        (l10n.partnerStepPayouts, profile.payoutsEnabled),
       (l10n.partnerStepApproval, profile.status == PanditStatus.approved),
     ];
 
@@ -61,7 +67,12 @@ class PartnerSetupTab extends ConsumerWidget {
               ),
             ),
           ),
-        PartnerPayoutsCard(profile: profile),
+        if (india) ...[
+          PartnerCommissionCard(profile: profile),
+          const SizedBox(height: 12),
+          PartnerUpiCard(profile: profile),
+        ] else
+          PartnerPayoutsCard(profile: profile),
         const SizedBox(height: 12),
         PartnerOnlineCard(profile: profile),
         const SizedBox(height: 12),
@@ -69,6 +80,7 @@ class PartnerSetupTab extends ConsumerWidget {
           panditId: id,
           services: services,
           online: profile.offersOnline,
+          country: profile.country,
         ),
         const SizedBox(height: 12),
         if (hours != null)
@@ -307,12 +319,19 @@ class PartnerServicesCard extends ConsumerWidget {
   /// The pandit performs online too: each pooja gets an online price.
   final bool online;
 
+  /// Prices in dollars (US) or rupees (India, where a price may also be
+  /// given on request).
+  final PanditCountry country;
+
   const PartnerServicesCard({
     super.key,
     required this.panditId,
     required this.services,
     this.online = false,
+    this.country = PanditCountry.us,
   });
+
+  String get _symbol => country == PanditCountry.india ? '₹ ' : '\$ ';
 
   Future<void> _edit(
     BuildContext context,
@@ -324,10 +343,12 @@ class PartnerServicesCard extends ConsumerWidget {
     var pooja =
         existing?.pooja ?? Pooja.values.firstWhere((p) => !taken.contains(p));
     final price = TextEditingController(
-      text: existing == null
+      text: existing?.priceCents == null
           ? ''
-          : (existing.priceCents / 100).toStringAsFixed(0),
+          : (existing!.priceCents! / 100).toStringAsFixed(0),
     );
+    var onRequest = existing?.priceOnRequest ?? false;
+    final india = country == PanditCountry.india;
     final onlinePrice = TextEditingController(
       text: existing?.onlinePriceCents == null
           ? ''
@@ -362,16 +383,26 @@ class PartnerServicesCard extends ConsumerWidget {
                     minutes = pooja.typicalMinutes;
                   }),
                 ),
-              TextField(
-                key: const ValueKey('partnerPrice'),
-                controller: price,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: l10n.partnerPrice,
-                  prefixText: '\$ ',
+              if (india)
+                SwitchListTile(
+                  key: const ValueKey('partnerPriceOnRequest'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.partnerPriceOnRequest),
+                  subtitle: Text(l10n.partnerPriceOnRequestNote),
+                  value: onRequest,
+                  onChanged: (v) => setLocal(() => onRequest = v),
                 ),
-              ),
-              if (online)
+              if (!onRequest)
+                TextField(
+                  key: const ValueKey('partnerPrice'),
+                  controller: price,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: l10n.partnerPrice,
+                    prefixText: _symbol,
+                  ),
+                ),
+              if (online && !onRequest)
                 TextField(
                   key: const ValueKey('partnerOnlinePrice'),
                   controller: onlinePrice,
@@ -379,7 +410,7 @@ class PartnerServicesCard extends ConsumerWidget {
                   decoration: InputDecoration(
                     labelText: l10n.partnerOnlinePrice,
                     helperText: l10n.partnerOnlinePriceHelp,
-                    prefixText: '\$ ',
+                    prefixText: _symbol,
                   ),
                 ),
               const SizedBox(height: 8),
@@ -446,24 +477,33 @@ class PartnerServicesCard extends ConsumerWidget {
       if (result == 'remove') {
         await repo.removeService(panditId, pooja);
       } else {
-        if (dollars == null ||
-            dollars < 10 ||
-            (onlineText.isNotEmpty &&
-                (onlineDollars == null || onlineDollars < 10))) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.partnerPriceInvalid)));
+        final (lo, hi) = country.priceRange;
+        bool fits(double? v) => v != null && v * 100 >= lo && v * 100 <= hi;
+        if (!onRequest &&
+            (!fits(dollars) ||
+                (onlineText.isNotEmpty && !fits(onlineDollars)))) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                india ? l10n.partnerPriceOutOfRange : l10n.partnerPriceInvalid,
+              ),
+            ),
+          );
           return;
         }
         await repo.saveService(
           panditId,
           PanditService(
             pooja: pooja,
-            priceCents: (dollars * 100).round(),
+            priceCents: onRequest ? null : (dollars! * 100).round(),
             minutes: minutes,
             active: active,
-            // Kept as it was when online is off; cleared when left empty.
-            onlinePriceCents: !online
+            priceOnRequest: onRequest,
+            // Kept as it was when online is off; cleared when left empty or
+            // when the price is on request.
+            onlinePriceCents: onRequest
+                ? null
+                : !online
                 ? existing?.onlinePriceCents
                 : onlineDollars == null
                 ? null
@@ -507,15 +547,23 @@ class PartnerServicesCard extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(poojaLabel(l10n, s.pooja)),
                 subtitle: Text(
-                  '${durationLabel(l10n, s.minutes)} · '
-                  '${l10n.partnerNet(formatUsd((s.priceCents * (100 - rules.commissionPct) / 100).round()))}',
+                  [
+                    durationLabel(l10n, s.minutes),
+                    if (s.priceCents case final int cents)
+                      l10n.partnerNet(
+                        formatMoney(
+                          (cents * (100 - rules.commissionPct) / 100).round(),
+                          country.currency,
+                        ),
+                      ),
+                  ].join(' · '),
                 ),
                 trailing: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      formatUsd(s.priceCents),
+                      priceText(l10n, s.priceCents, country.currency),
                       style: TextStyle(
                         color: s.active
                             ? AppColors.primary
@@ -525,7 +573,7 @@ class PartnerServicesCard extends ConsumerWidget {
                     if (online && s.onlinePriceCents != null)
                       Text(
                         l10n.partnerOnlinePriceShort(
-                          formatUsd(s.onlinePriceCents!),
+                          formatMoney(s.onlinePriceCents!, country.currency),
                         ),
                         style: const TextStyle(
                           fontSize: 12,

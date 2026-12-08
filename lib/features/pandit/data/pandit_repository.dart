@@ -120,15 +120,41 @@ class PanditRepository {
     return row == null ? const PanditRules() : PanditRules.fromRow(row);
   });
 
-  /// "Dallas, TX" for a ZIP, or null when it isn't a known US ZIP.
+  /// "Dallas, TX" for a US ZIP or "Pune, MH" for an Indian PIN; null when
+  /// the code isn't known.
   Future<String?> place(String zip) => _run(() async {
+    if (isUsZip(zip)) {
+      final row = await _plain()
+          .from('zip_codes')
+          .select('city, state')
+          .eq('zip', zip)
+          .maybeSingle();
+      if (row == null) return null;
+      return [row['city'], row['state']].whereType<String>().join(', ');
+    }
+    if (!isIndianPin(zip)) return null;
     final row = await _plain()
-        .from('zip_codes')
-        .select('city, state')
-        .eq('zip', zip)
+        .from('in_pin_codes')
+        .select('area, district, state')
+        .eq('pin', zip)
         .maybeSingle();
     if (row == null) return null;
-    return [row['city'], row['state']].whereType<String>().join(', ');
+    return [
+      row['district'] ?? row['area'],
+      row['state'],
+    ].whereType<String>().join(', ');
+  });
+
+  /// Places in India matching a city, area or the first digits of a PIN.
+  Future<List<IndiaPlace>> indiaPlaces(String query) => _run(() async {
+    final rows = await _plain().rpc(
+      'india_places',
+      params: {'p_query': query.trim()},
+    );
+    return [
+      for (final row in rows as List)
+        IndiaPlace.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
   });
 
   Future<List<PanditMatch>> search({
@@ -136,6 +162,7 @@ class PanditRepository {
     required Pooja pooja,
     String? language,
     PanditMode mode = PanditMode.home,
+    PanditCountry country = PanditCountry.us,
   }) => _run(() async {
     final rows = await _plain().rpc(
       'search_pandits',
@@ -144,6 +171,7 @@ class PanditRepository {
         'p_pooja': pooja.name,
         'p_language': language,
         'p_mode': mode.name,
+        'p_country': country.code,
       },
     );
     return [
@@ -156,10 +184,11 @@ class PanditRepository {
   Future<Map<Pooja, PoojaPrice>> poojaPrices({
     required String zip,
     required PanditMode mode,
+    PanditCountry country = PanditCountry.us,
   }) => _run(() async {
     final rows = await _plain().rpc(
       'pandit_pooja_prices',
-      params: {'p_zip': zip, 'p_mode': mode.name},
+      params: {'p_zip': zip, 'p_mode': mode.name, 'p_country': country.code},
     );
     final prices = <Pooja, PoojaPrice>{};
     for (final row in (rows as List).cast<Map>()) {
@@ -167,8 +196,9 @@ class PanditRepository {
       if (pooja == null) continue;
       prices[pooja] = PoojaPrice(
         pooja,
-        (row['min_price_cents'] as num).toInt(),
+        (row['min_price_cents'] as num?)?.toInt(),
         (row['pandit_count'] as num?)?.toInt() ?? 0,
+        row['currency'] as String? ?? country.currency,
       );
     }
     return prices;
@@ -189,10 +219,11 @@ class PanditRepository {
   Future<List<TopPandit>> topPandits({
     required String zip,
     required PanditMode mode,
+    PanditCountry country = PanditCountry.us,
   }) => _run(() async {
     final rows = await _plain().rpc(
       'top_pandits',
-      params: {'p_zip': zip, 'p_mode': mode.name},
+      params: {'p_zip': zip, 'p_mode': mode.name, 'p_country': country.code},
     );
     return [
       for (final row in rows as List)
@@ -292,17 +323,20 @@ class PanditRepository {
     });
   }
 
-  /// The Stripe page that holds the card for [bookingId].
-  Future<Uri> checkout(String bookingId) async {
+  /// The Stripe page that holds the card for [bookingId]; null when the
+  /// family pays the pandit directly (India) and the request was sent.
+  Future<Uri?> checkout(String bookingId) async {
     final client = await _session();
     return _run(() async {
       final res = await client.functions.invoke(
         checkoutFunction,
         body: {'booking_id': bookingId},
       );
-      final url = (res.data as Map?)?['url'];
-      if (url is! String) throw const PanditRefused('no_url');
-      return Uri.parse(url);
+      final data = res.data as Map?;
+      final url = data?['url'];
+      if (url is String) return Uri.parse(url);
+      if (data?['status'] == 'requested') return null;
+      throw const PanditRefused('no_url');
     });
   }
 
@@ -340,6 +374,7 @@ class PanditRepository {
     String? note,
     int? amountCents,
     String? videoLink,
+    int? priceCents,
   }) async {
     final client = _plain();
     if (client.auth.currentSession == null) throw const PanditNeedsSignIn();
@@ -352,6 +387,7 @@ class PanditRepository {
           'note': ?note,
           'amount_cents': ?amountCents,
           'video_link': ?videoLink,
+          'price_cents': ?priceCents,
         },
       );
       return (res.data as Map?)?['status'] as String?;
@@ -422,6 +458,7 @@ class PanditRepository {
       'duration_minutes': service.minutes,
       'active': service.active,
       'online_price_cents': service.onlinePriceCents,
+      'price_on_request': service.priceOnRequest,
     }, onConflict: 'pandit_id,pooja'),
   );
 
@@ -574,6 +611,56 @@ class PanditRepository {
             as String?,
   );
 
+  /// India: records an uploaded ID for an admin to check (also the proof
+  /// of address when [showsAddress]); returns the identity status.
+  Future<String?> submitIdDocument(
+    String path,
+    String type, {
+    bool showsAddress = false,
+  }) => _run(
+    () async =>
+        await _account().rpc(
+              'pandit_submit_id_doc',
+              params: {
+                'p_path': path,
+                'p_type': type,
+                'p_shows_address': showsAddress,
+              },
+            )
+            as String?,
+  );
+
+  /// India: the commission due and where to pay it.
+  Future<PanditCommission> myCommission() => _run(() async {
+    final rows = await _account().rpc('my_commission');
+    final list = rows as List;
+    return list.isEmpty
+        ? const PanditCommission()
+        : PanditCommission.fromRow(
+            Map<String, dynamic>.from(list.first as Map),
+          );
+  });
+
+  /// India: the pandit's reported commission payments, newest first.
+  Future<List<CommissionPayment>> myCommissionPayments(String panditId) =>
+      _run(() async {
+        final rows = await _account()
+            .from('pandit_commission_payments')
+            .select()
+            .eq('pandit_id', panditId)
+            .order('created_at', ascending: false)
+            .limit(30);
+        return [for (final row in rows) CommissionPayment.fromRow(row)];
+      });
+
+  /// India: reports a UPI payment of commission (amount and UTR).
+  Future<void> reportCommissionPayment(int amountCents, String utr) => _run(
+    () => _account().rpc(
+      'pandit_report_commission_payment',
+      params: {'p_amount_cents': amountCents, 'p_utr': utr.trim()},
+    ),
+  );
+
   /// Sends the application for review. Throws [PanditRefused] with
   /// `incomplete:<part>` when something is missing.
   Future<void> submitApplication() =>
@@ -627,6 +714,38 @@ class PanditRepository {
     () => _account().rpc(
       'admin_set_pandit_status',
       params: {'p_pandit': panditId, 'p_status': status.name, 'p_note': note},
+    ),
+  );
+
+  /// Admin: reported commission payments, waiting ones first.
+  Future<List<CommissionPayment>> adminCommissionPayments() => _run(() async {
+    final rows = await _account().rpc('admin_commission_payments');
+    return [
+      for (final row in rows as List)
+        CommissionPayment.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
+  });
+
+  /// Admin: what each Indian pandit owes, by pandit id.
+  Future<Map<String, PanditCommission>> adminPanditDues() => _run(() async {
+    final rows = await _account().rpc('admin_pandit_dues');
+    return {
+      for (final row in (rows as List).cast<Map>())
+        row['pandit_id'] as String: PanditCommission.fromRow(
+          Map<String, dynamic>.from(row),
+        ),
+    };
+  });
+
+  /// Admin: the money arrived (confirm) or didn't (reject, with a reason).
+  Future<void> decideCommissionPayment(
+    String paymentId, {
+    required bool confirm,
+    String? note,
+  }) => _run(
+    () => _account().rpc(
+      'admin_decide_commission_payment',
+      params: {'p_payment': paymentId, 'p_confirm': confirm, 'p_note': note},
     ),
   );
 

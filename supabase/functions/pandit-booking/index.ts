@@ -4,23 +4,31 @@
 //   family:  cancel | report
 //   admin:   refund | resolve
 //
-// Body: { booking_id, action, note?, amount_cents?, video_link? }  →  { status }
+// Body: { booking_id, action, note?, amount_cents?, video_link?, price_cents? }
+//   →  { status }
 // Secrets: STRIPE_SECRET_KEY; optional ADMIN_EMAIL (problem reports).
 //
 // Refund rules (same as consultations): the family gets everything back if
 // they cancel at least free_cancel_hours before (default 24), or if the
 // pandit declines, doesn't answer or cancels. Later family cancellations
 // are not refunded.
+//
+// Pandits in India are paid by the family directly (pay_direct): no card is
+// held, so nothing is captured or refunded here. On accept the pandit
+// confirms the final price (price_cents, in paise), which sets the
+// platform's commission.
 
 import Stripe from "npm:stripe@17.7.0";
 import {
   admin,
   Booking,
   caller,
+  commissionFor,
   cors,
   isMeetingLink,
   json,
   loadBooking,
+  priceRange,
   refundBooking,
   stripe,
   tell,
@@ -32,7 +40,6 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const pay = stripe();
-  if (!pay) return json({ error: "payments_not_configured" }, 503);
   const user = await caller(req);
   if (!user) return json({ error: "unauthorized" }, 401);
 
@@ -42,6 +49,7 @@ Deno.serve(async (req) => {
     note?: unknown;
     amount_cents?: unknown;
     video_link?: unknown;
+    price_cents?: unknown;
   };
   try {
     body = await req.json();
@@ -58,6 +66,8 @@ Deno.serve(async (req) => {
   const loaded = await loadBooking(db, booking_id);
   if (!loaded) return json({ error: "not_found" }, 403);
   const { booking: b, pandit: p } = loaded;
+  // Card bookings need Stripe; pay-direct ones never touch it.
+  if (!b.pay_direct && !pay) return json({ error: "payments_not_configured" }, 503);
   const { data: adminRow } = await db.from("app_admins").select("user_id")
     .eq("user_id", user.id).maybeSingle();
   const isAdmin = !!adminRow;
@@ -77,7 +87,7 @@ Deno.serve(async (req) => {
   }
 
   async function releaseHold() {
-    if (!b.payment_intent_id) return;
+    if (b.pay_direct || !b.payment_intent_id) return;
     try {
       await pay!.paymentIntents.cancel(b.payment_intent_id);
     } catch (error) {
@@ -87,8 +97,11 @@ Deno.serve(async (req) => {
   }
 
   async function refund(amount: number) {
-    return await refundBooking(db, pay!, b, amount);
+    if (b.pay_direct || !pay) return 0;
+    return await refundBooking(db, pay, b, amount);
   }
+  /** What is left to refund of a card booking. */
+  const refundable = () => Math.max(0, (b.price_cents ?? 0) - b.refunded_cents);
 
   const denied = () => json({ error: "not_allowed" }, 403);
   const stale = () => json({ error: "wrong_status", status: b.status }, 409);
@@ -108,8 +121,27 @@ Deno.serve(async (req) => {
             return json({ error: "video_link_required" }, 400);
           }
         }
+        if (b.pay_direct) {
+          // The pandit confirms their price (required when it was on request).
+          const [lo, hi] = priceRange(b.currency);
+          const given = typeof body.price_cents === "number" ? Math.round(body.price_cents) : null;
+          const price = given ?? b.price_cents;
+          if (price == null) return json({ error: "price_required" }, 400);
+          if (price < lo || price > hi) return json({ error: "price_out_of_range" }, 400);
+          const moved = await move(["requested"], {
+            status: "accepted",
+            price_cents: price,
+            fee_cents: commissionFor(price, Number(cfg?.commission_pct ?? 15)),
+            price_confirmed_at: new Date().toISOString(),
+            pandit_note: note,
+            ...(videoLink ? { video_link: videoLink } : {}),
+          });
+          if (!moved) return stale();
+          await tell("accepted", moved, p);
+          return json({ status: moved.status });
+        }
         try {
-          await pay.paymentIntents.capture(b.payment_intent_id!);
+          await pay!.paymentIntents.capture(b.payment_intent_id!);
         } catch (error) {
           const moved = await move(["requested"], { status: "expired", cancelled_by: "system" });
           if (moved) await tell("expired", moved, p);
@@ -166,9 +198,11 @@ Deno.serve(async (req) => {
             status: "cancelled", cancelled_by: "pandit", cancel_reason: note,
           });
           if (!moved) return stale();
-          const back = await refund(b.price_cents - b.refunded_cents);
-          await db.from("pandit_bookings").update({ refunded_cents: b.refunded_cents + back })
-            .eq("id", b.id);
+          const back = await refund(refundable());
+          if (back) {
+            await db.from("pandit_bookings").update({ refunded_cents: b.refunded_cents + back })
+              .eq("id", b.id);
+          }
           await tell("cancelled_by_pandit", moved, p);
           return json({ status: moved.status });
         }
@@ -188,7 +222,7 @@ Deno.serve(async (req) => {
           status: "cancelled", cancelled_by: "family", cancel_reason: note,
         });
         if (!moved) return stale();
-        const back = now <= freeUntil ? await refund(b.price_cents - b.refunded_cents) : 0;
+        const back = now <= freeUntil ? await refund(refundable()) : 0;
         if (back) {
           await db.from("pandit_bookings").update({ refunded_cents: b.refunded_cents + back })
             .eq("id", b.id);
@@ -209,8 +243,8 @@ Deno.serve(async (req) => {
       // ---------------- admin ----------------
       case "refund": {
         if (!isAdmin) return denied();
-        if (!b.captured_at) return json({ error: "nothing_charged" }, 409);
-        const left = b.price_cents - b.refunded_cents;
+        if (b.pay_direct || !b.captured_at) return json({ error: "nothing_charged" }, 409);
+        const left = refundable();
         const asked = typeof body.amount_cents === "number" ? Math.floor(body.amount_cents) : left;
         const amount = Math.max(0, Math.min(asked, left));
         const back = await refund(amount);

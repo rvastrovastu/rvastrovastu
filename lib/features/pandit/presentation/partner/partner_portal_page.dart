@@ -13,6 +13,7 @@ import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
+import 'partner_india.dart';
 import 'partner_setup_tab.dart';
 import 'partner_widgets.dart';
 
@@ -268,13 +269,20 @@ Future<void> _act(
   String action, {
   String? note,
   String? videoLink,
+  int? priceCents,
 }) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   try {
     await ref
         .read(panditRepositoryProvider)
-        .act(id, action, note: note, videoLink: videoLink);
+        .act(
+          id,
+          action,
+          note: note,
+          videoLink: videoLink,
+          priceCents: priceCents,
+        );
     messenger.showSnackBar(SnackBar(content: Text(l10n.partnerDone)));
   } on PanditRefused catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(refusalText(l10n, e.code))));
@@ -283,6 +291,99 @@ Future<void> _act(
     messenger.showSnackBar(SnackBar(content: Text(l10n.panditActionFailed)));
   }
   ref.invalidate(panditInboxProvider);
+}
+
+/// India: the pandit confirms their price for this booking (in paise);
+/// [initial] is the listed price, if any. Null when they back out.
+Future<int?> _askPrice(BuildContext context, int? initial, double pct) =>
+    showDialog<int>(
+      context: context,
+      builder: (context) => _PriceDialog(initial: initial, commissionPct: pct),
+    );
+
+class _PriceDialog extends StatefulWidget {
+  final int? initial;
+
+  /// Percent, e.g. 15.
+  final double commissionPct;
+
+  const _PriceDialog({this.initial, required this.commissionPct});
+
+  @override
+  State<_PriceDialog> createState() => _PriceDialogState();
+}
+
+class _PriceDialogState extends State<_PriceDialog> {
+  late final _controller = TextEditingController(
+    text: widget.initial == null
+        ? ''
+        : (widget.initial! / 100).toStringAsFixed(0),
+  );
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final rupees = double.tryParse(_controller.text.trim());
+    // In paise, like the server: price × commission %.
+    final commission = rupees == null
+        ? null
+        : (rupees * widget.commissionPct).round();
+    return AlertDialog(
+      title: Text(l10n.partnerConfirmPriceTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.partnerConfirmPriceNote),
+          const SizedBox(height: 8),
+          TextField(
+            key: const ValueKey('partnerConfirmPrice'),
+            controller: _controller,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            onChanged: (_) => setState(() => _error = null),
+            decoration: InputDecoration(
+              labelText: l10n.partnerPrice,
+              prefixText: '₹ ',
+              errorText: _error,
+              helperText: commission == null
+                  ? null
+                  : l10n.partnerCommissionOnPrice(
+                      widget.commissionPct.round(),
+                      formatInr(commission),
+                    ),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.panditKeep),
+        ),
+        FilledButton(
+          key: const ValueKey('partnerConfirmPriceSave'),
+          onPressed: () {
+            final v = double.tryParse(_controller.text.trim());
+            final (lo, hi) = PanditCountry.india.priceRange;
+            if (v == null || v * 100 < lo || v * 100 > hi) {
+              setState(() => _error = l10n.partnerPriceOutOfRange);
+              return;
+            }
+            Navigator.pop(context, (v * 100).round());
+          },
+          child: Text(l10n.partnerAccept),
+        ),
+      ],
+    );
+  }
 }
 
 /// Asks for the meeting link of an online pooja; [initial] is the
@@ -539,10 +640,17 @@ class _RequestsTab extends ConsumerWidget {
                 ),
               const SizedBox(height: 8),
               Text(
-                l10n.partnerYouGet(
-                  formatUsd(b.earningsCents),
-                  formatUsd(b.priceCents),
-                ),
+                !b.payDirect
+                    ? l10n.partnerYouGet(
+                        formatMoney(b.earningsCents, b.currency),
+                        formatMoney(b.priceCents, b.currency),
+                      )
+                    : b.priceKnown
+                    ? l10n.partnerDirectPrice(
+                        formatMoney(b.priceCents, b.currency),
+                      )
+                    : l10n.partnerDirectQuote,
+                key: ValueKey('requestPrice_${b.id}'),
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: AppColors.success,
                 ),
@@ -585,6 +693,18 @@ class _RequestsTab extends ConsumerWidget {
                     child: FilledButton(
                       key: ValueKey('accept_${b.id}'),
                       onPressed: () async {
+                        int? price;
+                        if (b.payDirect) {
+                          final rules =
+                              ref.read(panditRulesProvider).value ??
+                              const PanditRules();
+                          price = await _askPrice(
+                            context,
+                            b.priceKnown ? b.priceCents : null,
+                            rules.commissionPct,
+                          );
+                          if (price == null || !context.mounted) return;
+                        }
                         String? link;
                         if (b.isOnline) {
                           link = await _askVideoLink(
@@ -599,6 +719,7 @@ class _RequestsTab extends ConsumerWidget {
                           b.id,
                           'accept',
                           videoLink: link,
+                          priceCents: price,
                         );
                       },
                       child: Text(l10n.partnerAccept),
@@ -807,6 +928,8 @@ class _EarningsTab extends ConsumerWidget {
         .fold(0, (sum, b) => sum + net(b));
     final total = earned.fold(0, (sum, b) => sum + net(b));
     final pending = upcoming.fold(0, (sum, b) => sum + b.earningsCents);
+    final currency = profile.country.currency;
+    final india = profile.country == PanditCountry.india;
 
     Widget stat(String label, int cents) => Expanded(
       child: Card(
@@ -815,7 +938,7 @@ class _EarningsTab extends ConsumerWidget {
           child: Column(
             children: [
               Text(
-                formatUsd(cents),
+                formatMoney(cents, currency),
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: AppColors.primary,
                 ),
@@ -834,6 +957,10 @@ class _EarningsTab extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
       children: [
+        if (india) ...[
+          PartnerCommissionCard(profile: profile),
+          const SizedBox(height: 8),
+        ],
         Row(
           children: [
             stat(l10n.partnerThisMonth, month),
@@ -844,7 +971,7 @@ class _EarningsTab extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Text(
-            l10n.partnerPayoutNote,
+            india ? l10n.partnerDirectEarningsNote : l10n.partnerPayoutNote,
             style: theme.textTheme.bodySmall?.copyWith(
               color: AppColors.textMuted,
             ),
@@ -873,14 +1000,18 @@ class _EarningsTab extends ConsumerWidget {
               [
                 formatSlot(context, b.slotStart, profile.timeZone),
                 if (b.status == PanditBookingStatus.completed)
-                  b.paidOutAt != null
+                  b.payDirect
+                      ? l10n.partnerPaidDirect
+                      : b.paidOutAt != null
                       ? l10n.partnerPaidOut
                       : l10n.partnerPayoutAfter,
               ].join(' · '),
             ),
             trailing: b.status == PanditBookingStatus.completed
                 ? Text(
-                    formatUsd(b.payoutCents ?? net(b)),
+                    b.payDirect
+                        ? formatMoney(b.priceCents, b.currency)
+                        : formatMoney(b.payoutCents ?? net(b), b.currency),
                     style: const TextStyle(color: AppColors.success),
                   )
                 : StatusChip(b.status),

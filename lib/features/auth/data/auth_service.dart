@@ -217,7 +217,8 @@ class AuthService {
 
 /// The account can't be deleted yet: [reasons] are `upcoming_bookings`
 /// (the family has a pooja to come), `upcoming_poojas` (the pandit has) or
-/// `payouts_pending` (a pandit's money is still on its way).
+/// `payouts_pending` (a pandit's money is still on its way) or
+/// `commission_due` (an Indian pandit still owes commission).
 class AccountDeletionBlocked implements Exception {
   final List<String> reasons;
 

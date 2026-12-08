@@ -4,16 +4,31 @@
 // (price minus the commission, fee_cents) is transferred to their Stripe
 // account 24 hours after the pooja unless a problem is reported.
 //
-// Body: { booking_id }  →  { url }
+// Bookings with a pandit in India are paid to the pandit directly (UPI or
+// cash, after the pooja): no Stripe page. The request is sent straight to
+// the pandit, who confirms the price when accepting.
+//
+// Body: { booking_id }  →  { url }, or { status: "requested" } when paid directly
 // Secrets: STRIPE_SECRET_KEY; optional PANDIT_APP_URL.
 
-import { admin, APP_URL, caller, cors, json, POOJAS, stripe, when } from "../_shared/pandit.ts";
+import {
+  admin,
+  APP_URL,
+  Booking,
+  caller,
+  cors,
+  json,
+  Pandit,
+  POOJAS,
+  respondBy,
+  stripe,
+  tell,
+  when,
+} from "../_shared/pandit.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const pay = stripe();
-  if (!pay) return json({ error: "payments_not_configured" }, 503);
 
   const user = await caller(req);
   if (!user) return json({ error: "unauthorized" }, 401);
@@ -34,9 +49,28 @@ Deno.serve(async (req) => {
   if (booking.status !== "pending_payment" && booking.status !== "due") {
     return json({ error: "not_payable", status: booking.status }, 409);
   }
+  const { data: bookable } = await db.rpc("pandit_bookable", { p_pandit: booking.pandit_id });
   const { data: pandit } = await db.from("pandits").select("*")
     .eq("id", booking.pandit_id).single();
-  if (!pandit || pandit.status !== "approved" || !pandit.payouts_enabled || !pandit.stripe_account_id) {
+  if (!pandit || bookable !== true) return json({ error: "pandit_unavailable" }, 409);
+
+  if (booking.pay_direct) {
+    // Paid to the pandit after the pooja: send the request now.
+    const { data: cfg } = await db.from("pandit_settings").select("respond_hours")
+      .eq("id", true).single();
+    const { data: moved } = await db.from("pandit_bookings").update({
+      status: "requested",
+      respond_by: respondBy(Date.now(), booking.slot_start, Number(cfg?.respond_hours ?? 12)),
+    }).eq("id", booking.id).in("status", ["pending_payment", "due"]).select("*");
+    const sent = moved?.[0] as Booking | undefined;
+    if (!sent) return json({ error: "not_payable", status: booking.status }, 409);
+    await tell("requested", sent, pandit as Pandit);
+    return json({ status: sent.status });
+  }
+
+  const pay = stripe();
+  if (!pay) return json({ error: "payments_not_configured" }, 503);
+  if (!pandit.payouts_enabled || !pandit.stripe_account_id) {
     return json({ error: "pandit_unavailable" }, 409);
   }
 

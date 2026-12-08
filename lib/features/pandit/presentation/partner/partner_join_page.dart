@@ -16,6 +16,7 @@ import '../../data/partner_signup_flag.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 import '../widgets/pandit_widgets.dart';
+import 'partner_india.dart';
 import 'partner_profile_form.dart';
 import 'partner_setup_tab.dart';
 import 'partner_widgets.dart';
@@ -27,6 +28,22 @@ const usStates = [
   'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA',
   'WV', 'WI', 'WY', 'PR',
 ];
+
+/// Indian states and union territories, by vehicle-registration code (as
+/// the PIN code table stores them).
+const indiaStates = <String, String>{
+  'AN': 'Andaman & Nicobar', 'AP': 'Andhra Pradesh', //
+  'AR': 'Arunachal Pradesh', 'AS': 'Assam', 'BR': 'Bihar', 'CH': 'Chandigarh',
+  'CG': 'Chhattisgarh', 'DH': 'Dadra & Nagar Haveli, Daman & Diu',
+  'DL': 'Delhi', 'GA': 'Goa', 'GJ': 'Gujarat', 'HR': 'Haryana',
+  'HP': 'Himachal Pradesh', 'JK': 'Jammu & Kashmir', 'JH': 'Jharkhand',
+  'KA': 'Karnataka', 'KL': 'Kerala', 'LA': 'Ladakh', 'LD': 'Lakshadweep',
+  'MP': 'Madhya Pradesh', 'MH': 'Maharashtra', 'MN': 'Manipur',
+  'ML': 'Meghalaya', 'MZ': 'Mizoram', 'NL': 'Nagaland', 'OD': 'Odisha',
+  'PY': 'Puducherry', 'PB': 'Punjab', 'RJ': 'Rajasthan', 'SK': 'Sikkim',
+  'TN': 'Tamil Nadu', 'TS': 'Telangana', 'TR': 'Tripura',
+  'UP': 'Uttar Pradesh', 'UK': 'Uttarakhand', 'WB': 'West Bengal',
+};
 
 /// Registration for pandits, in 8 steps. Progress is saved after each
 /// step, so a pandit can leave and come back where they stopped.
@@ -116,9 +133,14 @@ class _WizardState extends ConsumerState<_Wizard> {
   late final _street = TextEditingController(text: p?.street);
   late final _city = TextEditingController(text: p?.city);
   late String? _state = p?.state;
-  late final _zip = TextEditingController(text: p?.zip);
+  late PanditCountry _country =
+      p?.country ?? ref.read(panditCountryProvider).value ?? PanditCountry.us;
+  late final _zip = TextEditingController(text: p?.postalCode);
   late double _radius = (p?.radiusMiles ?? 25).toDouble();
   late String _zone = p?.timeZone ?? 'America/Chicago';
+
+  /// India: families pay directly, an admin checks an uploaded ID.
+  bool get _india => _country == PanditCountry.india;
   late final Set<String> _languages = {...?p?.languages};
   late String? _photoPath = p?.photoPath;
   // Step 3
@@ -151,6 +173,9 @@ class _WizardState extends ConsumerState<_Wizard> {
         ),
       ),
   ];
+  // Step 5 (India)
+  String _idType = 'aadhaar';
+  bool _idShowsAddress = true;
   // Step 6
   String _docType = 'utility';
   // Step 8
@@ -287,6 +312,24 @@ class _WizardState extends ConsumerState<_Wizard> {
     });
   }
 
+  /// India: an admin checks a photo of the pandit's ID.
+  Future<void> _uploadIdDoc() async {
+    final picked = await _pickImage();
+    if (picked == null) return;
+    final (ext, bytes, type) = picked;
+    await _guard(() async {
+      final path = await repo.uploadFile(
+        bucket: PanditRepository.docsBucket,
+        name: 'id-$_idType-${DateTime.now().millisecondsSinceEpoch}.$ext',
+        bytes: bytes,
+        contentType: type,
+      );
+      await repo.submitIdDocument(path, _idType, showsAddress: _idShowsAddress);
+      ref.invalidate(myPanditProfileProvider);
+      return false;
+    });
+  }
+
   Future<void> _startIdentity() => _guard(() async {
     final url = await repo.identity('start');
     ref.invalidate(myPanditProfileProvider);
@@ -325,9 +368,11 @@ class _WizardState extends ConsumerState<_Wizard> {
                 if (_languages.contains(l)) l,
             ],
             yearsExperience: p?.yearsExperience,
-            zip: _zip.text,
+            country: _country,
+            zip: _india ? '' : _zip.text,
+            pin: _india ? _zip.text.trim() : null,
             radiusMiles: _radius.round(),
-            timeZone: _zone,
+            timeZone: _india ? 'Asia/Kolkata' : _zone,
           );
           if (p == null) {
             await repo.register(basic);
@@ -423,7 +468,7 @@ class _WizardState extends ConsumerState<_Wizard> {
       l10n.joinStepIdentity,
       l10n.joinStepAddress,
       l10n.joinStepServices,
-      l10n.joinStepPayouts,
+      _india ? l10n.joinStepUpi : l10n.joinStepPayouts,
     ];
     return Scaffold(
       appBar: AppBar(
@@ -634,6 +679,36 @@ class _WizardState extends ConsumerState<_Wizard> {
               : '${l10n.joinDob}: ${DateFormat.yMMMd(l10n.localeName).format(_dob!)}',
         ),
       ),
+      if (!_idLocked) ...[
+        const SizedBox(height: 20),
+        Text(
+          l10n.partnerCountry,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(height: 4),
+        PanditCountrySwitch(
+          country: _country,
+          onChanged: (c) => setState(() {
+            if (c == _country) return;
+            _country = c;
+            _zip.clear();
+            _state = null;
+            _zone = c == PanditCountry.india
+                ? 'Asia/Kolkata'
+                : 'America/Chicago';
+          }),
+        ),
+        if (_india)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              l10n.partnerIndiaNote,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppColors.accent),
+            ),
+          ),
+      ],
       const SizedBox(height: 20),
       Text(l10n.joinHomeAddress, style: Theme.of(context).textTheme.titleSmall),
       if (_addressChecked)
@@ -669,13 +744,27 @@ class _WizardState extends ConsumerState<_Wizard> {
           Expanded(
             flex: 2,
             child: DropdownButtonFormField<String>(
-              key: const ValueKey('joinState'),
-              initialValue: _state,
+              key: _india
+                  ? const ValueKey('joinState_IN')
+                  : const ValueKey('joinState'),
+              initialValue:
+                  (_india
+                      ? indiaStates.containsKey(_state)
+                      : usStates.contains(_state))
+                  ? _state
+                  : null,
               isExpanded: true,
               decoration: InputDecoration(labelText: l10n.joinState),
               items: [
-                for (final s in usStates)
-                  DropdownMenuItem(value: s, child: Text(s)),
+                if (_india)
+                  for (final MapEntry(:key, :value) in indiaStates.entries)
+                    DropdownMenuItem(
+                      value: key,
+                      child: Text(value, overflow: TextOverflow.ellipsis),
+                    )
+                else
+                  for (final s in usStates)
+                    DropdownMenuItem(value: s, child: Text(s)),
               ],
               onChanged: (v) => setState(() => _state = v),
               validator: (v) => v == null ? l10n.panditRequired : null,
@@ -688,29 +777,40 @@ class _WizardState extends ConsumerState<_Wizard> {
               key: const ValueKey('joinZip'),
               controller: _zip,
               keyboardType: TextInputType.number,
-              maxLength: 5,
-              decoration: InputDecoration(labelText: 'ZIP', counterText: ''),
-              validator: (v) => isUsZip(v ?? '') ? null : l10n.panditZipInvalid,
+              maxLength: _india ? 6 : 5,
+              decoration: InputDecoration(
+                labelText: _india ? 'PIN' : 'ZIP',
+                counterText: '',
+              ),
+              validator: (v) => _country.isPostalCode(v ?? '')
+                  ? null
+                  : (_india ? l10n.panditPinInvalid : l10n.panditZipInvalid),
             ),
           ),
         ],
       ),
       _note(l10n.joinAddressPrivate),
-      Text(l10n.partnerRadius(_radius.round())),
+      Text(
+        _india
+            ? l10n.partnerRadiusKm(milesToKm(_radius))
+            : l10n.partnerRadius(_radius.round()),
+      ),
       Slider(
         value: _radius,
         min: 5,
         max: 150,
         divisions: 29,
-        label: '${_radius.round()}',
+        label: _india ? '${milesToKm(_radius)} km' : '${_radius.round()}',
         onChanged: (v) => setState(() => _radius = v),
       ),
-      _dropdown(
-        l10n.partnerTimeZone,
-        _zone,
-        usTimeZones,
-        (v) => setState(() => _zone = v ?? _zone),
-      ),
+      // India has one time zone (IST).
+      if (!_india)
+        _dropdown(
+          l10n.partnerTimeZone,
+          usTimeZones.containsKey(_zone) ? _zone : 'America/Chicago',
+          usTimeZones,
+          (v) => setState(() => _zone = v ?? _zone),
+        ),
       _gap,
       Text(
         l10n.partnerLanguages,
@@ -890,7 +990,64 @@ class _WizardState extends ConsumerState<_Wizard> {
     ],
   ];
 
+  /// India: a photo of an ID, checked by hand by an admin.
+  List<Widget> _identityIndia(AppLocalizations l10n) {
+    final s = p?.idStatus ?? IdStatus.notStarted;
+    return [
+      _note(l10n.joinIdUploadNote),
+      switch (s) {
+        IdStatus.verified => _card(l10n.joinIdVerifiedManual, ok: true),
+        IdStatus.review => _card(l10n.joinIdUploaded, ok: false),
+        IdStatus.requiresInput => _card(
+          p?.idNote == null
+              ? l10n.joinIdRetry
+              : l10n.joinAddressRejected(p!.idNote!),
+          ok: false,
+        ),
+        _ => const SizedBox.shrink(),
+      },
+      if (s != IdStatus.verified) ...[
+        _dropdown(
+          l10n.joinIdTypeLabel,
+          _idType,
+          {
+            for (final t in const [
+              'aadhaar',
+              'pan',
+              'voter',
+              'passport',
+              'driving',
+            ])
+              t: l10n.joinIdType(t),
+          },
+          (v) => setState(() => _idType = v ?? _idType),
+          key: const ValueKey('joinIdType'),
+        ),
+        CheckboxListTile(
+          key: const ValueKey('joinIdShowsAddress'),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          value: _idShowsAddress && _idType != 'pan',
+          onChanged: _idType == 'pan'
+              ? null
+              : (v) => setState(() => _idShowsAddress = v ?? false),
+          title: Text(l10n.joinIdShowsAddress),
+        ),
+        FilledButton.icon(
+          key: const ValueKey('joinUploadId'),
+          onPressed: _busy ? null : _uploadIdDoc,
+          icon: const Icon(Icons.upload_file_rounded),
+          label: Text(
+            s == IdStatus.review ? l10n.joinIdUploadAgain : l10n.joinIdUpload,
+          ),
+        ),
+        _note(l10n.joinIdPrivate),
+      ],
+    ];
+  }
+
   List<Widget> _identity(AppLocalizations l10n) {
+    if (_india) return _identityIndia(l10n);
     final s = p?.idStatus ?? IdStatus.notStarted;
     return [
       _note(l10n.joinIdNote),
@@ -943,7 +1100,7 @@ class _WizardState extends ConsumerState<_Wizard> {
     final home = [
       p?.street,
       p?.city,
-      '${p?.state ?? ''} ${p?.zip ?? ''}',
+      '${p?.state ?? ''} ${p?.postalCode ?? ''}',
     ].whereType<String>().join(', ');
     return [
       if (s.isVerified)
@@ -952,7 +1109,9 @@ class _WizardState extends ConsumerState<_Wizard> {
         _card(l10n.joinAddressInReview, ok: false)
       else ...[
         _note(
-          p?.idStatus == IdStatus.verified
+          _india
+              ? l10n.joinAddressIndia
+              : p?.idStatus == IdStatus.verified
               ? l10n.joinAddressDifferent
               : l10n.joinAddressPending,
         ),
@@ -987,7 +1146,11 @@ class _WizardState extends ConsumerState<_Wizard> {
     final services = ref.watch(myPanditServicesProvider(id)).value ?? const [];
     final hours = ref.watch(myPanditHoursProvider(id)).value;
     return [
-      PartnerServicesCard(panditId: id, services: services),
+      PartnerServicesCard(
+        panditId: id,
+        services: services,
+        country: p!.country,
+      ),
       _gap,
       if (hours != null)
         PartnerHoursCard(panditId: id, hours: hours.$1, daysOff: hours.$2),
@@ -1001,8 +1164,13 @@ class _WizardState extends ConsumerState<_Wizard> {
       l10n.joinAgreeCancel,
     ];
     return [
-      PartnerPayoutsCard(profile: p!),
-      _note(l10n.joinPayoutsLater),
+      if (_india) ...[
+        PartnerUpiCard(profile: p!),
+        _note(l10n.joinUpiNote),
+      ] else ...[
+        PartnerPayoutsCard(profile: p!),
+        _note(l10n.joinPayoutsLater),
+      ],
       Text(l10n.joinAgreements, style: Theme.of(context).textTheme.titleSmall),
       for (final (i, label) in labels.indexed)
         CheckboxListTile(
@@ -1026,5 +1194,6 @@ String _incompleteText(AppLocalizations l10n, String code) => switch (code) {
   'incomplete:identity' => l10n.joinIdRequired,
   'incomplete:address' => l10n.joinAddressRequired,
   'incomplete:services' => l10n.joinServicesRequired,
+  'incomplete:upi' => l10n.joinMissingUpi,
   _ => refusalText(l10n, code),
 };

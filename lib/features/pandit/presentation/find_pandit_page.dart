@@ -9,8 +9,9 @@ import '../domain/pandit.dart';
 import 'pandit_providers.dart';
 import 'widgets/pandit_widgets.dart';
 
-/// Book a Pandit, step 1: at home or online, ZIP code, pooja and language,
-/// then the pandits on offer, in a dropdown and as cards.
+/// Book a Pandit, step 1: USA or India, at home or online, ZIP code (or
+/// PIN / city in India), pooja and language, then the pandits on offer, in
+/// a dropdown and as cards.
 class FindPanditPage extends ConsumerStatefulWidget {
   final String? initialZip;
   final Pooja? initialPooja;
@@ -31,6 +32,10 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
   final _zip = TextEditingController();
   late Pooja _pooja = widget.initialPooja ?? Pooja.satyanarayan;
   late PanditMode _mode = widget.initialMode ?? ref.read(panditModeProvider);
+  late PanditCountry _country =
+      PanditCountry.ofPostalCode(widget.initialZip ?? '') ??
+      ref.read(panditCountryProvider).value ??
+      PanditCountry.us;
   String? _language;
   PanditQuery? _query;
 
@@ -39,21 +44,43 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
     super.initState();
     final zip = widget.initialZip;
     final online = _mode == PanditMode.online;
-    if (zip != null && isUsZip(zip)) {
+    if (zip != null && _country.isPostalCode(zip)) {
       _zip.text = zip;
     }
-    if (online || isUsZip(_zip.text)) {
+    if (online || _country.isPostalCode(_zip.text)) {
       if (widget.initialPooja != null || widget.initialZip != null) {
-        _query = (zip: _zip.text, pooja: _pooja, language: null, mode: _mode);
+        _query = (
+          zip: _zip.text,
+          pooja: _pooja,
+          language: null,
+          mode: _mode,
+          country: _country,
+        );
       }
     }
-    if (_zip.text.isEmpty) {
-      ref.read(savedPanditZipProvider.future).then((saved) {
-        if (mounted && saved != null && _zip.text.isEmpty) {
-          setState(() => _zip.text = saved);
-        }
-      });
-    }
+    if (_zip.text.isEmpty) _loadSaved();
+  }
+
+  /// The ZIP or PIN saved for the chosen country.
+  void _loadSaved() {
+    ref.read(savedPanditZipProvider.future).then((saved) {
+      if (mounted &&
+          saved != null &&
+          _zip.text.isEmpty &&
+          _country.isPostalCode(saved)) {
+        setState(() => _zip.text = saved);
+      }
+    });
+  }
+
+  Future<void> _setCountry(PanditCountry country) async {
+    setState(() {
+      _country = country;
+      _zip.clear();
+      _query = null;
+    });
+    await ref.read(panditCountryProvider.notifier).set(country);
+    _loadSaved();
   }
 
   @override
@@ -65,20 +92,28 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
   void _search() {
     final zip = _zip.text.trim();
     final online = _mode == PanditMode.online;
-    if (!online && !isUsZip(zip)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.panditZipInvalid)));
+    final valid = _country.isPostalCode(zip);
+    if (!online && !valid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _country == PanditCountry.india
+                ? context.l10n.panditPinInvalid
+                : context.l10n.panditZipInvalid,
+          ),
+        ),
+      );
       return;
     }
     FocusScope.of(context).unfocus();
-    if (isUsZip(zip)) ref.read(savedPanditZipProvider.notifier).set(zip);
+    if (valid) ref.read(savedPanditZipProvider.notifier).set(zip);
     setState(
       () => _query = (
-        zip: isUsZip(zip) ? zip : '',
+        zip: valid ? zip : '',
         pooja: _pooja,
         language: _language,
         mode: _mode,
+        country: _country,
       ),
     );
   }
@@ -115,6 +150,8 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
         children: [
           Text(l10n.panditFindIntro, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
+          PanditCountrySwitch(country: _country, onChanged: _setCountry),
+          const SizedBox(height: 10),
           PanditModeSwitch(
             mode: _mode,
             onChanged: (m) => setState(() {
@@ -131,8 +168,21 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
               color: AppColors.textMuted,
             ),
           ),
+          if (_country.paysDirect)
+            Text(
+              l10n.panditPayDirectShort,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.accent,
+              ),
+            ),
           const SizedBox(height: 12),
-          if (_mode == PanditMode.home)
+          if (_mode == PanditMode.home && _country == PanditCountry.india)
+            IndiaPlaceField(
+              controller: _zip,
+              onSubmitted: (_) => _search(),
+              onPicked: (_) => _search(),
+            )
+          else if (_mode == PanditMode.home)
             TextField(
               key: const ValueKey('panditZip'),
               controller: _zip,
@@ -190,7 +240,7 @@ class _FindPanditPageState extends ConsumerState<FindPanditPage> {
           const SizedBox(height: 20),
           if (query != null) _Results(query: query, onOpen: _open),
           const SizedBox(height: 24),
-          const _HowItWorks(),
+          _HowItWorks(country: _country),
           const SizedBox(height: 8),
           Center(
             child: TextButton.icon(
@@ -267,7 +317,7 @@ class _Results extends ConsumerWidget {
                   DropdownMenuItem(
                     value: m,
                     child: Text(
-                      '${m.name} · ${formatUsd(m.priceCents)}'
+                      '${m.name} · ${priceText(l10n, m.priceCents, m.currency)}'
                       '${m.rating != null ? ' · ★ ${m.rating!.toStringAsFixed(1)}' : ''}',
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -336,7 +386,7 @@ class _PanditCard extends StatelessWidget {
                       [
                         if (match.place.isNotEmpty) match.place,
                         if (match.distanceMiles case final miles?)
-                          l10n.panditMilesAway(miles.round()),
+                          distanceText(l10n, miles, match.country),
                         if (match.yearsExperience != null)
                           l10n.panditYears(match.yearsExperience!),
                       ].join(' · '),
@@ -359,10 +409,14 @@ class _PanditCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(
-                    formatUsd(match.priceCents),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: AppColors.primary,
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 96),
+                    child: Text(
+                      priceText(l10n, match.priceCents, match.currency),
+                      textAlign: TextAlign.end,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                   Text(
@@ -380,7 +434,9 @@ class _PanditCard extends StatelessWidget {
 }
 
 class _HowItWorks extends StatelessWidget {
-  const _HowItWorks();
+  final PanditCountry country;
+
+  const _HowItWorks({required this.country});
 
   @override
   Widget build(BuildContext context) {
@@ -388,7 +444,10 @@ class _HowItWorks extends StatelessWidget {
     final theme = Theme.of(context);
     final steps = [
       (Icons.search_rounded, l10n.panditHow1),
-      (Icons.credit_card_rounded, l10n.panditHow2),
+      if (country.paysDirect)
+        (Icons.currency_rupee_rounded, l10n.panditHow2Direct)
+      else
+        (Icons.credit_card_rounded, l10n.panditHow2),
       (Icons.notifications_active_outlined, l10n.panditHow3),
       (Icons.auto_stories_outlined, l10n.panditHow4),
     ];

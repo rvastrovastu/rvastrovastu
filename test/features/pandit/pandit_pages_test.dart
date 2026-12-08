@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:rv_astro_vastu/core/location/device_time_zone.dart';
 import 'package:rv_astro_vastu/features/pandit/data/pandit_repository.dart';
 import 'package:rv_astro_vastu/features/pandit/domain/pandit.dart';
 import 'package:rv_astro_vastu/features/pandit/presentation/book_pandit_page.dart';
@@ -85,6 +86,26 @@ class FakeRepo extends PanditRepository {
   String? bookedService;
   Set<ContactChannel>? bookedContact;
   PanditMode? searchedMode;
+  PanditCountry? searchedCountry;
+  String? searchedZip;
+  int? acceptedPrice;
+  bool sendsDirect = false;
+  PanditMatch? bookMatch;
+  PanditCommission commission = const PanditCommission();
+  List<CommissionPayment> commissionPayments = [];
+  (int, String)? reportedPayment;
+  final savedFields = <Map<String, Object?>>[];
+
+  @override
+  Future<PanditCommission> myCommission() async => commission;
+
+  @override
+  Future<List<CommissionPayment>> myCommissionPayments(String panditId) async =>
+      commissionPayments;
+
+  @override
+  Future<void> reportCommissionPayment(int amountCents, String utr) async =>
+      reportedPayment = (amountCents, utr);
   PanditMode? bookedMode;
   String? bookedAddress;
   bool? bookedPrasad;
@@ -118,8 +139,11 @@ class FakeRepo extends PanditRepository {
     required Pooja pooja,
     String? language,
     PanditMode mode = PanditMode.home,
+    PanditCountry country = PanditCountry.us,
   }) async {
     searchedMode = mode;
+    searchedCountry = country;
+    searchedZip = zip;
     return matches;
   }
 
@@ -127,13 +151,26 @@ class FakeRepo extends PanditRepository {
   Future<Map<Pooja, PoojaPrice>> poojaPrices({
     required String zip,
     required PanditMode mode,
+    PanditCountry country = PanditCountry.us,
   }) async => prices;
 
   @override
   Future<List<TopPandit>> topPandits({
     required String zip,
     required PanditMode mode,
+    PanditCountry country = PanditCountry.us,
   }) async => top;
+
+  @override
+  Future<List<IndiaPlace>> indiaPlaces(String query) async => [
+    if ('pune'.startsWith(query.toLowerCase()))
+      const IndiaPlace(
+        pin: '411001',
+        area: 'Pune',
+        district: 'Pune',
+        state: 'MH',
+      ),
+  ];
 
   @override
   Future<List<PanditService>> panditServices(String panditId) async => const [
@@ -194,8 +231,8 @@ class FakeRepo extends PanditRepository {
   }
 
   @override
-  Future<Uri> checkout(String bookingId) async =>
-      Uri.parse('https://checkout.stripe.test/$bookingId');
+  Future<Uri?> checkout(String bookingId) async =>
+      sendsDirect ? null : Uri.parse('https://checkout.stripe.test/$bookingId');
 
   @override
   Future<List<PanditBooking>> myBookings() async => bookings;
@@ -211,8 +248,12 @@ class FakeRepo extends PanditRepository {
     String? note,
     int? amountCents,
     String? videoLink,
+    int? priceCents,
   }) async {
-    if (action == 'accept') acceptedLink = videoLink;
+    if (action == 'accept') {
+      acceptedLink = videoLink;
+      acceptedPrice = priceCents;
+    }
     actions.add((bookingId, action));
     return action == 'start' ? 'in_progress' : null;
   }
@@ -403,11 +444,14 @@ void main() {
   late FakeAuth auth;
   late List<PanditSuggestion> suggestions;
   late List<BirthProfileModel> family;
+  // The phone's time zone ('Asia/Kolkata' picks India by default).
+  String? deviceZone;
   setUp(() {
     gotraSaved.clear();
     suggestions = const [];
     family = const [];
     repo = FakeRepo();
+    deviceZone = null;
     // Signed in with an account unless a test makes it a guest.
     auth = FakeAuth()
       ..signedInEmail = 'ramesh@example.com'
@@ -446,7 +490,7 @@ void main() {
             pooja: Pooja.satyanarayan,
             zip: state.uri.queryParameters['zip'] ?? '75201',
             mode: PanditMode.parse(state.uri.queryParameters['mode']),
-            match: _match,
+            match: repo.bookMatch ?? _match,
           ),
         ),
         GoRoute(
@@ -487,6 +531,7 @@ void main() {
       ProviderScope(
         overrides: [
           panditRepositoryProvider.overrideWithValue(repo),
+          deviceTimeZoneProvider.overrideWith((ref) async => deviceZone),
           vidhiProvider.overrideWith(
             (ref, key) async => const Vidhi(
               ['Kumkum', 'Diya'],
@@ -1158,6 +1203,278 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('vidhiNext')));
       await tester.pumpAndSettle();
       expect(repo.steps, [1, 2]);
+    });
+  });
+
+  group('India', () {
+    const indiaMatch = PanditMatch(
+      id: 'p7',
+      name: 'Pt. Vinayak Joshi',
+      languages: ['hi', 'mr'],
+      rating: 4.9,
+      ratingCount: 8,
+      timeZone: 'Asia/Kolkata',
+      city: 'Pune',
+      state: 'MH',
+      distanceMiles: 5,
+      serviceId: 's7',
+      priceCents: null,
+      priceOnRequest: true,
+      minutes: 120,
+      currency: 'inr',
+      country: PanditCountry.india,
+    );
+
+    PanditProfile indianPandit() => PanditProfile(
+      id: 'p7',
+      name: 'Pt. Vinayak Joshi',
+      phone: '+919800000001',
+      zip: '',
+      pin: '411038',
+      country: PanditCountry.india,
+      upiId: 'vjoshi@okaxis',
+      timeZone: 'Asia/Kolkata',
+      status: PanditStatus.approved,
+      submittedAt: DateTime(2026, 12, 1),
+    );
+
+    PanditBooking directBooking(
+      PanditBookingStatus status, {
+      bool priced = true,
+    }) => PanditBooking(
+      id: 'd1',
+      panditId: 'p7',
+      panditName: 'Pt. Vinayak Joshi',
+      panditTimeZone: 'Asia/Kolkata',
+      panditUpiId: status.isConfirmed ? 'vjoshi@okaxis' : null,
+      pooja: Pooja.satyanarayan,
+      poojaKey: 'satyanarayan',
+      slotStart: DateTime.now().toUtc().add(const Duration(days: 3)),
+      slotEnd: DateTime.now().toUtc().add(const Duration(days: 3, hours: 2)),
+      status: status,
+      respondBy: DateTime.now().toUtc().add(const Duration(hours: 10)),
+      name: 'Kulkarni',
+      zip: '411004',
+      city: 'Pune',
+      priceCents: priced ? 210000 : 0,
+      feeCents: priced ? 31500 : 0,
+      priceKnown: priced,
+      currency: 'inr',
+      payDirect: true,
+    );
+
+    testWidgets('devices on Indian time start with India, and a city finds '
+        'its PIN', (tester) async {
+      deviceZone = 'Asia/Kolkata';
+      repo.prices = {
+        Pooja.satyanarayan: const PoojaPrice(
+          Pooja.satyanarayan,
+          null,
+          2,
+          'inr',
+        ),
+        Pooja.ganesh: const PoojaPrice(Pooja.ganesh, 110000, 1, 'inr'),
+      };
+      final l10n = await pump(tester, '/pandit', size: const Size(420, 2600));
+      expect(find.byKey(const ValueKey('panditCountry')), findsOneWidget);
+      expect(find.byKey(const ValueKey('hubPayDirect')), findsOneWidget);
+      expect(find.text(l10n.panditHubSetPin), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('hubZip')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('panditPinField')),
+        'pun',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('indiaPlace0')));
+      await tester.pumpAndSettle();
+      expect(find.text('411001'), findsOneWidget);
+      expect(
+        (await SharedPreferences.getInstance()).getString('pandit_pin'),
+        '411001',
+      );
+      // Rupee prices, and "Price on request" where every pandit quotes.
+      expect(find.text(l10n.panditFromPrice('₹1,100')), findsOneWidget);
+      expect(find.text(l10n.panditPriceOnRequest), findsWidgets);
+    });
+
+    testWidgets('search by PIN shows rupees, km and price on request', (
+      tester,
+    ) async {
+      repo.matches = [indiaMatch];
+      final l10n = await pump(tester, '/pandit/find?zip=411001');
+      await tester.tap(find.byKey(const ValueKey('panditSearch')));
+      await tester.pumpAndSettle();
+      expect(repo.searchedCountry, PanditCountry.india);
+      expect(repo.searchedZip, '411001');
+      expect(find.text(l10n.panditPriceOnRequest), findsWidgets);
+      expect(find.textContaining(l10n.panditKmAway(8)), findsOneWidget);
+      expect(find.text(l10n.panditHow2Direct), findsOneWidget);
+    });
+
+    testWidgets('booking an Indian pandit sends the request with no payment', (
+      tester,
+    ) async {
+      repo.bookMatch = indiaMatch;
+      repo.sendsDirect = true;
+      final l10n = await pump(
+        tester,
+        '/pandit/book/p7?zip=411004',
+        size: const Size(420, 3000),
+      );
+      expect(find.byKey(const ValueKey('panditDirectNote')), findsOneWidget);
+      expect(find.text(l10n.panditSendRequest), findsOneWidget);
+      expect(find.byKey(const ValueKey('panditBookPrice')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('panditDay0')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('panditTime0')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('panditName')),
+        'Kulkarni',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('panditPhone')),
+        '+91 98000 00002',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('panditEmail')),
+        'k@example.com',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('panditAddress')),
+        '5 FC Road, Pune',
+      );
+      // A US ZIP isn't a PIN.
+      await tester.enterText(
+        find.byKey(const ValueKey('panditBookZip')),
+        '75201',
+      );
+      await tester.ensureVisible(find.byKey(const ValueKey('panditRequest')));
+      await tester.tap(find.byKey(const ValueKey('panditRequest')));
+      await tester.pumpAndSettle();
+      expect(repo.bookedService, isNull);
+      expect(find.text(l10n.panditPinInvalid), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('panditBookZip')),
+        '411004',
+      );
+      await tester.ensureVisible(find.byKey(const ValueKey('panditRequest')));
+      await tester.tap(find.byKey(const ValueKey('panditRequest')));
+      await tester.pumpAndSettle();
+      expect(repo.bookedService, 's7');
+      expect(find.text(l10n.panditRequestSentDirect), findsOneWidget);
+    });
+
+    testWidgets('once accepted, the family pays the pandit by UPI', (
+      tester,
+    ) async {
+      repo.bookings = [directBooking(PanditBookingStatus.accepted)];
+      final l10n = await pump(tester, '/pandit/bookings');
+      expect(
+        find.text(l10n.panditAcceptedDirectNote('₹2,100')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('panditPayUpi_d1')), findsOneWidget);
+      expect(
+        find.text(l10n.panditUpiOfPandit('vjoshi@okaxis')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('panditPay_d1')), findsNothing);
+    });
+
+    testWidgets('a waiting request shows no price and nothing to pay', (
+      tester,
+    ) async {
+      repo.bookings = [
+        directBooking(PanditBookingStatus.requested, priced: false),
+      ];
+      final l10n = await pump(tester, '/pandit/bookings');
+      expect(find.textContaining(l10n.panditPriceToConfirm), findsOneWidget);
+      expect(find.byKey(const ValueKey('panditPayUpi_d1')), findsNothing);
+    });
+
+    testWidgets('the pandit confirms a price when accepting', (tester) async {
+      repo.profile = indianPandit();
+      repo.inboxRows = [
+        directBooking(PanditBookingStatus.requested, priced: false),
+      ];
+      final l10n = await pump(tester, '/partner');
+      expect(find.text(l10n.partnerDirectQuote), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('accept_d1')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.partnerConfirmPriceTitle), findsOneWidget);
+      // ₹50 is under the minimum.
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerConfirmPrice')),
+        '50',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerConfirmPriceSave')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.partnerPriceOutOfRange), findsOneWidget);
+      expect(repo.actions, isEmpty);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerConfirmPrice')),
+        '2100',
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(l10n.partnerCommissionOnPrice(15, '₹315')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerConfirmPriceSave')));
+      await tester.pumpAndSettle();
+      expect(repo.actions, [('d1', 'accept')]);
+      expect(repo.acceptedPrice, 210000);
+    });
+
+    testWidgets('commission due: hidden from search until paid, UTR reported', (
+      tester,
+    ) async {
+      repo.profile = indianPandit();
+      repo.commission = PanditCommission(
+        owedCents: 31500,
+        dueCents: 31500,
+        oldestUnpaid: DateTime.now().subtract(const Duration(days: 20)),
+        blocked: true,
+        payToUpi: 'rvastrovastu@okicici',
+      );
+      final l10n = await pump(tester, '/partner', size: const Size(420, 2400));
+      await tester.tap(find.text(l10n.partnerSetup));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('partnerCommission')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('partnerCommissionBlocked')),
+        findsOneWidget,
+      );
+      expect(find.text('₹315'), findsOneWidget);
+      // India: a UPI ID instead of Stripe payouts.
+      expect(find.byKey(const ValueKey('partnerUpi')), findsOneWidget);
+      expect(find.byKey(const ValueKey('partnerPayoutsSetup')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('partnerReportPaid')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerPaidAmount')),
+        '315',
+      );
+      await tester.enterText(find.byKey(const ValueKey('partnerUtr')), '12');
+      await tester.tap(find.byKey(const ValueKey('partnerSendUtr')));
+      await tester.pumpAndSettle();
+      expect(repo.reportedPayment, isNull);
+      expect(find.text(l10n.partnerUtrInvalid), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('partnerUtr')),
+        '4123 4567 8901',
+      );
+      await tester.tap(find.byKey(const ValueKey('partnerSendUtr')));
+      await tester.pumpAndSettle();
+      expect(repo.reportedPayment, (31500, '412345678901'));
     });
   });
 }
