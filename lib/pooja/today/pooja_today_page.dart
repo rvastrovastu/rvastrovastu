@@ -1,389 +1,287 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/l10n/l10n_extension.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/time/app_clock_provider.dart';
+import '../../core/widgets/app_logo.dart';
+import '../../core/widgets/celestial_background.dart';
 import '../../features/birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../features/festivals/domain/entities/calendar_observance.dart';
 import '../../features/festivals/guide/presentation/puja_guide_route.dart';
 import '../../features/festivals/presentation/providers/festival_calendar_provider.dart';
-import '../../features/panchang/domain/entities/daily_panchang_input.dart';
+import '../../features/home/presentation/widgets/home_festival_card.dart';
+import '../../features/home/presentation/widgets/panchang_section.dart';
 import '../../features/panchang/presentation/providers/daily_panchang_provider.dart';
-import '../../features/panchang/presentation/providers/panchang_location_provider.dart';
-import '../../features/panchang/presentation/utils/panchang_localization.dart';
 import '../../features/pandit/presentation/pandit_hub_page.dart'
     show panditHubBookingsProvider;
-import '../../features/pandit/presentation/pandit_providers.dart'
-    show viewerTimeZoneProvider;
-import '../../features/pandit/presentation/widgets/pandit_widgets.dart'
-    show bookingZone, formatSlot, poojaLabel;
+import '../../features/pandit/presentation/widgets/pandit_links.dart'
+    show PanditTodayCard;
+import '../../features/reminders/presentation/widgets/reminder_prompt_card.dart';
 import '../../features/vastu/layout/domain/vastu_analysis.dart';
 import '../../features/vastu/layout/presentation/vastu_layout_providers.dart';
+import '../../l10n/app_localizations.dart';
+import '../family/family_date.dart';
 import '../family/family_dates_providers.dart';
-import '../family/family_page.dart' show FamilyDateTile;
 import '../pooja_text.dart';
 import '../sadhana/sadhana_providers.dart';
 
-/// Today in the App Store pooja app: the city's Panchang, the next booked
-/// pooja, the family's coming dates, three small daily practices, the
-/// home's Vastu and booking a pandit. Nothing here is a reading or a
-/// prediction.
+/// Today in the App Store pooja app, in the same "celestial" look as the
+/// full app's Today: night-sky background, marigold accents, the same
+/// Panchang card with the moon. Then the family's next pooja, daily
+/// sadhana, the next festival, family dates, the home's Vastu, booking a
+/// pandit and shortcuts. Nothing here is a reading or a prediction.
 class PoojaTodayPage extends ConsumerWidget {
   const PoojaTodayPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(appClockProvider);
     final t = PoojaText.of(context);
+    final l10n = context.l10n;
     final theme = Theme.of(context);
-    final name = ref.watch(birthProfileProvider)?.name.split(' ').first;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(t.greeting(name)),
-        actions: [
-          IconButton(
-            tooltip: t.reminders,
-            icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () => context.push('/reminders'),
-          ),
-          IconButton(
-            tooltip: t.account,
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () => context.push('/account'),
-          ),
-        ],
-      ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          ref.invalidate(dailyPanchangProvider);
-          ref.invalidate(panditHubBookingsProvider);
-          ref.invalidate(familyDatesProvider);
-        },
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-          children: [
-            const _PanchangCard(),
-            const SizedBox(height: 14),
-            const _UpNextCard(),
-            const SizedBox(height: 14),
-            const _FamilyWeekCard(),
-            const SizedBox(height: 14),
-            const _SadhanaCard(),
-            const SizedBox(height: 14),
-            const _VastuCard(),
-            const SizedBox(height: 14),
-            _Section(
-              title: t.panditCardTitle,
-              color: const Color(0xFF2A2410),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t.panditCardBody, style: theme.textTheme.bodyMedium),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: () => context.go('/pandit'),
-                    icon: const Icon(Icons.temple_hindu_outlined),
-                    label: Text(t.findPandit),
-                  ),
-                ],
+      backgroundColor: theme.colorScheme.surface,
+      body: CelestialBackground(
+        child: SafeArea(
+          bottom: false,
+          child: RefreshIndicator(
+            onRefresh: () async {
+              ref.invalidate(dailyPanchangProvider);
+              ref.invalidate(panditHubBookingsProvider);
+              ref.invalidate(familyDatesProvider);
+            },
+            child: CustomScrollView(
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
               ),
+              slivers: [
+                SliverToBoxAdapter(child: _Header(now: now)),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                  sliver: SliverList.list(
+                    children: [
+                      // A pooja booked for this week (renders nothing
+                      // otherwise).
+                      const PanditTodayCard(),
+                      PanchangSection(now: now),
+                      const SizedBox(height: 14),
+                      const _SadhanaCard(),
+                      const SizedBox(height: 14),
+                      const HomeFestivalCard(),
+                      const SizedBox(height: 14),
+                      const _FamilyCard(),
+                      const SizedBox(height: 14),
+                      const Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: _VastuTile()),
+                          SizedBox(width: 12),
+                          Expanded(child: _PanditTile()),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      const ReminderPromptCard(),
+                      const SizedBox(height: 18),
+                      Text(l10n.homeExplore, style: theme.textTheme.titleLarge),
+                      const SizedBox(height: 10),
+                    ],
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: _Shortcuts(t: t, l10n: l10n),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 28)),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Section extends StatelessWidget {
-  final String title;
-  final Widget child;
-  final Widget? trailing;
-  final Color? color;
+// ---------------------------------------------------------------- header
 
-  const _Section({
+class _Header extends ConsumerWidget {
+  final DateTime now;
+
+  const _Header({required this.now});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final l10n = context.l10n;
+    final t = PoojaText.of(context);
+    final name = ref.watch(birthProfileProvider)?.name.trim().split(' ').first;
+    final hour = now.hour;
+    final greeting = hour < 12
+        ? l10n.homeGreetingMorning
+        : hour < 17
+        ? l10n.homeGreetingAfternoon
+        : hour < 21
+        ? l10n.homeGreetingEvening
+        : l10n.homeGreetingNight;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(22, 14, 14, 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const AppLogo(size: 32),
+                    const SizedBox(width: 10),
+                    Text(
+                      'RV VASTU',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.8,
+                        color: colors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  name == null || name.isEmpty ? greeting : '$greeting,',
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+                if (name != null && name.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    name,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: colors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 5),
+                Text(
+                  DateFormat.yMMMMEEEEd(l10n.localeName).format(now),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Column(
+            children: [
+              IconButton.filledTonal(
+                tooltip: l10n.homeLanguage,
+                onPressed: () => context.push('/language?edit=true'),
+                icon: const Icon(Icons.language),
+              ),
+              const SizedBox(height: 4),
+              IconButton(
+                tooltip: t.reminders,
+                onPressed: () => context.push('/reminders'),
+                icon: const Icon(Icons.notifications_none_rounded),
+              ),
+              IconButton(
+                tooltip: t.account,
+                onPressed: () => context.push('/account?next=/home'),
+                icon: const Icon(Icons.account_circle_outlined),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- shared
+
+/// The full app's hero gradient: raised indigo with a marigold hairline.
+BoxDecoration _heroDecoration({Color? glow}) => BoxDecoration(
+  borderRadius: BorderRadius.circular(20),
+  gradient: LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      Color.lerp(AppColors.surfaceLight, glow ?? AppColors.primary, 0.10)!,
+      AppColors.surface,
+    ],
+  ),
+  border: Border.all(
+    color: (glow ?? AppColors.primary).withValues(alpha: 0.45),
+    width: 0.8,
+  ),
+);
+
+class _SectionTitle extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final Color color;
+
+  const _SectionTitle({
+    required this.icon,
     required this.title,
-    required this.child,
+    this.subtitle,
     this.trailing,
-    this.color,
+    this.color = AppColors.primary,
   });
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: EdgeInsets.zero,
-    color: color,
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: color.withValues(alpha: 0.16),
+          ),
+          child: Icon(icon, size: 20, color: color),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+              Text(
+                title,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (subtitle != null)
+                Text(
+                  subtitle!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
                   ),
                 ),
-              ),
-              ?trailing,
             ],
           ),
-          const SizedBox(height: 10),
-          child,
-        ],
-      ),
-    ),
-  );
-}
-
-class _PanchangCard extends ConsumerWidget {
-  const _PanchangCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = PoojaText.of(context);
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final place = ref.watch(panchangPlaceProvider).value;
-    final now = DateTime.now();
-
-    Widget body;
-    if (place == null) {
-      body = Text(t.panchangNoPlace, style: theme.textTheme.bodyMedium);
-    } else {
-      final loc = place.location;
-      final panchang = ref.watch(
-        dailyPanchangProvider(
-          DailyPanchangInput(
-            date: DateTime(now.year, now.month, now.day),
-            latitude: loc.latitude,
-            longitude: loc.longitude,
-            timezone: loc.timezone,
-          ),
         ),
-      );
-      body = panchang.when(
-        loading: () => const LinearProgressIndicator(),
-        error: (_, _) => Text(t.panchangError),
-        data: (p) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              localizedTithi(l10n, p.tithi),
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            if (loc.city case final city? when city.isNotEmpty)
-              Text(city, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                _Tile(label: t.sunrise, value: p.sunrise),
-                const SizedBox(width: 8),
-                _Tile(
-                  label: t.rahuKaal,
-                  value: p.rahuKaal,
-                  color: const Color(0xFF2A1630),
-                ),
-                const SizedBox(width: 8),
-                _Tile(
-                  label: t.abhijit,
-                  value: p.muhurat,
-                  color: const Color(0xFF14302A),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-    }
-
-    return _Section(
-      title: t.panchangTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          body,
-          const SizedBox(height: 4),
-          TextButton(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            onPressed: () => context.push('/muhurat'),
-            child: Text(t.panchangMore),
-          ),
-        ],
-      ),
+        ?trailing,
+      ],
     );
   }
 }
 
-class _Tile extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color? color;
-
-  const _Tile({required this.label, required this.value, this.color});
-
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: color ?? AppColors.surfaceLight,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            value,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-class _UpNextCard extends ConsumerWidget {
-  const _UpNextCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = PoojaText.of(context);
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final bookings = ref.watch(panditHubBookingsProvider).value ?? const [];
-    final soon = DateTime.now().subtract(const Duration(hours: 6));
-    final next =
-        (bookings
-                .where((b) => b.status.isOpen && b.slotStart.isAfter(soon))
-                .toList()
-              ..sort((a, b) => a.slotStart.compareTo(b.slotStart)))
-            .firstOrNull;
-
-    if (next == null) {
-      return _Section(
-        title: t.noBookingTitle,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(t.noBookingBody, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () => context.go('/pandit'),
-              child: Text(t.findPandit),
-            ),
-          ],
-        ),
-      );
-    }
-
-    final when = formatSlot(
-      context,
-      next.slotStart,
-      bookingZone(next, ref.watch(viewerTimeZoneProvider)),
-    );
-    return _Section(
-      title: t.upNext,
-      color: const Color(0xFF14302A),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            poojaLabel(l10n, next.pooja),
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            [
-              when,
-              next.isOnline ? t.online : t.atHome,
-              ?next.panditName,
-            ].join(' · '),
-            style: theme.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              if (next.status.isConfirmed) ...[
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () => context.push('/pandit/vidhi/${next.id}'),
-                    child: Text(t.followLive),
-                  ),
-                ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () =>
-                      context.push('/pandit/bookings?id=${next.id}'),
-                  child: Text(t.bookingDetails),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FamilyWeekCard extends ConsumerWidget {
-  const _FamilyWeekCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = PoojaText.of(context);
-    final upcoming = ref.watch(upcomingFamilyDatesProvider).value ?? const [];
-    final limit = DateTime.now().add(const Duration(days: 45));
-    final soon = [
-      for (final u in upcoming)
-        if (u.next != null && u.next!.isBefore(limit)) u,
-    ].take(3).toList();
-
-    return _Section(
-      title: t.familyComingUp,
-      trailing: TextButton(
-        onPressed: () => context.go('/family'),
-        child: Text(t.seeAll),
-      ),
-      child: soon.isEmpty
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(t.familyEmpty),
-                const SizedBox(height: 10),
-                OutlinedButton.icon(
-                  onPressed: () => context.push('/family/date'),
-                  icon: const Icon(Icons.add_rounded),
-                  label: Text(t.addDate),
-                ),
-              ],
-            )
-          : Column(
-              children: [
-                for (final u in soon) FamilyDateTile(item: u, compact: true),
-              ],
-            ),
-    );
-  }
-}
+// ---------------------------------------------------------------- sadhana
 
 class _SadhanaCard extends ConsumerWidget {
   const _SadhanaCard();
@@ -395,9 +293,10 @@ class _SadhanaCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final log = ref.watch(sadhanaProvider).value;
     final today = DateTime.now();
-    final done = log?.on(today) ?? const {};
+    final done = log?.on(today) ?? const <SadhanaItem>{};
     final streak = log?.streak(today) ?? 0;
     final notifier = ref.read(sadhanaProvider.notifier);
+    final total = SadhanaItem.values.length;
 
     final festivals =
         ref.watch(upcomingFestivalsProvider).value?.observances ?? const [];
@@ -406,152 +305,766 @@ class _SadhanaCard extends ConsumerWidget {
         .where((o) => o.id.isMajorFestival && !o.date.isBefore(start))
         .firstOrNull;
 
-    Widget item(
-      SadhanaItem key,
-      IconData icon,
-      String title,
-      String sub,
-      VoidCallback? open,
-    ) {
-      final isDone = done.contains(key);
-      return ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: Checkbox(
-          value: isDone,
-          onChanged: (v) => notifier.set(key, v ?? false),
-        ),
-        title: Text(title),
-        subtitle: Text(sub),
-        trailing: open == null
-            ? Icon(icon, color: AppColors.textMuted)
-            : IconButton(
-                icon: Icon(icon, color: AppColors.primary),
-                onPressed: open,
-              ),
-        onTap: open ?? () => notifier.set(key, !isDone),
-      );
-    }
-
-    return _Section(
-      title: t.sadhanaTitle,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.local_fire_department_rounded,
-            color: AppColors.primary,
-            size: 20,
-          ),
-          const SizedBox(width: 4),
-          Text(
-            t.streak(streak),
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: AppColors.primary,
-            ),
-          ),
-        ],
-      ),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+      decoration: _heroDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.sadhanaDone(done.length, SadhanaItem.values.length)),
-          item(
-            SadhanaItem.japa,
-            Icons.radio_button_checked_rounded,
-            t.japaTitle,
-            t.japaSub,
-            () => context.push('/japa'),
+          Row(
+            children: [
+              _ProgressRing(done: done.length, total: total),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.sadhanaTitle,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      done.length == total ? t.allDone : t.sadhanaSubtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _StreakChip(text: t.streak(streak), lit: streak > 0),
+                  ],
+                ),
+              ),
+            ],
           ),
-          item(
-            SadhanaItem.diya,
-            Icons.light_mode_outlined,
-            t.diyaTitle,
-            t.diyaSub,
-            null,
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _RitualTile(
+                  icon: Icons.radio_button_checked_rounded,
+                  label: t.japaShort,
+                  done: done.contains(SadhanaItem.japa),
+                  onTap: () => context.push('/japa'),
+                  onLongPress: () => notifier.set(
+                    SadhanaItem.japa,
+                    !done.contains(SadhanaItem.japa),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _RitualTile(
+                  icon: Icons.local_fire_department_rounded,
+                  label: t.diyaShort,
+                  done: done.contains(SadhanaItem.diya),
+                  onTap: () => notifier.set(
+                    SadhanaItem.diya,
+                    !done.contains(SadhanaItem.diya),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _RitualTile(
+                  icon: Icons.menu_book_rounded,
+                  label: nextFestival == null
+                      ? t.vidhiShort
+                      : l10n.festivalName(nextFestival.id.name),
+                  done: done.contains(SadhanaItem.vidhi),
+                  onTap: () {
+                    notifier.set(SadhanaItem.vidhi, true);
+                    context.push(
+                      nextFestival == null
+                          ? '/festivals'
+                          : pujaGuidePath(nextFestival.id, nextFestival.date),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
-          item(
-            SadhanaItem.vidhi,
-            Icons.menu_book_outlined,
-            t.vidhiTitle,
-            nextFestival == null
-                ? t.vidhiSubNone
-                : t.vidhiSub(l10n.festivalName(nextFestival.id.name)),
-            () {
-              notifier.set(SadhanaItem.vidhi, true);
-              context.push(
-                nextFestival == null
-                    ? '/festivals'
-                    : pujaGuidePath(nextFestival.id, nextFestival.date),
-              );
-            },
+          const SizedBox(height: 10),
+          Text(
+            t.streakNote,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: AppColors.textMuted,
+            ),
           ),
-          Text(t.streakNote, style: theme.textTheme.bodySmall),
         ],
       ),
     );
   }
 }
 
-class _VastuCard extends ConsumerWidget {
-  const _VastuCard();
+class _ProgressRing extends StatelessWidget {
+  final int done;
+  final int total;
+
+  const _ProgressRing({required this.done, required this.total});
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 66,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(end: total == 0 ? 0 : done / total),
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, _) => CustomPaint(
+        painter: _RingPainter(value),
+        child: Center(
+          child: Text(
+            '$done/$total',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: AppColors.primaryLight,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _RingPainter extends CustomPainter {
+  final double progress;
+
+  _RingPainter(this.progress);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final inner = rect.deflate(5);
+    canvas.drawArc(
+      inner,
+      0,
+      2 * math.pi,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 7
+        ..color = AppColors.outline,
+    );
+    if (progress <= 0) return;
+    canvas.drawArc(
+      inner,
+      -math.pi / 2,
+      2 * math.pi * progress,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 7
+        ..shader = const SweepGradient(
+          colors: [AppColors.primaryLight, AppColors.primary],
+        ).createShader(inner),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) => old.progress != progress;
+}
+
+class _StreakChip extends StatelessWidget {
+  final String text;
+  final bool lit;
+
+  const _StreakChip({required this.text, required this.lit});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(20),
+      color: lit
+          ? AppColors.primary.withValues(alpha: 0.16)
+          : AppColors.surfaceLight,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.local_fire_department_rounded,
+          size: 16,
+          color: lit ? AppColors.primary : AppColors.textMuted,
+        ),
+        const SizedBox(width: 4),
+        Text(
+          text,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: lit ? AppColors.primaryLight : AppColors.textSecondary,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _RitualTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool done;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  const _RitualTile({
+    required this.icon,
+    required this.label,
+    required this.done,
+    required this.onTap,
+    this.onLongPress,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      checked: done,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          onLongPress: onLongPress,
+          borderRadius: BorderRadius.circular(16),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: done
+                  ? AppColors.success.withValues(alpha: 0.14)
+                  : AppColors.background.withValues(alpha: 0.45),
+              border: Border.all(
+                color: done
+                    ? AppColors.success.withValues(alpha: 0.6)
+                    : AppColors.outline,
+                width: 0.8,
+              ),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: done
+                        ? null
+                        : const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [AppColors.surfaceLight, AppColors.surface],
+                          ),
+                    color: done ? AppColors.success : null,
+                    border: done
+                        ? null
+                        : Border.all(
+                            color: AppColors.primary.withValues(alpha: 0.5),
+                            width: 0.8,
+                          ),
+                  ),
+                  child: Icon(
+                    done ? Icons.check_rounded : icon,
+                    size: 22,
+                    color: done ? AppColors.background : AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- family
+
+class _FamilyCard extends ConsumerWidget {
+  const _FamilyCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = PoojaText.of(context);
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final upcoming = ref.watch(upcomingFamilyDatesProvider).value ?? const [];
+    final limit = DateTime.now().add(const Duration(days: 60));
+    final soon = [
+      for (final u in upcoming)
+        if (u.next != null && u.next!.isBefore(limit)) u,
+    ].take(3).toList();
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 10, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SectionTitle(
+              icon: Icons.diversity_3_rounded,
+              title: t.familyComingUp,
+              subtitle: t.familyDatesHint,
+              color: AppColors.accent,
+              trailing: TextButton(
+                onPressed: () => context.go('/family'),
+                child: Text(t.seeAll),
+              ),
+            ),
+            const SizedBox(height: 10),
+            if (soon.isEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: Text(
+                  t.familyEmpty,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/family/date'),
+                icon: const Icon(Icons.add_rounded),
+                label: Text(t.addDate),
+              ),
+            ] else
+              for (final u in soon)
+                _FamilyDateRow(entry: u.entry, next: u.next!, t: t, l10n: l10n),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FamilyDateRow extends StatelessWidget {
+  final FamilyDate entry;
+  final DateTime next;
+  final PoojaText t;
+  final AppLocalizations l10n;
+
+  const _FamilyDateRow({
+    required this.entry,
+    required this.next,
+    required this.t,
+    required this.l10n,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final today = DateTime.now();
+    final days = DateTime(
+      next.year,
+      next.month,
+      next.day,
+    ).difference(DateTime(today.year, today.month, today.day)).inDays;
+    final soon = days <= 7;
+
+    return InkWell(
+      onTap: () => context.go('/family'),
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            Container(
+              width: 50,
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                color: soon
+                    ? AppColors.primary.withValues(alpha: 0.16)
+                    : AppColors.surfaceLight,
+                border: Border.all(
+                  color: soon
+                      ? AppColors.primary.withValues(alpha: 0.5)
+                      : AppColors.outline,
+                  width: 0.8,
+                ),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    DateFormat.MMM(l10n.localeName).format(next).toUpperCase(),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: soon ? AppColors.primary : AppColors.textSecondary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    '${next.day}',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    entry.person,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    '${t.kindName(entry.kind.name)} · ${t.inDays(days)}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- tiles
+
+class _VastuTile extends ConsumerWidget {
+  const _VastuTile();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = PoojaText.of(context);
     final theme = Theme.of(context);
-    final plans = ref.watch(vastuLayoutsProvider).value ?? const [];
-    final plan = plans.firstOrNull;
+    final plan =
+        (ref.watch(vastuLayoutsProvider).value ?? const []).firstOrNull;
     int? score;
     if (plan != null) {
       try {
         score = VastuAnalysis.of(plan).score;
       } catch (_) {}
     }
+    const blue = Color(0xFF8EC9FF);
 
-    return _Section(
-      title: t.homeVastu,
-      color: const Color(0xFF14304A),
-      child: Row(
-        children: [
-          if (score != null) ...[
-            Container(
-              width: 64,
-              height: 64,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF8EC9FF), width: 5),
-              ),
-              child: Text(
-                '$score',
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const SizedBox(width: 14),
-          ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  plan == null ? t.vastuEmpty : plan.name,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  onPressed: () => context.push(
-                    plan == null
-                        ? '/vastu/plans/new'
-                        : '/vastu/plans/${plan.id}',
+    return _Tile(
+      glow: blue,
+      onTap: () => context.push(
+        plan == null ? '/vastu/plans/new' : '/vastu/plans/${plan.id}',
+      ),
+      children: [
+        SizedBox.square(
+          dimension: 54,
+          child: score == null
+              ? Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: blue.withValues(alpha: 0.14),
                   ),
-                  child: Text(plan == null ? t.vastuAdd : t.vastuOpen),
+                  child: const Icon(Icons.home_work_rounded, color: blue),
+                )
+              : CustomPaint(
+                  painter: _ScorePainter(score / 100, blue),
+                  child: Center(
+                    child: Text(
+                      '$score',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
                 ),
-              ],
+        ),
+        const SizedBox(height: 10),
+        Text(
+          score == null ? t.homeVastu : t.vastuScoreLabel,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          plan == null ? t.vastuEmpty : plan.name,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          plan == null ? t.vastuAdd : t.vastuOpen,
+          style: theme.textTheme.labelLarge?.copyWith(color: blue),
+        ),
+      ],
+    );
+  }
+}
+
+class _PanditTile extends StatelessWidget {
+  const _PanditTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = PoojaText.of(context);
+    final theme = Theme.of(context);
+    return _Tile(
+      glow: AppColors.primary,
+      onTap: () => context.go('/pandit'),
+      children: [
+        Container(
+          width: 54,
+          height: 54,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.primaryLight, AppColors.primary],
             ),
           ),
-        ],
+          child: const Icon(
+            Icons.temple_hindu_rounded,
+            color: AppColors.onPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          t.panditCardTitle,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          t.welcomePoint1,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          t.findPandit,
+          style: theme.textTheme.labelLarge?.copyWith(color: AppColors.primary),
+        ),
+      ],
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  final Color glow;
+  final VoidCallback onTap;
+  final List<Widget> children;
+
+  const _Tile({
+    required this.glow,
+    required this.onTap,
+    required this.children,
+  });
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Ink(
+        height: 172,
+        padding: const EdgeInsets.all(14),
+        decoration: _heroDecoration(glow: glow),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: children,
+        ),
+      ),
+    ),
+  );
+}
+
+class _ScorePainter extends CustomPainter {
+  final double progress;
+  final Color color;
+
+  _ScorePainter(this.progress, this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final inner = (Offset.zero & size).deflate(4);
+    canvas.drawArc(
+      inner,
+      0,
+      2 * math.pi,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6
+        ..color = AppColors.outline,
+    );
+    canvas.drawArc(
+      inner,
+      -math.pi / 2,
+      2 * math.pi * progress.clamp(0, 1),
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 6
+        ..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ScorePainter old) =>
+      old.progress != progress || old.color != color;
+}
+
+// ---------------------------------------------------------------- shortcuts
+
+class _Shortcuts extends StatelessWidget {
+  final PoojaText t;
+  final AppLocalizations l10n;
+
+  const _Shortcuts({required this.t, required this.l10n});
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <(IconData, String, VoidCallback, bool)>[
+      (
+        Icons.temple_hindu_rounded,
+        t.findPandit,
+        () => context.go('/pandit'),
+        true,
+      ),
+      (
+        Icons.event_available_rounded,
+        t.myBookings,
+        () => context.push('/pandit/bookings'),
+        false,
+      ),
+      (
+        Icons.celebration_outlined,
+        t.festivals,
+        () => context.go('/festivals'),
+        false,
+      ),
+      (
+        Icons.calendar_month,
+        l10n.muhuratPlannerTitle,
+        () => context.push('/muhurat'),
+        false,
+      ),
+      (
+        Icons.explore_outlined,
+        l10n.vastuCompassTitle,
+        () => context.push('/vastu/compass'),
+        false,
+      ),
+      (
+        Icons.architecture_rounded,
+        t.floorPlan,
+        () => context.push('/vastu/plans'),
+        false,
+      ),
+      (
+        Icons.radio_button_checked_rounded,
+        t.japaPage,
+        () => context.push('/japa'),
+        false,
+      ),
+      (
+        Icons.diversity_3_rounded,
+        t.tabFamily,
+        () => context.go('/family'),
+        false,
+      ),
+    ];
+
+    return SizedBox(
+      height: 112,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 6),
+        itemBuilder: (context, i) {
+          final (icon, label, onTap, highlight) = items[i];
+          return SizedBox(
+            width: 80,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: highlight
+                              ? const [
+                                  AppColors.primaryLight,
+                                  AppColors.primary,
+                                ]
+                              : const [
+                                  AppColors.surfaceLight,
+                                  AppColors.surface,
+                                ],
+                        ),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.5),
+                          width: 0.8,
+                        ),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: 24,
+                        color: highlight
+                            ? AppColors.onPrimary
+                            : AppColors.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      label,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        height: 1.2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

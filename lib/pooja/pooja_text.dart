@@ -93,6 +93,20 @@ class PoojaText {
       ? 'Tomorrow'
       : 'In $days days';
 
+  // ---- Today, extra
+  String get sadhanaSubtitle => 'About 5 minutes, at your own pace';
+  String get japaShort => 'Japa 108';
+  String get diyaShort => 'Diya';
+  String get vidhiShort => 'Festival';
+  String get allDone => 'All done today. Well kept!';
+  String get festivals => 'Festivals';
+  String get floorPlan => 'Floor plan';
+  String get myBookings => 'My bookings';
+  String get vastuScoreLabel => 'Vastu score';
+  String get familyDatesHint => 'Shraddh, tithi birthdays, samskaras';
+  String get kindHelp =>
+      'Samskaras: namkaran, annaprashan, mundan, vidyarambh, upanayan…';
+
   // ---- Family
   String get familyTitle => 'Family';
   String get members => 'Family members';
@@ -141,9 +155,9 @@ class PoojaText {
   String get kind => 'What is it';
   String kindName(String key) => switch (key) {
     'shraddh' => 'Shraddh (remembrance)',
-    'birthday' => 'Birthday by tithi',
-    'anniversary' => 'Anniversary by tithi',
-    'samskara' => 'Samskara (mundan, namkaran…)',
+    'birthday' => 'Birthday',
+    'anniversary' => 'Anniversary',
+    'samskara' => 'Samskara',
     _ => 'Other',
   };
   String get byTithi => 'By Hindu calendar';
@@ -297,6 +311,30 @@ class _PoojaTextHi extends PoojaText {
       : '$days दिन में';
 
   @override
+  String get sadhanaSubtitle => 'लगभग 5 मिनट, अपनी गति से';
+  @override
+  String get japaShort => 'जप 108';
+  @override
+  String get diyaShort => 'दीया';
+  @override
+  String get vidhiShort => 'त्योहार';
+  @override
+  String get allDone => 'आज की साधना पूरी। बहुत बढ़िया!';
+  @override
+  String get festivals => 'त्योहार';
+  @override
+  String get floorPlan => 'नक्शा';
+  @override
+  String get myBookings => 'मेरी बुकिंग';
+  @override
+  String get vastuScoreLabel => 'वास्तु स्कोर';
+  @override
+  String get familyDatesHint => 'श्राद्ध, तिथि से जन्मदिन, संस्कार';
+  @override
+  String get kindHelp =>
+      'संस्कार: नामकरण, अन्नप्राशन, मुंडन, विद्यारंभ, उपनयन…';
+
+  @override
   String get familyTitle => 'परिवार';
   @override
   String get members => 'परिवार के सदस्य';
@@ -372,9 +410,9 @@ class _PoojaTextHi extends PoojaText {
   @override
   String kindName(String key) => switch (key) {
     'shraddh' => 'श्राद्ध',
-    'birthday' => 'तिथि से जन्मदिन',
-    'anniversary' => 'तिथि से वर्षगाँठ',
-    'samskara' => 'संस्कार (मुंडन, नामकरण…)',
+    'birthday' => 'जन्मदिन',
+    'anniversary' => 'वर्षगाँठ',
+    'samskara' => 'संस्कार',
     _ => 'अन्य',
   };
   @override

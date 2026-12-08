@@ -118,7 +118,10 @@ class _FamilyDatePageState extends ConsumerState<FamilyDatePage> {
             const SizedBox(height: 16),
             DropdownButtonFormField<FamilyDateKind>(
               initialValue: _kind,
-              decoration: InputDecoration(labelText: t.kind),
+              decoration: InputDecoration(
+                labelText: t.kind,
+                helperText: t.kindHelp,
+              ),
               items: [
                 for (final k in FamilyDateKind.values)
                   DropdownMenuItem(value: k, child: Text(t.kindName(k.name))),

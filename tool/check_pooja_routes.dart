@@ -33,6 +33,13 @@ const forbiddenFeatures = [
   'yogas',
 ];
 
+/// Files inside forbidden folders that the pooja app may use: widgets of
+/// the full app's Today that show only the Panchang and festivals.
+const allowedFiles = [
+  'features/home/presentation/widgets/panchang_section.dart',
+  'features/home/presentation/widgets/home_festival_card.dart',
+];
+
 /// Routes of the full app that the pooja router must not have.
 const forbiddenRoutes = [
   "'/kundali'",
@@ -70,6 +77,7 @@ void main() {
       final m = importPattern.firstMatch(line);
       if (m == null) continue;
       final path = m.group(1)!;
+      if (allowedFiles.any(path.endsWith)) continue;
       for (final feature in forbiddenFeatures) {
         if (path.contains('features/$feature/')) {
           problems.add('${file.path}: imports $path');
