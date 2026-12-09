@@ -107,6 +107,32 @@ class PoojaText {
   String get kindHelp =>
       'Samskaras: namkaran, annaprashan, mundan, vidyarambh, upanayan…';
 
+  // ---- Today, sky and diya
+  String skyGreeting(int hour) => hour >= 4 && hour < 11
+      ? 'Shubh prabhat'
+      : hour < 16
+      ? 'Namaste'
+      : hour < 20
+      ? 'Shubh sandhya'
+      : 'Shubh ratri';
+  String get diyaTapToLight => 'Tap the diya to light it';
+  String get diyaLit => 'Your diya is lit';
+  String get diyaLitSub => 'May your home be filled with light';
+  String get daysToGo => 'days to go';
+  String get daysToGoOne => 'day to go';
+  String get festivalIsToday => 'Today';
+  String get nextFestival => 'Next festival';
+  String get pujaVidhi => 'Puja vidhi';
+  String get nowBadge => 'Now';
+  String get overBadge => 'Over';
+  String get nakshatra => 'Nakshatra';
+  String get sunset => 'Sunset';
+  String get familyAddShort => 'Add a date';
+  String get exploreTitle => 'Explore';
+  String get vastuCardSub => 'Directions, entrance and a score for every room';
+  String get retry => 'Try again';
+  String get bookShort => 'Book pandit';
+
   // ---- Family
   String get familyTitle => 'Family';
   String get members => 'Family members';
@@ -333,6 +359,49 @@ class _PoojaTextHi extends PoojaText {
   @override
   String get kindHelp =>
       'संस्कार: नामकरण, अन्नप्राशन, मुंडन, विद्यारंभ, उपनयन…';
+
+  @override
+  String skyGreeting(int hour) => hour >= 4 && hour < 11
+      ? 'शुभ प्रभात'
+      : hour < 16
+      ? 'नमस्ते'
+      : hour < 20
+      ? 'शुभ संध्या'
+      : 'शुभ रात्रि';
+  @override
+  String get diyaTapToLight => 'दीया जलाने के लिए उसे छुएँ';
+  @override
+  String get diyaLit => 'आपका दीया जल रहा है';
+  @override
+  String get diyaLitSub => 'आपका घर प्रकाश से भरा रहे';
+  @override
+  String get daysToGo => 'दिन बाकी';
+  @override
+  String get daysToGoOne => 'दिन बाकी';
+  @override
+  String get festivalIsToday => 'आज';
+  @override
+  String get nextFestival => 'अगला त्योहार';
+  @override
+  String get pujaVidhi => 'पूजा विधि';
+  @override
+  String get nowBadge => 'अभी';
+  @override
+  String get overBadge => 'बीत गया';
+  @override
+  String get nakshatra => 'नक्षत्र';
+  @override
+  String get sunset => 'सूर्यास्त';
+  @override
+  String get familyAddShort => 'तिथि जोड़ें';
+  @override
+  String get exploreTitle => 'और देखें';
+  @override
+  String get vastuCardSub => 'दिशाएँ, मुख्य द्वार और हर कमरे का स्कोर';
+  @override
+  String get retry => 'फिर कोशिश करें';
+  @override
+  String get bookShort => 'पंडित बुलाएँ';
 
   @override
   String get familyTitle => 'परिवार';
