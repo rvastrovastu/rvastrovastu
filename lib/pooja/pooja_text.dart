@@ -18,7 +18,7 @@ class PoojaText {
   String get tabToday => 'Today';
   String get tabCalendar => 'Calendar';
   String get tabPoojas => 'Poojas';
-  String get tabHome => 'Home';
+  String get tabHome => 'Vastu';
   String get tabFamily => 'Family';
 
   // ---- Welcome
@@ -218,7 +218,7 @@ class _PoojaTextHi extends PoojaText {
   @override
   String get tabPoojas => 'पूजा';
   @override
-  String get tabHome => 'घर';
+  String get tabHome => 'वास्तु';
   @override
   String get tabFamily => 'परिवार';
 
