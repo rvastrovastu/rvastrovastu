@@ -38,6 +38,8 @@ const forbiddenFeatures = [
 const allowedFiles = [
   'features/home/presentation/widgets/panchang_section.dart',
   'features/home/presentation/widgets/home_festival_card.dart',
+  // Planet names only (Sun, Venus…) for the Hora on Today.
+  'features/astrology/presentation/utils/astrology_localization.dart',
 ];
 
 /// Routes of the full app that the pooja router must not have.

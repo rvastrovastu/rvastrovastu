@@ -151,6 +151,24 @@ const poojaTextBn = <String, String>{
   'kind_other': 'অন্যান্য',
   'malaDone1': '1 মালা সম্পূর্ণ',
   'malaDoneN': '{n} মালা সম্পূর্ণ',
+  'choghadiya': 'চৌঘড়িয়া',
+  'hora': 'হোরা',
+  'skyTitle': 'আজকের গ্রহ',
+  'skySubtitle': 'এই মুহূর্তে আকাশে প্রতিটি গ্রহ কোথায়',
+  'skyMoonLine': 'চন্দ্র {nakshatra}-এ {time} পর্যন্ত, তারপর {next}',
+  'skyNextChange': 'পরবর্তী: {date}-এ {planet} {sign}-এ',
+  'skyMovesOn': '{date} থেকে {sign}',
+  'skyRetro': 'বক্রী',
+  'skyPada': 'পাদ {n}',
+  'skyComingUp': 'আসন্ন রাশি পরিবর্তন',
+  'skyNoChanges': 'আগামী 90 দিনে কোনো রাশি পরিবর্তন নেই।',
+  'skyNote':
+      'সুইস এফিমেরিস থেকে নিরয়ন (লাহিড়ী) অবস্থান, ছাপা পঞ্জিকার মতো। শুধু তথ্য, কোনো ভবিষ্যদ্বাণী নয়।',
+  'skyNotify': 'গ্রহ রাশি বদলালে জানাবেন',
+  'skyNotifySub':
+      'প্রতিটি পরিবর্তনের সকালে একটি বিজ্ঞপ্তি। চন্দ্র বাদ: সে প্রতি 2–3 দিনে বদলায়।',
+  'skyNotifyBody': '{time}-এ। সব গ্রহ কোথায় দেখতে আজ খুলুন।',
+  'skyEnters': '{planet}-এর {sign}-এ প্রবেশ',
 };
 
 const poojaAppBn = <String, String>{

@@ -151,6 +151,25 @@ const poojaTextTe = <String, String>{
   'kind_other': 'ఇతర',
   'malaDone1': '1 మాల పూర్తి',
   'malaDoneN': '{n} మాలలు పూర్తి',
+  'choghadiya': 'చౌఘడియా',
+  'hora': 'హోర',
+  'skyTitle': 'ఈరోజు గ్రహాలు',
+  'skySubtitle': 'ఇప్పుడు ఆకాశంలో ప్రతి గ్రహం ఎక్కడ ఉంది',
+  'skyMoonLine': 'చంద్రుడు {nakshatra}లో {time} వరకు, తర్వాత {next}',
+  'skyNextChange': 'తదుపరి: {date}న {planet} {sign}లోకి',
+  'skyMovesOn': '{date} నుండి {sign}',
+  'skyRetro': 'వక్రం',
+  'skyPada': 'పాదం {n}',
+  'skyComingUp': 'రాబోయే రాశి మార్పులు',
+  'skyNoChanges': 'రాబోయే 90 రోజుల్లో రాశి మార్పులు లేవు.',
+  'skyNote':
+      'స్విస్ ఎఫెమెరిస్ నుండి నిరయణ (లాహిరి) స్థానాలు, ముద్రించిన పంచాంగం లాగా. వాస్తవాలు మాత్రమే, ఫలితాలు కాదు.',
+  'skyNotify': 'గ్రహం రాశి మారినప్పుడు తెలియజేయి',
+  'skyNotifySub':
+      'ప్రతి మార్పు రోజు ఉదయం ఒక నోటిఫికేషన్. చంద్రుడిని చేర్చలేదు: అది ప్రతి 2–3 రోజులకు మారుతుంది.',
+  'skyNotifyBody':
+      '{time}కి. అన్ని గ్రహాలు ఎక్కడ ఉన్నాయో చూడటానికి ఈరోజు తెరవండి.',
+  'skyEnters': '{planet} {sign}లో ప్రవేశం',
 };
 
 const poojaAppTe = <String, String>{

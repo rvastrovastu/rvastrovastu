@@ -152,6 +152,24 @@ const poojaTextPa = <String, String>{
   'kind_other': 'ਹੋਰ',
   'malaDone1': '1 ਮਾਲਾ ਪੂਰੀ',
   'malaDoneN': '{n} ਮਾਲਾ ਪੂਰੀਆਂ',
+  'choghadiya': 'ਚੌਘੜੀਆ',
+  'hora': 'ਹੋਰਾ',
+  'skyTitle': 'ਅੱਜ ਦੇ ਗ੍ਰਹਿ',
+  'skySubtitle': 'ਇਸ ਵੇਲੇ ਅਸਮਾਨ ਵਿੱਚ ਹਰ ਗ੍ਰਹਿ ਕਿੱਥੇ ਹੈ',
+  'skyMoonLine': 'ਚੰਨ {nakshatra} ਵਿੱਚ {time} ਤੱਕ, ਫਿਰ {next}',
+  'skyNextChange': 'ਅਗਲਾ: {planet} {date} ਨੂੰ {sign} ਵਿੱਚ',
+  'skyMovesOn': '{date} ਤੋਂ {sign}',
+  'skyRetro': 'ਵਕਰੀ',
+  'skyPada': 'ਪਦ {n}',
+  'skyComingUp': 'ਆਉਣ ਵਾਲੇ ਰਾਸ਼ੀ ਬਦਲਾਅ',
+  'skyNoChanges': 'ਅਗਲੇ 90 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਰਾਸ਼ੀ ਬਦਲਾਅ ਨਹੀਂ।',
+  'skyNote':
+      'ਸਵਿਸ ਐਫੇਮੇਰਿਸ ਤੋਂ ਨਿਰਯਨ (ਲਾਹਿੜੀ) ਸਥਿਤੀ, ਛਪੇ ਪੰਚਾਂਗ ਵਾਂਗ। ਸਿਰਫ਼ ਤੱਥ, ਕੋਈ ਭਵਿੱਖਬਾਣੀ ਨਹੀਂ।',
+  'skyNotify': 'ਗ੍ਰਹਿ ਰਾਸ਼ੀ ਬਦਲੇ ਤਾਂ ਦੱਸੋ',
+  'skyNotifySub':
+      'ਹਰ ਬਦਲਾਅ ਦੀ ਸਵੇਰ ਇੱਕ ਸੂਚਨਾ। ਚੰਨ ਸ਼ਾਮਲ ਨਹੀਂ: ਉਹ ਹਰ 2–3 ਦਿਨ ਬਦਲਦਾ ਹੈ।',
+  'skyNotifyBody': '{time} ਵਜੇ। ਸਾਰੇ ਗ੍ਰਹਿ ਕਿੱਥੇ ਹਨ ਦੇਖਣ ਲਈ ਅੱਜ ਖੋਲ੍ਹੋ।',
+  'skyEnters': '{planet} ਦਾ {sign} ਵਿੱਚ ਪ੍ਰਵੇਸ਼',
 };
 
 const poojaAppPa = <String, String>{

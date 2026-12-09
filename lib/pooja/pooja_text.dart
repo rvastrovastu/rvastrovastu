@@ -17,6 +17,10 @@ class PoojaText {
     poojaTextTables[Localizations.localeOf(context).languageCode] ?? const {},
   );
 
+  /// For places without a BuildContext, such as notifications.
+  factory PoojaText.forLanguage(String code) =>
+      PoojaText._(poojaTextTables[code] ?? const {});
+
   String _s(String key) => _table[key] ?? poojaTextTables['en']![key] ?? key;
   String _f(String key, Map<String, Object> values) =>
       fillPlaceholders(_s(key), values);
@@ -137,6 +141,33 @@ class PoojaText {
   String get mantra => _s('mantra');
   String get tapToCount => _s('tapToCount');
   String get reset => _s('reset');
+  String get choghadiya => _s('choghadiya');
+  String get hora => _s('hora');
+  String get skyTitle => _s('skyTitle');
+  String get skySubtitle => _s('skySubtitle');
+  String get skyRetro => _s('skyRetro');
+  String get skyComingUp => _s('skyComingUp');
+  String get skyNoChanges => _s('skyNoChanges');
+  String get skyNote => _s('skyNote');
+  String get skyNotify => _s('skyNotify');
+  String get skyNotifySub => _s('skyNotifySub');
+  String skyMoonLine({
+    required Object nakshatra,
+    required Object next,
+    required Object time,
+  }) => _f('skyMoonLine', {'nakshatra': nakshatra, 'next': next, 'time': time});
+  String skyNextChange({
+    required Object date,
+    required Object planet,
+    required Object sign,
+  }) => _f('skyNextChange', {'date': date, 'planet': planet, 'sign': sign});
+  String skyMovesOn({required Object date, required Object sign}) =>
+      _f('skyMovesOn', {'date': date, 'sign': sign});
+  String skyPada({required Object n}) => _f('skyPada', {'n': n});
+  String skyNotifyBody({required Object time}) =>
+      _f('skyNotifyBody', {'time': time});
+  String skyEnters({required Object planet, required Object sign}) =>
+      _f('skyEnters', {'planet': planet, 'sign': sign});
 
   String sadhanaDone(int done, int total) =>
       _f('sadhanaDone', {'done': done, 'total': total});

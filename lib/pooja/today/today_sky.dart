@@ -10,10 +10,13 @@ import '../../core/l10n/l10n_extension.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_logo.dart';
 import '../../core/widgets/moon_phase_disc.dart';
+import '../../features/astrology/presentation/utils/astrology_localization.dart';
 import '../../features/birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../features/panchang/domain/entities/daily_panchang.dart';
 import '../../features/panchang/domain/entities/daily_panchang_input.dart';
+import '../../features/panchang/domain/entities/day_divisions.dart';
 import '../../features/panchang/presentation/providers/daily_panchang_provider.dart';
+import '../../features/panchang/presentation/providers/day_divisions_provider.dart';
 import '../../features/panchang/presentation/providers/panchang_location_provider.dart';
 import '../../features/panchang/presentation/utils/panchang_localization.dart';
 import '../../features/panchang/presentation/widgets/share_panchang_button.dart';
@@ -180,27 +183,13 @@ class TodaySky extends ConsumerWidget {
                 ),
                 if (panchang != null) ...[
                   const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _TimeChip(
-                          icon: Icons.do_not_disturb_on_outlined,
-                          label: t.rahuKaal,
-                          value: panchang.rahuKaal,
-                          status: _status(panchang.rahuKaal, day, clock, t),
-                          warn: true,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _TimeChip(
-                          icon: Icons.auto_awesome_rounded,
-                          label: t.abhijit,
-                          value: panchang.muhurat,
-                          status: _status(panchang.muhurat, day, clock, t),
-                        ),
-                      ),
-                    ],
+                  _Timings(
+                    panchang: panchang,
+                    input: input,
+                    day: day,
+                    clock: clock,
+                    now: now,
+                    zone: zone,
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -227,8 +216,8 @@ class TodaySky extends ConsumerWidget {
                         ),
                       ),
                       TextButton.icon(
-                        onPressed: () => context.go('/festivals'),
-                        icon: const Icon(Icons.calendar_month, size: 16),
+                        onPressed: () => context.push('/muhurat'),
+                        icon: const Icon(Icons.schedule_rounded, size: 16),
                         label: Text(t.panchangMore),
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.primaryLight,
@@ -254,7 +243,7 @@ class TodaySky extends ConsumerWidget {
   }
 
   /// "Now" while a time window is on, "Over" once it has passed.
-  static String? _status(
+  static String? status(
     String range,
     DateTime day,
     DateTime clock,
@@ -345,6 +334,121 @@ enum SkyPhase {
       return frac(set, rise.add(const Duration(days: 1)));
     }
     return frac(set.subtract(const Duration(days: 1)), rise);
+  }
+}
+
+/// Rahu Kaal, Abhijit, the Choghadiya and the Hora running now. Each one
+/// opens its own part of the Muhurat page.
+class _Timings extends ConsumerWidget {
+  final DailyPanchang panchang;
+  final DailyPanchangInput? input;
+  final DateTime day;
+  final DateTime clock;
+  final DateTime now;
+  final tz.Location? zone;
+
+  const _Timings({
+    required this.panchang,
+    required this.input,
+    required this.day,
+    required this.clock,
+    required this.now,
+    required this.zone,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = PoojaText.of(context);
+    final l10n = context.l10n;
+    void open(String section) => context.push('/muhurat?section=$section');
+
+    final input = this.input;
+    final divisions = input == null
+        ? null
+        : ref.watch(dayDivisionsProvider(input)).value?.at(now)?.day;
+    TimedPeriod<Choghadiya>? choghadiya;
+    TimedPeriod<String>? hora;
+    if (divisions != null) {
+      for (final p in [
+        ...divisions.dayChoghadiya,
+        ...divisions.nightChoghadiya,
+      ]) {
+        if (p.contains(now)) choghadiya = p;
+      }
+      for (final p in [...divisions.dayHoras, ...divisions.nightHoras]) {
+        if (p.contains(now)) hora = p;
+      }
+    }
+    String range(TimedPeriod<Object?> p) {
+      final f = DateFormat.jm(l10n.localeName);
+      DateTime local(DateTime d) =>
+          zone == null ? d.toLocal() : tz.TZDateTime.from(d, zone!);
+      return '${f.format(local(p.start))} – ${f.format(local(p.end))}';
+    }
+
+    final quality = choghadiya?.value.quality;
+    final choghadiyaColor = switch (quality) {
+      ChoghadiyaQuality.good => AppColors.success,
+      ChoghadiyaQuality.bad => const Color(0xFFFF9C8A),
+      _ => AppColors.accent,
+    };
+
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _TimeChip(
+                icon: Icons.do_not_disturb_on_outlined,
+                label: t.rahuKaal,
+                value: panchang.rahuKaal,
+                status: TodaySky.status(panchang.rahuKaal, day, clock, t),
+                warn: true,
+                onTap: () => open('rahuKaal'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _TimeChip(
+                icon: Icons.auto_awesome_rounded,
+                label: t.abhijit,
+                value: panchang.muhurat,
+                status: TodaySky.status(panchang.muhurat, day, clock, t),
+                onTap: () => open('abhijit'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: _TimeChip(
+                icon: Icons.donut_large_rounded,
+                label: t.choghadiya,
+                value: choghadiya == null ? '—' : range(choghadiya),
+                status: choghadiya == null
+                    ? null
+                    : l10n.choghadiyaName(choghadiya.value.name),
+                accentColor: choghadiyaColor,
+                onTap: () => open('choghadiya'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _TimeChip(
+                icon: Icons.hourglass_bottom_rounded,
+                label: t.hora,
+                value: hora == null ? '—' : range(hora),
+                status: hora == null ? null : l10n.planetName(hora.value),
+                accentColor: AppColors.primaryLight,
+                onTap: () => open('hora'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -695,6 +799,8 @@ class _TimeChip extends StatelessWidget {
   final String value;
   final String? status;
   final bool warn;
+  final Color? accentColor;
+  final VoidCallback? onTap;
 
   const _TimeChip({
     required this.icon,
@@ -702,88 +808,105 @@ class _TimeChip extends StatelessWidget {
     required this.value,
     this.status,
     this.warn = false,
+    this.accentColor,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final live = status != null && status != PoojaText.of(context).overBadge;
-    final accent = warn ? const Color(0xFFFF9C8A) : AppColors.success;
+    final accent =
+        accentColor ?? (warn ? const Color(0xFFFF9C8A) : AppColors.success);
     final faded = status != null && !live;
 
     return Opacity(
       opacity: faded ? 0.6 : 1,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: live
-              ? accent.withValues(alpha: 0.18)
-              : Colors.white.withValues(alpha: 0.08),
-          border: Border.all(
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
             color: live
-                ? accent.withValues(alpha: 0.7)
-                : Colors.white.withValues(alpha: 0.14),
+                ? accent.withValues(alpha: 0.18)
+                : Colors.white.withValues(alpha: 0.08),
+            border: Border.all(
+              color: live
+                  ? accent.withValues(alpha: 0.7)
+                  : Colors.white.withValues(alpha: 0.14),
+            ),
           ),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 18, color: live ? accent : AppColors.primaryLight),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        label,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: Colors.white.withValues(alpha: 0.7),
-                        ),
-                      ),
-                      if (status != null) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 1,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            color: live
-                                ? accent
-                                : Colors.white.withValues(alpha: 0.2),
-                          ),
+          child: Row(
+            children: [
+              Icon(
+                icon,
+                size: 18,
+                color: live ? accent : AppColors.primaryLight,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
                           child: Text(
-                            status!,
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.labelSmall?.copyWith(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              color: live ? AppColors.background : Colors.white,
+                              color: Colors.white.withValues(alpha: 0.7),
                             ),
                           ),
                         ),
+                        if (status != null) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 1,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: live
+                                  ? accent
+                                  : Colors.white.withValues(alpha: 0.2),
+                            ),
+                            child: Text(
+                              status!,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                color: live
+                                    ? AppColors.background
+                                    : Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      value,
-                      maxLines: 1,
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
+                    ),
+                    const SizedBox(height: 2),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        value,
+                        maxLines: 1,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

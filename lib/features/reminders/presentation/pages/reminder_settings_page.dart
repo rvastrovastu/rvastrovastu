@@ -5,6 +5,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/reminder_settings.dart';
 import '../providers/reminder_providers.dart';
 import '../../../../core/config/app_edition.dart';
+import '../../../../pooja/pooja_text.dart';
 
 class ReminderSettingsPage extends ConsumerWidget {
   const ReminderSettingsPage({super.key});
@@ -125,6 +126,20 @@ class _SettingsList extends ConsumerWidget {
                 onChanged: (value) =>
                     _save(context, ref, settings.copyWith(vratsEnabled: value)),
               ),
+              // The App Store pooja app: plain planet sign changes only.
+              if (AppEdition.pooja)
+                SwitchListTile(
+                  key: const ValueKey('skySwitch'),
+                  secondary: const Icon(Icons.public_rounded),
+                  title: Text(PoojaText.of(context).skyNotify),
+                  subtitle: Text(PoojaText.of(context).skyNotifySub),
+                  value: settings.transitsEnabled,
+                  onChanged: (value) => _save(
+                    context,
+                    ref,
+                    settings.copyWith(transitsEnabled: value),
+                  ),
+                ),
               // Chart-based reminders: not in the App Store pooja app.
               if (!AppEdition.pooja) ...[
                 SwitchListTile(

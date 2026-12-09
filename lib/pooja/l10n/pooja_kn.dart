@@ -151,6 +151,25 @@ const poojaTextKn = <String, String>{
   'kind_other': 'ಇತರ',
   'malaDone1': '1 ಮಾಲೆ ಮುಗಿದಿದೆ',
   'malaDoneN': '{n} ಮಾಲೆಗಳು ಮುಗಿದಿವೆ',
+  'choghadiya': 'ಚೌಘಡಿಯಾ',
+  'hora': 'ಹೋರಾ',
+  'skyTitle': 'ಇಂದಿನ ಗ್ರಹಗಳು',
+  'skySubtitle': 'ಈಗ ಆಕಾಶದಲ್ಲಿ ಪ್ರತಿ ಗ್ರಹ ಎಲ್ಲಿದೆ',
+  'skyMoonLine': 'ಚಂದ್ರ {nakshatra} ದಲ್ಲಿ {time} ವರೆಗೆ, ನಂತರ {next}',
+  'skyNextChange': 'ಮುಂದೆ: {date} ರಂದು {planet} {sign} ಗೆ',
+  'skyMovesOn': '{date} ರಿಂದ {sign}',
+  'skyRetro': 'ವಕ್ರ',
+  'skyPada': 'ಪಾದ {n}',
+  'skyComingUp': 'ಮುಂಬರುವ ರಾಶಿ ಬದಲಾವಣೆಗಳು',
+  'skyNoChanges': 'ಮುಂದಿನ 90 ದಿನಗಳಲ್ಲಿ ರಾಶಿ ಬದಲಾವಣೆ ಇಲ್ಲ.',
+  'skyNote':
+      'ಸ್ವಿಸ್ ಎಫೆಮೆರಿಸ್‌ನಿಂದ ನಿರಯಣ (ಲಾಹಿರಿ) ಸ್ಥಾನಗಳು, ಮುದ್ರಿತ ಪಂಚಾಂಗದಂತೆ. ಕೇವಲ ಸತ್ಯಾಂಶಗಳು, ಭವಿಷ್ಯ ಇಲ್ಲ.',
+  'skyNotify': 'ಗ್ರಹ ರಾಶಿ ಬದಲಿಸಿದಾಗ ತಿಳಿಸಿ',
+  'skyNotifySub':
+      'ಪ್ರತಿ ಬದಲಾವಣೆಯ ಬೆಳಿಗ್ಗೆ ಒಂದು ಸೂಚನೆ. ಚಂದ್ರನನ್ನು ಬಿಡಲಾಗಿದೆ: ಅದು ಪ್ರತಿ 2–3 ದಿನಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ.',
+  'skyNotifyBody':
+      '{time} ಕ್ಕೆ. ಎಲ್ಲಾ ಗ್ರಹಗಳು ಎಲ್ಲಿವೆ ಎಂದು ನೋಡಲು ಇಂದು ತೆರೆಯಿರಿ.',
+  'skyEnters': '{planet} {sign} ಪ್ರವೇಶ',
 };
 
 const poojaAppKn = <String, String>{

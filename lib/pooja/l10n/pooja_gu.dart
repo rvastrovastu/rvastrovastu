@@ -150,6 +150,24 @@ const poojaTextGu = <String, String>{
   'kind_other': 'અન્ય',
   'malaDone1': '1 માળા પૂરી',
   'malaDoneN': '{n} માળા પૂરી',
+  'choghadiya': 'ચોઘડિયું',
+  'hora': 'હોરા',
+  'skyTitle': 'આજના ગ્રહો',
+  'skySubtitle': 'અત્યારે આકાશમાં દરેક ગ્રહ ક્યાં છે',
+  'skyMoonLine': 'ચંદ્ર {nakshatra} માં {time} સુધી, પછી {next}',
+  'skyNextChange': 'આગળ: {planet} {date} ના રોજ {sign} માં',
+  'skyMovesOn': '{date} થી {sign}',
+  'skyRetro': 'વક્રી',
+  'skyPada': 'પદ {n}',
+  'skyComingUp': 'આવનારા રાશિ પરિવર્તન',
+  'skyNoChanges': 'આગામી 90 દિવસમાં કોઈ રાશિ પરિવર્તન નથી.',
+  'skyNote':
+      'સ્વિસ એફેમેરિસ પરથી નિરયન (લાહિરી) સ્થિતિ, છાપેલા પંચાંગ જેવી. ફક્ત હકીકતો, કોઈ ભવિષ્યવાણી નહીં.',
+  'skyNotify': 'ગ્રહ રાશિ બદલે ત્યારે જણાવો',
+  'skyNotifySub':
+      'દરેક પરિવર્તનની સવારે એક સૂચના. ચંદ્ર સામેલ નથી: તે દર 2–3 દિવસે બદલાય છે.',
+  'skyNotifyBody': '{time} વાગ્યે. બધા ગ્રહો ક્યાં છે તે જોવા આજ ખોલો.',
+  'skyEnters': '{planet} નો {sign} માં પ્રવેશ',
 };
 
 const poojaAppGu = <String, String>{

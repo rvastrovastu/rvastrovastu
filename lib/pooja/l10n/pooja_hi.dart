@@ -151,6 +151,24 @@ const poojaTextHi = <String, String>{
   'kind_other': 'अन्य',
   'malaDone1': '1 माला पूरी',
   'malaDoneN': '{n} माला पूरी',
+  'choghadiya': 'चौघड़िया',
+  'hora': 'होरा',
+  'skyTitle': 'आज के ग्रह',
+  'skySubtitle': 'इस समय आकाश में हर ग्रह कहाँ है',
+  'skyMoonLine': 'चंद्रमा {nakshatra} में {time} तक, फिर {next}',
+  'skyNextChange': 'अगला: {planet} {date} को {sign} में',
+  'skyMovesOn': '{date} से {sign}',
+  'skyRetro': 'वक्री',
+  'skyPada': 'पाद {n}',
+  'skyComingUp': 'आने वाले राशि परिवर्तन',
+  'skyNoChanges': 'अगले 90 दिनों में कोई राशि परिवर्तन नहीं।',
+  'skyNote':
+      'स्विस एफ़ेमेरिस से निरयण (लाहिड़ी) स्थिति, जैसे छपे पंचांग में। केवल तथ्य, कोई भविष्यवाणी नहीं।',
+  'skyNotify': 'ग्रह के राशि बदलने पर बताएँ',
+  'skyNotifySub':
+      'हर परिवर्तन की सुबह एक सूचना। चंद्रमा शामिल नहीं: वह हर 2–3 दिन में बदलता है।',
+  'skyNotifyBody': '{time} पर। सभी ग्रह कहाँ हैं, देखने के लिए आज खोलें।',
+  'skyEnters': '{planet} का {sign} में प्रवेश',
 };
 
 const poojaAppHi = <String, String>{

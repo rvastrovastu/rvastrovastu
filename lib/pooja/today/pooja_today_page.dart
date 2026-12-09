@@ -24,6 +24,8 @@ import '../../l10n/app_localizations.dart';
 import '../family/family_date.dart';
 import '../family/family_dates_providers.dart';
 import '../pooja_text.dart';
+import '../sky/sky_providers.dart';
+import '../sky/sky_widgets.dart';
 import 'today_diya.dart';
 import 'today_sky.dart';
 
@@ -50,6 +52,7 @@ class PoojaTodayPage extends ConsumerWidget {
             ref.invalidate(dailyPanchangProvider);
             ref.invalidate(panditHubBookingsProvider);
             ref.invalidate(familyDatesProvider);
+            ref.invalidate(skyFactsProvider);
           },
           child: CustomScrollView(
             physics: const BouncingScrollPhysics(
@@ -66,6 +69,8 @@ class PoojaTodayPage extends ConsumerWidget {
                     TodayDiyaCard(),
                     SizedBox(height: 16),
                     _FestivalCountdown(),
+                    SizedBox(height: 16),
+                    SkyTodayCard(),
                     SizedBox(height: 22),
                     _FamilyStrip(),
                     SizedBox(height: 22),

@@ -34,6 +34,7 @@ import 'family/family_member_page.dart';
 import 'family/family_page.dart';
 import 'pooja_shell.dart';
 import 'sadhana/japa_page.dart';
+import 'sky/sky_widgets.dart';
 import 'today/pooja_today_page.dart';
 import 'welcome/pooja_welcome_page.dart';
 
@@ -203,6 +204,7 @@ class PoojaRouter {
         builder: (context, state) => const FamilyMemberPage(),
       ),
       GoRoute(path: '/japa', builder: (context, state) => const JapaPage()),
+      GoRoute(path: '/sky', builder: (context, state) => const SkyPage()),
       GoRoute(
         path: '/reminders',
         builder: (context, state) => const ReminderSettingsPage(),

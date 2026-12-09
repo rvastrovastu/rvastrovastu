@@ -153,6 +153,24 @@ const poojaTextEs = <String, String>{
   'kind_other': 'Otro',
   'malaDone1': '1 mala completada',
   'malaDoneN': '{n} malas completadas',
+  'choghadiya': 'Choghadiya',
+  'hora': 'Hora',
+  'skyTitle': 'Planetas hoy',
+  'skySubtitle': 'Dónde está cada graha en el cielo ahora',
+  'skyMoonLine': 'Luna en {nakshatra} hasta las {time}, luego {next}',
+  'skyNextChange': 'Próximo: {planet} entra en {sign} el {date}',
+  'skyMovesOn': '{sign} desde el {date}',
+  'skyRetro': 'Retrógrado',
+  'skyPada': 'pada {n}',
+  'skyComingUp': 'Próximos cambios de signo',
+  'skyNoChanges': 'Sin cambios de signo en los próximos 90 días.',
+  'skyNote':
+      'Posiciones siderales (Lahiri) de Swiss Ephemeris, como en un Panchang impreso. Solo datos, sin predicciones.',
+  'skyNotify': 'Avísame cuando un planeta cambie de signo',
+  'skyNotifySub':
+      'Una notificación la mañana de cada cambio. La Luna no se incluye: cambia cada 2–3 días.',
+  'skyNotifyBody': 'A las {time}. Abre Hoy para ver dónde está cada planeta.',
+  'skyEnters': '{planet} entra en {sign}',
 };
 
 const poojaAppEs = <String, String>{

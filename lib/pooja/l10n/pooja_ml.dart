@@ -153,6 +153,25 @@ const poojaTextMl = <String, String>{
   'kind_other': 'മറ്റുള്ളവ',
   'malaDone1': '1 മാല പൂർത്തിയായി',
   'malaDoneN': '{n} മാല പൂർത്തിയായി',
+  'choghadiya': 'ചൗഘടിയ',
+  'hora': 'ഹോര',
+  'skyTitle': 'ഇന്നത്തെ ഗ്രഹങ്ങൾ',
+  'skySubtitle': 'ഇപ്പോൾ ആകാശത്ത് ഓരോ ഗ്രഹവും എവിടെ',
+  'skyMoonLine': 'ചന്ദ്രൻ {nakshatra}-ൽ {time} വരെ, പിന്നെ {next}',
+  'skyNextChange': 'അടുത്തത്: {date}-ന് {planet} {sign}-ലേക്ക്',
+  'skyMovesOn': '{date} മുതൽ {sign}',
+  'skyRetro': 'വക്രം',
+  'skyPada': 'പാദം {n}',
+  'skyComingUp': 'വരാനിരിക്കുന്ന രാശിമാറ്റങ്ങൾ',
+  'skyNoChanges': 'അടുത്ത 90 ദിവസത്തിൽ രാശിമാറ്റമില്ല.',
+  'skyNote':
+      'സ്വിസ് എഫെമെറിസിൽ നിന്നുള്ള നിരയന (ലാഹിരി) സ്ഥാനങ്ങൾ, അച്ചടിച്ച പഞ്ചാംഗം പോലെ. വസ്തുതകൾ മാത്രം, പ്രവചനങ്ങളില്ല.',
+  'skyNotify': 'ഗ്രഹം രാശി മാറുമ്പോൾ അറിയിക്കുക',
+  'skyNotifySub':
+      'ഓരോ മാറ്റത്തിന്റെയും രാവിലെ ഒരു അറിയിപ്പ്. ചന്ദ്രനെ ഒഴിവാക്കി: അത് 2–3 ദിവസം കൂടുമ്പോൾ മാറും.',
+  'skyNotifyBody':
+      '{time}-ന്. എല്ലാ ഗ്രഹങ്ങളും എവിടെയെന്ന് കാണാൻ ഇന്ന് തുറക്കുക.',
+  'skyEnters': '{planet} {sign}-ലേക്ക്',
 };
 
 const poojaAppMl = <String, String>{
