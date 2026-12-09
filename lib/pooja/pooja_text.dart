@@ -1,520 +1,172 @@
 import 'package:flutter/widgets.dart';
 
-/// Text for the screens that only the App Store pooja app has (Today,
-/// Family, Japa, Welcome). English and Hindi; other languages show English
-/// until they are translated.
+import 'l10n/pooja_tables.dart';
+
+/// Text for the screens only the App Store pooja app has (Today, Family,
+/// Japa, Welcome), in every app language. The wording lives in
+/// `lib/pooja/l10n/pooja_LANG.dart`; English fills any gap.
 ///
 /// Shared screens (Pandit, Vastu, Calendar, Account) use AppLocalizations,
 /// with a few lines reworded for this app in pooja_localizations.dart.
 class PoojaText {
-  const PoojaText();
+  final Map<String, String> _table;
 
-  static PoojaText of(BuildContext context) =>
-      Localizations.localeOf(context).languageCode == 'hi'
-      ? const _PoojaTextHi()
-      : const PoojaText();
+  const PoojaText._(this._table);
 
-  // ---- Tabs
-  String get tabToday => 'Today';
-  String get tabCalendar => 'Calendar';
-  String get tabPoojas => 'Poojas';
-  String get tabHome => 'Vastu';
-  String get tabFamily => 'Family';
+  static PoojaText of(BuildContext context) => PoojaText._(
+    poojaTextTables[Localizations.localeOf(context).languageCode] ?? const {},
+  );
 
-  // ---- Welcome
-  String get welcomeTitle => "Your family's poojas, made easy";
-  String get welcomeBody =>
-      'Book a verified pandit near you or online, follow every pooja step by '
-      'step together, keep family dates by the Hindu calendar and check your '
-      "home's Vastu.";
-  String get welcomePoint1 => 'Pandits near you, ID-checked, prices up front';
-  String get welcomePoint2 => 'Live vidhi on every phone in the family';
-  String get welcomePoint3 => 'Shraddh, tithi birthdays and samskaras';
-  String get welcomePoint4 => 'Vastu for your home from a floor plan';
-  String get welcomeStart => 'Get started';
+  String _s(String key) => _table[key] ?? poojaTextTables['en']![key] ?? key;
+  String _f(String key, Map<String, Object> values) =>
+      fillPlaceholders(_s(key), values);
 
-  // ---- Today
-  String greeting(String? name) =>
-      name == null || name.isEmpty ? 'Namaste' : 'Namaste, $name';
-  String get account => 'Account';
-  String get reminders => 'Reminders';
-  String get panchangTitle => "Today's Panchang";
-  String get sunrise => 'Sunrise';
-  String get rahuKaal => 'Rahu Kaal';
-  String get abhijit => 'Abhijit';
-  String get panchangMore => 'Full Panchang and timings';
-  String get panchangNoPlace =>
-      'Allow location to see today\'s Panchang for your city.';
-  String get panchangError =>
-      "Couldn't work out today's Panchang. Pull down to try again.";
-  String get upNext => 'Up next';
-  String get followLive => 'Follow live';
-  String get bookingDetails => 'Details';
-  String get atHome => 'At home';
-  String get online => 'Online';
-  String get noBookingTitle => 'No pooja booked yet';
-  String get noBookingBody =>
-      'Find a verified pandit near you or online. Prices are shown before '
-      'you book.';
-  String get findPandit => 'Find a pandit';
-  String get familyComingUp => 'Coming up for your family';
-  String get seeAll => 'See all';
-  String get familyEmpty =>
-      'Add shraddh, birthdays by tithi and samskaras. We work out the date '
-      'every year.';
-  String get addDate => 'Add a date';
-  String get sadhanaTitle => 'Daily sadhana';
-  String sadhanaDone(int done, int total) => '$done of $total today';
+  String get tabToday => _s('tabToday');
+  String get tabCalendar => _s('tabCalendar');
+  String get tabPoojas => _s('tabPoojas');
+  String get tabHome => _s('tabHome');
+  String get tabFamily => _s('tabFamily');
+  String get welcomeTitle => _s('welcomeTitle');
+  String get welcomeBody => _s('welcomeBody');
+  String get welcomePoint1 => _s('welcomePoint1');
+  String get welcomePoint2 => _s('welcomePoint2');
+  String get welcomePoint3 => _s('welcomePoint3');
+  String get welcomePoint4 => _s('welcomePoint4');
+  String get welcomeStart => _s('welcomeStart');
+  String get account => _s('account');
+  String get reminders => _s('reminders');
+  String get panchangTitle => _s('panchangTitle');
+  String get sunrise => _s('sunrise');
+  String get rahuKaal => _s('rahuKaal');
+  String get abhijit => _s('abhijit');
+  String get panchangMore => _s('panchangMore');
+  String get panchangNoPlace => _s('panchangNoPlace');
+  String get panchangError => _s('panchangError');
+  String get upNext => _s('upNext');
+  String get followLive => _s('followLive');
+  String get bookingDetails => _s('bookingDetails');
+  String get atHome => _s('atHome');
+  String get online => _s('online');
+  String get noBookingTitle => _s('noBookingTitle');
+  String get noBookingBody => _s('noBookingBody');
+  String get findPandit => _s('findPandit');
+  String get familyComingUp => _s('familyComingUp');
+  String get seeAll => _s('seeAll');
+  String get familyEmpty => _s('familyEmpty');
+  String get addDate => _s('addDate');
+  String get sadhanaTitle => _s('sadhanaTitle');
+  String get streakNote => _s('streakNote');
+  String get japaTitle => _s('japaTitle');
+  String get japaSub => _s('japaSub');
+  String get diyaTitle => _s('diyaTitle');
+  String get diyaSub => _s('diyaSub');
+  String get vidhiTitle => _s('vidhiTitle');
+  String get vidhiSubNone => _s('vidhiSubNone');
+  String get homeVastu => _s('homeVastu');
+  String get vastuOpen => _s('vastuOpen');
+  String get vastuEmpty => _s('vastuEmpty');
+  String get vastuAdd => _s('vastuAdd');
+  String get panditCardTitle => _s('panditCardTitle');
+  String get panditCardBody => _s('panditCardBody');
+  String get sadhanaSubtitle => _s('sadhanaSubtitle');
+  String get japaShort => _s('japaShort');
+  String get diyaShort => _s('diyaShort');
+  String get vidhiShort => _s('vidhiShort');
+  String get allDone => _s('allDone');
+  String get festivals => _s('festivals');
+  String get floorPlan => _s('floorPlan');
+  String get myBookings => _s('myBookings');
+  String get vastuScoreLabel => _s('vastuScoreLabel');
+  String get familyDatesHint => _s('familyDatesHint');
+  String get kindHelp => _s('kindHelp');
+  String get diyaTapToLight => _s('diyaTapToLight');
+  String get diyaLit => _s('diyaLit');
+  String get diyaLitSub => _s('diyaLitSub');
+  String get daysToGo => _s('daysToGo');
+  String get daysToGoOne => _s('daysToGoOne');
+  String get festivalIsToday => _s('festivalIsToday');
+  String get nextFestival => _s('nextFestival');
+  String get pujaVidhi => _s('pujaVidhi');
+  String get nowBadge => _s('nowBadge');
+  String get overBadge => _s('overBadge');
+  String get nakshatra => _s('nakshatra');
+  String get sunset => _s('sunset');
+  String get familyAddShort => _s('familyAddShort');
+  String get exploreTitle => _s('exploreTitle');
+  String get vastuCardSub => _s('vastuCardSub');
+  String get retry => _s('retry');
+  String get bookShort => _s('bookShort');
+  String get familyTitle => _s('familyTitle');
+  String get members => _s('members');
+  String get addMember => _s('addMember');
+  String get sankalpNote => _s('sankalpNote');
+  String get noMembers => _s('noMembers');
+  String get dates => _s('dates');
+  String get noDates => _s('noDates');
+  String get dateUnknown => _s('dateUnknown');
+  String get delete => _s('delete');
+  String get edit => _s('edit');
+  String get save => _s('save');
+  String get cancel => _s('cancel');
+  String get memberTitle => _s('memberTitle');
+  String get name => _s('name');
+  String get nameRequired => _s('nameRequired');
+  String get relation => _s('relation');
+  String get gender => _s('gender');
+  String get male => _s('male');
+  String get female => _s('female');
+  String get dateOfBirth => _s('dateOfBirth');
+  String get dateOfBirthHelp => _s('dateOfBirthHelp');
+  String get pickDate => _s('pickDate');
+  String get gotra => _s('gotra');
+  String get gotraHelp => _s('gotraHelp');
+  String get dateTitle => _s('dateTitle');
+  String get forWhom => _s('forWhom');
+  String get kind => _s('kind');
+  String get byTithi => _s('byTithi');
+  String get byDate => _s('byDate');
+  String get month => _s('month');
+  String get paksha => _s('paksha');
+  String get shukla => _s('shukla');
+  String get krishna => _s('krishna');
+  String get tithi => _s('tithi');
+  String get date => _s('date');
+  String get note => _s('note');
+  String get tithiHelp => _s('tithiHelp');
+  String get japaPage => _s('japaPage');
+  String get mantra => _s('mantra');
+  String get tapToCount => _s('tapToCount');
+  String get reset => _s('reset');
+
+  String sadhanaDone(int done, int total) =>
+      _f('sadhanaDone', {'done': done, 'total': total});
   String streak(int days) => switch (days) {
-    0 => 'Start today',
-    1 => '1 day',
-    _ => '$days days in a row',
+    0 => _s('streak0'),
+    1 => _s('streak1'),
+    _ => _f('streakN', {'n': days}),
   };
-  String get streakNote => 'One missed day a week keeps your streak.';
-  String get japaTitle => 'Japa, 108 times';
-  String get japaSub => 'With the mala counter';
-  String get diyaTitle => 'Light a diya';
-  String get diyaSub => 'Morning or evening, in the north-east if you can';
-  String get vidhiTitle => 'Read about the next festival';
-  String vidhiSub(String festival) => '$festival: what to do and when';
-  String get vidhiSubNone => 'Festival guides with samagri and steps';
-  String get homeVastu => "Your home's Vastu";
-  String vastuScore(int score) => '$score/100';
-  String get vastuOpen => 'Open your plan';
-  String get vastuEmpty => "Check your home's Vastu from a floor plan";
-  String get vastuAdd => 'Add a floor plan';
-  String get panditCardTitle => 'Book a pandit';
-  String get panditCardBody =>
-      'At home or online. ID-checked pandits, prices set by each pandit and '
-      'shown before you book.';
-  String inDays(int days) => days == 0
-      ? 'Today'
-      : days == 1
-      ? 'Tomorrow'
-      : 'In $days days';
-
-  // ---- Today, extra
-  String get sadhanaSubtitle => 'About 5 minutes, at your own pace';
-  String get japaShort => 'Japa 108';
-  String get diyaShort => 'Diya';
-  String get vidhiShort => 'Festival';
-  String get allDone => 'All done today. Well kept!';
-  String get festivals => 'Festivals';
-  String get floorPlan => 'Floor plan';
-  String get myBookings => 'My bookings';
-  String get vastuScoreLabel => 'Vastu score';
-  String get familyDatesHint => 'Shraddh, tithi birthdays, samskaras';
-  String get kindHelp =>
-      'Samskaras: namkaran, annaprashan, mundan, vidyarambh, upanayan…';
-
-  // ---- Today, sky and diya
-  String skyGreeting(int hour) => hour >= 4 && hour < 11
-      ? 'Shubh prabhat'
-      : hour < 16
-      ? 'Namaste'
-      : hour < 20
-      ? 'Shubh sandhya'
-      : 'Shubh ratri';
-  String get diyaTapToLight => 'Tap the diya to light it';
-  String get diyaLit => 'Your diya is lit';
-  String get diyaLitSub => 'May your home be filled with light';
-  String get daysToGo => 'days to go';
-  String get daysToGoOne => 'day to go';
-  String get festivalIsToday => 'Today';
-  String get nextFestival => 'Next festival';
-  String get pujaVidhi => 'Puja vidhi';
-  String get nowBadge => 'Now';
-  String get overBadge => 'Over';
-  String get nakshatra => 'Nakshatra';
-  String get sunset => 'Sunset';
-  String get familyAddShort => 'Add a date';
-  String get exploreTitle => 'Explore';
-  String get vastuCardSub => 'Directions, entrance and a score for every room';
-  String get retry => 'Try again';
-  String get bookShort => 'Book pandit';
-
-  // ---- Family
-  String get familyTitle => 'Family';
-  String get members => 'Family members';
-  String get addMember => 'Add a member';
-  String get sankalpNote =>
-      'Names and gotra go to your pandit for the sankalp of every pooja.';
-  String get noMembers => 'Add the people you do poojas for.';
-  String get dates => 'Family dates';
-  String get noDates =>
-      'Shraddh and birthdays that follow the Hindu calendar move every year. '
-      'Add them once and see the date for your city each year.';
-  String nextOn(String date) => 'Next: $date';
-  String get dateUnknown => 'Next date not found this year';
-  String get delete => 'Delete';
-  String get edit => 'Edit';
-  String get save => 'Save';
-  String get cancel => 'Cancel';
-  String deleteQuestion(String name) => 'Delete $name?';
-
-  // ---- Member form
-  String get memberTitle => 'Family member';
-  String get name => 'Name';
-  String get nameRequired => 'Enter a name';
-  String get relation => 'Relation';
+  String vidhiSub(String festival) => _f('vidhiSub', {'festival': festival});
+  String vastuScore(int score) => _f('vastuScore', {'score': score});
+  String inDays(int days) => switch (days) {
+    0 => _s('inDays0'),
+    1 => _s('inDays1'),
+    _ => _f('inDaysN', {'n': days}),
+  };
+  String nextOn(String date) => _f('nextOn', {'date': date});
+  String deleteQuestion(String name) => _f('deleteQuestion', {'name': name});
   String relationName(String key) => switch (key) {
-    'Self' => 'Me',
-    'Spouse' => 'Husband or wife',
-    'Child' => 'Son or daughter',
-    'Parent' => 'Father or mother',
-    'Grandparent' => 'Grandparent',
-    'Sibling' => 'Brother or sister',
-    _ => 'Other',
+    'Self' ||
+    'Spouse' ||
+    'Child' ||
+    'Parent' ||
+    'Grandparent' ||
+    'Sibling' => _s('relation$key'),
+    _ => _s('relationOther'),
   };
-  String get gender => 'Gender';
-  String get male => 'Male';
-  String get female => 'Female';
-  String get dateOfBirth => 'Date of birth';
-  String get dateOfBirthHelp => 'Used for samskaras such as mundan';
-  String get pickDate => 'Pick a date';
-  String get gotra => 'Gotra (optional)';
-  String get gotraHelp => 'Said in the sankalp of every pooja';
-
-  // ---- Date form
-  String get dateTitle => 'Family date';
-  String get forWhom => 'For whom';
-  String get kind => 'What is it';
   String kindName(String key) => switch (key) {
-    'shraddh' => 'Shraddh (remembrance)',
-    'birthday' => 'Birthday',
-    'anniversary' => 'Anniversary',
-    'samskara' => 'Samskara',
-    _ => 'Other',
+    'shraddh' || 'birthday' || 'anniversary' || 'samskara' => _s('kind_$key'),
+    _ => _s('kind_other'),
   };
-  String get byTithi => 'By Hindu calendar';
-  String get byDate => 'By date';
-  String get month => 'Month (amanta)';
-  String get paksha => 'Paksha';
-  String get shukla => 'Shukla (waxing)';
-  String get krishna => 'Krishna (waning)';
-  String get tithi => 'Tithi';
-  String get date => 'Date';
-  String get note => 'Note (optional)';
-  String get tithiHelp =>
-      'Months are amanta (new moon to new moon). The date shown is the day '
-      'that tithi is running at sunrise in your city.';
-
-  // ---- Japa
-  String get japaPage => 'Japa';
-  String get mantra => 'Mantra';
-  String get tapToCount => 'Tap anywhere to count';
   String malaDone(int malas) =>
-      malas == 1 ? '1 mala done' : '$malas malas done';
-  String get reset => 'Reset';
-}
-
-class _PoojaTextHi extends PoojaText {
-  const _PoojaTextHi();
-
-  @override
-  String get tabToday => 'आज';
-  @override
-  String get tabCalendar => 'पंचांग';
-  @override
-  String get tabPoojas => 'पूजा';
-  @override
-  String get tabHome => 'वास्तु';
-  @override
-  String get tabFamily => 'परिवार';
-
-  @override
-  String get welcomeTitle => 'परिवार की पूजा, अब आसान';
-  @override
-  String get welcomeBody =>
-      'अपने पास या ऑनलाइन सत्यापित पंडित बुक करें, हर पूजा को साथ मिलकर '
-      'चरण-दर-चरण करें, परिवार की तिथियाँ हिंदू पंचांग से रखें और घर का '
-      'वास्तु देखें।';
-  @override
-  String get welcomePoint1 => 'पास के पंडित, पहचान जाँची हुई, कीमत पहले से';
-  @override
-  String get welcomePoint2 => 'परिवार के हर फ़ोन पर लाइव विधि';
-  @override
-  String get welcomePoint3 => 'श्राद्ध, तिथि से जन्मदिन और संस्कार';
-  @override
-  String get welcomePoint4 => 'नक्शे से घर का वास्तु';
-  @override
-  String get welcomeStart => 'शुरू करें';
-
-  @override
-  String greeting(String? name) =>
-      name == null || name.isEmpty ? 'नमस्ते' : 'नमस्ते, $name';
-  @override
-  String get account => 'खाता';
-  @override
-  String get reminders => 'रिमाइंडर';
-  @override
-  String get panchangTitle => 'आज का पंचांग';
-  @override
-  String get sunrise => 'सूर्योदय';
-  @override
-  String get rahuKaal => 'राहु काल';
-  @override
-  String get abhijit => 'अभिजित';
-  @override
-  String get panchangMore => 'पूरा पंचांग और समय';
-  @override
-  String get panchangNoPlace =>
-      'अपने शहर का पंचांग देखने के लिए लोकेशन की अनुमति दें।';
-  @override
-  String get panchangError =>
-      'आज का पंचांग नहीं निकल पाया। फिर से कोशिश करने के लिए नीचे खींचें।';
-  @override
-  String get upNext => 'अगली पूजा';
-  @override
-  String get followLive => 'लाइव देखें';
-  @override
-  String get bookingDetails => 'विवरण';
-  @override
-  String get atHome => 'घर पर';
-  @override
-  String get online => 'ऑनलाइन';
-  @override
-  String get noBookingTitle => 'अभी कोई पूजा बुक नहीं';
-  @override
-  String get noBookingBody =>
-      'अपने पास या ऑनलाइन सत्यापित पंडित खोजें। बुक करने से पहले कीमत दिखती है।';
-  @override
-  String get findPandit => 'पंडित खोजें';
-  @override
-  String get familyComingUp => 'परिवार के आने वाले दिन';
-  @override
-  String get seeAll => 'सभी देखें';
-  @override
-  String get familyEmpty =>
-      'श्राद्ध, तिथि से जन्मदिन और संस्कार जोड़ें। हर साल की तारीख हम निकालेंगे।';
-  @override
-  String get addDate => 'तिथि जोड़ें';
-  @override
-  String get sadhanaTitle => 'दैनिक साधना';
-  @override
-  String sadhanaDone(int done, int total) => 'आज $total में से $done';
-  @override
-  String streak(int days) => switch (days) {
-    0 => 'आज से शुरू करें',
-    1 => '1 दिन',
-    _ => 'लगातार $days दिन',
-  };
-  @override
-  String get streakNote => 'हफ़्ते में एक दिन छूटने पर भी सिलसिला बना रहता है।';
-  @override
-  String get japaTitle => 'जप, 108 बार';
-  @override
-  String get japaSub => 'माला काउंटर के साथ';
-  @override
-  String get diyaTitle => 'दीया जलाएँ';
-  @override
-  String get diyaSub => 'सुबह या शाम, हो सके तो ईशान कोण में';
-  @override
-  String get vidhiTitle => 'अगले त्योहार के बारे में पढ़ें';
-  @override
-  String vidhiSub(String festival) => '$festival: क्या करें और कब';
-  @override
-  String get vidhiSubNone => 'सामग्री और विधि के साथ त्योहार गाइड';
-  @override
-  String get homeVastu => 'आपके घर का वास्तु';
-  @override
-  String get vastuOpen => 'अपना नक्शा खोलें';
-  @override
-  String get vastuEmpty => 'नक्शे से अपने घर का वास्तु देखें';
-  @override
-  String get vastuAdd => 'नक्शा जोड़ें';
-  @override
-  String get panditCardTitle => 'पंडित बुक करें';
-  @override
-  String get panditCardBody =>
-      'घर पर या ऑनलाइन। पहचान जाँचे हुए पंडित, हर पंडित की अपनी कीमत, बुक '
-      'करने से पहले दिखती है।';
-  @override
-  String inDays(int days) => days == 0
-      ? 'आज'
-      : days == 1
-      ? 'कल'
-      : '$days दिन में';
-
-  @override
-  String get sadhanaSubtitle => 'लगभग 5 मिनट, अपनी गति से';
-  @override
-  String get japaShort => 'जप 108';
-  @override
-  String get diyaShort => 'दीया';
-  @override
-  String get vidhiShort => 'त्योहार';
-  @override
-  String get allDone => 'आज की साधना पूरी। बहुत बढ़िया!';
-  @override
-  String get festivals => 'त्योहार';
-  @override
-  String get floorPlan => 'नक्शा';
-  @override
-  String get myBookings => 'मेरी बुकिंग';
-  @override
-  String get vastuScoreLabel => 'वास्तु स्कोर';
-  @override
-  String get familyDatesHint => 'श्राद्ध, तिथि से जन्मदिन, संस्कार';
-  @override
-  String get kindHelp =>
-      'संस्कार: नामकरण, अन्नप्राशन, मुंडन, विद्यारंभ, उपनयन…';
-
-  @override
-  String skyGreeting(int hour) => hour >= 4 && hour < 11
-      ? 'शुभ प्रभात'
-      : hour < 16
-      ? 'नमस्ते'
-      : hour < 20
-      ? 'शुभ संध्या'
-      : 'शुभ रात्रि';
-  @override
-  String get diyaTapToLight => 'दीया जलाने के लिए उसे छुएँ';
-  @override
-  String get diyaLit => 'आपका दीया जल रहा है';
-  @override
-  String get diyaLitSub => 'आपका घर प्रकाश से भरा रहे';
-  @override
-  String get daysToGo => 'दिन बाकी';
-  @override
-  String get daysToGoOne => 'दिन बाकी';
-  @override
-  String get festivalIsToday => 'आज';
-  @override
-  String get nextFestival => 'अगला त्योहार';
-  @override
-  String get pujaVidhi => 'पूजा विधि';
-  @override
-  String get nowBadge => 'अभी';
-  @override
-  String get overBadge => 'बीत गया';
-  @override
-  String get nakshatra => 'नक्षत्र';
-  @override
-  String get sunset => 'सूर्यास्त';
-  @override
-  String get familyAddShort => 'तिथि जोड़ें';
-  @override
-  String get exploreTitle => 'और देखें';
-  @override
-  String get vastuCardSub => 'दिशाएँ, मुख्य द्वार और हर कमरे का स्कोर';
-  @override
-  String get retry => 'फिर कोशिश करें';
-  @override
-  String get bookShort => 'पंडित बुलाएँ';
-
-  @override
-  String get familyTitle => 'परिवार';
-  @override
-  String get members => 'परिवार के सदस्य';
-  @override
-  String get addMember => 'सदस्य जोड़ें';
-  @override
-  String get sankalpNote =>
-      'नाम और गोत्र हर पूजा के संकल्प के लिए पंडित जी तक पहुँचते हैं।';
-  @override
-  String get noMembers => 'जिनके लिए पूजा करते हैं, उन्हें जोड़ें।';
-  @override
-  String get dates => 'परिवार की तिथियाँ';
-  @override
-  String get noDates =>
-      'हिंदू पंचांग से चलने वाले श्राद्ध और जन्मदिन हर साल बदलते हैं। एक बार '
-      'जोड़ें, हर साल अपने शहर की तारीख देखें।';
-  @override
-  String nextOn(String date) => 'अगली: $date';
-  @override
-  String get dateUnknown => 'इस साल अगली तारीख नहीं मिली';
-  @override
-  String get delete => 'हटाएँ';
-  @override
-  String get edit => 'बदलें';
-  @override
-  String get save => 'सेव करें';
-  @override
-  String get cancel => 'रद्द करें';
-  @override
-  String deleteQuestion(String name) => '$name हटाएँ?';
-
-  @override
-  String get memberTitle => 'परिवार का सदस्य';
-  @override
-  String get name => 'नाम';
-  @override
-  String get nameRequired => 'नाम लिखें';
-  @override
-  String get relation => 'रिश्ता';
-  @override
-  String relationName(String key) => switch (key) {
-    'Self' => 'मैं',
-    'Spouse' => 'पति या पत्नी',
-    'Child' => 'बेटा या बेटी',
-    'Parent' => 'पिता या माता',
-    'Grandparent' => 'दादा-दादी / नाना-नानी',
-    'Sibling' => 'भाई या बहन',
-    _ => 'अन्य',
-  };
-  @override
-  String get gender => 'लिंग';
-  @override
-  String get male => 'पुरुष';
-  @override
-  String get female => 'महिला';
-  @override
-  String get dateOfBirth => 'जन्म तिथि';
-  @override
-  String get dateOfBirthHelp => 'मुंडन जैसे संस्कारों के लिए';
-  @override
-  String get pickDate => 'तारीख चुनें';
-  @override
-  String get gotra => 'गोत्र (वैकल्पिक)';
-  @override
-  String get gotraHelp => 'हर पूजा के संकल्प में बोला जाता है';
-
-  @override
-  String get dateTitle => 'परिवार की तिथि';
-  @override
-  String get forWhom => 'किसके लिए';
-  @override
-  String get kind => 'क्या है';
-  @override
-  String kindName(String key) => switch (key) {
-    'shraddh' => 'श्राद्ध',
-    'birthday' => 'जन्मदिन',
-    'anniversary' => 'वर्षगाँठ',
-    'samskara' => 'संस्कार',
-    _ => 'अन्य',
-  };
-  @override
-  String get byTithi => 'हिंदू पंचांग से';
-  @override
-  String get byDate => 'तारीख से';
-  @override
-  String get month => 'मास (अमांत)';
-  @override
-  String get paksha => 'पक्ष';
-  @override
-  String get shukla => 'शुक्ल';
-  @override
-  String get krishna => 'कृष्ण';
-  @override
-  String get tithi => 'तिथि';
-  @override
-  String get date => 'तारीख';
-  @override
-  String get note => 'नोट (वैकल्पिक)';
-  @override
-  String get tithiHelp =>
-      'मास अमांत हैं (अमावस्या से अमावस्या)। दिखाई गई तारीख वह दिन है जब '
-      'आपके शहर में सूर्योदय के समय वह तिथि हो।';
-
-  @override
-  String get japaPage => 'जप';
-  @override
-  String get mantra => 'मंत्र';
-  @override
-  String get tapToCount => 'गिनने के लिए कहीं भी छुएँ';
-  @override
-  String malaDone(int malas) => '$malas माला पूरी';
-  @override
-  String get reset => 'फिर से';
+      malas == 1 ? _s('malaDone1') : _f('malaDoneN', {'n': malas});
 }

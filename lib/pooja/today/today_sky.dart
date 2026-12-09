@@ -17,6 +17,7 @@ import '../../features/panchang/presentation/providers/daily_panchang_provider.d
 import '../../features/panchang/presentation/providers/panchang_location_provider.dart';
 import '../../features/panchang/presentation/utils/panchang_localization.dart';
 import '../../features/panchang/presentation/widgets/share_panchang_button.dart';
+import '../../l10n/app_localizations.dart';
 import '../pooja_text.dart';
 
 /// The top of Today: a sky that follows the real day where the user is.
@@ -132,7 +133,7 @@ class TodaySky extends ConsumerWidget {
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: t.skyGreeting(localNow.hour)),
+                      TextSpan(text: _greeting(l10n, localNow.hour)),
                       if (name != null && name.isNotEmpty) ...[
                         const TextSpan(text: ', '),
                         TextSpan(
@@ -269,6 +270,15 @@ class TodaySky extends ConsumerWidget {
     return null;
   }
 }
+
+/// Good morning / afternoon / evening / night in the chosen language.
+String _greeting(AppLocalizations l10n, int hour) => hour >= 4 && hour < 12
+    ? l10n.homeGreetingMorning
+    : hour >= 12 && hour < 17
+    ? l10n.homeGreetingAfternoon
+    : hour >= 17 && hour < 21
+    ? l10n.homeGreetingEvening
+    : l10n.homeGreetingNight;
 
 /// Reads "07:17 AM" on [day]; null for "—" or anything else.
 DateTime? parseClock(String? text, DateTime day) {

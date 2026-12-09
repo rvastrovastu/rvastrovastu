@@ -13,13 +13,12 @@ import '../l10n/app_localizations_mr.dart';
 import '../l10n/app_localizations_pa.dart';
 import '../l10n/app_localizations_ta.dart';
 import '../l10n/app_localizations_te.dart';
+import 'l10n/pooja_tables.dart';
 
 /// The app's translations, with the lines that name the full astrology app
-/// or its charts reworded for the App Store pooja app. Everything else
-/// (Pandit, Vastu, Panchang, festivals, account) is the shared text.
-///
-/// Hindi has its own wording; the other languages use the English lines
-/// until they are translated.
+/// or its charts reworded for the App Store pooja app, in every language
+/// (`lib/pooja/l10n/pooja_LANG.dart`). Everything else (Pandit, Vastu,
+/// Panchang, festivals, account) is the shared text.
 class PoojaLocalizationsDelegate
     extends LocalizationsDelegate<AppLocalizations> {
   const PoojaLocalizationsDelegate();
@@ -52,192 +51,92 @@ AppLocalizations lookupPoojaLocalizations(Locale locale) =>
     };
 
 const _name = 'RV Vastu: Pandit & Pooja';
-const _short = 'RV Vastu';
 
-/// English wording for this app.
-mixin _PoojaEnglish on AppLocalizations {
+mixin _PoojaWording on AppLocalizations {
+  String _p(String key) =>
+      poojaAppTables[localeName]?[key] ?? poojaAppTables['en']![key]!;
+
   @override
   String get appName => _name;
   @override
-  String get welcomeTitle => 'Welcome to $_short';
+  String get welcomeTitle => _p('welcomeTitle');
   @override
-  String get authTagline => 'Pandit, pooja and Vastu for your family';
+  String get authTagline => _p('authTagline');
   @override
-  String get promiseTitle => "Your family's poojas, made easy";
+  String get promiseTitle => _p('promiseTitle');
   @override
-  String get privacyPromise =>
-      "Your family's details stay private: we never sell them or use them "
-      'for ads.';
+  String get privacyPromise => _p('privacyPromise');
   @override
-  String get accountDeleteBody =>
-      'This permanently deletes your account, your family members and '
-      'family dates on this device and in the cloud. It can\'t be undone.';
+  String get accountDeleteBody => _p('accountDeleteBody');
   @override
-  String get createBirthProfile => 'Add your family';
+  String get createBirthProfile => _p('createBirthProfile');
   @override
-  String get festivalLocationNeeded =>
-      'Allow location access or add a family member so festival dates are '
-      'worked out for your place.';
+  String get festivalLocationNeeded => _p('festivalLocationNeeded');
   @override
-  String get horaTitle => 'Hora';
+  String get horaTitle => _p('horaTitle');
   @override
-  String get horaIntro =>
-      'Each hour of the day has its traditional ruler, counted from sunrise.';
+  String get horaIntro => _p('horaIntro');
+  @override
+  String get panchangShareFooter => _p('panchangShareFooter');
+  @override
+  String get panditHubForYouNote => _p('panditHubForYouNote');
+  @override
+  String get partnerSignInTitle => _p('partnerSignInTitle');
+  @override
+  String get partnerReviewHidden => _p('partnerReviewHidden');
+  @override
+  String get adminReplyHouse => _p('adminReplyHouse');
+  @override
+  String get partnerSameAccount => _p('partnerSameAccount');
+  @override
+  String get partnerCommissionUpiNote => _p('partnerCommissionUpiNote');
+  @override
+  String get partnerIndiaNote => _p('partnerIndiaNote');
+  @override
+  String get premiumHeadline => _p('premiumHeadline');
+  @override
+  String get premiumSubtitle => _p('premiumSubtitle');
+  @override
+  String get remindersMorningSubtitle => _p('remindersMorningSubtitle');
   @override
   String muhuratPurposeGuidance(Object purpose) =>
-      'For $purpose, confirm the date with your pandit. The times shown here '
-      'are general Panchang timings for your city.';
+      fillPlaceholders(_p('muhuratPurposeGuidance'), {'purpose': purpose});
   @override
-  String get panchangShareFooter => 'Shared from $_name';
-  @override
-  String kundliReportGenerated(String date) => 'Made on $date with $_name';
-  @override
-  String get panditHubForYouNote =>
-      'From your calendar, Vastu plans and family';
-  @override
-  String get partnerSignInTitle => '$_short Partner';
-  @override
-  String get partnerReviewHidden =>
-      'Hidden by $_short: not shown to families and not counted in your '
-      'rating.';
-  @override
-  String get adminReplyHouse => 'Reply as $_short';
-  @override
-  String get partnerSameAccount =>
-      'Already use $_short? Sign in with the same email; your pandit profile '
-      'is added to it.';
-  @override
-  String get partnerCommissionUpiNote => '$_short commission';
-  @override
-  String get partnerIndiaNote =>
-      'In India, families pay you directly (UPI or cash) after the pooja. '
-      'You pay the $_short commission by UPI.';
+  String kundliReportGenerated(String date) =>
+      fillPlaceholders(_p('kundliReportGenerated'), {'date': date});
   @override
   String partnerUpiNote(int pct) =>
-      'Families pay you here after the pooja. Each completed pooja adds a '
-      '$pct% commission, which you pay to $_short by UPI.';
-  @override
-  String get premiumHeadline => '$_short Premium';
-  @override
-  String get premiumSubtitle =>
-      'The full Vastu grid with remedies, every puja vidhi, the muhurat '
-      'planner and your whole family.';
+      fillPlaceholders(_p('partnerUpiNote'), {'pct': pct});
   @override
   String premiumFeatureName(String feature) => switch (feature) {
-    'unlimitedProfiles' => 'Your whole family',
+    'unlimitedProfiles' => _p('premiumUnlimitedName'),
     _ => super.premiumFeatureName(feature),
   };
   @override
   String premiumFeatureDescription(String feature) => switch (feature) {
-    'unlimitedProfiles' =>
-      'Add every family member for the sankalp. Free accounts keep 2.',
+    'unlimitedProfiles' => _p('premiumUnlimitedDesc'),
     _ => super.premiumFeatureDescription(feature),
   };
-  @override
-  String get remindersMorningSubtitle =>
-      "Today's tithi, nakshatra and Rahu Kaal";
 }
 
-/// Hindi wording for this app.
-mixin _PoojaHindi on AppLocalizations {
-  @override
-  String get appName => _name;
-  @override
-  String get welcomeTitle => '$_short में आपका स्वागत है';
-  @override
-  String get authTagline => 'आपके परिवार के लिए पंडित, पूजा और वास्तु';
-  @override
-  String get promiseTitle => 'परिवार की पूजा, अब आसान';
-  @override
-  String get privacyPromise =>
-      'आपके परिवार की जानकारी निजी रहती है: हम इसे न बेचते हैं, न विज्ञापन '
-      'के लिए इस्तेमाल करते हैं।';
-  @override
-  String get accountDeleteBody =>
-      'इससे आपका खाता, परिवार के सदस्य और परिवार की तिथियाँ इस फ़ोन और क्लाउड '
-      'से हमेशा के लिए हट जाएँगी। यह वापस नहीं होगा।';
-  @override
-  String get createBirthProfile => 'परिवार जोड़ें';
-  @override
-  String get festivalLocationNeeded =>
-      'लोकेशन की अनुमति दें या परिवार का सदस्य जोड़ें, ताकि आपके शहर के लिए '
-      'त्योहारों की तारीखें निकाली जा सकें।';
-  @override
-  String get horaTitle => 'होरा';
-  @override
-  String get horaIntro =>
-      'दिन के हर घंटे का पारंपरिक स्वामी होता है, गिनती सूर्योदय से होती है।';
-  @override
-  String muhuratPurposeGuidance(Object purpose) =>
-      '$purpose के लिए तारीख अपने पंडित जी से पक्की करें। यहाँ दिखाए समय आपके '
-      'शहर के सामान्य पंचांग समय हैं।';
-  @override
-  String get panchangShareFooter => '$_name से शेयर किया गया';
-  @override
-  String kundliReportGenerated(String date) => '$date को $_name से बनाया गया';
-  @override
-  String get panditHubForYouNote =>
-      'आपके कैलेंडर, वास्तु नक्शे और परिवार के आधार पर';
-  @override
-  String get partnerSignInTitle => '$_short पार्टनर';
-  @override
-  String get partnerReviewHidden =>
-      '$_short ने छिपाया: परिवारों को नहीं दिखता और आपकी रेटिंग में नहीं गिना जाता।';
-  @override
-  String get adminReplyHouse => '$_short की ओर से जवाब दें';
-  @override
-  String get partnerSameAccount =>
-      'पहले से $_short इस्तेमाल करते हैं? उसी ईमेल से साइन इन करें; आपकी '
-      'पंडित प्रोफ़ाइल उसी में जुड़ जाएगी।';
-  @override
-  String get partnerCommissionUpiNote => '$_short कमीशन';
-  @override
-  String get partnerIndiaNote =>
-      'भारत में परिवार पूजा के बाद आपको सीधे (UPI या नकद) भुगतान करते हैं। आप '
-      '$_short का कमीशन UPI से देते हैं।';
-  @override
-  String partnerUpiNote(int pct) =>
-      'परिवार पूजा के बाद आपको यहीं भुगतान करते हैं। हर पूरी पूजा पर $pct% '
-      'कमीशन जुड़ता है, जो आप $_short को UPI से देते हैं।';
-  @override
-  String get premiumHeadline => '$_short प्रीमियम';
-  @override
-  String get premiumSubtitle =>
-      'उपायों के साथ पूरा वास्तु ग्रिड, हर पूजा विधि, मुहूर्त प्लानर और पूरा '
-      'परिवार।';
-  @override
-  String premiumFeatureName(String feature) => switch (feature) {
-    'unlimitedProfiles' => 'पूरा परिवार',
-    _ => super.premiumFeatureName(feature),
-  };
-  @override
-  String premiumFeatureDescription(String feature) => switch (feature) {
-    'unlimitedProfiles' =>
-      'संकल्प के लिए परिवार के हर सदस्य को जोड़ें। मुफ़्त खाते में 2 सदस्य।',
-    _ => super.premiumFeatureDescription(feature),
-  };
-  @override
-  String get remindersMorningSubtitle => 'आज की तिथि, नक्षत्र और राहु काल';
-}
+class _Bn extends AppLocalizationsBn with _PoojaWording {}
 
-class _En extends AppLocalizationsEn with _PoojaEnglish {}
+class _En extends AppLocalizationsEn with _PoojaWording {}
 
-class _Hi extends AppLocalizationsHi with _PoojaHindi {}
+class _Es extends AppLocalizationsEs with _PoojaWording {}
 
-class _Bn extends AppLocalizationsBn with _PoojaEnglish {}
+class _Gu extends AppLocalizationsGu with _PoojaWording {}
 
-class _Es extends AppLocalizationsEs with _PoojaEnglish {}
+class _Hi extends AppLocalizationsHi with _PoojaWording {}
 
-class _Gu extends AppLocalizationsGu with _PoojaEnglish {}
+class _Kn extends AppLocalizationsKn with _PoojaWording {}
 
-class _Kn extends AppLocalizationsKn with _PoojaEnglish {}
+class _Ml extends AppLocalizationsMl with _PoojaWording {}
 
-class _Ml extends AppLocalizationsMl with _PoojaEnglish {}
+class _Mr extends AppLocalizationsMr with _PoojaWording {}
 
-class _Mr extends AppLocalizationsMr with _PoojaEnglish {}
+class _Pa extends AppLocalizationsPa with _PoojaWording {}
 
-class _Pa extends AppLocalizationsPa with _PoojaEnglish {}
+class _Ta extends AppLocalizationsTa with _PoojaWording {}
 
-class _Ta extends AppLocalizationsTa with _PoojaEnglish {}
-
-class _Te extends AppLocalizationsTe with _PoojaEnglish {}
+class _Te extends AppLocalizationsTe with _PoojaWording {}

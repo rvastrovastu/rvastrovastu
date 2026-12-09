@@ -7642,67 +7642,67 @@ class AppLocalizationsBn extends AppLocalizations {
   String get joinMissingAge => 'Pandits must be 18 or older';
 
   @override
-  String get trackTitle => 'Your application';
+  String get trackTitle => 'আপনার আবেদন';
 
   @override
-  String get trackReceived => 'Application received';
+  String get trackReceived => 'আবেদন পাওয়া গেছে';
 
   @override
   String get trackReceivedNote =>
-      'Usually approved within 2–3 days. We\'ll text and email you.';
+      'সাধারণত 2–3 দিনের মধ্যে অনুমোদন হয়। আমরা আপনাকে SMS ও ইমেল করব।';
 
   @override
-  String get trackIdentity => 'Identity';
+  String get trackIdentity => 'পরিচয়';
 
   @override
-  String get trackIdentityDone => 'ID and selfie matched by Stripe Identity';
+  String get trackIdentityDone => 'Stripe Identity দিয়ে ID ও সেলফি মিলেছে';
 
   @override
-  String get trackIdentityChecking => 'Stripe is checking your ID';
+  String get trackIdentityChecking => 'Stripe আপনার ID যাচাই করছে';
 
   @override
-  String get trackIdentityReview => 'Our team is reviewing your ID';
+  String get trackIdentityReview => 'আমাদের টিম আপনার ID দেখছে';
 
   @override
-  String get trackIdentityRetry => 'Please try the ID check again';
+  String get trackIdentityRetry => 'অনুগ্রহ করে ID যাচাই আবার করুন';
 
   @override
-  String get trackAddress => 'Address';
+  String get trackAddress => 'ঠিকানা';
 
   @override
-  String get trackAddressMatched => 'Matched the address on your ID';
+  String get trackAddressMatched => 'আপনার ID-র ঠিকানার সঙ্গে মিলেছে';
 
   @override
-  String get trackAddressVerified => 'Document accepted';
+  String get trackAddressVerified => 'নথি গ্রহণ করা হয়েছে';
 
   @override
-  String get trackAddressReview => 'Our team is checking your document';
+  String get trackAddressReview => 'আমাদের টিম আপনার নথি দেখছে';
 
   @override
   String get trackAddressRejected =>
-      'Document not accepted; please upload another';
+      'নথি গ্রহণ করা হয়নি; অনুগ্রহ করে অন্যটি আপলোড করুন';
 
   @override
-  String get trackReferences => 'References and a short call';
+  String get trackReferences => 'রেফারেন্স ও একটি ছোট কল';
 
   @override
   String get trackReferencesNote =>
-      'We call your references and may set up a 15-minute video call about your training';
+      'আমরা আপনার রেফারেন্সদের ফোন করি এবং আপনার প্রশিক্ষণ নিয়ে 15 মিনিটের ভিডিও কল রাখতে পারি';
 
   @override
-  String get trackPayoutsDone => 'Payouts are on';
+  String get trackPayoutsDone => 'পেমেন্ট চালু আছে';
 
   @override
-  String get trackPayoutsTodo => 'Set up payouts in Setup to receive bookings';
+  String get trackPayoutsTodo => 'বুকিং পেতে Setup-এ পেমেন্ট সেট করুন';
 
   @override
-  String get trackApproved => 'Approved and listed';
+  String get trackApproved => 'অনুমোদিত ও তালিকাভুক্ত';
 
   @override
-  String get trackApprovedNote => 'Families near you can book you';
+  String get trackApprovedNote => 'কাছের পরিবারগুলি আপনাকে বুক করতে পারে';
 
   @override
-  String get trackFix => 'Fix this';
+  String get trackFix => 'এটি ঠিক করুন';
 
   @override
   String get adminSubmitted => 'Application submitted';
@@ -7782,35 +7782,35 @@ class AppLocalizationsBn extends AppLocalizations {
   String get partnerSignOut => 'Sign out';
 
   @override
-  String get accountTabMine => 'My account';
+  String get accountTabMine => 'আমার অ্যাকাউন্ট';
 
   @override
-  String get accountTabPartner => 'Pandit partner';
+  String get accountTabPartner => 'পুরোহিত পার্টনার';
 
   @override
   String get navPandit => 'Pandit';
 
   @override
-  String get panditAtHome => 'At my home';
+  String get panditAtHome => 'আমার বাড়িতে';
 
   @override
-  String get panditOnline => 'Online (video)';
+  String get panditOnline => 'অনলাইন (ভিডিও)';
 
   @override
-  String get panditOnlineShort => 'Online';
+  String get panditOnlineShort => 'অনলাইন';
 
   @override
-  String get panditHomeNote => 'Verified pandits who come to your home.';
+  String get panditHomeNote => 'যাচাই করা পুরোহিত যাঁরা আপনার বাড়িতে আসেন।';
 
   @override
   String get panditOnlineNote =>
-      'A pandit performs the pooja live on video, in your family\'s names and gotra. Book from anywhere.';
+      'পুরোহিত আপনার পরিবারের নাম ও গোত্রে ভিডিওতে লাইভ পূজা করেন। যেকোনো জায়গা থেকে বুক করুন।';
 
   @override
-  String get panditNotOnline => 'This pandit doesn\'t do this pooja online.';
+  String get panditNotOnline => 'এই পুরোহিত এই পূজা অনলাইনে করেন না।';
 
   @override
-  String get panditAddressNeeded => 'Please add the address.';
+  String get panditAddressNeeded => 'অনুগ্রহ করে ঠিকানা যোগ করুন।';
 
   @override
   String get partnerVideoLinkNeeded =>
@@ -7818,42 +7818,42 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String panditYourLocalTime(String time) {
-    return 'Your time: $time';
+    return 'আপনার সময়: $time';
   }
 
   @override
-  String get panditShipPrasad => 'Send prasad by post';
+  String get panditShipPrasad => 'প্রসাদ ডাকযোগে পাঠান';
 
   @override
   String get panditShipPrasadNote =>
-      'The pandit posts the prasad to your address after the pooja.';
+      'পূজার পরে পুরোহিত প্রসাদ আপনার ঠিকানায় ডাকে পাঠান।';
 
   @override
-  String get panditSankalp => 'Sankalp';
+  String get panditSankalp => 'সংকল্প';
 
   @override
   String get panditSankalpNote =>
-      'Names the pandit says in the sankalp. Your saved family profiles are listed; the gotra is saved on them for next time.';
+      'পুরোহিত সংকল্পে যে নাম বলেন। আপনার সংরক্ষিত পরিবারের সদস্যরা এখানে আছেন; গোত্র পরের বারের জন্য তাতে সংরক্ষিত থাকে।';
 
   @override
-  String get panditSankalpAdd => 'Add a name';
+  String get panditSankalpAdd => 'নাম যোগ করুন';
 
   @override
   String panditGotraOf(String gotra) {
-    return '$gotra gotra';
+    return '$gotra গোত্র';
   }
 
   @override
-  String get profileGotra => 'Gotra (optional)';
+  String get profileGotra => 'গোত্র (ঐচ্ছিক)';
 
   @override
-  String get profileGotraHint => 'e.g. Kashyap';
+  String get profileGotraHint => 'যেমন কাশ্যপ';
 
   @override
   String get profileGotraHelp => 'Said in the sankalp when you book a pandit.';
 
   @override
-  String get panditJoinVideo => 'Join video';
+  String get panditJoinVideo => 'ভিডিওতে যোগ দিন';
 
   @override
   String get partnerOpenVideo => 'Open video';
@@ -7892,226 +7892,228 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get panditHubNext => 'Your next pooja';
+  String get panditHubNext => 'আপনার পরবর্তী পূজা';
 
   @override
   String panditHubInDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $count days',
-      one: 'tomorrow',
-      zero: 'today',
+      other: '$count দিন পরে',
+      one: 'আগামীকাল',
+      zero: 'আজ',
     );
     return '$_temp0';
   }
 
   @override
-  String get panditHubDetails => 'Details';
+  String get panditHubDetails => 'বিস্তারিত';
 
   @override
-  String get panditHubSearchHint => 'Search a pooja, e.g. Satyanarayan';
+  String get panditHubSearchHint => 'পূজা খুঁজুন, যেমন সত্যনারায়ণ';
 
   @override
-  String get panditHubSetZip => 'ZIP code';
+  String get panditHubSetZip => 'ZIP কোড';
 
   @override
   String get panditHubZipPrompt =>
-      'Add your ZIP code to see pandits and prices near you.';
+      'কাছের পুরোহিত ও দাম দেখতে আপনার ZIP কোড যোগ করুন।';
 
   @override
-  String get panditHubForYou => 'For you';
+  String get panditHubForYou => 'আপনার জন্য';
 
   @override
   String get panditHubForYouNote =>
-      'From your Kundali, Calendar, Vastu plans and family';
+      'আপনার কুণ্ডলী, পঞ্জিকা, বাস্তু প্ল্যান ও পরিবার থেকে';
 
   @override
   String panditSuggestionSource(String source) {
     String _temp0 = intl.Intl.selectLogic(source, {
-      'kundali': 'FROM YOUR KUNDALI',
-      'calendar': 'FROM THE CALENDAR',
-      'vastu': 'FROM YOUR VASTU PLAN',
-      'family': 'FAMILY',
-      'other': 'FOR YOU',
+      'kundali': 'আপনার কুণ্ডলী থেকে',
+      'calendar': 'পঞ্জিকা থেকে',
+      'vastu': 'আপনার বাস্তু প্ল্যান থেকে',
+      'family': 'পরিবার',
+      'other': 'আপনার জন্য',
     });
     return '$_temp0';
   }
 
   @override
   String panditSuggestManglik(String name) {
-    return 'Manglik dosha in $name\'s chart. Families often do a Navgraha Shanti puja for it.';
+    return '$name-এর কুণ্ডলীতে মাঙ্গলিক দোষ আছে। পরিবারগুলি প্রায়ই এর জন্য নবগ্রহ শান্তি পূজা করায়।';
   }
 
   @override
   String panditSuggestKaalSarp(String name) {
-    return 'Kaal Sarp dosha in $name\'s chart. A Kaal Sarp dosh puja is the usual remedy.';
+    return '$name-এর কুণ্ডলীতে কালসর্প দোষ আছে। সাধারণ প্রতিকার কালসর্প দোষ পূজা।';
   }
 
   @override
   String panditSuggestSadeSati(String name) {
-    return '$name is in Sade Sati. A Navgraha Shanti puja is often done during it.';
+    return '$name-এর সাড়ে সাতি চলছে। এই সময়ে প্রায়ই নবগ্রহ শান্তি পূজা করা হয়।';
   }
 
   @override
   String panditSuggestPitra(String name) {
-    return 'Pitru dosha signs in $name\'s chart. A Shraddh or pitru puja is the usual remedy.';
+    return '$name-এর কুণ্ডলীতে পিতৃ দোষের লক্ষণ আছে। সাধারণ প্রতিকার শ্রাদ্ধ বা পিতৃ পূজা।';
   }
 
   @override
   String panditSuggestFestival(String festival, String date) {
-    return '$festival is on $date. Book a pandit for the puja.';
+    return '$festival $date-এ। পূজার জন্য পুরোহিত বুক করুন।';
   }
 
   @override
   String panditSuggestPurnima(String date) {
-    return 'Purnima is on $date: the traditional day for Satyanarayan katha.';
+    return 'পূর্ণিমা $date-এ: সত্যনারায়ণ কথার প্রথাগত দিন।';
   }
 
   @override
   String panditSuggestVastu(String plan) {
-    return 'Your plan \"$plan\" has major Vastu issues. Vastu Shanti is the usual remedy.';
+    return 'আপনার প্ল্যান “$plan”-এ বড় বাস্তু দোষ আছে। সাধারণ প্রতিকার বাস্তু শান্তি।';
   }
 
   @override
   String panditSuggestNamkaran(String name) {
-    return '$name\'s naming ceremony is usually done in the first weeks.';
+    return '$name-এর নামকরণ সাধারণত প্রথম কয়েক সপ্তাহে হয়।';
   }
 
   @override
   String panditSuggestAnnaprashan(String name) {
-    return '$name is near the usual age for Annaprashan, the first rice.';
+    return '$name অন্নপ্রাশনের (প্রথম ভাত) সাধারণ বয়সের কাছে।';
   }
 
   @override
   String panditSuggestMundan(String name) {
-    return '$name is at the usual age for Mundan.';
+    return '$name মুণ্ডনের সাধারণ বয়সে।';
   }
 
   @override
   String panditSuggestUpanayana(String name) {
-    return '$name is at the usual age for Upanayana (sacred thread).';
+    return '$name উপনয়নের (পৈতে) সাধারণ বয়সে।';
   }
 
   @override
-  String get panditSeePandits => 'See pandits';
+  String get panditSeePandits => 'পুরোহিত দেখুন';
 
   @override
-  String get panditHubBrowse => 'Browse by occasion';
+  String get panditHubBrowse => 'উপলক্ষ অনুযায়ী দেখুন';
 
   @override
   String panditCategory(String category) {
     String _temp0 = intl.Intl.selectLogic(category, {
-      'popular': 'Popular',
-      'home': 'Home',
-      'family': 'Family',
-      'planets': 'Planets & dosha',
-      'festivals': 'Festivals',
-      'remembrance': 'Remembrance',
-      'talk': 'Talk to a pandit',
-      'other': 'Poojas',
+      'popular': 'জনপ্রিয়',
+      'home': 'বাড়ি',
+      'family': 'পরিবার',
+      'planets': 'গ্রহ ও দোষ',
+      'festivals': 'উৎসব',
+      'remembrance': 'স্মরণ',
+      'talk': 'পুরোহিতের সঙ্গে কথা',
+      'other': 'পূজা',
     });
     return '$_temp0';
   }
 
   @override
   String panditFromPrice(String price) {
-    return 'from $price';
+    return '$price থেকে';
   }
 
   @override
-  String get panditNoneYet => 'No pandits yet';
+  String get panditNoneYet => 'এখনও কোনো পুরোহিত নেই';
 
   @override
-  String get panditHubTopNear => 'Top pandits near you';
+  String get panditHubTopNear => 'কাছের সেরা পুরোহিত';
 
   @override
-  String get panditHubTopOnline => 'Top pandits online';
+  String get panditHubTopOnline => 'সেরা অনলাইন পুরোহিত';
 
   @override
-  String get panditHubTopEmpty => 'No pandits listed near you yet. Try Online.';
+  String get panditHubTopEmpty =>
+      'আপনার কাছে এখনও কোনো পুরোহিত নেই। অনলাইন দেখুন।';
 
   @override
-  String get panditHubTopEmptyOnline => 'No pandits online yet.';
+  String get panditHubTopEmptyOnline => 'এখনও কোনো অনলাইন পুরোহিত নেই।';
 
   @override
-  String get panditIdVerified => 'ID verified';
+  String get panditIdVerified => 'ID যাচাই করা';
 
   @override
   String panditPickServiceTitle(String name) {
-    return 'Book $name';
+    return '$name-কে বুক করুন';
   }
 
   @override
-  String get panditHubNoServices => 'This pandit has no poojas listed here.';
+  String get panditHubNoServices =>
+      'এই পুরোহিতের এখানে কোনো পূজা তালিকায় নেই।';
 
   @override
-  String get panditHubTalk => 'Talk to a Pandit';
+  String get panditHubTalk => 'পুরোহিতের সঙ্গে কথা বলুন';
 
   @override
-  String get panditHubTalkAstrologer => 'Consult our astrologer';
+  String get panditHubTalkAstrologer => 'আমাদের জ্যোতিষীর পরামর্শ নিন';
 
   @override
   String get panditHubTalkAstrologerNote =>
-      'Kundali, marriage, career or Vastu, by phone, WhatsApp or video.';
+      'কুণ্ডলী, বিয়ে, কর্মজীবন বা বাস্তু, ফোন, WhatsApp বা ভিডিওতে।';
 
   @override
-  String get panditHubTalkPandit => 'Ask a pandit on video';
+  String get panditHubTalkPandit => 'ভিডিওতে পুরোহিতকে জিজ্ঞাসা করুন';
 
   @override
   String get panditHubTalkPanditNote =>
-      'Muhurat, which pooja to do, samagri questions: a short video consultation.';
+      'মুহূর্ত, কোন পূজা করবেন, উপকরণের প্রশ্ন: ছোট ভিডিও পরামর্শ।';
 
   @override
-  String get panditHubRepeat => 'Repeat and past';
+  String get panditHubRepeat => 'আবার করুন ও আগের';
 
   @override
   String panditHubDue(String date) {
-    return 'Next date $date is ready to confirm';
+    return 'পরবর্তী তারিখ $date নিশ্চিত করার জন্য তৈরি';
   }
 
   @override
-  String get panditConfirm => 'Confirm';
+  String get panditConfirm => 'নিশ্চিত করুন';
 
   @override
-  String get panditRateShort => 'Rate';
+  String get panditRateShort => 'রেটিং দিন';
 
   @override
-  String get panditHubWhy => 'Why families book here';
+  String get panditHubWhy => 'কেন পরিবারগুলি এখানে বুক করে';
 
   @override
   String get panditHubTrust1 =>
-      'Every pandit is ID-verified (government ID and a live selfie) before they appear.';
+      'প্রত্যেক পুরোহিতের পরিচয় (সরকারি ID ও লাইভ সেলফি) দেখানোর আগে যাচাই করা হয়।';
 
   @override
   String get panditHubTrust2 =>
-      'Your card is only held; you pay when the pandit accepts. Free cancellation up to 24 hours before.';
+      'আপনার কার্ড শুধু হোল্ড হয়; পুরোহিত গ্রহণ করলে তবেই টাকা যায়। 24 ঘণ্টা আগে পর্যন্ত বিনামূল্যে বাতিল।';
 
   @override
   String get panditHubTrust3 =>
-      'The samagri checklist and the vidhi, step by step, follow the pandit live on your phone.';
+      'উপকরণের তালিকা ও ধাপে ধাপে বিধি আপনার ফোনে পুরোহিতের সঙ্গে লাইভ চলে।';
 
   @override
   String get panditHubTrust4 =>
-      'Sankalp names and gotra come from your family profiles, so you never type them twice.';
+      'সংকল্পের নাম ও গোত্র আপনার পরিবারের প্রোফাইল থেকে আসে, আবার লিখতে হয় না।';
 
   @override
   String panditLinkNext(String pooja) {
-    return 'Your next pooja: $pooja';
+    return 'আপনার পরবর্তী পূজা: $pooja';
   }
 
   @override
-  String get panditLinkBookRemedy => 'Book a pandit for this';
+  String get panditLinkBookRemedy => 'এর জন্য পুরোহিত বুক করুন';
 
   @override
-  String get panditLinkBookForDay => 'Book a pandit';
+  String get panditLinkBookForDay => 'পুরোহিত বুক করুন';
 
   @override
-  String get panditLinkVastuShanti => 'Book Vastu Shanti';
+  String get panditLinkVastuShanti => 'বাস্তু শান্তি বুক করুন';
 
   @override
   String get panditLinkVastuShantiNote =>
-      'A pandit can do Vastu Shanti for the issues in this plan, at home or online.';
+      'এই প্ল্যানের দোষের জন্য পুরোহিত বাড়িতে বা অনলাইনে বাস্তু শান্তি করতে পারেন।';
 
   @override
   String get partnerPaidOut => 'Payment sent';
@@ -8129,114 +8131,114 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get panditTooManyHolds =>
-      'You already have two bookings waiting for payment. Pay for one or wait a few minutes, then try again.';
+      'আপনার দুটি বুকিং পেমেন্টের অপেক্ষায় আছে। একটির পেমেন্ট করুন বা কয়েক মিনিট অপেক্ষা করুন, তারপর আবার চেষ্টা করুন।';
 
   @override
-  String get accountDeleteBlockedTitle => 'Your account can\'t be deleted yet';
+  String get accountDeleteBlockedTitle => 'আপনার অ্যাকাউন্ট এখনও মোছা যাবে না';
 
   @override
   String get accountDeleteBlockedBookings =>
-      'You have a pooja booked that hasn\'t happened yet. Cancel it under Pandit → My bookings, or wait until it\'s done, then delete your account.';
+      'আপনার একটি পূজা বুক করা আছে যা এখনও হয়নি। পুরোহিত → আমার বুকিং-এ বাতিল করুন বা হয়ে যাওয়া পর্যন্ত অপেক্ষা করুন, তারপর অ্যাকাউন্ট মুছুন।';
 
   @override
   String get accountDeleteBlockedPoojas =>
-      'As a pandit you have poojas coming up or requests waiting. Finish, decline or cancel them first.';
+      'পুরোহিত হিসেবে আপনার আসন্ন পূজা বা অপেক্ষমাণ অনুরোধ আছে। আগে সেগুলি শেষ করুন, ফিরিয়ে দিন বা বাতিল করুন।';
 
   @override
   String get accountDeleteBlockedPayouts =>
-      'Money for a recent pooja is still on its way to you (it\'s sent 24 hours after the pooja). Try again once it has arrived.';
+      'সাম্প্রতিক একটি পূজার টাকা এখনও আপনার কাছে আসছে (পূজার 24 ঘণ্টা পরে পাঠানো হয়)। টাকা পৌঁছালে আবার চেষ্টা করুন।';
 
   @override
-  String get panditCountryUs => 'USA';
+  String get panditCountryUs => 'আমেরিকা';
 
   @override
-  String get panditCountryIndia => 'India';
+  String get panditCountryIndia => 'ভারত';
 
   @override
-  String get panditPinLabel => 'PIN code';
+  String get panditPinLabel => 'PIN কোড';
 
   @override
-  String get panditPinOrCity => 'PIN code or city';
+  String get panditPinOrCity => 'PIN কোড বা শহর';
 
   @override
   String get panditPinInvalid =>
-      'Enter a 6-digit PIN code, or pick a city from the list.';
+      '6 অঙ্কের PIN কোড লিখুন, বা তালিকা থেকে শহর বেছে নিন।';
 
   @override
   String get panditPostalInvalid =>
-      'That ZIP or PIN code doesn\'t match this pandit\'s country.';
+      'এই ZIP বা PIN কোড এই পুরোহিতের দেশের সঙ্গে মেলে না।';
 
   @override
-  String get panditHubSetPin => 'Set PIN or city';
+  String get panditHubSetPin => 'PIN বা শহর সেট করুন';
 
   @override
   String get panditHubPinPrompt =>
-      'Set your PIN code or city to see pandits near you and their prices.';
+      'কাছের পুরোহিত ও তাঁদের দাম দেখতে আপনার PIN কোড বা শহর সেট করুন।';
 
   @override
   String panditKmAway(int km) {
-    return '$km km away';
+    return '$km কিমি দূরে';
   }
 
   @override
-  String get panditPriceOnRequest => 'Price on request';
+  String get panditPriceOnRequest => 'অনুরোধে দাম';
 
   @override
-  String get panditPriceToConfirm => 'Price to be confirmed';
+  String get panditPriceToConfirm => 'দাম নিশ্চিত হওয়া বাকি';
 
   @override
   String get panditPayDirectShort =>
-      'No online payment: the pandit confirms the price, and you pay them directly (UPI or cash) after the pooja.';
+      'অনলাইন পেমেন্ট নেই: পুরোহিত দাম নিশ্চিত করেন, আর পূজার পরে আপনি সরাসরি তাঁকে দেন (UPI বা নগদ)।';
 
   @override
   String get panditHow2Direct =>
-      'Send your request: nothing to pay now. The pandit confirms the price, and you pay them directly by UPI or cash after the pooja.';
+      'আপনার অনুরোধ পাঠান: এখন কিছু দিতে হবে না। পুরোহিত দাম নিশ্চিত করেন, আর পূজার পরে আপনি UPI বা নগদে সরাসরি তাঁকে দেন।';
 
   @override
   String panditDirectNote(int hours) {
-    return 'Nothing to pay now. The pandit answers within $hours hours and confirms the price; you pay them directly (UPI or cash) after the pooja. You can cancel any time before.';
+    return 'এখন কিছু দিতে হবে না। পুরোহিত $hours ঘণ্টার মধ্যে উত্তর দিয়ে দাম নিশ্চিত করেন; পূজার পরে আপনি সরাসরি দেন (UPI বা নগদ)। তার আগে যেকোনো সময় বাতিল করতে পারেন।';
   }
 
   @override
-  String get panditSendRequest => 'Send request';
+  String get panditSendRequest => 'অনুরোধ পাঠান';
 
   @override
   String get panditRequestSentDirect =>
-      'Request sent. The pandit will confirm the price; you pay them directly after the pooja.';
+      'অনুরোধ পাঠানো হয়েছে। পুরোহিত দাম নিশ্চিত করবেন; পূজার পরে আপনি সরাসরি তাঁকে দেবেন।';
 
   @override
   String panditRequestedDirectNote(String time) {
-    return 'Waiting for the pandit to accept and confirm the price (by $time). Nothing to pay now.';
+    return 'পুরোহিতের গ্রহণ ও দাম নিশ্চিত করার অপেক্ষা ($time পর্যন্ত)। এখন কিছু দিতে হবে না।';
   }
 
   @override
   String panditAcceptedDirectNote(String price) {
-    return 'Confirmed for $price. Pay the pandit directly after the pooja, by UPI or cash.';
+    return '$price-এ নিশ্চিত। পূজার পরে পুরোহিতকে UPI বা নগদে সরাসরি দিন।';
   }
 
   @override
   String get panditNotAvailableNote =>
-      'The pandit isn\'t available for this time. Please choose another pandit.';
+      'পুরোহিত এই সময়ে পাওয়া যাবে না। অনুগ্রহ করে অন্য পুরোহিত বেছে নিন।';
 
   @override
   String get panditCancelDirect =>
-      'Cancel this booking? The pandit will be told the time is free again.';
+      'এই বুকিং বাতিল করবেন? পুরোহিতকে জানানো হবে যে সময়টি আবার খালি।';
 
   @override
   String panditPayByUpi(String price) {
-    return 'Pay $price by UPI';
+    return 'UPI-তে $price দিন';
   }
 
   @override
   String panditUpiOfPandit(String upi) {
-    return 'Pandit\'s UPI ID: $upi';
+    return 'পুরোহিতের UPI ID: $upi';
   }
 
   @override
-  String get panditCopyUpi => 'Copy UPI ID';
+  String get panditCopyUpi => 'UPI ID কপি করুন';
 
   @override
-  String get panditUpiCopied => 'UPI ID copied';
+  String get panditUpiCopied => 'UPI ID কপি হয়েছে';
 
   @override
   String get partnerCountry => 'Country';
@@ -8485,16 +8487,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountDeleteBlockedCommission =>
-      'You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account.';
+      'সম্পূর্ণ পূজার কমিশন এখনও বাকি। পার্টনার → Setup-এ দিন, তারপর অ্যাকাউন্ট মুছুন।';
 
   @override
   String panditTimesYours(String zone) {
-    return 'Times are in your time zone: $zone';
+    return 'সময় আপনার টাইম জোনে: $zone';
   }
 
   @override
   String panditPanditTime(String time) {
-    return 'Pandit\'s time: $time';
+    return 'পুরোহিতের সময়: $time';
   }
 
   @override
@@ -8547,22 +8549,22 @@ class AppLocalizationsBn extends AppLocalizations {
   String get consultPanditsError => 'Couldn\'t load pandits and astrologers.';
 
   @override
-  String get reviewStars1 => 'Poor';
+  String get reviewStars1 => 'খারাপ';
 
   @override
-  String get reviewStars2 => 'Fair';
+  String get reviewStars2 => 'মোটামুটি';
 
   @override
-  String get reviewStars3 => 'Good';
+  String get reviewStars3 => 'ভালো';
 
   @override
-  String get reviewStars4 => 'Very good';
+  String get reviewStars4 => 'খুব ভালো';
 
   @override
-  String get reviewStars5 => 'Excellent';
+  String get reviewStars5 => 'অসাধারণ';
 
   @override
-  String get reviewEditTitle => 'Edit your review';
+  String get reviewEditTitle => 'আপনার রিভিউ বদলান';
 
   @override
   String get reviewRateConsultTitle => 'How was your consultation?';
@@ -8575,50 +8577,50 @@ class AppLocalizationsBn extends AppLocalizations {
       'Tell other families about your consultation (optional)';
 
   @override
-  String get reviewYourRating => 'Your rating';
+  String get reviewYourRating => 'আপনার রেটিং';
 
   @override
-  String get reviewEdit => 'Edit';
+  String get reviewEdit => 'বদলান';
 
   @override
-  String get reviewThanks => 'Thank you for your review!';
+  String get reviewThanks => 'আপনার রিভিউয়ের জন্য ধন্যবাদ!';
 
   @override
-  String get reviewEdited => 'edited';
+  String get reviewEdited => 'বদলানো';
 
   @override
   String reviewReplyFrom(String name) {
-    return 'Reply from $name';
+    return '$name-এর উত্তর';
   }
 
   @override
   String reviewSeeAll(int count) {
-    return 'See all $count reviews';
+    return 'সব $countটি রিভিউ দেখুন';
   }
 
   @override
-  String get reviewsTitle => 'Ratings and reviews';
+  String get reviewsTitle => 'রেটিং ও রিভিউ';
 
   @override
   String reviewCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reviews',
-      one: '1 review',
+      other: '$countটি রিভিউ',
+      one: '1টি রিভিউ',
     );
     return '$_temp0';
   }
 
   @override
   String get reviewHowRated =>
-      'Ratings come from families after a completed pooja or consultation: 1 to 5 stars, one review per booking. Reviews can be edited for 60 days.';
+      'পূজা বা পরামর্শ শেষ হওয়ার পরে পরিবারগুলি রেটিং দেয়: 1 থেকে 5 তারা, প্রতি বুকিংয়ে একটি রিভিউ। রিভিউ 60 দিন পর্যন্ত বদলানো যায়।';
 
   @override
-  String get reviewClosed => 'Reviews can only be changed for 60 days.';
+  String get reviewClosed => 'রিভিউ শুধু 60 দিন পর্যন্ত বদলানো যায়।';
 
   @override
-  String get reviewNone => 'No reviews yet.';
+  String get reviewNone => 'এখনও কোনো রিভিউ নেই।';
 
   @override
   String get partnerReviews => 'Reviews';
