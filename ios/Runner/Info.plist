@@ -41,6 +41,10 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>RV Vastu uses the camera to photograph your floor plan for the Vastu check.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>RV Vastu uses your location only while you use the app, to work out today's Panchang, festival dates and Rahu Kaal for your city, and to find pandits near you.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>RV Vastu uses your location only while you use the app, to work out today's Panchang, festival dates and Rahu Kaal for your city, and to find pandits near you.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>RV Vastu uses your location to work out today's Panchang, festival dates and Rahu Kaal for your city, and to find pandits near you.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
