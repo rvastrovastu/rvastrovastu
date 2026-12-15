@@ -71,10 +71,13 @@ void main() {
     router.dispose();
   });
 
-  Future<void> pumpHomePage(WidgetTester tester) async {
-    // Tall, phone-shaped window: the setup card sits below today's
-    // Panchang, outside the default 800×600 test surface.
-    tester.view.physicalSize = const Size(430, 1400);
+  Future<void> pumpHomePage(
+    WidgetTester tester, {
+    Size size = const Size(430, 1400),
+  }) async {
+    // Tall, phone-shaped window: the setup card sits below the sky, outside
+    // the default 800×600 test surface.
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -128,5 +131,31 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Birth profile destination'), findsOneWidget);
+  });
+
+  testWidgets('the sky header fits a narrow phone without overflowing', (
+    tester,
+  ) async {
+    await pumpHomePage(tester, size: const Size(360, 1400));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('RV ASTRO VASTU'), findsOneWidget);
+  });
+
+  testWidgets('today ends with links to the pages moved off it', (
+    tester,
+  ) async {
+    await pumpHomePage(tester);
+
+    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+    for (final label in [
+      l10n.rashifalTitle,
+      l10n.planNext7Days,
+      l10n.varshphalTitle,
+      l10n.muhuratPlannerTitle,
+      l10n.festivalCalendarTitle,
+    ]) {
+      expect(find.widgetWithText(ActionChip, label), findsOneWidget);
+    }
   });
 }

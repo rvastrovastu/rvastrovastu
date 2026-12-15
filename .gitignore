@@ -117,3 +117,4 @@ staging.json
 .vercel
 .env*.local
 release-ios.json
+ios/Runner/GoogleService-Info.plist

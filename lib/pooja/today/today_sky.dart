@@ -27,10 +27,33 @@ import '../pooja_text.dart';
 /// Dawn, day, dusk and night each have their own colours, and the sun (or
 /// the moon, at night) sits on an arc from sunrise to sunset. Today's tithi
 /// is set in the middle, with Rahu Kaal and Abhijit below it.
+///
+/// The App Store pooja app shows it as is. The full app passes its own
+/// [brand], a menu button ([onMenu]), only the first row of timings
+/// ([compactTimings]) and its own lines under them ([footer]).
 class TodaySky extends ConsumerWidget {
   final DateTime now;
 
-  const TodaySky({super.key, required this.now});
+  /// The name next to the logo.
+  final String brand;
+
+  /// When set, a menu button sits before the logo.
+  final VoidCallback? onMenu;
+
+  /// Rahu Kaal and Abhijit only, without the Choghadiya and Hora row.
+  final bool compactTimings;
+
+  /// Shown under the timings, inside the sky.
+  final Widget? footer;
+
+  const TodaySky({
+    super.key,
+    required this.now,
+    this.brand = 'RV VASTU',
+    this.onMenu,
+    this.compactTimings = false,
+    this.footer,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -104,27 +127,47 @@ class TodaySky extends ConsumerWidget {
               children: [
                 Row(
                   children: [
+                    if (onMenu case final openMenu?) ...[
+                      _GlassIcon(
+                        icon: Icons.menu_rounded,
+                        tooltip: l10n.menuOpen,
+                        onTap: openMenu,
+                        leading: true,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                     const AppLogo(size: 30),
                     const SizedBox(width: 9),
-                    Text(
-                      'RV VASTU',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 2,
-                        color: AppColors.primaryLight,
+                    // Shrinks rather than overflows on narrow phones.
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            brand,
+                            maxLines: 1,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 2,
+                              color: AppColors.primaryLight,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     _GlassIcon(
                       icon: Icons.translate_rounded,
                       tooltip: l10n.homeLanguage,
                       onTap: () => context.push('/language?edit=true'),
                     ),
-                    _GlassIcon(
-                      icon: Icons.notifications_none_rounded,
-                      tooltip: t.reminders,
-                      onTap: () => context.push('/reminders'),
-                    ),
+                    // With a menu, reminders live in the menu instead.
+                    if (onMenu == null)
+                      _GlassIcon(
+                        icon: Icons.notifications_none_rounded,
+                        tooltip: t.reminders,
+                        onTap: () => context.push('/reminders'),
+                      ),
                     _GlassIcon(
                       icon: Icons.person_outline_rounded,
                       tooltip: t.account,
@@ -190,6 +233,7 @@ class TodaySky extends ConsumerWidget {
                     clock: clock,
                     now: now,
                     zone: zone,
+                    compact: compactTimings,
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -233,6 +277,10 @@ class TodaySky extends ConsumerWidget {
                         ),
                     ],
                   ),
+                ],
+                if (footer case final extra?) ...[
+                  const SizedBox(height: 10),
+                  extra,
                 ],
               ],
             ),
@@ -347,6 +395,9 @@ class _Timings extends ConsumerWidget {
   final DateTime now;
   final tz.Location? zone;
 
+  /// Only the Rahu Kaal and Abhijit row.
+  final bool compact;
+
   const _Timings({
     required this.panchang,
     required this.input,
@@ -354,6 +405,7 @@ class _Timings extends ConsumerWidget {
     required this.clock,
     required this.now,
     required this.zone,
+    this.compact = false,
   });
 
   @override
@@ -419,34 +471,36 @@ class _Timings extends ConsumerWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: _TimeChip(
-                icon: Icons.donut_large_rounded,
-                label: t.choghadiya,
-                value: choghadiya == null ? '—' : range(choghadiya),
-                status: choghadiya == null
-                    ? null
-                    : l10n.choghadiyaName(choghadiya.value.name),
-                accentColor: choghadiyaColor,
-                onTap: () => open('choghadiya'),
+        if (!compact) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _TimeChip(
+                  icon: Icons.donut_large_rounded,
+                  label: t.choghadiya,
+                  value: choghadiya == null ? '—' : range(choghadiya),
+                  status: choghadiya == null
+                      ? null
+                      : l10n.choghadiyaName(choghadiya.value.name),
+                  accentColor: choghadiyaColor,
+                  onTap: () => open('choghadiya'),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _TimeChip(
-                icon: Icons.hourglass_bottom_rounded,
-                label: t.hora,
-                value: hora == null ? '—' : range(hora),
-                status: hora == null ? null : l10n.planetName(hora.value),
-                accentColor: AppColors.primaryLight,
-                onTap: () => open('hora'),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _TimeChip(
+                  icon: Icons.hourglass_bottom_rounded,
+                  label: t.hora,
+                  value: hora == null ? '—' : range(hora),
+                  status: hora == null ? null : l10n.planetName(hora.value),
+                  accentColor: AppColors.primaryLight,
+                  onTap: () => open('hora'),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -457,15 +511,19 @@ class _GlassIcon extends StatelessWidget {
   final String tooltip;
   final VoidCallback onTap;
 
+  /// Before the logo rather than after the name: no gap on the left.
+  final bool leading;
+
   const _GlassIcon({
     required this.icon,
     required this.tooltip,
     required this.onTap,
+    this.leading = false,
   });
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: 6),
+    padding: EdgeInsets.only(left: leading ? 0 : 6),
     child: Tooltip(
       message: tooltip,
       child: Material(
