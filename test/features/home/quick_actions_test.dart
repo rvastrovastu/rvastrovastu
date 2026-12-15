@@ -26,13 +26,14 @@ void main() {
           ),
         ),
         for (final path in [
-          '/ask',
-          '/consult',
-          '/rashifal',
-          '/muhurat',
+          '/kundali',
           '/compatibility',
+          '/muhurat',
+          '/numerology',
           '/dosha',
+          '/gochar',
           '/remedies',
+          '/consult',
         ])
           destination(path),
       ],
@@ -62,36 +63,38 @@ void main() {
     final l10n = await pumpQuickActions(tester);
 
     for (final title in [
-      l10n.aiTitle,
-      l10n.consultShort,
-      l10n.rashifalTitle,
-      l10n.muhuratPlannerTitle,
+      l10n.kundali,
       l10n.compatTitle,
+      l10n.muhurat,
+      l10n.numerologyTitle,
       l10n.doshaCheckTitle,
+      l10n.transits,
       l10n.remediesTitle,
+      l10n.consultShort,
       l10n.homeAllFeatures,
     ]) {
-      final tile = find.text(title);
+      final tile = find.text(title.replaceFirst(' ', '\n'));
       await tester.ensureVisible(tile);
       expect(tile, findsOneWidget);
     }
   });
 
   final routes = <String, String Function(AppLocalizations)>{
-    '/ask': (l) => l.aiTitle,
-    '/consult': (l) => l.consultShort,
-    '/rashifal': (l) => l.rashifalTitle,
-    '/muhurat': (l) => l.muhuratPlannerTitle,
+    '/kundali': (l) => l.kundali,
     '/compatibility': (l) => l.compatTitle,
+    '/muhurat': (l) => l.muhurat,
+    '/numerology': (l) => l.numerologyTitle,
     '/dosha': (l) => l.doshaCheckTitle,
+    '/gochar': (l) => l.transits,
     '/remedies': (l) => l.remediesTitle,
+    '/consult': (l) => l.consultShort,
   };
 
   for (final MapEntry(key: path, value: title) in routes.entries) {
     testWidgets('opens $path', (tester) async {
       final l10n = await pumpQuickActions(tester);
 
-      final tile = find.text(title(l10n));
+      final tile = find.text(title(l10n).replaceFirst(' ', '\n'));
       await tester.ensureVisible(tile);
       await tester.tap(tile);
       await tester.pumpAndSettle();
@@ -103,7 +106,7 @@ void main() {
   testWidgets('All features opens the menu', (tester) async {
     final l10n = await pumpQuickActions(tester);
 
-    final tile = find.text(l10n.homeAllFeatures);
+    final tile = find.text(l10n.homeAllFeatures.replaceFirst(' ', '\n'));
     await tester.ensureVisible(tile);
     await tester.tap(tile);
     await tester.pumpAndSettle();

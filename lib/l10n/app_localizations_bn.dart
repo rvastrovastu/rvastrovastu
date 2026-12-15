@@ -8661,4 +8661,17 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'রাহু কাল $time পরে';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'রাহু কাল এখন · $time পর্যন্ত';
+  }
+
+  @override
+  String get todaySendFamily => 'পরিবারকে পাঠান';
 }

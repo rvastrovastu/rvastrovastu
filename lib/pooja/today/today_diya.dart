@@ -79,7 +79,7 @@ class TodayDiyaCard extends ConsumerWidget {
                     HapticFeedback.mediumImpact();
                     notifier.set(SadhanaItem.diya, !lit);
                   },
-                  child: _Diya(lit: lit, size: 124),
+                  child: LitDiya(lit: lit, size: 124),
                 ),
               ),
               const SizedBox(width: 6),
@@ -305,17 +305,17 @@ class _Ritual extends StatelessWidget {
 
 /// A brass diya. Unlit it shows only the wick; lit, the flame grows in and
 /// then flickers gently, with a warm glow around it.
-class _Diya extends StatefulWidget {
+class LitDiya extends StatefulWidget {
   final bool lit;
   final double size;
 
-  const _Diya({required this.lit, required this.size});
+  const LitDiya({super.key, required this.lit, required this.size});
 
   @override
-  State<_Diya> createState() => _DiyaState();
+  State<LitDiya> createState() => _LitDiyaState();
 }
 
-class _DiyaState extends State<_Diya> with SingleTickerProviderStateMixin {
+class _LitDiyaState extends State<LitDiya> with SingleTickerProviderStateMixin {
   late final AnimationController _flicker = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1700),
@@ -328,7 +328,7 @@ class _DiyaState extends State<_Diya> with SingleTickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(_Diya old) {
+  void didUpdateWidget(LitDiya old) {
     super.didUpdateWidget(old);
     _sync();
   }

@@ -308,7 +308,11 @@ class AppRouter {
         path: '/baby-names',
         builder: (context, state) => const BabyNamesPage(),
       ),
-      GoRoute(path: '/ask', builder: (context, state) => const AiChatPage()),
+      GoRoute(
+        path: '/ask',
+        builder: (context, state) =>
+            AiChatPage(question: state.uri.queryParameters['q']),
+      ),
       GoRoute(
         path: '/week-ahead',
         builder: (context, state) => WeekAheadPage(

@@ -4,8 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 
-/// A short, scrollable row of the most-used tools. Everything else lives
-/// in the menu, which the last tile opens.
+/// The tools as one swipeable row of coloured tiles, as in the prototype:
+/// Kundli, matching, muhurat, numbers, doshas, transits, remedies, consult,
+/// and everything else in the menu.
 class QuickActions extends StatelessWidget {
   const QuickActions({super.key});
 
@@ -14,53 +15,86 @@ class QuickActions extends StatelessWidget {
     final l10n = context.l10n;
 
     final actions = <_Action>[
-      _Action(Icons.forum_outlined, l10n.aiTitle, () => context.push('/ask')),
       _Action(
-        Icons.support_agent_rounded,
-        l10n.consultShort,
-        () => context.go('/consult'),
+        Icons.grid_view_rounded,
+        l10n.kundali,
+        const Color(0xFF2A1630),
+        const Color(0xFFF59AB0),
+        () => context.go('/kundali'),
       ),
       _Action(
-        Icons.wb_sunny_outlined,
-        l10n.rashifalTitle,
-        () => context.push('/rashifal'),
-      ),
-      _Action(
-        Icons.calendar_month,
-        l10n.muhuratPlannerTitle,
-        () => context.push('/muhurat'),
-      ),
-      _Action(
-        Icons.favorite_outline,
+        Icons.favorite_border_rounded,
         l10n.compatTitle,
+        const Color(0xFF2A1630),
+        const Color(0xFFF59AB0),
         () => context.push('/compatibility'),
       ),
       _Action(
-        Icons.shield_moon_outlined,
+        Icons.schedule_rounded,
+        l10n.muhurat,
+        const Color(0xFF14302A),
+        const Color(0xFF7FE0B0),
+        () => context.push('/muhurat'),
+      ),
+      _Action(
+        Icons.tag_rounded,
+        l10n.numerologyTitle,
+        const Color(0xFF14304A),
+        const Color(0xFF8EC9FF),
+        () => context.push('/numerology'),
+      ),
+      _Action(
+        Icons.warning_amber_rounded,
         l10n.doshaCheckTitle,
+        const Color(0xFF2A2410),
+        const Color(0xFFF4B04F),
         () => context.push('/dosha'),
+      ),
+      _Action(
+        Icons.public_rounded,
+        l10n.transits,
+        const Color(0xFF1C2150),
+        const Color(0xFFB8B0FF),
+        () => context.push('/gochar'),
       ),
       _Action(
         Icons.diamond_outlined,
         l10n.remediesTitle,
+        const Color(0xFF22183F),
+        const Color(0xFFD9B8FF),
         () => context.push('/remedies'),
+      ),
+      _Action(
+        Icons.support_agent_rounded,
+        l10n.consultShort,
+        const Color(0xFF14302A),
+        const Color(0xFF7FE0B0),
+        () => context.go('/consult'),
       ),
       _Action(
         Icons.apps_rounded,
         l10n.homeAllFeatures,
+        AppColors.primary,
+        const Color(0xFF1A1300),
         () => Scaffold.maybeOf(context)?.openDrawer(),
-        highlight: true,
       ),
     ];
 
-    return SizedBox(
-      height: 112,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.zero,
-        itemCount: actions.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 6),
-        itemBuilder: (context, index) => _ActionTile(action: actions[index]),
+    // Edge to edge, like the For you row.
+    return LayoutBuilder(
+      builder: (context, box) => SizedBox(
+        height: 92,
+        child: OverflowBox(
+          maxWidth: box.maxWidth + 40,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            itemCount: actions.length,
+            separatorBuilder: (context, index) => const SizedBox(width: 4),
+            itemBuilder: (context, index) =>
+                _ActionTile(action: actions[index]),
+          ),
+        ),
       ),
     );
   }
@@ -69,10 +103,17 @@ class QuickActions extends StatelessWidget {
 class _Action {
   final IconData icon;
   final String title;
+  final Color background;
+  final Color accent;
   final VoidCallback onTap;
-  final bool highlight;
 
-  const _Action(this.icon, this.title, this.onTap, {this.highlight = false});
+  const _Action(
+    this.icon,
+    this.title,
+    this.background,
+    this.accent,
+    this.onTap,
+  );
 }
 
 class _ActionTile extends StatelessWidget {
@@ -82,55 +123,41 @@ class _ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final style = Theme.of(
+      context,
+    ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, height: 1.15);
 
     return SizedBox(
-      width: 80,
+      width: 72,
       child: InkWell(
         onTap: action.onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             children: [
               Container(
-                width: 56,
-                height: 56,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: action.highlight
-                      ? const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [AppColors.primaryLight, AppColors.primary],
-                        )
-                      : const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [AppColors.surfaceLight, AppColors.surface],
-                        ),
+                  color: action.background,
+                  borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.5),
-                    width: 0.8,
+                    color: action.accent.withValues(alpha: 0.35),
                   ),
                 ),
-                child: Icon(
-                  action.icon,
-                  size: 24,
-                  color: action.highlight
-                      ? AppColors.onPrimary
-                      : AppColors.primary,
-                ),
+                child: Icon(action.icon, size: 22, color: action.accent),
               ),
-              const SizedBox(height: 8),
-              Text(
-                action.title,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1.2,
+              const SizedBox(height: 6),
+              // At most two lines, split at the first space; a long word
+              // shrinks to fit rather than breaking or being cut off.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  action.title.replaceFirst(' ', '\n'),
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  style: style,
                 ),
               ),
             ],

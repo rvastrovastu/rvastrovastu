@@ -59,6 +59,16 @@ void main() {
           ),
         ),
         GoRoute(
+          path: '/ask',
+          builder: (context, state) =>
+              Scaffold(body: Text('Ask: ${state.uri.queryParameters['q']}')),
+        ),
+        GoRoute(
+          path: '/language',
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('Language destination'))),
+        ),
+        GoRoute(
           path: '/vastu',
           builder: (context, state) =>
               const Scaffold(body: Center(child: Text('Vastu destination'))),
@@ -80,6 +90,11 @@ void main() {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
+    // Reduce motion, as a phone can: the strip stops scrolling and the stars
+    // stop twinkling, so the page can settle.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -149,13 +164,37 @@ void main() {
 
     final l10n = await AppLocalizations.delegate.load(const Locale('en'));
     for (final label in [
+      'Full Panchang and timings',
+      'Choghadiya & Hora',
       l10n.rashifalTitle,
-      l10n.planNext7Days,
-      l10n.varshphalTitle,
-      l10n.muhuratPlannerTitle,
       l10n.festivalCalendarTitle,
     ]) {
       expect(find.widgetWithText(ActionChip, label), findsOneWidget);
     }
+  });
+
+  testWidgets('the language button next to the menu opens languages', (
+    tester,
+  ) async {
+    await pumpHomePage(tester);
+
+    await tester.tap(find.byIcon(Icons.translate_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Language destination'), findsOneWidget);
+  });
+
+  testWidgets('a question asked on Today opens the AI chat with it', (
+    tester,
+  ) async {
+    await pumpHomePage(tester);
+
+    final box = find.byType(TextField);
+    await tester.ensureVisible(box);
+    await tester.enterText(box, 'Should I take the new job?');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ask: Should I take the new job?'), findsOneWidget);
   });
 }

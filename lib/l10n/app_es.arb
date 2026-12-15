@@ -1622,5 +1622,8 @@
   "reviewCount": "{count, plural, =1{1 reseña} other{{count} reseñas}}",
   "reviewHowRated": "Las familias valoran después de una pooja o consulta completada: de 1 a 5 estrellas, una reseña por reserva. Las reseñas se pueden editar durante 60 días.",
   "reviewClosed": "Las reseñas solo se pueden cambiar durante 60 días.",
-  "reviewNone": "Aún no hay reseñas."
+  "reviewNone": "Aún no hay reseñas.",
+  "todayRahuIn": "Rahu Kaal en {time}",
+  "todayRahuNow": "Rahu Kaal ahora · hasta {time}",
+  "todaySendFamily": "Enviar a la familia"
 }

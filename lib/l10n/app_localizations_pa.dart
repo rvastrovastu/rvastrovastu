@@ -8687,4 +8687,17 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'ਰਾਹੂ ਕਾਲ $time ਵਿੱਚ';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'ਰਾਹੂ ਕਾਲ ਹੁਣ · $time ਤੱਕ';
+  }
+
+  @override
+  String get todaySendFamily => 'ਪਰਿਵਾਰ ਨੂੰ ਭੇਜੋ';
 }

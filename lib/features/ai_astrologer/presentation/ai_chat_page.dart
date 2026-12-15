@@ -14,7 +14,10 @@ import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
 
 /// Chat with the AI astrologer about the active profile's chart.
 class AiChatPage extends ConsumerStatefulWidget {
-  const AiChatPage({super.key});
+  /// A question typed on Today, sent as soon as the page opens.
+  final String? question;
+
+  const AiChatPage({super.key, this.question});
 
   @override
   ConsumerState<AiChatPage> createState() => _AiChatPageState();
@@ -23,6 +26,17 @@ class AiChatPage extends ConsumerStatefulWidget {
 class _AiChatPageState extends ConsumerState<AiChatPage> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    final question = widget.question?.trim() ?? '';
+    if (question.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _send(question);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -162,7 +176,13 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            for (final key in const ['s1', 's2', 's3', 's4', 's5'])
+                            for (final key in const [
+                              's1',
+                              's2',
+                              's3',
+                              's4',
+                              's5',
+                            ])
                               ActionChip(
                                 label: Text(l10n.aiSuggestion(key)),
                                 onPressed: locked || chat.sending
@@ -181,10 +201,15 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                               const SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               ),
                               const SizedBox(width: 10),
-                              Text(l10n.aiThinking, style: theme.textTheme.bodySmall),
+                              Text(
+                                l10n.aiThinking,
+                                style: theme.textTheme.bodySmall,
+                              ),
                             ],
                           ),
                         ),
@@ -345,7 +370,10 @@ class _NeedProfile extends StatelessWidget {
           children: [
             Text(l10n.aiNeedProfile, textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            FilledButton(onPressed: onCreate, child: Text(l10n.createBirthProfile)),
+            FilledButton(
+              onPressed: onCreate,
+              child: Text(l10n.createBirthProfile),
+            ),
           ],
         ),
       ),

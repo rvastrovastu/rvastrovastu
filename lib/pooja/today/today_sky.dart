@@ -46,6 +46,13 @@ class TodaySky extends ConsumerWidget {
   /// Shown under the timings, inside the sky.
   final Widget? footer;
 
+  /// Shown right under the logo row, such as a scrolling strip.
+  final Widget? header;
+
+  /// Stars that slowly twinkle instead of standing still. Off when the
+  /// system asks for less motion.
+  final bool twinkle;
+
   const TodaySky({
     super.key,
     required this.now,
@@ -53,6 +60,8 @@ class TodaySky extends ConsumerWidget {
     this.onMenu,
     this.compactTimings = false,
     this.footer,
+    this.header,
+    this.twinkle = false,
   });
 
   @override
@@ -118,8 +127,9 @@ class TodaySky extends ConsumerWidget {
             ),
           ),
         ),
-        child: CustomPaint(
-          painter: _StarsPainter(phase.starOpacity),
+        child: SkyStars(
+          opacity: phase.starOpacity,
+          twinkle: twinkle,
           child: Padding(
             padding: EdgeInsets.fromLTRB(20, top + 8, 12, 18),
             child: Column(
@@ -175,11 +185,15 @@ class TodaySky extends ConsumerWidget {
                     ),
                   ],
                 ),
+                if (header case final strip?) ...[
+                  const SizedBox(height: 10),
+                  strip,
+                ],
                 const SizedBox(height: 18),
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: _greeting(l10n, localNow.hour)),
+                      TextSpan(text: skyGreeting(l10n, localNow.hour)),
                       if (name != null && name.isNotEmpty) ...[
                         const TextSpan(text: ', '),
                         TextSpan(
@@ -205,13 +219,13 @@ class TodaySky extends ConsumerWidget {
                 const SizedBox(height: 6),
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: _SunArc(
+                  child: SkySunArc(
                     phase: phase,
                     progress: phase.progress(clock, rise, set),
                     tithiIndex: tithiIndex,
                     riseLabel: panchang?.sunrise,
                     setLabel: panchang?.sunset,
-                    center: _TithiLabel(
+                    center: SkyTithiLabel(
                       panchang: panchang,
                       tithiIndex: tithiIndex,
                       loading:
@@ -309,7 +323,7 @@ class TodaySky extends ConsumerWidget {
 }
 
 /// Good morning / afternoon / evening / night in the chosen language.
-String _greeting(AppLocalizations l10n, int hour) => hour >= 4 && hour < 12
+String skyGreeting(AppLocalizations l10n, int hour) => hour >= 4 && hour < 12
     ? l10n.homeGreetingMorning
     : hour >= 12 && hour < 17
     ? l10n.homeGreetingAfternoon
@@ -544,14 +558,18 @@ class _GlassIcon extends StatelessWidget {
   );
 }
 
-class _TithiLabel extends StatelessWidget {
+class SkyTithiLabel extends StatelessWidget {
+  /// One smaller line for the tithi, for a shorter arc.
+  final bool compact;
   final DailyPanchang? panchang;
   final int? tithiIndex;
   final bool loading;
   final bool failed;
   final VoidCallback onRetry;
 
-  const _TithiLabel({
+  const SkyTithiLabel({
+    super.key,
+    this.compact = false,
     required this.panchang,
     required this.tithiIndex,
     required this.loading,
@@ -594,16 +612,29 @@ class _TithiLabel extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          localizedTithi(l10n, p.tithi),
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.w700,
-            height: 1.1,
+        if (compact)
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              localizedTithi(l10n, p.tithi),
+              maxLines: 1,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          )
+        else
+          Text(
+            localizedTithi(l10n, p.tithi),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+              height: 1.1,
+            ),
           ),
-        ),
         if (index != null) ...[
           const SizedBox(height: 3),
           Text(
@@ -623,7 +654,7 @@ class _TithiLabel extends StatelessWidget {
 
 /// Sunrise on the left, sunset on the right, the sun on its path. At night
 /// the moon, drawn at its real phase, travels the same arc in silver.
-class _SunArc extends StatelessWidget {
+class SkySunArc extends StatelessWidget {
   final SkyPhase phase;
   final double progress;
   final int? tithiIndex;
@@ -631,7 +662,12 @@ class _SunArc extends StatelessWidget {
   final String? setLabel;
   final Widget center;
 
-  const _SunArc({
+  /// Total height; the sun's path scales with it.
+  final double height;
+
+  const SkySunArc({
+    super.key,
+    this.height = 168,
     required this.phase,
     required this.progress,
     required this.tithiIndex,
@@ -640,7 +676,6 @@ class _SunArc extends StatelessWidget {
     required this.center,
   });
 
-  static const _height = 168.0;
   static const _horizonFromBottom = 30.0;
 
   @override
@@ -653,13 +688,13 @@ class _SunArc extends StatelessWidget {
     );
 
     return SizedBox(
-      height: _height,
+      height: height,
       child: LayoutBuilder(
         builder: (context, box) {
           final w = box.maxWidth;
-          final horizon = _height - _horizonFromBottom;
+          final horizon = height - _horizonFromBottom;
           final rx = w / 2 - 22;
-          const ry = _height - _horizonFromBottom - 22;
+          final ry = height - _horizonFromBottom - 22;
           final sunUp = phase.sunUp;
 
           return TweenAnimationBuilder<double>(
@@ -971,27 +1006,100 @@ class _TimeChip extends StatelessWidget {
   }
 }
 
+/// The stars behind the sky. Still, or slowly twinkling when [twinkle] is
+/// on and the system allows motion.
+class SkyStars extends StatefulWidget {
+  final double opacity;
+  final bool twinkle;
+  final Widget child;
+
+  const SkyStars({
+    super.key,
+    required this.opacity,
+    required this.twinkle,
+    required this.child,
+  });
+
+  @override
+  State<SkyStars> createState() => _SkyStarsState();
+}
+
+class _SkyStarsState extends State<SkyStars>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 6),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(SkyStars old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  void _sync() {
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final run = widget.twinkle && !still && widget.opacity > 0;
+    if (run && !_clock.isAnimating) {
+      _clock.repeat();
+    } else if (!run && _clock.isAnimating) {
+      _clock.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _StarsPainter(
+      widget.opacity,
+      clock: widget.twinkle ? _clock : null,
+    ),
+    child: widget.child,
+  );
+}
+
 class _StarsPainter extends CustomPainter {
   final double opacity;
 
-  _StarsPainter(this.opacity);
+  /// When set, each star brightens and dims on its own phase.
+  final Animation<double>? clock;
+
+  _StarsPainter(this.opacity, {this.clock}) : super(repaint: clock);
 
   @override
   void paint(Canvas canvas, Size size) {
     if (opacity <= 0) return;
     final random = math.Random(108);
     final paint = Paint();
+    final t = clock?.value;
     for (var i = 0; i < 70; i++) {
       final x = random.nextDouble() * size.width;
       final y = random.nextDouble() * size.height * 0.7;
       final r = 0.4 + random.nextDouble() * 1.1;
-      paint.color = Colors.white.withValues(
-        alpha: (0.25 + random.nextDouble() * 0.6) * opacity,
-      );
+      final base = 0.25 + random.nextDouble() * 0.6;
+      // From the index, not the random stream, so the stars stay exactly
+      // where the still sky puts them.
+      final phase = (i * 0.618) % 1;
+      final shimmer = t == null
+          ? 1.0
+          : 0.55 + 0.45 * math.sin(2 * math.pi * (t + phase));
+      paint.color = Colors.white.withValues(alpha: base * shimmer * opacity);
       canvas.drawCircle(Offset(x, y), r, paint);
     }
   }
 
   @override
-  bool shouldRepaint(_StarsPainter old) => old.opacity != opacity;
+  bool shouldRepaint(_StarsPainter old) =>
+      old.opacity != opacity || old.clock != clock;
 }

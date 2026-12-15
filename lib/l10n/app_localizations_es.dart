@@ -8805,4 +8805,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'Rahu Kaal en $time';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'Rahu Kaal ahora · hasta $time';
+  }
+
+  @override
+  String get todaySendFamily => 'Enviar a la familia';
 }

@@ -8704,4 +8704,17 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'ರಾಹು ಕಾಲ $time ನಲ್ಲಿ';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'ರಾಹು ಕಾಲ ಈಗ · $time ವರೆಗೆ';
+  }
+
+  @override
+  String get todaySendFamily => 'ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಿ';
 }

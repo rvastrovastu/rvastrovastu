@@ -8707,4 +8707,17 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'రాహు కాలం $time లో';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'రాహు కాలం ఇప్పుడు · $time వరకు';
+  }
+
+  @override
+  String get todaySendFamily => 'కుటుంబానికి పంపండి';
 }

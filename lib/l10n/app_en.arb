@@ -4302,5 +4302,27 @@
   "adminShowReview": "Show again",
   "adminHideReason": "Why hide it? (abuse, personal details, not about the service)",
   "adminHiddenLabel": "Hidden",
-  "adminReplyHouse": "Reply as RV Astro Vastu"
+  "adminReplyHouse": "Reply as RV Astro Vastu",
+  "todayRahuIn": "Rahu Kaal in {time}",
+  "@todayRahuIn": {
+    "description": "Countdown pill on Today: time left until Rahu Kaal starts, such as 1h 42m.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRahuNow": "Rahu Kaal now · until {time}",
+  "@todayRahuNow": {
+    "description": "Pill on Today while Rahu Kaal is on; time is when it ends.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySendFamily": "Send to family",
+  "@todaySendFamily": {
+    "description": "Button on Today that shares the day's reading on WhatsApp."
+  }
 }

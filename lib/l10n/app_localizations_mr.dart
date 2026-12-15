@@ -8699,4 +8699,17 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'राहु काळ $time मध्ये';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'राहु काळ आता · $time पर्यंत';
+  }
+
+  @override
+  String get todaySendFamily => 'कुटुंबाला पाठवा';
 }

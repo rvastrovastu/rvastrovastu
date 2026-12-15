@@ -8680,4 +8680,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'RV Astro Vastu के रूप में जवाब दें';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'राहु काल $time में';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'राहु काल अभी · $time तक';
+  }
+
+  @override
+  String get todaySendFamily => 'परिवार को भेजें';
 }

@@ -11531,6 +11531,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reply as RV Astro Vastu'**
   String get adminReplyHouse;
+
+  /// Countdown pill on Today: time left until Rahu Kaal starts, such as 1h 42m.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu Kaal in {time}'**
+  String todayRahuIn(String time);
+
+  /// Pill on Today while Rahu Kaal is on; time is when it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu Kaal now · until {time}'**
+  String todayRahuNow(String time);
+
+  /// Button on Today that shares the day's reading on WhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to family'**
+  String get todaySendFamily;
 }
 
 class _AppLocalizationsDelegate

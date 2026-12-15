@@ -8750,4 +8750,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'Rahu Kaal in $time';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'Rahu Kaal now · until $time';
+  }
+
+  @override
+  String get todaySendFamily => 'Send to family';
 }

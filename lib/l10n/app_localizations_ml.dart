@@ -8781,4 +8781,17 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'രാഹുകാലം $time കഴിഞ്ഞ്';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'രാഹുകാലം ഇപ്പോൾ · $time വരെ';
+  }
+
+  @override
+  String get todaySendFamily => 'കുടുംബത്തിന് അയയ്ക്കുക';
 }
