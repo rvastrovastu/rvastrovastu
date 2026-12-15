@@ -30,6 +30,28 @@ if [[ ! -f "$DEFINES" ]]; then
   exit 1
 fi
 
+# Firebase (Crashlytics, Analytics) for the iPhone app: read from its plist.
+PLIST="ios/Runner/GoogleService-Info.plist"
+FIREBASE_DEFINES=()
+if [[ -f "$PLIST" ]]; then
+  pb() { /usr/libexec/PlistBuddy -c "Print :$1" "$PLIST" 2>/dev/null || true; }
+  if [[ "$(pb BUNDLE_ID)" != "com.rvastrovastu.pooja" ]]; then
+    echo "!! $PLIST is not for com.rvastrovastu.pooja (found: $(pb BUNDLE_ID))." >&2
+    exit 1
+  fi
+  FIREBASE_DEFINES=(
+    "--dart-define=FIREBASE_IOS_API_KEY=$(pb API_KEY)"
+    "--dart-define=FIREBASE_IOS_APP_ID=$(pb GOOGLE_APP_ID)"
+    "--dart-define=FIREBASE_IOS_SENDER_ID=$(pb GCM_SENDER_ID)"
+    "--dart-define=FIREBASE_IOS_PROJECT_ID=$(pb PROJECT_ID)"
+    "--dart-define=FIREBASE_IOS_STORAGE_BUCKET=$(pb STORAGE_BUCKET)"
+    "--dart-define=FIREBASE_IOS_BUNDLE_ID=$(pb BUNDLE_ID)"
+  )
+  echo "== Firebase: $(pb PROJECT_ID) / $(pb BUNDLE_ID)"
+else
+  echo "!! No $PLIST: the build runs without crash reports and analytics." >&2
+fi
+
 echo "== Packages"
 flutter pub get
 flutter gen-l10n
@@ -42,7 +64,8 @@ echo "== iOS build: RV Vastu: Pandit & Pooja"
 flutter build ipa --release \
   -t lib/main_pooja.dart \
   --dart-define=APP_EDITION=pooja \
-  --dart-define-from-file="$DEFINES"
+  --dart-define-from-file="$DEFINES" \
+  ${FIREBASE_DEFINES[@]+"${FIREBASE_DEFINES[@]}"}
 
 echo
 echo "Done: build/ios/ipa/ (upload with Transporter or Xcode Organizer)."
