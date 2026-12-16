@@ -6,6 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:rv_astro_vastu/features/birth_profile/data/models/birth_profile_model.dart';
+import 'package:rv_astro_vastu/features/birth_profile/domain/entities/birth_location.dart';
+import 'package:rv_astro_vastu/features/birth_profile/presentation/providers/birth_profile_provider.dart';
+import 'package:rv_astro_vastu/features/horoscope/presentation/providers/week_ahead_provider.dart';
 import 'package:rv_astro_vastu/features/daily_loop/presentation/daily_loop_providers.dart';
 import 'package:rv_astro_vastu/features/daily_loop/presentation/widgets/ritual_tiles.dart';
 import 'package:rv_astro_vastu/features/festivals/presentation/providers/festival_calendar_provider.dart';
@@ -20,6 +24,31 @@ import 'package:rv_astro_vastu/pooja/sadhana/sadhana_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _today = DateTime(2026, 12, 15);
+
+class _NoProfile extends BirthProfileNotifier {
+  @override
+  BirthProfileModel? build() => null;
+}
+
+class _Profile extends BirthProfileNotifier {
+  @override
+  BirthProfileModel? build() => BirthProfileModel(
+    id: 'p1',
+    name: 'Priya',
+    gender: 'female',
+    relationship: 'Self',
+    dateOfBirth: DateTime(1990, 5, 14),
+    birthTime: '06:30',
+    location: const BirthLocation(
+      city: 'Dallas',
+      latitude: 32.78,
+      longitude: -96.8,
+      timezone: 'America/Chicago',
+    ),
+    createdAt: DateTime(2026),
+    updatedAt: DateTime(2026),
+  );
+}
 
 /// Records what it was asked to say; finishes when [finish] is called.
 class _FakeSpeaker implements DaySpeaker {
@@ -129,21 +158,39 @@ void main() {
     expect(prefs.getString('sadhana_log_v1'), contains('diya'));
   });
 
-  testWidgets('For you always offers the year, the week and Vastu', (
-    tester,
-  ) async {
+  testWidgets('For you always offers the week and Vastu', (tester) async {
     await _pump(
       tester,
       const HomeForYouRow(),
       overrides: [
+        birthProfileProvider.overrideWith(_NoProfile.new),
         upcomingAllFestivalsProvider.overrideWith((ref) async => null),
       ],
     );
 
-    expect(find.text('VARSHPHAL'), findsOneWidget);
+    expect(find.text('NEXT 7 DAYS'), findsOneWidget);
+    expect(find.text('VARSHPHAL'), findsNothing);
     await tester.drag(find.byType(ListView), const Offset(-700, 0));
     await tester.pumpAndSettle();
     expect(find.textContaining('VASTU'), findsOneWidget);
+  });
+
+  testWidgets('Varshphal shows the birthday year running now', (tester) async {
+    await _pump(
+      tester,
+      const HomeForYouRow(),
+      overrides: [
+        birthProfileProvider.overrideWith(_Profile.new),
+        festivalTodayProvider.overrideWithValue(_today),
+        upcomingAllFestivalsProvider.overrideWith((ref) async => null),
+        familyDaysProvider.overrideWith((ref) async => const []),
+        weekAheadProvider(7).overrideWith((ref) async => const []),
+      ],
+    );
+
+    expect(find.text('VARSHPHAL'), findsOneWidget);
+    // Born on 14 May: on 15 Dec 2026 the year is May 2026 to May 2027.
+    expect(find.text('2026–27'), findsOneWidget);
   });
 
   testWidgets('the strip shows its items and holds still on reduce motion', (
