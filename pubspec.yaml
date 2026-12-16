@@ -65,6 +65,7 @@ dependencies:
   firebase_analytics: ^13.1.0
   # Browser APIs for the web build (IndexedDB for Vastu plan pictures).
   web: ^1.1.0
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:

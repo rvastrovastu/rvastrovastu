@@ -8763,4 +8763,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todaySendFamily => 'Send to family';
+
+  @override
+  String get todayListen => 'Listen · 30 sec';
+
+  @override
+  String get todayListenStop => 'Stop';
+
+  @override
+  String get todayListenNoVoice =>
+      'This phone has no voice for this language yet. Add one in its text-to-speech settings.';
+
+  @override
+  String todayScore(int score) {
+    return 'Day $score/10';
+  }
+
+  @override
+  String todayGoodFor(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      'h1': 'Good for fresh starts',
+      'h2': 'Good for family time',
+      'h3': 'Good for calls and short trips',
+      'h4': 'Good for home tasks',
+      'h5': 'Good for study and ideas',
+      'h6': 'Good for clearing pending work',
+      'h7': 'Good for meetings',
+      'h8': 'Good for rest and prayer',
+      'h9': 'Good for prayer and learning',
+      'h10': 'Good for work',
+      'h11': 'Good for gains and friends',
+      'h12': 'Good for rest and charity',
+      'other': '$house',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get todayAddWidget => 'Add widget';
+
+  @override
+  String get todayWidgetBody =>
+      'See today\'s tithi, Rahu Kaal and Abhijit on your home screen, without opening the app.';
+
+  @override
+  String get todayWidgetPin => 'Add to home screen';
+
+  @override
+  String get todayWidgetSteps =>
+      'Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.';
 }

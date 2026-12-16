@@ -8,7 +8,7 @@ import '../daily_loop_providers.dart';
 import 'family_day_card.dart';
 
 /// The family at a glance: one avatar per person, ringed in their day's
-/// colour, with "+" to add someone and WhatsApp to send everyone's day.
+/// colour, with their day out of 10, with "+" to add someone and WhatsApp to send everyone's day.
 /// A tap on the row opens the full family card. Hidden until someone has
 /// a chart.
 class FamilyAvatarRow extends ConsumerWidget {
@@ -71,13 +71,14 @@ class FamilyAvatarRow extends ConsumerWidget {
               ),
               const SizedBox(height: 6),
               SizedBox(
-                height: 66,
+                height: 82,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
                     for (final member in family)
                       _Avatar(
                         name: member.profile.name,
+                        score: member.strength.score,
                         color: familyVerdictColor(member.strength.verdict),
                         tooltip: l10n.horoscopeHeadline(member.headlineKey),
                       ),
@@ -98,11 +99,15 @@ class FamilyAvatarRow extends ConsumerWidget {
 
 class _Avatar extends StatelessWidget {
   final String name;
+
+  /// The person's day out of 10.
+  final int score;
   final Color color;
   final String tooltip;
 
   const _Avatar({
     required this.name,
+    required this.score,
     required this.color,
     required this.tooltip,
   });
@@ -144,6 +149,13 @@ class _Avatar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.labelSmall,
+              ),
+              Text(
+                '$score/10',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),

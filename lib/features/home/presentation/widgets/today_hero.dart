@@ -30,6 +30,7 @@ import '../../../panchang/presentation/providers/daily_panchang_provider.dart';
 import '../../../panchang/presentation/providers/panchang_location_provider.dart';
 import '../../../panchang/presentation/utils/panchang_localization.dart';
 import '../../../your_day/domain/day_strength.dart';
+import 'today_listen.dart';
 import 'today_ticker.dart';
 
 /// The top of Today, as in the prototype: the scrolling strip across the
@@ -287,10 +288,24 @@ class _TodayHeroState extends ConsumerState<TodayHero> {
                       showBestWindow: _day == 0,
                     ),
                     const SizedBox(height: 12),
+                    // As in the prototype: hear the day, or send it.
                     Row(
                       children: [
                         Expanded(
-                          child: FilledButton(
+                          child: ListenButton(
+                            script: () => _speech(
+                              l10n,
+                              PoojaText.of(context),
+                              reading,
+                              panchang,
+                              localNow,
+                              firstName,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
                             onPressed: () => FamilyDayCard.shareFamilyDay(
                               context,
                               _shareText(
@@ -301,27 +316,8 @@ class _TodayHeroState extends ConsumerState<TodayHero> {
                                 localNow,
                               ),
                             ),
-                            style: FilledButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
-                              textStyle: theme.textTheme.labelLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                              backgroundColor: AppColors.primary,
-                              foregroundColor: const Color(0xFF1A1300),
-                              minimumSize: const Size.fromHeight(46),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: _Fit(l10n.todaySendFamily),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: () => context.push('/rashifal'),
+                            icon: const Icon(Icons.share_rounded, size: 18),
+                            label: _Fit(l10n.todaySendFamily),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 10,
@@ -339,7 +335,6 @@ class _TodayHeroState extends ConsumerState<TodayHero> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            child: _Fit(l10n.rashifalTitle),
                           ),
                         ),
                       ],
@@ -373,6 +368,65 @@ class _TodayHeroState extends ConsumerState<TodayHero> {
       '${t.rahuKaal}: ${panchang.rahuKaal}',
     ],
   ].join('\n');
+
+  /// About 30 seconds of speech: the greeting and date, today's tithi and
+  /// star, the day's line and verdict, Rahu Kaal and Abhijit, the lucky
+  /// number and colour, and the best window. For Tomorrow: the date, the
+  /// line, the verdict and the lucky number.
+  String _speech(
+    AppLocalizations l10n,
+    PoojaText t,
+    DailyHoroscope reading,
+    DailyPanchang? panchang,
+    DateTime localNow,
+    String firstName,
+  ) {
+    final date = localNow.add(Duration(days: _day));
+    final profile = ref.read(birthProfileProvider);
+    final lucky = profile == null ? null : luckyFor(profile.dateOfBirth, date);
+    String? best;
+    final muhurat = _day == 0 ? ref.read(personalMuhuratProvider).value : null;
+    if (muhurat != null && muhurat.windows.isNotEmpty) {
+      try {
+        final w = muhurat.windows.first;
+        final zone = tz.getLocation(muhurat.timezone);
+        final format = MaterialLocalizations.of(context);
+        best =
+            '${l10n.forYouTimingsTitle}: '
+            '${format.formatTimeOfDay(TimeOfDay.fromDateTime(tz.TZDateTime.from(w.start, zone)))}'
+            ', ${l10n.planetName(w.hora)}';
+      } catch (_) {}
+    }
+
+    return [
+          if (_day == 0)
+            firstName.isEmpty
+                ? skyGreeting(l10n, localNow.hour)
+                : '${skyGreeting(l10n, localNow.hour)}, $firstName',
+          DateFormat.MMMMEEEEd(l10n.localeName).format(date),
+          if (panchang != null && _day == 0)
+            '${localizedTithi(l10n, panchang.tithi)}, '
+                '${localizedNakshatra(l10n, panchang.nakshatra)}',
+          l10n.horoscopeHeadline(reading.headlineKey),
+          l10n.yourDayVerdict(reading.verdict.name),
+          l10n.todayScore(reading.strength.score),
+          l10n.todayGoodFor(reading.strength.goodForKey),
+          if (panchang != null && _day == 0) ...[
+            '${t.rahuKaal}: ${spokenRange(panchang.rahuKaal, l10n.localeName)}',
+            '${t.abhijit}: ${spokenRange(panchang.muhurat, l10n.localeName)}',
+          ],
+          if (lucky != null) ...[
+            '${NumStr.of(context, 'luckyNumbers')}: ${lucky.number}',
+            '${NumStr.of(context, 'luckyColour')}: '
+                '${l10n.numerologyLuckyColour('n${lucky.mulank}')}',
+          ],
+          ?best,
+        ]
+        // Each part once, ending in one full stop.
+        .map((line) => line.trim().replaceFirst(RegExp(r'[.।!]+$'), ''))
+        .where((line) => line.isNotEmpty)
+        .join('. ');
+  }
 
   /// Whose day: every saved profile, then Add to manage them.
   void _switchProfile(BuildContext context) {
@@ -628,7 +682,8 @@ class _Periods extends StatelessWidget {
   }
 }
 
-/// The day's verdict, the lucky number and colour, and the best window.
+/// The day out of 10, the lucky number and colour, the best window, and
+/// what the day is good for.
 class _Chips extends ConsumerWidget {
   final DailyHoroscope reading;
   final DateTime date;
@@ -644,8 +699,9 @@ class _Chips extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final chips = <Widget>[
+      // The day out of 10; the verdict in words is in Listen.
       _Chip(
-        label: l10n.yourDayVerdict(reading.verdict.name),
+        label: l10n.todayScore(reading.strength.score),
         filled: true,
         tint: switch (reading.verdict) {
           DayVerdict.good => AppColors.success,
@@ -658,16 +714,7 @@ class _Chips extends ConsumerWidget {
 
     final profile = ref.watch(birthProfileProvider);
     if (profile != null) {
-      final report = const Numerology()(
-        dateOfBirth: profile.dateOfBirth,
-        name: '',
-        year: date.year,
-      );
-      final month = NumerologyForecast.personalMonth(
-        report.personalYear,
-        date.month,
-      );
-      final number = NumerologyForecast.personalDay(month, date.day);
+      final (:number, :mulank) = luckyFor(profile.dateOfBirth, date);
       void numbers() => context.push('/numerology');
       chips.addAll([
         _Chip(
@@ -675,13 +722,13 @@ class _Chips extends ConsumerWidget {
           onTap: numbers,
         ),
         _Chip(
-          label: _capital(l10n.numerologyLuckyColour('n${report.mulank}')),
+          label: _capital(l10n.numerologyLuckyColour('n$mulank')),
           lead: Container(
             width: 12,
             height: 12,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: luckyColourFor(report.mulank),
+              color: luckyColourFor(mulank),
               border: Border.all(color: Colors.white70),
             ),
           ),
@@ -714,6 +761,13 @@ class _Chips extends ConsumerWidget {
         );
       } catch (_) {}
     }
+
+    chips.add(
+      _Chip(
+        label: l10n.todayGoodFor(reading.strength.goodForKey),
+        onTap: () => context.push('/rashifal'),
+      ),
+    );
 
     return Wrap(spacing: 6, runSpacing: 6, children: chips);
   }
@@ -777,4 +831,40 @@ class _Fit extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+}
+
+/// The day's lucky number (the personal day number) and the birth number
+/// whose colour is lucky.
+({int number, int mulank}) luckyFor(DateTime dateOfBirth, DateTime date) {
+  final report = const Numerology()(
+    dateOfBirth: dateOfBirth,
+    name: '',
+    year: date.year,
+  );
+  final month = NumerologyForecast.personalMonth(
+    report.personalYear,
+    date.month,
+  );
+  return (
+    number: NumerologyForecast.personalDay(month, date.day),
+    mulank: report.mulank,
+  );
+}
+
+/// "02:30 PM – 04:00 PM" as a voice should say it, in the app language's
+/// own time format: "2:30 PM - 4:00 PM" in English. Unreadable parts are
+/// kept as they are, without leading zeros.
+String spokenRange(String range, [String locale = 'en']) {
+  final day = DateTime(2000);
+  final format = DateFormat.jm(locale);
+  return range
+      .split(RegExp(r'\s*[–-]\s*'))
+      .map((part) {
+        final time = parseClock(part, day);
+        return time == null
+            ? part.replaceAllMapped(RegExp(r'(?<!\d)0(\d:)'), (m) => m[1]!)
+            // A plain space before AM/PM, not the narrow one, for voices.
+            : format.format(time).replaceAll('\u202f', ' ');
+      })
+      .join(' - ');
 }

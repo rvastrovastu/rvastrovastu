@@ -8700,4 +8700,53 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get todaySendFamily => 'ਪਰਿਵਾਰ ਨੂੰ ਭੇਜੋ';
+
+  @override
+  String get todayListen => 'ਸੁਣੋ · 30 ਸਕਿੰਟ';
+
+  @override
+  String get todayListenStop => 'ਰੋਕੋ';
+
+  @override
+  String get todayListenNoVoice =>
+      'ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਅਜੇ ਇਸ ਭਾਸ਼ਾ ਦੀ ਆਵਾਜ਼ ਨਹੀਂ ਹੈ। ਫ਼ੋਨ ਦੀ ਟੈਕਸਟ-ਟੂ-ਸਪੀਚ ਸੈਟਿੰਗ ਵਿੱਚ ਜੋੜੋ।';
+
+  @override
+  String todayScore(int score) {
+    return 'ਦਿਨ $score/10';
+  }
+
+  @override
+  String todayGoodFor(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      'h1': 'ਨਵੀਂ ਸ਼ੁਰੂਆਤ ਲਈ ਚੰਗਾ',
+      'h2': 'ਪਰਿਵਾਰ ਨਾਲ ਸਮੇਂ ਲਈ ਚੰਗਾ',
+      'h3': 'ਫ਼ੋਨ ਅਤੇ ਛੋਟੇ ਸਫ਼ਰ ਲਈ ਚੰਗਾ',
+      'h4': 'ਘਰ ਦੇ ਕੰਮਾਂ ਲਈ ਚੰਗਾ',
+      'h5': 'ਪੜ੍ਹਾਈ ਅਤੇ ਨਵੇਂ ਵਿਚਾਰਾਂ ਲਈ ਚੰਗਾ',
+      'h6': 'ਰੁਕੇ ਕੰਮ ਨਿਪਟਾਉਣ ਲਈ ਚੰਗਾ',
+      'h7': 'ਮੁਲਾਕਾਤਾਂ ਲਈ ਚੰਗਾ',
+      'h8': 'ਆਰਾਮ ਅਤੇ ਪੂਜਾ ਲਈ ਚੰਗਾ',
+      'h9': 'ਪੂਜਾ ਅਤੇ ਸਿੱਖਣ ਲਈ ਚੰਗਾ',
+      'h10': 'ਕੰਮ ਲਈ ਚੰਗਾ',
+      'h11': 'ਲਾਭ ਅਤੇ ਦੋਸਤਾਂ ਲਈ ਚੰਗਾ',
+      'h12': 'ਆਰਾਮ ਅਤੇ ਦਾਨ ਲਈ ਚੰਗਾ',
+      'other': '$house',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get todayAddWidget => 'ਵਿਜੇਟ ਜੋੜੋ';
+
+  @override
+  String get todayWidgetBody =>
+      'ਐਪ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਅੱਜ ਦੀ ਤਿਥੀ, ਰਾਹੂ ਕਾਲ ਅਤੇ ਅਭਿਜੀਤ ਵੇਖੋ।';
+
+  @override
+  String get todayWidgetPin => 'ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਜੋੜੋ';
+
+  @override
+  String get todayWidgetSteps =>
+      'ਜਾਂ ਆਪ: ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਖਾਲੀ ਥਾਂ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿਜੇਟ \'ਤੇ ਟੈਪ ਕਰੋ, RV Astro Vastu ਲੱਭੋ ਅਤੇ ਵਿਜੇਟ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਖਿੱਚ ਲਿਆਓ।';
 }

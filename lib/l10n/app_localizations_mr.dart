@@ -8712,4 +8712,53 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get todaySendFamily => 'कुटुंबाला पाठवा';
+
+  @override
+  String get todayListen => 'ऐका · 30 सेकंद';
+
+  @override
+  String get todayListenStop => 'थांबवा';
+
+  @override
+  String get todayListenNoVoice =>
+      'या फोनमध्ये अजून या भाषेचा आवाज नाही. फोनच्या टेक्स्ट-टू-स्पीच सेटिंगमध्ये जोडा.';
+
+  @override
+  String todayScore(int score) {
+    return 'दिवस $score/10';
+  }
+
+  @override
+  String todayGoodFor(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      'h1': 'नव्या सुरुवातीसाठी चांगला',
+      'h2': 'कुटुंबासोबत वेळेसाठी चांगला',
+      'h3': 'फोन आणि छोट्या प्रवासासाठी चांगला',
+      'h4': 'घरकामांसाठी चांगला',
+      'h5': 'अभ्यास आणि नव्या कल्पनांसाठी चांगला',
+      'h6': 'अडकलेली कामे पूर्ण करण्यासाठी चांगला',
+      'h7': 'भेटीगाठींसाठी चांगला',
+      'h8': 'विश्रांती आणि पूजेसाठी चांगला',
+      'h9': 'पूजा आणि शिकण्यासाठी चांगला',
+      'h10': 'कामासाठी चांगला',
+      'h11': 'लाभ आणि मित्रांसाठी चांगला',
+      'h12': 'विश्रांती आणि दानासाठी चांगला',
+      'other': '$house',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get todayAddWidget => 'विजेट जोडा';
+
+  @override
+  String get todayWidgetBody =>
+      'अॅप न उघडता होम स्क्रीनवर आजची तिथी, राहु काळ आणि अभिजित पहा.';
+
+  @override
+  String get todayWidgetPin => 'होम स्क्रीनवर जोडा';
+
+  @override
+  String get todayWidgetSteps =>
+      'किंवा स्वतः: होम स्क्रीनवरील रिकाम्या जागेवर दाबून ठेवा, विजेटवर टॅप करा, RV Astro Vastu शोधा आणि विजेट होम स्क्रीनवर ओढा.';
 }

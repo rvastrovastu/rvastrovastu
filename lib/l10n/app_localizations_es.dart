@@ -8818,4 +8818,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get todaySendFamily => 'Enviar a la familia';
+
+  @override
+  String get todayListen => 'Escuchar · 30 s';
+
+  @override
+  String get todayListenStop => 'Detener';
+
+  @override
+  String get todayListenNoVoice =>
+      'Este teléfono aún no tiene una voz para este idioma. Añádela en los ajustes de texto a voz.';
+
+  @override
+  String todayScore(int score) {
+    return 'Día $score/10';
+  }
+
+  @override
+  String todayGoodFor(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      'h1': 'Bueno para empezar algo',
+      'h2': 'Bueno para la familia',
+      'h3': 'Bueno para llamadas y viajes cortos',
+      'h4': 'Bueno para tareas de casa',
+      'h5': 'Bueno para estudiar e idear',
+      'h6': 'Bueno para terminar pendientes',
+      'h7': 'Bueno para reuniones',
+      'h8': 'Bueno para descansar y orar',
+      'h9': 'Bueno para orar y aprender',
+      'h10': 'Bueno para el trabajo',
+      'h11': 'Bueno para ganancias y amigos',
+      'h12': 'Bueno para descansar y donar',
+      'other': '$house',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get todayAddWidget => 'Añadir widget';
+
+  @override
+  String get todayWidgetBody =>
+      'Mira el tithi de hoy, Rahu Kaal y Abhijit en tu pantalla de inicio sin abrir la app.';
+
+  @override
+  String get todayWidgetPin => 'Añadir a la pantalla de inicio';
+
+  @override
+  String get todayWidgetSteps =>
+      'O a mano: mantén pulsado un espacio vacío de la pantalla de inicio, toca Widgets, busca RV Astro Vastu y arrastra el widget a la pantalla.';
 }

@@ -52,6 +52,7 @@ import '../features/pandit/presentation/my_pandit_bookings_page.dart';
 import '../features/pandit/presentation/partner/partner_join_page.dart';
 import '../features/pandit/presentation/partner/partner_portal_page.dart';
 import '../features/pandit/presentation/pandit_hub_page.dart';
+import '../features/today_widget/add_widget_page.dart';
 import '../features/pandit/presentation/partner/partner_widgets.dart';
 
 class AppRouter {
@@ -307,6 +308,10 @@ class AppRouter {
       GoRoute(
         path: '/baby-names',
         builder: (context, state) => const BabyNamesPage(),
+      ),
+      GoRoute(
+        path: '/add-widget',
+        builder: (context, state) => const AddWidgetPage(),
       ),
       GoRoute(
         path: '/ask',

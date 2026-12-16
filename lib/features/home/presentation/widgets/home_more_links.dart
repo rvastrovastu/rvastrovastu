@@ -8,6 +8,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../pooja/pooja_text.dart';
 import '../../../membership/domain/membership.dart';
+import '../../../today_widget/add_widget_page.dart';
 import '../../../membership/presentation/providers/membership_provider.dart';
 
 /// The end of Today: one quiet Premium line (Start for free users; status
@@ -33,6 +34,7 @@ class HomeMoreLinks extends ConsumerWidget {
       ('${t.choghadiya} & ${t.hora}', '/muhurat?section=choghadiya'),
       (l10n.rashifalTitle, '/rashifal'),
       (l10n.festivalCalendarTitle, '/festivals'),
+      if (todayWidgetAvailable) (l10n.todayAddWidget, '/add-widget'),
     ];
 
     return Column(

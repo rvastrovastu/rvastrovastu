@@ -4324,5 +4324,51 @@
   "todaySendFamily": "Send to family",
   "@todaySendFamily": {
     "description": "Button on Today that shares the day's reading on WhatsApp."
+  },
+  "todayListen": "Listen · 30 sec",
+  "@todayListen": {
+    "description": "Button on Today that reads the day aloud with the phone's voice, in about 30 seconds."
+  },
+  "todayListenStop": "Stop",
+  "@todayListenStop": {
+    "description": "The Listen button while it is speaking; stops the voice."
+  },
+  "todayListenNoVoice": "This phone has no voice for this language yet. Add one in its text-to-speech settings.",
+  "@todayListenNoVoice": {
+    "description": "Shown when the phone has no text-to-speech voice for the chosen language."
+  },
+  "todayScore": "Day {score}/10",
+  "@todayScore": {
+    "description": "Chip on Today: the day out of 10, from Tara Bala and Chandra Bala.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "todayGoodFor": "{house, select, h1{Good for fresh starts} h2{Good for family time} h3{Good for calls and short trips} h4{Good for home tasks} h5{Good for study and ideas} h6{Good for clearing pending work} h7{Good for meetings} h8{Good for rest and prayer} h9{Good for prayer and learning} h10{Good for work} h11{Good for gains and friends} h12{Good for rest and charity} other{{house}}}",
+  "@todayGoodFor": {
+    "description": "Chip on Today: what the day suits, from the Moon's house counted from the natal Moon (h1 to h12).",
+    "placeholders": {
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAddWidget": "Add widget",
+  "@todayAddWidget": {
+    "description": "Link on Today and title of the page that adds the home-screen widget."
+  },
+  "todayWidgetBody": "See today's tithi, Rahu Kaal and Abhijit on your home screen, without opening the app.",
+  "@todayWidgetBody": {
+    "description": "What the home-screen widget shows."
+  },
+  "todayWidgetPin": "Add to home screen",
+  "@todayWidgetPin": {
+    "description": "Button that asks Android to place the widget on the home screen."
+  },
+  "todayWidgetSteps": "Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.",
+  "@todayWidgetSteps": {
+    "description": "How to add the widget by hand on Android."
   }
 }

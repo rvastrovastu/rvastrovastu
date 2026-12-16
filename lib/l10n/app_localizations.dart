@@ -11549,6 +11549,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send to family'**
   String get todaySendFamily;
+
+  /// Button on Today that reads the day aloud with the phone's voice, in about 30 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen · 30 sec'**
+  String get todayListen;
+
+  /// The Listen button while it is speaking; stops the voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get todayListenStop;
+
+  /// Shown when the phone has no text-to-speech voice for the chosen language.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no voice for this language yet. Add one in its text-to-speech settings.'**
+  String get todayListenNoVoice;
+
+  /// Chip on Today: the day out of 10, from Tara Bala and Chandra Bala.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {score}/10'**
+  String todayScore(int score);
+
+  /// Chip on Today: what the day suits, from the Moon's house counted from the natal Moon (h1 to h12).
+  ///
+  /// In en, this message translates to:
+  /// **'{house, select, h1{Good for fresh starts} h2{Good for family time} h3{Good for calls and short trips} h4{Good for home tasks} h5{Good for study and ideas} h6{Good for clearing pending work} h7{Good for meetings} h8{Good for rest and prayer} h9{Good for prayer and learning} h10{Good for work} h11{Good for gains and friends} h12{Good for rest and charity} other{{house}}}'**
+  String todayGoodFor(String house);
+
+  /// Link on Today and title of the page that adds the home-screen widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get todayAddWidget;
+
+  /// What the home-screen widget shows.
+  ///
+  /// In en, this message translates to:
+  /// **'See today\'s tithi, Rahu Kaal and Abhijit on your home screen, without opening the app.'**
+  String get todayWidgetBody;
+
+  /// Button that asks Android to place the widget on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get todayWidgetPin;
+
+  /// How to add the widget by hand on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.'**
+  String get todayWidgetSteps;
 }
 
 class _AppLocalizationsDelegate

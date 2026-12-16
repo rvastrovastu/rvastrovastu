@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,13 +11,44 @@ import 'package:rv_astro_vastu/features/daily_loop/presentation/widgets/ritual_t
 import 'package:rv_astro_vastu/features/festivals/presentation/providers/festival_calendar_provider.dart';
 import 'package:rv_astro_vastu/features/home/presentation/widgets/home_for_you_row.dart';
 import 'package:rv_astro_vastu/features/home/presentation/widgets/today_hero.dart';
+import 'package:rv_astro_vastu/features/home/presentation/widgets/today_listen.dart';
 import 'package:rv_astro_vastu/features/home/presentation/widgets/today_ticker.dart';
+import 'package:rv_astro_vastu/features/your_day/domain/day_strength.dart';
 import 'package:rv_astro_vastu/l10n/app_localizations.dart';
 import 'package:rv_astro_vastu/l10n/app_localizations_en.dart';
 import 'package:rv_astro_vastu/pooja/sadhana/sadhana_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _today = DateTime(2026, 12, 15);
+
+/// Records what it was asked to say; finishes when [finish] is called.
+class _FakeSpeaker implements DaySpeaker {
+  final bool hasVoice;
+  final said = <(String, String)>[];
+  Completer<void>? _done;
+  var stopped = 0;
+
+  _FakeSpeaker({this.hasVoice = true});
+
+  @override
+  Future<bool> speak(String text, String language) async {
+    if (!hasVoice) return false;
+    said.add((text, language));
+    await (_done = Completer<void>()).future;
+    return true;
+  }
+
+  @override
+  Future<void> stop() async {
+    stopped++;
+    finish();
+  }
+
+  void finish() {
+    final done = _done;
+    if (done != null && !done.isCompleted) done.complete();
+  }
+}
 
 Future<void> _pump(
   WidgetTester tester,
@@ -135,5 +168,102 @@ void main() {
       tester.getTopLeft(find.textContaining('Shukla Panchami').first),
       before,
     );
+  });
+
+  test('times are read without leading zeros', () {
+    expect(spokenRange('02:30 PM – 04:00 PM'), '2:30 PM - 4:00 PM');
+    expect(spokenRange('11:59 AM – 12:42 PM'), '11:59 AM - 12:42 PM');
+  });
+
+  test('each app language gets its own voice', () {
+    expect(speechLanguageFor('hi'), 'hi-IN');
+    expect(speechLanguageFor('ta'), 'ta-IN');
+    expect(speechLanguageFor('en'), 'en-IN');
+    expect(speechLanguageFor('es'), 'es-ES');
+  });
+
+  testWidgets('Listen reads the day aloud, and Stop stops it', (tester) async {
+    final speaker = _FakeSpeaker();
+    await _pump(
+      tester,
+      ListenButton(script: () => 'Good Morning, Priya. Krishna Trayodashi'),
+      overrides: [daySpeakerProvider.overrideWithValue(speaker)],
+    );
+
+    expect(find.text('Listen · 30 sec'), findsOneWidget);
+    await tester.tap(find.text('Listen · 30 sec'));
+    await tester.pump();
+
+    expect(speaker.said, [
+      ('Good Morning, Priya. Krishna Trayodashi', 'en-IN'),
+    ]);
+    expect(find.text('Stop'), findsOneWidget);
+
+    await tester.tap(find.text('Stop'));
+    await tester.pumpAndSettle();
+    expect(speaker.stopped, 1);
+    expect(find.text('Listen · 30 sec'), findsOneWidget);
+  });
+
+  testWidgets('Listen says so when the phone has no voice for the language', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      ListenButton(script: () => 'Hello'),
+      overrides: [
+        daySpeakerProvider.overrideWithValue(_FakeSpeaker(hasVoice: false)),
+      ],
+    );
+
+    await tester.tap(find.text('Listen · 30 sec'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('no voice for this language'), findsOneWidget);
+    expect(find.text('Listen · 30 sec'), findsOneWidget);
+  });
+
+  group('day score', () {
+    DayStrength day(int taraIndex, int house) => DayStrength(
+      birthNakshatra: 0,
+      natalMoonSign: 0,
+      transitNakshatra: taraIndex,
+      transitMoonSign: house - 1,
+    );
+
+    test('always 1 to 10 and in step with the verdict', () {
+      for (var tara = 0; tara < 9; tara++) {
+        for (var house = 1; house <= 12; house++) {
+          final d = day(tara, house);
+          final range = switch (d.verdict) {
+            DayVerdict.good => (7, 10),
+            DayVerdict.mixed => (4, 7),
+            DayVerdict.caution => (1, 5),
+          };
+          expect(
+            d.score,
+            inInclusiveRange(range.$1, range.$2),
+            reason: '${d.tara} in house $house',
+          );
+        }
+      }
+    });
+
+    test('the best and worst days', () {
+      // Parama Mitra Tara with the Moon in the 11th: the best there is.
+      expect(day(8, 11).score, 10);
+      // Vadha Tara on Chandrashtama: the hardest.
+      expect(day(6, 8).score, 1);
+    });
+
+    test('what the day is good for follows the Moon house', () {
+      final l10n = AppLocalizationsEn();
+      expect(
+        l10n.todayGoodFor(day(1, 3).goodForKey),
+        'Good for calls and short trips',
+      );
+      expect(l10n.todayGoodFor(day(1, 10).goodForKey), 'Good for work');
+      expect(l10n.todayScore(7), 'Day 7/10');
+    });
   });
 }
