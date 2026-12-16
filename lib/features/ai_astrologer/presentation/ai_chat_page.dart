@@ -345,8 +345,12 @@ class _Bubble extends StatelessWidget {
             width: 0.8,
           ),
         ),
-        child: SelectableText(
-          message.text,
+        // The astrologer's answers use light formatting (bold, bullets);
+        // the user's own words are shown as typed.
+        child: SelectableText.rich(
+          user
+              ? TextSpan(text: message.text)
+              : TextSpan(children: answerSpans(message.text)),
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.45),
         ),
       ),
@@ -379,4 +383,41 @@ class _NeedProfile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The light formatting AI answers use, as text styles: **bold** becomes
+/// bold, "- " and "* " list lines get a bullet, "# " heading marks are
+/// dropped (the heading is kept, in bold). Anything else stays as written.
+List<TextSpan> answerSpans(String text) {
+  final spans = <TextSpan>[];
+  final lines = text.replaceAll('\r\n', '\n').split('\n');
+  for (final (i, raw) in lines.indexed) {
+    var line = raw;
+    var heading = false;
+    final hashes = RegExp(r'^\s{0,3}#{1,6}\s+').firstMatch(line);
+    if (hashes != null) {
+      line = line.substring(hashes.end);
+      heading = true;
+    }
+    final bullet = RegExp(r'^(\s*)[-*•]\s+').firstMatch(line);
+    if (bullet != null) {
+      line = '${bullet.group(1)}•  ${line.substring(bullet.end)}';
+    }
+    // Split on ** pairs; odd pieces are bold. A lone ** stays as text.
+    final parts = line.split('**');
+    final paired = parts.length.isOdd;
+    for (final (j, part) in parts.indexed) {
+      if (part.isEmpty) continue;
+      final bold = heading || (paired && j.isOdd);
+      final text = !paired && j > 0 ? '**$part' : part;
+      spans.add(
+        TextSpan(
+          text: text,
+          style: bold ? const TextStyle(fontWeight: FontWeight.w700) : null,
+        ),
+      );
+    }
+    if (i < lines.length - 1) spans.add(const TextSpan(text: '\n'));
+  }
+  return spans;
 }

@@ -38,6 +38,11 @@ const PROVIDER_TIMEOUT_MS = 20_000;
 // inexpensive; set ANTHROPIC_MODEL=claude-sonnet-5-5 for richer answers.
 const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY");
 const ANTHROPIC_MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-haiku-5-5";
+// Claude may think before it answers, and that thinking counts toward its
+// token limit, so it gets room for both and a longer wait. The answer
+// itself stays 120 to 220 words, as the instructions say.
+const ANTHROPIC_MAX_TOKENS = Number(Deno.env.get("ANTHROPIC_MAX_TOKENS") ?? "4000");
+const ANTHROPIC_TIMEOUT_MS = 60_000;
 const OPENAI_KEY = Deno.env.get("OPENAI_API_KEY");
 const OPENAI_MODEL = Deno.env.get("OPENAI_MODEL") ?? "gpt-4o-mini";
 // Any OpenAI-compatible service, e.g. https://api.cerebras.ai/v1 (free).
@@ -135,7 +140,7 @@ async function askClaude(system: string, messages: Message[]) {
   }
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
+    signal: AbortSignal.timeout(ANTHROPIC_TIMEOUT_MS),
     headers: {
       "x-api-key": ANTHROPIC_KEY,
       "anthropic-version": "2023-06-01",
@@ -143,8 +148,8 @@ async function askClaude(system: string, messages: Message[]) {
     },
     body: JSON.stringify({
       model: ANTHROPIC_MODEL,
-      max_tokens: 700,
-      temperature: 0.6,
+      max_tokens: ANTHROPIC_MAX_TOKENS,
+      // No temperature: newer Claude models reject it and choose their own.
       system,
       messages: turns,
     }),
@@ -160,7 +165,17 @@ async function askClaude(system: string, messages: Message[]) {
       .map((part: { text?: string }) => part.text ?? "")
       .join("")
     : "";
-  return text.trim() ? { text, model: ANTHROPIC_MODEL } : null;
+  if (!text.trim()) {
+    // Say why there was no answer, such as running out of tokens while
+    // thinking (stop_reason max_tokens) or a refusal.
+    console.error(
+      "claude no text",
+      data?.stop_reason,
+      JSON.stringify(data?.content?.map((p: { type?: string }) => p?.type) ?? []),
+    );
+    return null;
+  }
+  return { text, model: ANTHROPIC_MODEL };
 }
 
 async function askGroq(system: string, messages: Message[]) {
