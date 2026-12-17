@@ -35,6 +35,15 @@ echo "== Flutter web build (served at /app/)"
 DEFINE_ARGS=()
 if [[ -f "$DEFINES" ]]; then
   DEFINE_ARGS=(--dart-define-from-file="$DEFINES")
+  # A sandbox Web Billing key (rcb_sb_…) makes every web purchase a Stripe
+  # test-mode purchase, so real cards fail. Refuse it in the release build
+  # unless ALLOW_SANDBOX=1 (for a deliberate test build).
+  WEB_KEY=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("REVENUECAT_WEB_KEY",""))' "$DEFINES")
+  if [[ "$WEB_KEY" == rcb_sb_* && "${ALLOW_SANDBOX:-}" != "1" ]]; then
+    echo "ERROR: REVENUECAT_WEB_KEY in $DEFINES is the SANDBOX key (rcb_sb_…)." >&2
+    echo "       Use the production key (rcb_…) from RevenueCat, or set ALLOW_SANDBOX=1." >&2
+    exit 1
+  fi
 else
   echo "   ($DEFINES not found: building without backend or payments)"
 fi
