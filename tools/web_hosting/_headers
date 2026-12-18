@@ -1,0 +1,26 @@
+# Every page: no framing by other sites (clickjacking), no MIME sniffing,
+# a short referrer, and only the device features the app uses.
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+# Netlify / Cloudflare Pages: always fetch the app shell fresh so a new
+# release shows up on the next visit; everything else is fingerprinted.
+/app/
+  Cache-Control: no-cache
+/app/index.html
+  Cache-Control: no-cache
+/app/flutter_bootstrap.js
+  Cache-Control: no-cache
+/app/flutter_service_worker.js
+  Cache-Control: no-cache
+/app/version.json
+  Cache-Control: no-cache
+/app/main.dart.js
+  Cache-Control: no-cache
+/app/*.wasm
+  Content-Type: application/wasm

@@ -1,3 +1,5 @@
+import '../../../../pandit/domain/pandit_suggestions.dart';
+import '../../../../pandit/presentation/widgets/pandit_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -29,6 +31,8 @@ class PujaGuidePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!id.hasPujaGuide) return _RegionalFestivalPage(id: id, date: date);
+
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final guides = ref.watch(pujaGuidesProvider(lang));
@@ -38,6 +42,17 @@ class PujaGuidePage extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.festivalName(id.name)),
+          actions: [
+            if (poojaForObservance(id) case final pooja?)
+              Consumer(
+                builder: (context, ref, _) => IconButton(
+                  key: const ValueKey('guideBookPandit'),
+                  tooltip: l10n.panditLinkBookForDay,
+                  onPressed: () => openPanditsFor(context, ref, pooja),
+                  icon: const Icon(Icons.temple_hindu_outlined),
+                ),
+              ),
+          ],
           bottom: TabBar(
             tabs: [
               for (final tab in const ['about', 'vidhi', 'aarti'])
@@ -82,6 +97,105 @@ class PujaGuidePage extends ConsumerWidget {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Regional festivals: what it is, when, and where it is celebrated.
+
+class _RegionalFestivalPage extends StatelessWidget {
+  final ObservanceId id;
+  final DateTime? date;
+
+  const _RegionalFestivalPage({required this.id, this.date});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final when = date == null
+        ? null
+        : DateFormat.yMMMMEEEEd(l10n.localeName).format(date!);
+    final states = [for (final r in id.regions) l10n.indianRegion(r.name)]
+      ..sort();
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.festivalName(id.name))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Icon(observanceIcon(id), size: 36, color: AppColors.primary),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.festivalName(id.name),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (when != null) ...[
+                          const SizedBox(height: 4),
+                          Text(when, style: theme.textTheme.bodySmall),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          _Section(
+            title: l10n.pujaGuideSection('about'),
+            text: l10n.regionalFestivalAbout(id.name),
+          ),
+          if (id.faith != null)
+            _Section(
+              title: l10n.festivalFaithTitle,
+              child: Wrap(
+                children: [
+                  Chip(
+                    avatar: Icon(observanceIcon(id), size: 16),
+                    label: Text(l10n.festivalFaith(id.faith!.name)),
+                  ),
+                ],
+              ),
+            ),
+          if (states.isNotEmpty)
+            _Section(
+              title: l10n.festivalCelebratedIn,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final name in states)
+                    Chip(
+                      avatar: const Icon(Icons.place_outlined, size: 16),
+                      label: Text(name),
+                    ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 24),
+          Text(
+            id.faith == null
+                ? l10n.regionalFestivalNote
+                : id.faith == Faith.islam
+                ? l10n.islamicFestivalNote
+                : l10n.faithFestivalNote,
+            style: theme.textTheme.bodySmall,
+            textAlign: TextAlign.center,
+          ),
+        ],
       ),
     );
   }
@@ -222,9 +336,8 @@ class _SamagriChecklistState extends State<_SamagriChecklist> {
           for (final (i, item) in widget.items.indexed)
             CheckboxListTile(
               value: _ready.contains(i),
-              onChanged: (v) => setState(
-                () => v == true ? _ready.add(i) : _ready.remove(i),
-              ),
+              onChanged: (v) =>
+                  setState(() => v == true ? _ready.add(i) : _ready.remove(i)),
               title: Text(item),
               dense: true,
               controlAffinity: ListTileControlAffinity.leading,
@@ -377,8 +490,9 @@ class _TimingCard extends ConsumerWidget {
     Widget body(PujaTiming? t) {
       if (t == null) return Text(l10n.festivalLocationNeeded);
       final zone = tz.getLocation(t.timezone);
-      String time(DateTime utc) => MaterialLocalizations.of(context)
-          .formatTimeOfDay(TimeOfDay.fromDateTime(tz.TZDateTime.from(utc, zone)));
+      String time(DateTime utc) => MaterialLocalizations.of(
+        context,
+      ).formatTimeOfDay(TimeOfDay.fromDateTime(tz.TZDateTime.from(utc, zone)));
       String range(TimeWindow w) => '${time(w.start)} – ${time(w.end)}';
       final moonrise = switch (t.moonrise?.trim()) {
         final m? when m.isNotEmpty && m != '—' => m,
@@ -636,9 +750,7 @@ class _Section extends StatelessWidget {
       if (text != null)
         Text(
           text!,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(height: 1.5),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
         ),
       ?child,
     ],

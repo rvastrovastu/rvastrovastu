@@ -13,6 +13,7 @@ import '../../layout/presentation/vastu_layout_text.dart';
 import '../providers/vastu_tip_provider.dart';
 import '../widgets/vastu_chakra.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
+import '../../../../core/config/app_edition.dart';
 
 part 'vastu_tip_page_properties.dart';
 part 'vastu_tip_page_room_guide.dart';

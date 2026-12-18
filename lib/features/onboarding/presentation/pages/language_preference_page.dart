@@ -97,7 +97,13 @@ class LanguagePreferencePage extends ConsumerWidget {
               const SizedBox(height: 16),
 
               FilledButton(
-                onPressed: () {
+                onPressed: () async {
+                  // Save the choice even when the preselected language is
+                  // kept; otherwise the app asks again on every launch.
+                  await ref
+                      .read(languageProvider.notifier)
+                      .setLanguage(language);
+                  if (!context.mounted) return;
                   if (isEditing) {
                     context.pop();
                   } else {

@@ -2,16 +2,17 @@
 //
 // The app computes the chart (Lagna, planets, dasha, transits) and sends a
 // compact summary; this function adds the guard-railed instructions, calls
-// Groq (Llama, free tier, no training on prompts) and falls back to Google
-// Gemini, and enforces the allowance:
+// Claude (Anthropic) first, then any other provider with a key (OpenAI,
+// Groq, Gemini, OpenRouter) as backup, and enforces the allowance:
 //   - free: AI_FREE_PER_MONTH answered questions per calendar month (UTC)
 //   - Premium (RevenueCat "premium" entitlement): AI_PREMIUM_PER_DAY a day
 //   - question packs (RevenueCat consumable AI_PACK_PRODUCT, AI_PACK_SIZE
 //     questions each): used by free users after the monthly allowance;
 //     they never expire
 //
-// Secrets (supabase secrets set …): GROQ_API_KEY, optional GEMINI_API_KEY,
-// REVENUECAT_SECRET_KEY; optional GROQ_MODEL, GEMINI_MODEL,
+// Secrets (supabase secrets set …): ANTHROPIC_API_KEY, optional backups
+// GROQ_API_KEY, GEMINI_API_KEY, REVENUECAT_SECRET_KEY; optional
+// ANTHROPIC_MODEL, GROQ_MODEL, GEMINI_MODEL,
 // AI_FREE_PER_MONTH, AI_PREMIUM_PER_DAY, AI_PACK_PRODUCT, AI_PACK_SIZE.
 //
 // Body: { question, chart, history?, language?, action? }
@@ -20,6 +21,8 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const FREE_PER_MONTH = Number(Deno.env.get("AI_FREE_PER_MONTH") ?? "3");
+// All answers in one UTC day, every user together: a ceiling on the AI bill.
+const DAILY_CAP = Number(Deno.env.get("AI_DAILY_CAP") ?? "2000");
 const PREMIUM_PER_DAY = Number(Deno.env.get("AI_PREMIUM_PER_DAY") ?? "30");
 const PACK_PRODUCT = Deno.env.get("AI_PACK_PRODUCT") ?? "rv_ai_questions_10";
 const PACK_SIZE = Number(Deno.env.get("AI_PACK_SIZE") ?? "10");
@@ -31,6 +34,15 @@ const RC_SECRET = Deno.env.get("REVENUECAT_SECRET_KEY");
 
 /** How long one AI provider may take before the next one is tried. */
 const PROVIDER_TIMEOUT_MS = 20_000;
+// Claude (Anthropic) answers first when its key is set. Haiku is fast and
+// inexpensive; set ANTHROPIC_MODEL=claude-sonnet-5-5 for richer answers.
+const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY");
+const ANTHROPIC_MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-haiku-5-5";
+// Claude may think before it answers, and that thinking counts toward its
+// token limit, so it gets room for both and a longer wait. The answer
+// itself stays 120 to 220 words, as the instructions say.
+const ANTHROPIC_MAX_TOKENS = Number(Deno.env.get("ANTHROPIC_MAX_TOKENS") ?? "4000");
+const ANTHROPIC_TIMEOUT_MS = 60_000;
 const OPENAI_KEY = Deno.env.get("OPENAI_API_KEY");
 const OPENAI_MODEL = Deno.env.get("OPENAI_MODEL") ?? "gpt-4o-mini";
 // Any OpenAI-compatible service, e.g. https://api.cerebras.ai/v1 (free).
@@ -115,6 +127,55 @@ async function storeStatus(
   } catch (_) {
     return { premium: false, packs: 0 };
   }
+}
+
+async function askClaude(system: string, messages: Message[]) {
+  if (!ANTHROPIC_KEY) return null;
+  // Claude wants the conversation to start with the user and alternate.
+  const turns: Message[] = [];
+  for (const m of messages) {
+    const last = turns[turns.length - 1];
+    if (last && last.role === m.role) last.content += `\n\n${m.content}`;
+    else if (turns.length > 0 || m.role === "user") turns.push({ ...m });
+  }
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    signal: AbortSignal.timeout(ANTHROPIC_TIMEOUT_MS),
+    headers: {
+      "x-api-key": ANTHROPIC_KEY,
+      "anthropic-version": "2023-06-01",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: ANTHROPIC_MODEL,
+      max_tokens: ANTHROPIC_MAX_TOKENS,
+      // No temperature: newer Claude models reject it and choose their own.
+      system,
+      messages: turns,
+    }),
+  });
+  if (!res.ok) {
+    console.error("claude", res.status, await res.text());
+    return null;
+  }
+  const data = await res.json();
+  const text = Array.isArray(data?.content)
+    ? data.content
+      .filter((part: { type?: string }) => part?.type === "text")
+      .map((part: { text?: string }) => part.text ?? "")
+      .join("")
+    : "";
+  if (!text.trim()) {
+    // Say why there was no answer, such as running out of tokens while
+    // thinking (stop_reason max_tokens) or a refusal.
+    console.error(
+      "claude no text",
+      data?.stop_reason,
+      JSON.stringify(data?.content?.map((p: { type?: string }) => p?.type) ?? []),
+    );
+    return null;
+  }
+  return { text, model: ANTHROPIC_MODEL };
 }
 
 async function askGroq(system: string, messages: Message[]) {
@@ -221,6 +282,21 @@ async function askGemini(system: string, messages: Message[]) {
   return typeof text === "string" && text.trim() ? { text, model: GEMINI_MODEL } : null;
 }
 
+/**
+ * A salted hash of the caller's network address (never stored in clear).
+ * Guest sessions are free to create, so their free questions are also
+ * counted per network: a new guest session doesn't bring new questions.
+ */
+async function networkHash(req: Request): Promise<string | null> {
+  const ip = (req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-forwarded-for")?.split(",")[0] ??
+    req.headers.get("x-real-ip") ?? "").trim();
+  if (!ip) return null;
+  const salt = Deno.env.get("AI_NET_SALT") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${ip}`));
+  return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -279,7 +355,20 @@ Deno.serve(async (req) => {
     console.error("database", countError ?? packError);
     return json({ error: "database" }, 503);
   }
-  const used = count ?? 0;
+  // Guests: the free questions of every guest session on this network.
+  const guest = !!user.is_anonymous && !premium;
+  const netHash = guest ? await networkHash(req) : null;
+  let netUsed = 0;
+  if (netHash) {
+    const { count: netCount } = await admin
+      .from("ai_questions")
+      .select("id", { count: "exact", head: true })
+      .eq("net_hash", netHash)
+      .eq("from_pack", false)
+      .gte("created_at", since.toISOString());
+    netUsed = netCount ?? 0;
+  }
+  const used = Math.max(count ?? 0, netUsed);
   const freeRemaining = Math.max(0, limit - used);
   const packRemaining = Math.max(0, packs * PACK_SIZE - (packCount ?? 0));
   const status = {
@@ -298,6 +387,17 @@ Deno.serve(async (req) => {
     return json({ error: "bad_question" }, 400);
   }
   const chart = JSON.stringify(body.chart ?? {});
+
+  // Ceiling on everyone's answers today (protects the AI bill).
+  const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const { count: today } = await admin
+    .from("ai_questions")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", dayStart.toISOString());
+  if ((today ?? 0) >= DAILY_CAP) {
+    console.error("[AI] daily cap reached", today);
+    return json({ error: "busy" }, 503);
+  }
   if (chart.length > 8000) return json({ error: "chart_too_large" }, 400);
 
   if (status.remaining <= 0) {
@@ -321,9 +421,9 @@ Deno.serve(async (req) => {
   const system = systemPrompt(language, chart);
   const messages: Message[] = [...history, { role: "user", content: question }];
 
-  if (!OPENAI_KEY && !GROQ_KEY && !GEMINI_KEY && !OR_KEY) {
-    // Run: supabase secrets set GROQ_API_KEY=gsk_...
-    console.error("no AI key set: add OPENAI_API_KEY, GROQ_API_KEY, GEMINI_API_KEY or OPENROUTER_API_KEY");
+  if (!ANTHROPIC_KEY && !OPENAI_KEY && !GROQ_KEY && !GEMINI_KEY && !OR_KEY) {
+    // Run: supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+    console.error("no AI key set: add ANTHROPIC_API_KEY (or OPENAI_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)");
     return json({ error: "not_configured" }, 503);
   }
 
@@ -338,6 +438,7 @@ Deno.serve(async (req) => {
       model: "pending",
       question_length: question.length,
       from_pack: fromPack,
+      net_hash: netHash,
     })
     .select("id")
     .single();
@@ -358,15 +459,25 @@ Deno.serve(async (req) => {
     : recount.gte("created_at", since.toISOString()).eq("from_pack", false);
   const { count: reservedCount, error: recountError } = await recount;
   const allowed = fromPack ? packs * PACK_SIZE : limit;
-  if (recountError || (reservedCount ?? 0) > allowed) {
+  let netReserved = 0;
+  if (netHash && !fromPack) {
+    const { count: n } = await admin
+      .from("ai_questions")
+      .select("id", { count: "exact", head: true })
+      .eq("net_hash", netHash)
+      .eq("from_pack", false)
+      .gte("created_at", since.toISOString());
+    netReserved = n ?? 0;
+  }
+  if (recountError || (reservedCount ?? 0) > allowed || netReserved > limit) {
     await release();
     if (recountError) return json({ error: "database" }, 503);
     return json({ error: premium ? "daily_limit" : "free_limit", ...status }, 402);
   }
 
   // Providers are tried in order. AI_ORDER overrides it, for example
-  // AI_ORDER=openrouter,groq,gemini. Providers without a key are skipped.
-  const order = (Deno.env.get("AI_ORDER") ?? "openai,groq,gemini,openrouter")
+  // AI_ORDER=claude,groq,gemini. Providers without a key are skipped.
+  const order = (Deno.env.get("AI_ORDER") ?? "claude,openai,groq,gemini,openrouter")
     .split(",")
     .map((name) => name.trim());
   let answer: { text: string; model: string } | null = null;
@@ -375,7 +486,8 @@ Deno.serve(async (req) => {
     // A timeout or network error moves on to the next provider instead of
     // failing the whole request (and leaving the reservation behind).
     try {
-      if (name === "openai") answer = await askOpenAI(system, messages);
+      if (name === "claude") answer = await askClaude(system, messages);
+      else if (name === "openai") answer = await askOpenAI(system, messages);
       else if (name === "groq") answer = await askGroq(system, messages);
       else if (name === "gemini") answer = await askGemini(system, messages);
       else if (name === "openrouter") answer = await askOpenRouter(system, messages);
@@ -384,7 +496,7 @@ Deno.serve(async (req) => {
     }
   }
   if (!answer) {
-    // The providers' own errors are logged above (groq / gemini / openrouter lines).
+    // The providers' own errors are logged above (claude / groq / gemini … lines).
     console.error("all AI providers failed");
     await release();
     return json({ error: "providers_failed", ...status }, 503);

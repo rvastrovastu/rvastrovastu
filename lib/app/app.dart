@@ -12,6 +12,7 @@ import '../core/theme/app_theme.dart';
 import '../core/layout/app_frame.dart';
 import '../core/time/app_clock_provider.dart';
 import '../features/auth/presentation/providers/auth_provider.dart';
+import '../features/birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../features/reminders/presentation/providers/reminder_providers.dart';
 import '../features/today_widget/today_widget_sync.dart';
 import '../l10n/app_localizations.dart';
@@ -37,6 +38,15 @@ class _RvAstroVastuAppState extends ConsumerState<RvAstroVastuApp>
       if (state.event == AuthChangeEvent.passwordRecovery) {
         AppRouter.router.go('/account/new-password');
       }
+      // Signed in (password, email link) or a saved session restored on
+      // launch: bring in the account's birth profiles from other devices.
+      final user = state.session?.user;
+      if (user != null &&
+          !user.isAnonymous &&
+          (state.event == AuthChangeEvent.signedIn ||
+              state.event == AuthChangeEvent.initialSession)) {
+        unawaited(ref.read(accountProfileSyncProvider)());
+      }
     });
     // Refresh the rolling window of reminders once the first screens have
     // loaded, so it never competes with today's Panchang.
@@ -59,6 +69,9 @@ class _RvAstroVastuAppState extends ConsumerState<RvAstroVastuApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.read(appClockProvider.notifier).refresh();
+      if (ref.read(authServiceProvider).isSignedInAccount) {
+        unawaited(ref.read(accountProfileSyncProvider)());
+      }
       ref.read(reminderSchedulerProvider).sync();
       ref.read(todayWidgetSyncProvider).sync();
     }

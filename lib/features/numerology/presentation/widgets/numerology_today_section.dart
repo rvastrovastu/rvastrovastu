@@ -196,7 +196,7 @@ class NumerologySection extends StatelessWidget {
                 icon: Icons.palette_outlined,
                 title: NumStr.of(context, 'luckyColour'),
                 value: l10n.numerologyLuckyColour('n$mulank'),
-                valueColor: _colourFor(mulank),
+                valueColor: luckyColourFor(mulank),
               ),
             ),
             ],
@@ -294,7 +294,9 @@ const Map<int, Color> _mulankColours = {
   33: Color(0xFFF0B43C), // gold
 };
 
-Color _colourFor(int mulank) => _mulankColours[mulank] ?? AppColors.textPrimary;
+/// The colour a Mulank's lucky colour is shown in.
+Color luckyColourFor(int mulank) =>
+    _mulankColours[mulank] ?? AppColors.textPrimary;
 
 /// A gold circle showing one lucky number.
 class _NumberOrb extends StatelessWidget {

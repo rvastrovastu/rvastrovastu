@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'app_shell.dart';
 import '../features/compatibility/presentation/pages/compatibility_page.dart';
 import '../features/consultation/domain/consultation.dart';
+import '../features/consultation/presentation/book_consultation_page.dart';
 import '../features/consultation/presentation/consultation_page.dart';
 import '../features/consultation/presentation/my_consultations_page.dart';
 import '../features/dosha/presentation/pages/dosha_page.dart';
@@ -11,6 +12,7 @@ import '../features/festivals/guide/presentation/pages/puja_guide_page.dart';
 import '../features/festivals/presentation/pages/festival_calendar_page.dart';
 import '../features/gochar/presentation/pages/gochar_page.dart';
 import '../features/muhurat/presentation/pages/muhurat_page.dart';
+import '../features/muhurat/presentation/pages/muhurat_wizard_page.dart';
 import '../features/numerology/presentation/numerology_page.dart';
 import '../features/reminders/presentation/pages/reminder_settings_page.dart';
 import '../features/ai_astrologer/presentation/ai_chat_page.dart';
@@ -41,6 +43,17 @@ import '../features/vastu/layout/presentation/pages/vastu_plan_editor_page.dart'
 import '../features/vastu/layout/presentation/pages/vastu_plan_result_page.dart';
 import '../features/vastu/layout/presentation/pages/vastu_plans_page.dart';
 import '../features/splash/presentation/pages/splash_page.dart';
+import '../features/pandit/domain/pandit.dart';
+import '../features/pandit/presentation/admin/admin_pandits_page.dart';
+import '../features/pandit/presentation/book_pandit_page.dart';
+import '../features/pandit/presentation/find_pandit_page.dart';
+import '../features/pandit/presentation/live_vidhi_page.dart';
+import '../features/pandit/presentation/my_pandit_bookings_page.dart';
+import '../features/pandit/presentation/partner/partner_join_page.dart';
+import '../features/pandit/presentation/partner/partner_portal_page.dart';
+import '../features/pandit/presentation/pandit_hub_page.dart';
+import '../features/today_widget/add_widget_page.dart';
+import '../features/pandit/presentation/partner/partner_widgets.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -89,8 +102,7 @@ class AppRouter {
                 routes: [
                   GoRoute(
                     path: 'entrance',
-                    builder: (context, state) =>
-                        const VastuEntryAnalysisPage(),
+                    builder: (context, state) => const VastuEntryAnalysisPage(),
                   ),
                   GoRoute(
                     path: 'compass',
@@ -125,21 +137,93 @@ class AppRouter {
               ),
             ],
           ),
-          // Personal consultations: book, pay and see your bookings.
+          // Book a Pandit, with Talk to a Pandit (the consultations that
+          // were the Consult tab) inside it.
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/consult',
-                builder: (context, state) {
-                  final topic = state.uri.queryParameters['topic'];
-                  return ConsultationPage(
-                    // A new topic from a link starts a fresh form.
-                    key: ValueKey(topic),
-                    initialTopic: ConsultationTopic.values
-                        .asNameMap()[topic],
-                  );
+                path: '/pandit',
+                // Old links (emails, bookmarks) carried the search here.
+                redirect: (context, state) {
+                  final q = state.uri.queryParameters;
+                  if (state.uri.path == '/pandit' &&
+                      (q.containsKey('pooja') || q.containsKey('zip'))) {
+                    return Uri(
+                      path: '/pandit/find',
+                      queryParameters: q,
+                    ).toString();
+                  }
+                  return null;
                 },
+                builder: (context, state) => const PanditHubPage(),
                 routes: [
+                  GoRoute(
+                    path: 'find',
+                    builder: (context, state) {
+                      final q = state.uri.queryParameters;
+                      return FindPanditPage(
+                        key: ValueKey('${q['pooja']}${q['zip']}${q['mode']}'),
+                        initialZip: q['zip'],
+                        initialPooja: Pooja.byName(q['pooja']),
+                        initialMode: q['mode'] == null
+                            ? null
+                            : PanditMode.parse(q['mode']),
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'book/:id',
+                    builder: (context, state) {
+                      final q = state.uri.queryParameters;
+                      return BookPanditPage(
+                        panditId: state.pathParameters['id']!,
+                        pooja: Pooja.byName(q['pooja']) ?? Pooja.satyanarayan,
+                        zip: q['zip'] ?? '',
+                        mode: PanditMode.parse(q['mode']),
+                        match: state.extra is PanditMatch
+                            ? state.extra as PanditMatch
+                            : null,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'bookings',
+                    builder: (context, state) => MyPanditBookingsPage(
+                      highlight: state.uri.queryParameters['id'],
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'vidhi/:id',
+                    builder: (context, state) =>
+                        LiveVidhiPage(bookingId: state.pathParameters['id']!),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: '/consult',
+                // Old links with a topic go straight to the house form.
+                redirect: (context, state) =>
+                    state.uri.path == '/consult' &&
+                        state.uri.queryParameters.containsKey('topic')
+                    ? Uri(
+                        path: houseConsultPath,
+                        queryParameters: state.uri.queryParameters,
+                      ).toString()
+                    : null,
+                builder: (context, state) => const BookConsultationPage(),
+                routes: [
+                  GoRoute(
+                    path: 'house',
+                    builder: (context, state) {
+                      final topic = state.uri.queryParameters['topic'];
+                      return ConsultationPage(
+                        // A new topic from a link starts a fresh form.
+                        key: ValueKey(topic),
+                        initialTopic: ConsultationTopic.values
+                            .asNameMap()[topic],
+                      );
+                    },
+                  ),
                   GoRoute(
                     path: 'bookings',
                     builder: (context, state) => const MyConsultationsPage(),
@@ -212,10 +296,7 @@ class AppRouter {
           date: DateTime.tryParse(state.uri.queryParameters['date'] ?? ''),
         ),
       ),
-      GoRoute(
-        path: '/kp',
-        builder: (context, state) => const KpPage(),
-      ),
+      GoRoute(path: '/kp', builder: (context, state) => const KpPage()),
       GoRoute(
         path: '/varshphal',
         builder: (context, state) => const VarshphalPage(),
@@ -229,8 +310,13 @@ class AppRouter {
         builder: (context, state) => const BabyNamesPage(),
       ),
       GoRoute(
+        path: '/add-widget',
+        builder: (context, state) => const AddWidgetPage(),
+      ),
+      GoRoute(
         path: '/ask',
-        builder: (context, state) => const AiChatPage(),
+        builder: (context, state) =>
+            AiChatPage(question: state.uri.queryParameters['q']),
       ),
       GoRoute(
         path: '/week-ahead',
@@ -239,19 +325,23 @@ class AppRouter {
         ),
       ),
       GoRoute(
+        path: '/past-days',
+        builder: (context, state) => const PastDaysPage(),
+      ),
+      GoRoute(
+        path: '/muhurat-finder',
+        builder: (context, state) => const MuhuratWizardPage(),
+      ),
+      GoRoute(
         path: '/plan-days',
-        builder: (context, state) => PlanDaysPage(
-          forYou: state.uri.queryParameters['view'] != 'today',
-        ),
+        builder: (context, state) =>
+            PlanDaysPage(forYou: state.uri.queryParameters['view'] != 'today'),
       ),
       GoRoute(
         path: '/rashifal',
         builder: (context, state) => const RashifalPage(),
       ),
-      GoRoute(
-        path: '/gochar',
-        builder: (context, state) => const GocharPage(),
-      ),
+      GoRoute(path: '/gochar', builder: (context, state) => const GocharPage()),
       GoRoute(
         path: '/numerology',
         builder: (context, state) => const NumerologyPage(),
@@ -260,10 +350,7 @@ class AppRouter {
         path: '/remedies',
         builder: (context, state) => const RemediesPage(),
       ),
-      GoRoute(
-        path: '/dosha',
-        builder: (context, state) => const DoshaPage(),
-      ),
+      GoRoute(path: '/dosha', builder: (context, state) => const DoshaPage()),
       GoRoute(
         path: '/muhurat',
         // ?section=abhijit|rahuKaal|choghadiya|hora opens at that part.
@@ -273,7 +360,6 @@ class AppRouter {
 
       // Daily Timing was merged into the Muhurat planner.
       GoRoute(path: '/daily-timing', redirect: (context, state) => '/muhurat'),
-
 
       GoRoute(
         path: '/compatibility',
@@ -286,7 +372,42 @@ class AppRouter {
         builder: (context, state) => AccountPage(
           next: state.uri.queryParameters['next'],
           mode: state.uri.queryParameters['mode'],
+          partnerTab: state.uri.queryParameters['tab'] == 'partner',
         ),
+      ),
+      // The pandits' own side (separate sign-in).
+      GoRoute(
+        path: '/partner',
+        builder: (context, state) => PartnerPortalPage(
+          booking: state.uri.queryParameters['booking'],
+          payoutsReturn: state.uri.queryParameters['payouts'] == 'done',
+        ),
+        routes: [
+          GoRoute(
+            path: 'login',
+            builder: (context, state) => PartnerLoginPage(
+              next: state.uri.queryParameters['next'],
+              create: state.uri.queryParameters['mode'] == 'create',
+            ),
+          ),
+          GoRoute(
+            path: 'join',
+            builder: (context, state) => PartnerJoinPage(
+              identityReturn: state.uri.queryParameters['identity'] == 'done',
+            ),
+          ),
+          GoRoute(
+            path: 'vidhi/:id',
+            builder: (context, state) => LiveVidhiPage(
+              bookingId: state.pathParameters['id']!,
+              asPandit: true,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/admin/pandits',
+        builder: (context, state) => const AdminPanditsPage(),
       ),
       GoRoute(
         path: '/account/new-password',

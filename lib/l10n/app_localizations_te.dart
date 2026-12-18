@@ -1441,7 +1441,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get doshaCheckSubtitle =>
-      'మీ జన్మ జాతకం నుండి కుజ దోషం, కాలసర్ప దోషం, ఏలినాటి శని';
+      'మీ జన్మ జాతకం నుండి కుజ దోషం, కాలసర్ప దోషం, ఏలినాటి శని, పితృ, గ్రహణ దోషం';
 
   @override
   String get doshaCalculating => 'మీ జాతకాన్ని పరిశీలిస్తోంది...';
@@ -1668,6 +1668,8 @@ class AppLocalizationsTe extends AppLocalizations {
       'ekadashi': 'ఏకాదశి',
       'fullNewMoon': 'పౌర్ణమి & అమావాస్య',
       'vrat': 'వ్రతాలు',
+      'regional': 'ప్రాంతీయ',
+      'otherFaiths': 'ఇతర మతాలు',
       'other': '$category',
     });
     return '$_temp0';
@@ -1735,6 +1737,82 @@ class AppLocalizationsTe extends AppLocalizations {
       'pradosh': 'ప్రదోషం',
       'sankashti': 'సంకష్ట చతుర్థి',
       'masikShivaratri': 'మాస శివరాత్రి',
+      'lohri': 'లోహ్రీ',
+      'pongal': 'పొంగల్',
+      'uttarayan': 'ఉత్తరాయణ్ (గాలిపటాల పండుగ)',
+      'maghBihu': 'మాఘ్ బిహు',
+      'thaiPusam': 'తై పూసం',
+      'luiNgaiNi': 'లుయి-ఙాయి-ని',
+      'sekrenyi': 'సెక్రెన్యి',
+      'nyokum': 'న్యోకుమ్',
+      'phoolDei': 'ఫూల్ దేయి',
+      'dolJatra': 'డోల్ యాత్ర',
+      'yaoshang': 'యావోషాంగ్',
+      'gangaur': 'గణగౌర్',
+      'sarhul': 'సర్హుల్',
+      'cheiraoba': 'చెయిరావోబా (మణిపురి కొత్త సంవత్సరం)',
+      'navreh': 'నవ్రేహ్ (కశ్మీరీ కొత్త సంవత్సరం)',
+      'mopin': 'మోపిన్',
+      'baisakhi': 'బైసాఖీ',
+      'vishu': 'విషు',
+      'puthandu': 'పుత్తాండు (తమిళ కొత్త సంవత్సరం)',
+      'bohagBihu': 'బోహాగ్ బిహు',
+      'pohelaBoishakh': 'పొయిలా బైశాఖ్ (బెంగాలీ కొత్త సంవత్సరం)',
+      'panaSankranti': 'పణ సంక్రాంతి (ఒడియా కొత్త సంవత్సరం)',
+      'moatsu': 'మోవాత్సు',
+      'buddhaPurnima': 'బుద్ధ పూర్ణిమ',
+      'jamaiSasthi': 'జమాయి షష్ఠి',
+      'rajaParba': 'రజ పర్వ',
+      'rathYatra': 'రథయాత్ర',
+      'harela': 'హరేలా',
+      'kharchiPuja': 'ఖర్చీ పూజ',
+      'hareli': 'హరేలీ',
+      'aadiPerukku': 'ఆడి పెరుక్కు',
+      'hariyaliTeej': 'హరియాలీ తీజ్',
+      'onam': 'ఓణం (తిరువోణం)',
+      'pola': 'పోలా',
+      'solung': 'సోలుంగ్',
+      'hartalikaTeej': 'హర్తాళికా తీజ్',
+      'nuakhai': 'నువాఖాయ్',
+      'karmaPuja': 'కర్మ పూజ',
+      'jitiya': 'జితియా (జీవిత్‌పుత్రిక)',
+      'mahalaya': 'మహాలయ అమావాస్య',
+      'bathukamma': 'బతుకమ్మ ప్రారంభం',
+      'katiBihu': 'కాతి బిహు',
+      'durgaPuja': 'దుర్గా పూజ (మహా అష్టమి)',
+      'kojagariLakshmiPuja': 'కోజాగరి లక్ష్మీ పూజ',
+      'kaliPuja': 'కాళీ పూజ',
+      'gujaratiNewYear': 'గుజరాతీ కొత్త సంవత్సరం (బేస్తు వరస్)',
+      'ningolChakouba': 'నింగోల్ చకౌబా',
+      'chhathPuja': 'ఛఠ్ పూజ',
+      'guruNanakJayanti': 'గురు నానక్ జయంతి',
+      'devDeepawali': 'దేవ్ దీపావళి',
+      'boitaBandana': 'బోయిత బందన',
+      'karthigaiDeepam': 'కార్తీక దీపం',
+      'hornbillFestival': 'హార్న్‌బిల్ ఉత్సవం ప్రారంభం',
+      'vaikunthaEkadashi': 'వైకుంఠ ఏకాదశి',
+      'ramadanBegins': 'రంజాన్ ప్రారంభం',
+      'shabEBarat': 'షబ్-ఎ-బరాత్',
+      'eidUlFitr': 'రంజాన్ (ఈద్-ఉల్-ఫితర్)',
+      'eidUlAdha': 'బక్రీద్ (ఈద్-ఉల్-అజ్హా)',
+      'islamicNewYear': 'ఇస్లామిక్ కొత్త సంవత్సరం',
+      'ashura': 'మొహర్రం (ఆషూరా)',
+      'miladUnNabi': 'మిలాద్-ఉన్-నబీ',
+      'ashWednesday': 'యాష్ వెన్స్‌డే',
+      'palmSunday': 'మట్టల ఆదివారం',
+      'goodFriday': 'గుడ్ ఫ్రైడే',
+      'easter': 'ఈస్టర్',
+      'christmas': 'క్రిస్మస్',
+      'guruGobindSinghJayanti': 'గురు గోబింద్ సింగ్ జయంతి',
+      'holaMohalla': 'హోలా మొహల్లా',
+      'guruArjanDevMartyrdom': 'గురు అర్జన్ దేవ్ బలిదాన దినం',
+      'guruTeghBahadurMartyrdom': 'గురు తేగ్ బహదూర్ బలిదాన దినం',
+      'mahavirJayanti': 'మహావీర్ జయంతి',
+      'paryushanBegins': 'పర్యూషణ్ ప్రారంభం',
+      'samvatsari': 'సంవత్సరి',
+      'jamshediNavroz': 'జంషేదీ నవ్‌రోజ్',
+      'parsiNewYear': 'పార్సీ కొత్త సంవత్సరం (నవ్‌రోజ్)',
+      'khordadSal': 'ఖోర్దాద్ సాల్',
       'other': '$id',
     });
     return '$_temp0';
@@ -2123,6 +2201,41 @@ class AppLocalizationsTe extends AppLocalizations {
       'viparitaRajYoga': 'విపరీత రాజ యోగం',
       'amala': 'అమల యోగం',
       'kemadruma': 'కేమద్రుమ యోగం',
+      'sunapha': 'సునఫా యోగం',
+      'anapha': 'అనఫా యోగం',
+      'durudhara': 'దురుధరా యోగం',
+      'vesi': 'వేశి యోగం',
+      'vasi': 'వాశి యోగం',
+      'ubhayachari': 'ఉభయచరి యోగం',
+      'adhi': 'అధి యోగం',
+      'vasumati': 'వసుమతి యోగం',
+      'shakata': 'శకట యోగం',
+      'lakshmi': 'లక్ష్మీ యోగం',
+      'saraswati': 'సరస్వతీ యోగం',
+      'chamara': 'చామర యోగం',
+      'kahala': 'కాహల యోగం',
+      'parvata': 'పర్వత యోగం',
+      'dharmaKarmadhipati': 'ధర్మ-కర్మాధిపతి యోగం',
+      'neechaBhangaRaj': 'నీచభంగ రాజ యోగం',
+      'parivartana': 'పరివర్తన యోగం',
+      'shubhaKartari': 'శుభ కర్తరి యోగం',
+      'chatussagara': 'చతుస్సాగర యోగం',
+      'harsha': 'హర్ష యోగం',
+      'sarala': 'సరళ యోగం',
+      'vimala': 'విమల యోగం',
+      'guruMangal': 'గురు-మంగళ యోగం',
+      'guruChandal': 'గురు-చండాల యోగం',
+      'vish': 'విష యోగం',
+      'angarak': 'అంగారక యోగం',
+      'papaKartari': 'పాప కర్తరి యోగం',
+      'daridra': 'దరిద్ర యోగం',
+      'gola': 'గోళ యోగం',
+      'yuga': 'యుగ యోగం',
+      'shoola': 'శూల యోగం',
+      'kedara': 'కేదార యోగం',
+      'pasha': 'పాశ యోగం',
+      'dama': 'దామ యోగం',
+      'veena': 'వీణా యోగం',
       'other': '$id',
     });
     return '$_temp0';
@@ -2158,6 +2271,67 @@ class AppLocalizationsTe extends AppLocalizations {
           'సాంప్రదాయంగా మంచి పేరు, శాశ్వత గౌరవం తెచ్చే నడవడికతో ముడిపడింది.',
       'kemadruma':
           'సాంప్రదాయంగా భావోద్వేగ స్వావలంబన అవసరంగా చదువుతారు. ఇతర గ్రహ స్థితులతో ఇది చాలాసార్లు భంగమవుతుంది.',
+      'sunapha':
+          'సంప్రదాయంగా స్వయంగా సంపాదించిన ధనం, మంచి పేరు, పదునైన బుద్ధితో ముడిపడింది.',
+      'anapha':
+          'సంప్రదాయంగా మంచి ఆరోగ్యం, ఆహ్లాదకరమైన స్వభావం, అంతర్గత తృప్తితో ముడిపడింది.',
+      'durudhara':
+          'సంప్రదాయంగా సుఖసౌకర్యాలు, ఔదార్యం, ఇతరుల నిరంతర మద్దతుతో ముడిపడింది.',
+      'vesi': 'సంప్రదాయంగా సత్యనిష్ఠ, సమతుల్యత, కష్టపడే స్వభావంతో ముడిపడింది.',
+      'vasi': 'సంప్రదాయంగా ఔదార్యం, నైపుణ్యం, గుర్తింపుతో ముడిపడింది.',
+      'ubhayachari':
+          'సంప్రదాయంగా వాక్చాతుర్యం, వనరులు, సమాజంలో గౌరవంతో ముడిపడింది.',
+      'adhi': 'సంప్రదాయంగా నాయకత్వం, నమ్మకం, సుఖవంతమైన జీవితంతో ముడిపడింది.',
+      'vasumati':
+          'సంప్రదాయంగా పెరుగుతున్న సంపద, ఆర్థిక స్వాతంత్ర్యంతో ముడిపడింది.',
+      'shakata':
+          'సంప్రదాయంగా తిరిగే చక్రంలా అదృష్టంలో ఎత్తుపల్లాలతో ముడిపడింది; నిరంతర ప్రయత్నం వాటిని సమం చేస్తుంది.',
+      'lakshmi': 'సంప్రదాయంగా సంపద, అనుగ్రహం, అదృష్టంతో ముడిపడింది.',
+      'saraswati': 'సంప్రదాయంగా విద్య, కళలు, మాటల ప్రతిభతో ముడిపడింది.',
+      'chamara': 'సంప్రదాయంగా గౌరవం, వాక్చాతుర్యం, అధికారుల ఆదరణతో ముడిపడింది.',
+      'kahala': 'సంప్రదాయంగా ధైర్యం, చొరవ, నాయకత్వ తపనతో ముడిపడింది.',
+      'parvata': 'సంప్రదాయంగా ఔదార్యం, మంచి పేరు, స్థిరమైన సంపదతో ముడిపడింది.',
+      'dharmaKarmadhipati':
+          'సంప్రదాయంగా అర్థవంతమైన పని, నిజాయితీ, వృత్తిలో విజయంతో ముడిపడింది.',
+      'neechaBhangaRaj':
+          'నీచ గ్రహం బలహీనత తొలగిపోతుంది; సంప్రదాయంగా తొలి కష్టాల తర్వాత ఎదుగుదలతో ముడిపడింది.',
+      'parivartana':
+          'ఒకరి రాశిలో మరొకరు ఉన్న రెండు గ్రహాలు ఒకదానికొకటి బలం ఇస్తాయి, తాము పాలించే భావాలను కలుపుతాయి.',
+      'shubhaKartari':
+          'లగ్నం రెండు వైపులా శుభ గ్రహాలతో రక్షించబడింది; సంప్రదాయంగా మద్దతు, మంచి ఆరోగ్యంతో ముడిపడింది.',
+      'chatussagara':
+          'సంప్రదాయంగా విస్తృత కీర్తి, స్థిరమైన సమృద్ధ జీవితంతో ముడిపడింది.',
+      'harsha':
+          'ఒక విపరీత రాజ యోగం; సంప్రదాయంగా మంచి ఆరోగ్యం, ప్రత్యర్థులపై విజయంతో ముడిపడింది.',
+      'sarala':
+          'ఒక విపరీత రాజ యోగం; సంప్రదాయంగా దృఢత్వం, దీర్ఘాయువు, నిర్భయత్వంతో ముడిపడింది.',
+      'vimala':
+          'ఒక విపరీత రాజ యోగం; సంప్రదాయంగా పొదుపు, స్వాతంత్ర్యం, సత్ప్రవర్తనతో ముడిపడింది.',
+      'guruMangal':
+          'సంప్రదాయంగా జ్ఞానంతో నడిచే శక్తి, ఆస్తి మరియు నాయకత్వంలో విజయంతో ముడిపడింది.',
+      'guruChandal':
+          'సంప్రదాయంగా అసాంప్రదాయ ఆలోచనలు, విలువల పరీక్షతో ముడిపడింది; గురువులను గౌరవించడం సహాయపడుతుంది.',
+      'vish':
+          'సంప్రదాయంగా దిగులు, ఆందోళనతో ముడిపడింది; క్రమమైన దినచర్య, విశ్రాంతి, భక్తి సహాయపడతాయి.',
+      'angarak':
+          'సంప్రదాయంగా అసహనం, ఆకస్మిక కోపంతో ముడిపడింది; ప్రశాంతత, క్రమశిక్షణ, వ్యాయామం సహాయపడతాయి.',
+      'papaKartari':
+          'లగ్నం రెండు వైపులా పాప గ్రహాలతో చుట్టుముట్టబడింది; సంప్రదాయంగా పరిస్థితుల ఒత్తిడితో ముడిపడింది.',
+      'daridra':
+          'సంప్రదాయంగా అస్థిరమైన లాభాలతో ముడిపడింది; జాగ్రత్తగా పొదుపు, ప్రణాళిక సహాయపడతాయి.',
+      'gola':
+          'ఒక సంఖ్యా యోగం: అన్ని గ్రహాలు ఒకే రాశిలో, జీవితంలో పరిమితమైనా తీవ్రమైన దృష్టి.',
+      'yuga':
+          'ఒక సంఖ్యా యోగం: గ్రహాలు రెండు రాశుల్లో, రెండు ప్రధాన అంశాలతో రూపొందిన జీవితం.',
+      'shoola': 'ఒక సంఖ్యా యోగం: గ్రహాలు మూడు రాశుల్లో, పదునైన దృఢమైన స్వభావం.',
+      'kedara':
+          'ఒక సంఖ్యా యోగం: గ్రహాలు నాలుగు రాశుల్లో, సంప్రదాయంగా అనేకులకు ఉపయోగపడటంతో ముడిపడింది.',
+      'pasha':
+          'ఒక సంఖ్యా యోగం: గ్రహాలు ఐదు రాశుల్లో, సంప్రదాయంగా అనేక బంధాలు, బాధ్యతలతో ముడిపడింది.',
+      'dama':
+          'ఒక సంఖ్యా యోగం: గ్రహాలు ఆరు రాశుల్లో, సంప్రదాయంగా ఔదార్యం, ఇతరులకు సహాయంతో ముడిపడింది.',
+      'veena':
+          'ఒక సంఖ్యా యోగం: గ్రహాలు ఏడు రాశుల్లో, సంప్రదాయంగా సంగీతం, కళ, అనేక ఆసక్తులతో ముడిపడింది.',
       'other': '$id',
     });
     return '$_temp0';
@@ -2184,6 +2358,56 @@ class AppLocalizationsTe extends AppLocalizations {
           'లగ్నం లేదా చంద్రుని నుండి 10వ భావంలో బుధుడు, గురువు లేదా శుక్రుడు.',
       'kemadruma':
           'చంద్రుని నుండి 2 లేదా 12వ భావంలో సూర్యుడు, రాహు, కేతు తప్ప ఏ గ్రహమూ లేదు.',
+      'sunapha':
+          'చంద్రుని నుండి 2వ భావంలో సూర్యుడు కాని ఒక గ్రహం, 12వ భావంలో ఏదీ లేదు.',
+      'anapha':
+          'చంద్రుని నుండి 12వ భావంలో సూర్యుడు కాని ఒక గ్రహం, 2వ భావంలో ఏదీ లేదు.',
+      'durudhara':
+          'చంద్రుని నుండి 2వ, 12వ రెండు భావాల్లోనూ సూర్యుడు కాని గ్రహాలు.',
+      'vesi':
+          'సూర్యుని నుండి 2వ భావంలో చంద్రుడు కాని ఒక గ్రహం, 12వ భావంలో ఏదీ లేదు.',
+      'vasi':
+          'సూర్యుని నుండి 12వ భావంలో చంద్రుడు కాని ఒక గ్రహం, 2వ భావంలో ఏదీ లేదు.',
+      'ubhayachari':
+          'సూర్యుని నుండి 2వ, 12వ రెండు భావాల్లోనూ చంద్రుడు కాని గ్రహాలు.',
+      'adhi':
+          'బుధుడు, గురువు, శుక్రులలో కనీసం రెండు చంద్రుని నుండి 6, 7 లేదా 8వ భావంలో.',
+      'vasumati':
+          'బుధుడు, గురువు, శుక్రులలో కనీసం రెండు చంద్రుని నుండి 3, 6, 10 లేదా 11వ భావంలో.',
+      'shakata':
+          'గురువు నుండి 6 లేదా 8వ భావంలో చంద్రుడు; చంద్రుడు లగ్నం నుండి కేంద్రంలో ఉంటే రద్దు.',
+      'lakshmi':
+          '9వ అధిపతి స్వ లేదా ఉచ్ఛ రాశిలో కేంద్రం లేదా త్రికోణంలో, లగ్నాధిపతి కూడా కేంద్రం లేదా త్రికోణంలో.',
+      'saraswati':
+          'బుధుడు, గురువు, శుక్రుడు ముగ్గురూ కేంద్రం, త్రికోణం లేదా 2వ భావంలో, గురువు నీచలో లేకుండా.',
+      'chamara': 'లగ్నాధిపతి ఉచ్ఛలో ఉండి కేంద్రంలో.',
+      'kahala':
+          '4వ, 9వ అధిపతులు ఒకరికొకరు కేంద్రంలో, లగ్నాధిపతి కేంద్రం లేదా త్రికోణంలో.',
+      'parvata': 'కేంద్రంలో ఒక శుభ గ్రహం, 6 లేదా 8వ భావంలో పాప గ్రహం లేదు.',
+      'dharmaKarmadhipati':
+          '9వ, 10వ అధిపతులు ఒకే రాశిలో, లేదా ఒకరి రాశిలో మరొకరు.',
+      'neechaBhangaRaj':
+          'నీచ గ్రహం ఉన్న రాశి అధిపతి, లేదా దాని ఉచ్ఛ రాశి అధిపతి, లగ్నం లేదా చంద్రుని నుండి కేంద్రంలో.',
+      'parivartana': 'రెండు గ్రహాలు, ఒక్కొక్కటి మరొకదాని రాశిలో.',
+      'shubhaKartari': 'లగ్నం నుండి 2వ, 12వ రెండు భావాల్లోనూ శుభ గ్రహాలు.',
+      'chatussagara': 'నాలుగు కేంద్రాల్లోనూ (1, 4, 7, 10వ భావాలు) గ్రహాలు.',
+      'harsha': '6వ అధిపతి 6, 8 లేదా 12వ భావంలో.',
+      'sarala': '8వ అధిపతి 6, 8 లేదా 12వ భావంలో.',
+      'vimala': '12వ అధిపతి 6, 8 లేదా 12వ భావంలో.',
+      'guruMangal': 'గురువు, కుజుడు ఒకే రాశిలో.',
+      'guruChandal': 'గురువు, రాహువు ఒకే రాశిలో.',
+      'vish': 'చంద్రుడు, శని ఒకే రాశిలో.',
+      'angarak': 'కుజుడు, రాహువు ఒకే రాశిలో.',
+      'papaKartari':
+          'లగ్నం నుండి 2వ, 12వ రెండు భావాల్లోనూ పాప గ్రహాలు (సూర్యుడు, కుజుడు, శని, రాహువు లేదా కేతువు).',
+      'daridra': '11వ అధిపతి 6, 8 లేదా 12వ భావంలో.',
+      'gola': 'ఏడు గ్రహాలూ ఒకే రాశిలో.',
+      'yuga': 'ఏడు గ్రహాలు రెండు రాశుల్లో.',
+      'shoola': 'ఏడు గ్రహాలు మూడు రాశుల్లో.',
+      'kedara': 'ఏడు గ్రహాలు నాలుగు రాశుల్లో.',
+      'pasha': 'ఏడు గ్రహాలు ఐదు రాశుల్లో.',
+      'dama': 'ఏడు గ్రహాలు ఆరు రాశుల్లో.',
+      'veena': 'ఏడు గ్రహాలు ఏడు వేర్వేరు రాశుల్లో.',
       'other': '$id',
     });
     return '$_temp0';
@@ -3161,6 +3385,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get premiumLegal =>
       'కాలవ్యవధి (లేదా ఉచిత ట్రయల్) ముగిసే కనీసం 24 గంటల ముందు App Store లేదా Google Play ఖాతా సెట్టింగ్‌లలో రద్దు చేయకపోతే, సబ్‌స్క్రిప్షన్ చూపిన ధరకు స్వయంచాలకంగా పునరుద్ధరించబడుతుంది. చెల్లింపు మీ స్టోర్ ఖాతా నుండి వసూలు చేయబడుతుంది.';
+
+  @override
+  String get premiumLegalWeb =>
+      'మీరు రద్దు చేసే వరకు సభ్యత్వం చూపిన ధరకు ఆటోమేటిక్‌గా పునరుద్ధరించబడుతుంది. కాలవ్యవధి (లేదా ఉచిత ట్రయల్) ముగిసేలోపు మీ ఖాతా నుండి ఎప్పుడైనా రద్దు చేయవచ్చు. చెల్లింపును Stripe సురక్షితంగా ప్రాసెస్ చేస్తుంది.';
 
   @override
   String get premiumTerms => 'వినియోగ నిబంధనలు';
@@ -5991,4 +6219,2554 @@ class AppLocalizationsTe extends AppLocalizations {
   String forYouBestTimesFor(String purpose) {
     return '$purpose: ఈ రోజు మిగిలిన శుభ సమయాలు';
   }
+
+  @override
+  String get pitraTitle => 'పితృ దోషం';
+
+  @override
+  String get pitraSummaryNone =>
+      'మీ జాతకంలో పితృ దోషంగా పరిగణించే స్థితి ఏదీ లేదు.';
+
+  @override
+  String get pitraSummaryPresent =>
+      'మీ జాతకంలో సాధారణంగా పితృ దోషం (పూర్వీకుల కర్మ)గా పరిగణించే స్థితులు ఉన్నాయి. సంప్రదాయ పరిహారాలలో శ్రాద్ధం, అమావాస్య తర్పణం, పెద్దల సేవ ఉన్నాయి.';
+
+  @override
+  String pitraFactor(String factor, String lord) {
+    String _temp0 = intl.Intl.selectLogic(factor, {
+      'sunWithRahu': 'సూర్యుడు రాహువుతో ఉన్నాడు.',
+      'sunWithKetu': 'సూర్యుడు కేతువుతో ఉన్నాడు.',
+      'sunWithSaturn': 'సూర్యుడు శనితో ఉన్నాడు.',
+      'rahuInNinth': 'రాహువు 9వ భావంలో (తండ్రి, పూర్వీకులు) ఉన్నాడు.',
+      'ketuInNinth': 'కేతువు 9వ భావంలో (తండ్రి, పూర్వీకులు) ఉన్నాడు.',
+      'ninthLordWithNode': '9వ భావాధిపతి $lord రాహువు లేదా కేతువుతో ఉన్నాడు.',
+      'other': '$factor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get grahanTitle => 'గ్రహణ దోషం';
+
+  @override
+  String get grahanSummaryNone =>
+      'సూర్యుడు గానీ చంద్రుడు గానీ రాహువు లేదా కేతువుతో లేరు.';
+
+  @override
+  String get grahanSummaryPresent =>
+      'సూర్యుడు లేదా చంద్రుడు ఒక ఛాయా గ్రహంతో ఉన్నారు; దీనిని గ్రహణ దోషంగా పరిగణిస్తారు. సంప్రదాయ పరిహారాలలో మంత్ర జపం, దానం ఉన్నాయి, ముఖ్యంగా గ్రహణ రోజుల్లో.';
+
+  @override
+  String grahanFactor(String factor) {
+    String _temp0 = intl.Intl.selectLogic(factor, {
+      'sunWithRahu': 'సూర్య గ్రహణం: సూర్యుడు రాహువుతో ఉన్నాడు.',
+      'sunWithKetu': 'సూర్య గ్రహణం: సూర్యుడు కేతువుతో ఉన్నాడు.',
+      'moonWithRahu': 'చంద్ర గ్రహణం: చంద్రుడు రాహువుతో ఉన్నాడు.',
+      'moonWithKetu': 'చంద్ర గ్రహణం: చంద్రుడు కేతువుతో ఉన్నాడు.',
+      'other': '$factor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pastDaysTitle => 'గత రోజులు';
+
+  @override
+  String get pastDaysLinkSub => 'ఇటీవలి రోజుల మీ మార్గదర్శనాన్ని మళ్లీ చూడండి';
+
+  @override
+  String pastDaysPremiumNote(int days) {
+    return 'ప్రీమియంలో గత $days రోజులు కనిపిస్తాయి.';
+  }
+
+  @override
+  String get muhuratWizardTitle => 'ముహూర్తం వెతకండి';
+
+  @override
+  String get muhuratWizardStepPurpose => 'ప్రయోజనం';
+
+  @override
+  String get muhuratWizardStepWhen => 'తేదీలు';
+
+  @override
+  String get muhuratWizardStepResults => 'ఉత్తమ రోజులు';
+
+  @override
+  String get muhuratWizardPurposeQuestion => 'ముహూర్తం దేని కోసం?';
+
+  @override
+  String muhuratWizardWhenQuestion(String purpose) {
+    return '$purpose కోసం ఎప్పటి నుండి చూడాలి?';
+  }
+
+  @override
+  String get muhuratWizardStartLabel => 'ఇక్కడి నుండి చూడటం ప్రారంభించండి';
+
+  @override
+  String get muhuratWizardChange => 'మార్చండి';
+
+  @override
+  String muhuratWizardRangeNote(int days) {
+    return 'మీ ప్రస్తుత ప్రదేశానికి ఈ తేదీ నుండి $days రోజులు పరిశీలిస్తాము.';
+  }
+
+  @override
+  String get muhuratWizardForMe => 'నా జన్మ నక్షత్రంతో సరిపోల్చండి';
+
+  @override
+  String get muhuratWizardForMeNote =>
+      'మీ జన్మ నక్షత్రానికి అనుకూలమైన రోజులను (తారా బలం) ముందుగా చూపుతుంది.';
+
+  @override
+  String get muhuratWizardFind => 'ఉత్తమ రోజులు వెతకండి';
+
+  @override
+  String muhuratWizardResultsTitle(String purpose) {
+    return '$purpose కోసం ఉత్తమ రోజులు';
+  }
+
+  @override
+  String get muhuratWizardNone =>
+      'ఈ వ్యవధిలో తగిన రోజులు లేవు. తర్వాతి తేదీ నుండి వెతకండి.';
+
+  @override
+  String muhuratWizardGoodForYou(String tara) {
+    return 'మీకు శుభం · $tara';
+  }
+
+  @override
+  String muhuratWizardWeakForYou(String tara) {
+    return 'మీకు బలహీనం · $tara';
+  }
+
+  @override
+  String get muhuratWizardChangeDates => 'తేదీలు మార్చండి';
+
+  @override
+  String get muhuratWizardStartOver => 'మళ్లీ ప్రారంభించండి';
+
+  @override
+  String get privacyPromise =>
+      'మీ జన్మ వివరాలు గోప్యంగా ఉంటాయి: మేము వాటిని ఎప్పుడూ అమ్మము, ప్రకటనల కోసం ఉపయోగించము.';
+
+  @override
+  String indianRegion(String region) {
+    String _temp0 = intl.Intl.selectLogic(region, {
+      'andhraPradesh': 'ఆంధ్రప్రదేశ్',
+      'arunachalPradesh': 'అరుణాచల్ ప్రదేశ్',
+      'assam': 'అస్సాం',
+      'bihar': 'బీహార్',
+      'chhattisgarh': 'ఛత్తీస్‌గఢ్',
+      'goa': 'గోవా',
+      'gujarat': 'గుజరాత్',
+      'haryana': 'హర్యానా',
+      'himachalPradesh': 'హిమాచల్ ప్రదేశ్',
+      'jharkhand': 'జార్ఖండ్',
+      'karnataka': 'కర్ణాటక',
+      'kerala': 'కేరళ',
+      'madhyaPradesh': 'మధ్యప్రదేశ్',
+      'maharashtra': 'మహారాష్ట్ర',
+      'manipur': 'మణిపూర్',
+      'meghalaya': 'మేఘాలయ',
+      'mizoram': 'మిజోరం',
+      'nagaland': 'నాగాలాండ్',
+      'odisha': 'ఒడిశా',
+      'punjab': 'పంజాబ్',
+      'rajasthan': 'రాజస్థాన్',
+      'sikkim': 'సిక్కిం',
+      'tamilNadu': 'తమిళనాడు',
+      'telangana': 'తెలంగాణ',
+      'tripura': 'త్రిపుర',
+      'uttarPradesh': 'ఉత్తరప్రదేశ్',
+      'uttarakhand': 'ఉత్తరాఖండ్',
+      'westBengal': 'పశ్చిమ బెంగాల్',
+      'andamanNicobar': 'అండమాన్ నికోబార్ దీవులు',
+      'chandigarh': 'చండీగఢ్',
+      'dadraNagarHaveliDamanDiu': 'దాద్రా నగర్ హవేలీ మరియు డామన్ డయ్యూ',
+      'delhi': 'ఢిల్లీ',
+      'jammuKashmir': 'జమ్మూ కశ్మీర్',
+      'ladakh': 'లడఖ్',
+      'lakshadweep': 'లక్షద్వీప్',
+      'puducherry': 'పుదుచ్చేరి',
+      'other': '$region',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String regionalFestivalAbout(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'lohri':
+          'మకర సంక్రాంతి ముందు సాయంత్రం భోగి మంటలు, నువ్వులు, బెల్లం, జానపద గీతాల పండుగ.',
+      'pongal':
+          'తమిళుల పంట పండుగ: కొత్త బియ్యాన్ని పాలు, బెల్లంతో వండి సూర్యునికి నివేదిస్తారు.',
+      'uttarayan':
+          'గుజరాత్ గాలిపటాల పండుగ, సూర్యుని ఉత్తర దిశ ప్రయాణానికి గుర్తు.',
+      'maghBihu': 'అస్సాం పంట పండుగ — విందులు, మేజీ మంటలు, ఆటలు.',
+      'thaiPusam': 'తమిళ మాసం తైలో మురుగన్ స్వామి ఉత్సవం, కావడి సమర్పణలతో.',
+      'luiNgaiNi': 'మణిపూర్, నాగాలాండ్ నాగా తెగల విత్తనాలు నాటే పండుగ.',
+      'sekrenyi':
+          'అంగామీ నాగాల శుద్ధి పండుగ, వారి కొత్త సంవత్సరం దీనితో మొదలు.',
+      'nyokum': 'న్యీషీ ప్రజల పండుగ — మంచి పంట, శ్రేయస్సు కోసం ప్రార్థన.',
+      'phoolDei': 'వసంత పండుగ: పిల్లలు ప్రతి ఇంటి గడపపై తాజా పూలు ఉంచుతారు.',
+      'dolJatra': 'ఫాల్గుణ పూర్ణిమ నాడు ఊయలలో రాధాకృష్ణులతో రంగుల పండుగ.',
+      'yaoshang': 'మణిపూర్ ఐదు రోజుల హోలీ, థాబల్ చోంగ్బా నృత్యానికి ప్రసిద్ధి.',
+      'gangaur': 'సుఖ దాంపత్యం కోసం స్త్రీలు గౌరీ (పార్వతి)ని పూజిస్తారు.',
+      'sarhul': 'సాల వృక్షాన్ని, ప్రకృతిని పూజించే ఆదివాసీ వసంతోత్సవం.',
+      'cheiraoba':
+          'మైతేయ్ కొత్త సంవత్సరం: ఇళ్ల శుభ్రత, సామూహిక విందు, కొండ ఎక్కడం.',
+      'navreh':
+          'కశ్మీరీ పండితుల కొత్త సంవత్సరం, శుభ వస్తువుల పళ్లెం చూసి ప్రారంభం.',
+      'mopin':
+          'గాలో ప్రజల సమృద్ధి పండుగ, బియ్యపు పిండి ఆశీర్వాదాలు, పోపిర్ నృత్యం.',
+      'baisakhi': 'పంట పండుగ, ఖాల్సా స్థాపన జరిగిన రోజు.',
+      'vishu': 'మలయాళ కొత్త సంవత్సరం: రోజు విషుక్కణి దర్శనంతో మొదలవుతుంది.',
+      'puthandu': 'తమిళ కొత్త సంవత్సరం, చిత్తిరై మాసం మొదటి రోజు.',
+      'bohagBihu': 'అస్సామీ కొత్త సంవత్సరం, వసంతోత్సవం, బిహు పాటలు, నృత్యాలతో.',
+      'pohelaBoishakh':
+          'బెంగాలీ కొత్త సంవత్సరం, వ్యాపారులు కొత్త లెక్కల పుస్తకాలు (హాల్ ఖాతా) తెరుస్తారు.',
+      'panaSankranti':
+          'ఒడియా కొత్త సంవత్సరం: తీపి మారేడు పానకం నివేదించి పంచుతారు.',
+      'moatsu': 'విత్తనాలు నాటడం పూర్తయ్యాక జరుపుకునే ఆవో నాగా పండుగ.',
+      'buddhaPurnima':
+          'గౌతమ బుద్ధుని జననం, జ్ఞానోదయం, మహాపరినిర్వాణం జరిగిన రోజు.',
+      'jamaiSasthi': 'అత్తగారు అల్లుడిని సత్కరించే బెంగాలీ పండుగ.',
+      'rajaParba': 'భూమాతను, స్త్రీత్వాన్ని వేడుక చేసే ఒడిశా పండుగ.',
+      'rathYatra': 'జగన్నాథుని రథోత్సవం, పూరీలో వైభవంగా జరుగుతుంది.',
+      'harela': 'శ్రావణ ప్రారంభంలో ఉత్తరాఖండ్ పచ్చదనపు పండుగ.',
+      'kharchiPuja':
+          'అగర్తలా సమీపంలోని చతుర్దశ దేవతా ఆలయంలో పద్నాలుగు దేవతల పూజ.',
+      'hareli':
+          'ఛత్తీస్‌గఢ్ పచ్చదనపు పండుగ, వ్యవసాయ పనిముట్లు, పశువులకు గౌరవం.',
+      'aadiPerukku': 'ఆడి మాసం 18వ రోజు నదులకు, నీటికి కృతజ్ఞత తెలిపే పండుగ.',
+      'hariyaliTeej': 'ఊయలలు, పచ్చని దుస్తులు, పార్వతి పూజతో వర్షాకాల పండుగ.',
+      'onam': 'మహాబలి చక్రవర్తిని స్వాగతించే కేరళ పంట పండుగ, పూక్కళం, సద్యతో.',
+      'pola': 'రైతులు తమ ఎద్దులను అలంకరించి పూజిస్తారు.',
+      'solung': 'మంచి పంట, ఆరోగ్యకరమైన పశుసంపద కోసం ఆది ప్రజల పండుగ.',
+      'hartalikaTeej': 'స్త్రీలు ఉపవాసం ఉండి శివపార్వతులను పూజిస్తారు.',
+      'nuakhai': 'పశ్చిమ ఒడిశాలో కొత్త ధాన్యం భుజించే పండుగ.',
+      'karmaPuja': 'సమృద్ధి కోసం కరం చెట్టును పూజించే ఆదివాసీ పండుగ.',
+      'jitiya':
+          'పిల్లల దీర్ఘాయుష్షు కోసం తల్లులు నీరు కూడా తాగకుండా ఉపవాసం ఉంటారు.',
+      'mahalaya': 'పితృ పక్షం చివరి రోజు, బెంగాల్ దుర్గామాతను ఆవాహన చేసే రోజు.',
+      'bathukamma': 'గౌరీ దేవి కోసం తెలంగాణ తొమ్మిది రోజుల పూల పండుగ ప్రారంభం.',
+      'katiBihu':
+          'అస్సాం నిశ్శబ్ద బిహు: పెరుగుతున్న వరి కోసం దీపాలు వెలిగిస్తారు.',
+      'durgaPuja': 'దుర్గా పూజ మహా అష్టమి, కుమారీ పూజ, సంధి పూజతో.',
+      'kojagariLakshmiPuja': 'శరత్ పూర్ణిమ రాత్రంతా లక్ష్మీదేవి పూజ.',
+      'kaliPuja': 'దీపావళి అమావాస్య రాత్రి కాళీమాత పూజ.',
+      'gujaratiNewYear':
+          'దీపావళి తర్వాత గుజరాతీ కొత్త సంవత్సరం, కొత్త లెక్కల పుస్తకాలు తెరుస్తారు.',
+      'ningolChakouba':
+          'పెళ్లయిన ఆడపడుచులను పుట్టింటికి విందుకు పిలిచే మణిపూర్ పండుగ.',
+      'chhathPuja': 'నీటిలో నిలబడి అస్తమించే, ఉదయించే సూర్యునికి అర్ఘ్యం.',
+      'guruNanakJayanti': 'మొదటి సిక్కు గురువు, గురు నానక్ దేవ్ జీ జయంతి.',
+      'devDeepawali':
+          'కార్తీక పూర్ణిమ నాడు వారణాసి ఘాట్లు దేవతల కోసం దీపాలతో వెలుగుతాయి.',
+      'boitaBandana':
+          'సముద్ర వ్యాపారులను స్మరిస్తూ ఒడిశాలో చిన్న పడవలు వదులుతారు.',
+      'karthigaiDeepam':
+          'దీపాల పండుగ; తిరువణ్ణామలై కొండపై మహాదీపం వెలిగిస్తారు.',
+      'hornbillFestival':
+          'నాగాలాండ్ పది రోజుల గిరిజన సంస్కృతి ఉత్సవం ప్రారంభం.',
+      'vaikunthaEkadashi': 'విష్ణు ఆలయాల్లో వైకుంఠ ద్వారం తెరుచుకుంటుంది.',
+      'ramadanBegins':
+          'తెల్లవారుజాము నుంచి సూర్యాస్తమయం వరకు ఉపవాస మాసం మొదలవుతుంది.',
+      'shabEBarat': 'షాబాన్ మాసంలో క్షమాపణ, ప్రార్థనల రాత్రి.',
+      'eidUlFitr': 'రంజాన్ ముగింపు పండుగ — ఈద్ నమాజ్, సేమియా, దానధర్మాలు.',
+      'eidUlAdha': 'త్యాగాల పండుగ, ప్రవక్త ఇబ్రాహీం భక్తిని స్మరిస్తూ.',
+      'islamicNewYear': 'మొహర్రం మొదటి రోజు, హిజ్రీ సంవత్సర ప్రారంభం.',
+      'ashura': 'మొహర్రం పదో రోజు, కర్బలాలో ఇమామ్ హుస్సేన్ బలిదానం స్మరణ.',
+      'miladUnNabi': 'ప్రవక్త ముహమ్మద్ జన్మదినం.',
+      'ashWednesday':
+          'లెంట్ ప్రారంభం — ఈస్టర్‌కు ముందు నలభై రోజుల ప్రార్థన, ఉపవాసం.',
+      'palmSunday': 'యేసు యెరూషలేము ప్రవేశ స్మరణ; పవిత్ర వారం ప్రారంభం.',
+      'goodFriday': 'యేసు క్రీస్తు శిలువ వేయబడిన రోజు స్మరణ.',
+      'easter': 'యేసు క్రీస్తు పునరుత్థాన వేడుక.',
+      'christmas': 'యేసు క్రీస్తు జననోత్సవం.',
+      'guruGobindSinghJayanti':
+          'పదో సిక్కు గురువు, గురు గోబింద్ సింగ్ జీ జయంతి.',
+      'holaMohalla':
+          'హోలీ మరుసటి రోజు ఆనంద్‌పూర్ సాహిబ్‌లో యుద్ధ కళలు, ఊరేగింపుల సిక్కు పండుగ.',
+      'guruArjanDevMartyrdom':
+          'ఐదో సిక్కు గురువు, గురు అర్జన్ దేవ్ జీ బలిదానం స్మరణ.',
+      'guruTeghBahadurMartyrdom':
+          'తొమ్మిదో సిక్కు గురువు, గురు తేగ్ బహదూర్ జీ బలిదానం స్మరణ.',
+      'mahavirJayanti': '24వ తీర్థంకరుడు భగవాన్ మహావీరుని జన్మదినం.',
+      'paryushanBegins':
+          'జైన ఉపవాసం, ప్రార్థన, ఆత్మపరిశీలనల ఎనిమిది రోజులు ప్రారంభం.',
+      'samvatsari': 'పర్యూషణ్ ముగింపు, క్షమాపణ దినం: మిచ్ఛామి దుక్కడం.',
+      'jamshediNavroz':
+          'వసంత విషువత్తు నాడు పార్సీ కొత్త సంవత్సరం, రాజు జంషేద్ పేరిట.',
+      'parsiNewYear':
+          'షహెన్‌షాహీ క్యాలెండర్ కొత్త సంవత్సరం, అగ్ని ఆలయంలో ప్రార్థనలు, విందులు.',
+      'khordadSal': 'ప్రవక్త జరతుష్ట్ర జన్మదినం.',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalRegionTitle => 'మీ రాష్ట్రం';
+
+  @override
+  String get festivalRegionAll => 'అన్ని రాష్ట్రాలు';
+
+  @override
+  String get festivalRegionHint =>
+      'మీ రాష్ట్రాన్ని ఎంచుకుంటే దాని పండుగలు హోమ్‌లో కనిపిస్తాయి, రిమైండర్లు వస్తాయి. అన్ని రాష్ట్రాలు ఎంచుకుంటే క్యాలెండర్‌లో ప్రతి రాష్ట్ర పండుగలూ కనిపిస్తాయి.';
+
+  @override
+  String get festivalCelebratedIn => 'ఎక్కడ జరుపుకుంటారు';
+
+  @override
+  String festivalMoreStates(int count) {
+    return '+$count మరిన్ని';
+  }
+
+  @override
+  String get regionalFestivalNote =>
+      'ప్రాంతీయ పండుగలు ఆయా రాష్ట్రాల సంప్రదాయాన్ని అనుసరిస్తాయి. స్థానిక పంచాంగంలో ఒక రోజు తేడా ఉండవచ్చు, కుటుంబం లేదా ఆలయంలో నిర్ధారించుకోండి.';
+
+  @override
+  String festivalFaith(String faith) {
+    String _temp0 = intl.Intl.selectLogic(faith, {
+      'islam': 'ఇస్లాం',
+      'christianity': 'క్రైస్తవం',
+      'sikhism': 'సిక్కు మతం',
+      'jainism': 'జైన మతం',
+      'buddhism': 'బౌద్ధం',
+      'zoroastrianism': 'జొరాస్ట్రియన్ మతం',
+      'other': '$faith',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get festivalFaithTitle => 'మతం';
+
+  @override
+  String get faithFestivalNote =>
+      'ఈ తేదీలు ఆయా మతాల సొంత క్యాలెండర్‌ను అనుసరిస్తాయి. స్థానిక ఆచారం కోసం మీ సమాజంలో నిర్ధారించుకోండి.';
+
+  @override
+  String get islamicFestivalNote =>
+      'ఇస్లామిక్ తేదీలు స్థానికంగా నెలవంక కనిపించడంపై ఆధారపడతాయి, ఒక రోజు మారవచ్చు.';
+
+  @override
+  String get installAppTitle => 'యాప్ ఇన్‌స్టాల్ చేయండి';
+
+  @override
+  String get installAppMenuSubtitle => 'హోమ్ స్క్రీన్ నుంచి తెరవండి';
+
+  @override
+  String get installAppSubtitle =>
+      'RV Astro Vastu‌ని మీ హోమ్ స్క్రీన్‌పై ఉంచి, ఇతర యాప్‌లాగే ఒక్క ట్యాప్‌తో తెరవండి. స్టోర్ నుంచి డౌన్‌లోడ్ అవసరం లేదు.';
+
+  @override
+  String get installAppStepsIos =>
+      'iPhone లేదా iPadలో Safariలో: షేర్ బటన్ నొక్కండి, తర్వాత Add to Home Screen, తర్వాత Add.';
+
+  @override
+  String get installAppStepsAndroid =>
+      'Chromeలో: పైన కుడివైపు మెనూ (⋮) నొక్కండి, తర్వాత Add to Home screen లేదా Install app.';
+
+  @override
+  String get installAppStepsDesktop =>
+      'Chrome లేదా Edgeలో: అడ్రస్ బార్ కుడి చివర ఉన్న ఇన్‌స్టాల్ ఐకాన్ క్లిక్ చేయండి, లేదా బ్రౌజర్ మెనూలో Install RV Astro Vastu ఎంచుకోండి.';
+
+  @override
+  String get installAppPlayHint =>
+      'Androidలో Google Play నుంచి కూడా యాప్ పొందవచ్చు, అందులో రోజువారీ రిమైండర్లు, హోమ్-స్క్రీన్ విడ్జెట్ ఉన్నాయి.';
+
+  @override
+  String get installAppGooglePlay => 'Google Playలో పొందండి';
+
+  @override
+  String get installAppDone =>
+      'RV Astro Vastu ఇన్‌స్టాల్ అయింది. హోమ్ స్క్రీన్ నుంచి తెరవండి.';
+
+  @override
+  String get panditBookTitle => 'పండితుడిని బుక్ చేయండి';
+
+  @override
+  String get panditFindTitle => 'పండితుడిని వెతకండి';
+
+  @override
+  String get panditFindIntro =>
+      'ఏ పూజకైనా, సలహాకైనా మీ దగ్గరలోని ధృవీకరించిన పండితులు. పండితుడిని, ఖాళీ సమయాన్ని ఎంచుకోండి; పండితుడు అంగీకరించినప్పుడే కార్డు నుంచి చార్జ్ అవుతుంది.';
+
+  @override
+  String get panditMyBookings => 'నా బుకింగ్‌లు';
+
+  @override
+  String get panditZipLabel => 'ZIP కోడ్';
+
+  @override
+  String get panditZipInvalid => '5 అంకెల US ZIP కోడ్ ఇవ్వండి';
+
+  @override
+  String get panditPoojaLabel => 'పూజ లేదా సేవ';
+
+  @override
+  String get panditLanguageLabel => 'భాష';
+
+  @override
+  String get panditAnyLanguage => 'ఏ భాషైనా';
+
+  @override
+  String get panditSearch => 'పండితులను వెతకండి';
+
+  @override
+  String panditFoundCount(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$placeలో $count మంది పండితులు',
+      one: '$placeలో 1 పండితుడు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String panditNoneFound(String pooja, String place) {
+    return '$place దగ్గర ఇంకా ఎవరూ $pooja చేయించడం లేదు. వేరే పూజ లేదా దగ్గరి ZIP కోడ్ ప్రయత్నించండి.';
+  }
+
+  @override
+  String get panditChoose => 'పండితుడిని ఎంచుకోండి';
+
+  @override
+  String panditMilesAway(int miles) {
+    return '$miles మైళ్ల దూరం';
+  }
+
+  @override
+  String panditYears(int years) {
+    return '$years ఏళ్ల అనుభవం';
+  }
+
+  @override
+  String panditDurationMinutes(int minutes) {
+    return '$minutes నిమిషాలు';
+  }
+
+  @override
+  String get panditNew => 'కొత్త';
+
+  @override
+  String get panditJoinAsPartner => 'మీరు పండితులా? భాగస్వామిగా చేరండి';
+
+  @override
+  String get panditHowTitle => 'ఇది ఎలా పనిచేస్తుంది';
+
+  @override
+  String get panditHow1 =>
+      'మీ ZIP కోడ్ ఇచ్చి పూజను ఎంచుకోండి. దగ్గరలోని పండితులు, వారి దక్షిణ, ఖాళీ సమయాలు కనిపిస్తాయి.';
+
+  @override
+  String get panditHow2 =>
+      'అభ్యర్థన పంపండి. కార్డుపై హోల్డ్ మాత్రమే; పండితుడు అంగీకరించినప్పుడే చార్జ్.';
+
+  @override
+  String get panditHow3 =>
+      'పండితుడికి వెంటనే సమాచారం వెళ్లి కొన్ని గంటల్లో అంగీకరిస్తారు. మీకు ఈమెయిల్, SMS లేదా WhatsApp ద్వారా అప్‌డేట్‌లు వస్తాయి.';
+
+  @override
+  String get panditHow4 =>
+      'పూజా సామగ్రి జాబితా పొందండి, పూజ సమయంలో విధానాన్ని లైవ్‌గా అడుగడుగునా అనుసరించండి.';
+
+  @override
+  String get panditNotSetUp =>
+      'పండిత బుకింగ్ ఇంకా అందుబాటులో లేదు. తర్వాత ప్రయత్నించండి.';
+
+  @override
+  String get panditLoadFailed =>
+      'లోడ్ కాలేదు. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get panditRetry => 'మళ్లీ ప్రయత్నించండి';
+
+  @override
+  String get panditUnavailable => 'ఈ పండితుడు ఇప్పుడు ఈ పూజకు అందుబాటులో లేరు.';
+
+  @override
+  String get panditFindAnother => 'వేరే పండితుడిని వెతకండి';
+
+  @override
+  String get panditReviews => 'సమీక్షలు';
+
+  @override
+  String get panditChooseDay => 'రోజు, సమయం ఎంచుకోండి';
+
+  @override
+  String panditTimesIn(String zone) {
+    return 'సమయాలు పండితుడి టైమ్ జోన్‌లో ($zone)';
+  }
+
+  @override
+  String get panditNoTimes =>
+      'రాబోయే వారాల్లో ఖాళీ సమయం లేదు. వేరే పండితుడిని ఎంచుకోండి.';
+
+  @override
+  String get panditCheckMuhurat => 'శుభ ముహూర్తం చూడండి';
+
+  @override
+  String get panditYourDetails => 'మీ వివరాలు';
+
+  @override
+  String get panditName => 'మీ పేరు';
+
+  @override
+  String get panditPhone => 'ఫోన్';
+
+  @override
+  String get panditPhoneInvalid => 'ఏరియా కోడ్‌తో ఫోన్ నంబర్ ఇవ్వండి';
+
+  @override
+  String get panditEmail => 'ఈమెయిల్';
+
+  @override
+  String get panditEmailInvalid => 'సరైన ఈమెయిల్ చిరునామా ఇవ్వండి';
+
+  @override
+  String get panditAddress => 'పూజ జరిగే చిరునామా';
+
+  @override
+  String get panditRequired => 'అవసరం';
+
+  @override
+  String get panditNotes => 'పండితుడికి గమనిక (ఐచ్ఛికం)';
+
+  @override
+  String get panditNotesHint => 'సందర్భం, కుటుంబ సంప్రదాయం, గోత్రం, ఎంతమంది…';
+
+  @override
+  String get panditUpdatesBy => 'అప్‌డేట్‌లు పంపే విధానం';
+
+  @override
+  String get panditByEmail => 'ఈమెయిల్';
+
+  @override
+  String get panditByText => 'SMS';
+
+  @override
+  String get panditByWhatsApp => 'WhatsApp';
+
+  @override
+  String get panditRepeat => 'పునరావృతం';
+
+  @override
+  String get panditRepeatNone => 'ఒకసారి';
+
+  @override
+  String get panditRepeatMonthly => 'ప్రతి నెల';
+
+  @override
+  String get panditRepeatYearly => 'ప్రతి సంవత్సరం';
+
+  @override
+  String get panditRepeatNote =>
+      'తదుపరి తేదీకి అదే పండితుడు, అదే సమయం బుక్ అవుతుంది; నిర్ధారించమని గుర్తు చేస్తాం.';
+
+  @override
+  String panditHoldNote(int hours) {
+    return 'ఇప్పుడు కార్డుపై హోల్డ్ మాత్రమే. పండితుడు ($hours గంటల్లో) అంగీకరిస్తే చార్జ్; లేకపోతే హోల్డ్ తీసేస్తాం.';
+  }
+
+  @override
+  String panditCancelRule(int hours) {
+    return 'పూజకు $hours గంటల ముందు వరకు ఉచితంగా రద్దు. పండితుడు రద్దు చేస్తే పూర్తి వాపసు.';
+  }
+
+  @override
+  String panditRequestButton(String price) {
+    return 'అభ్యర్థన · $price';
+  }
+
+  @override
+  String get panditPickTime => 'ముందు సమయం ఎంచుకోండి';
+
+  @override
+  String get panditPickContact => 'అప్‌డేట్‌లకు కనీసం ఒక విధానం ఎంచుకోండి';
+
+  @override
+  String get panditSlotTaken =>
+      'ఆ సమయాన్ని ఇప్పుడే ఎవరో తీసుకున్నారు. వేరే సమయం ఎంచుకోండి.';
+
+  @override
+  String get panditSignInToBook => 'బుక్ చేయడానికి సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get panditBookFailed => 'అభ్యర్థన పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get panditNoBookings => 'ఇంకా పండిత బుకింగ్‌లు లేవు.';
+
+  @override
+  String get panditStatusDue => 'నిర్ధారించండి';
+
+  @override
+  String get panditStatusPendingPayment => 'పంపలేదు';
+
+  @override
+  String get panditStatusRequested => 'పండితుడి కోసం వేచి ఉంది';
+
+  @override
+  String get panditStatusAccepted => 'నిర్ధారితం';
+
+  @override
+  String get panditStatusOnTheWay => 'దారిలో';
+
+  @override
+  String get panditStatusInProgress => 'జరుగుతోంది';
+
+  @override
+  String get panditStatusCompleted => 'పూర్తయింది';
+
+  @override
+  String get panditStatusDeclined => 'తిరస్కరించారు';
+
+  @override
+  String get panditStatusExpired => 'జవాబు లేదు';
+
+  @override
+  String get panditStatusCancelled => 'రద్దయింది';
+
+  @override
+  String get panditDueNote =>
+      'మీ తదుపరి తేదీ సిద్ధం. అభ్యర్థన పంపడానికి నిర్ధారించి చెల్లించండి.';
+
+  @override
+  String get panditPendingNote =>
+      'చెల్లింపు పూర్తి కాలేదు, అందుకే అభ్యర్థన పంపలేదు.';
+
+  @override
+  String panditRequestedNote(String time) {
+    return 'కార్డుపై హోల్డ్ ఉంది. పండితుడు $time లోపు జవాబిస్తారు.';
+  }
+
+  @override
+  String get panditAcceptedNote =>
+      'నిర్ధారితమైంది. జాబితా ప్రకారం సామగ్రి సిద్ధం చేసుకోండి.';
+
+  @override
+  String get panditOnTheWayNote => 'మీ పండితుడు దారిలో ఉన్నారు.';
+
+  @override
+  String get panditReleasedNote =>
+      'కార్డుపై హోల్డ్ తీసేశాం. ఎలాంటి చార్జ్ కాలేదు.';
+
+  @override
+  String panditRefundedNote(String amount) {
+    return '$amount వాపసు చేశాం.';
+  }
+
+  @override
+  String get panditIssueOpen => 'సమస్య నమోదైంది. మేము సంప్రదిస్తాం.';
+
+  @override
+  String get panditIssueResolved => 'సమస్య పరిష్కారమైంది.';
+
+  @override
+  String panditPayToSend(String price) {
+    return '$price చెల్లించి పంపండి';
+  }
+
+  @override
+  String get panditCall => 'కాల్ చేయండి';
+
+  @override
+  String get panditSamagriAndVidhi => 'సామగ్రి మరియు విధానం';
+
+  @override
+  String get panditRate => 'పండితుడికి రేటింగ్ ఇవ్వండి';
+
+  @override
+  String get panditBookAgain => 'మళ్లీ బుక్ చేయండి';
+
+  @override
+  String get panditCancelBooking => 'బుకింగ్ రద్దు చేయండి';
+
+  @override
+  String get panditReport => 'సమస్య తెలపండి';
+
+  @override
+  String get panditCancelTitle => 'ఈ బుకింగ్ రద్దు చేయాలా?';
+
+  @override
+  String get panditCancelRefund =>
+      'మీకు పూర్తి డబ్బు వాపసు అవుతుంది (లేదా హోల్డ్ తీసేస్తాం).';
+
+  @override
+  String panditCancelNoRefund(int hours) {
+    return 'పూజకు $hours గంటల కంటే తక్కువ సమయం ఉంది, కాబట్టి వాపసు లేదు.';
+  }
+
+  @override
+  String get panditKeep => 'వెనక్కి';
+
+  @override
+  String panditRateTitle(String name) {
+    return '$name ఎలా ఉన్నారు?';
+  }
+
+  @override
+  String get panditRateHint =>
+      'మీ పూజ గురించి ఇతర కుటుంబాలకు చెప్పండి (ఐచ్ఛికం)';
+
+  @override
+  String get panditLater => 'తర్వాత';
+
+  @override
+  String get panditSend => 'పంపండి';
+
+  @override
+  String get panditReportTitle => 'సమస్య తెలపండి';
+
+  @override
+  String get panditReportHint => 'ఏం తప్పు జరిగింది?';
+
+  @override
+  String get panditReportSent =>
+      'ధన్యవాదాలు. పరిశీలించి మిమ్మల్ని సంప్రదిస్తాం.';
+
+  @override
+  String get panditActionFailed => 'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get panditTooEarly => 'ఇది పూజ సమయానికి దగ్గరగా మాత్రమే చేయవచ్చు.';
+
+  @override
+  String get panditPaymentExpired =>
+      'కార్డు హోల్డ్ గడువు ముగిసింది, అందుకే బుకింగ్ నిర్ధారించలేకపోయాం.';
+
+  @override
+  String get panditWrongStatus =>
+      'ఈ బుకింగ్ ఇప్పటికే మారింది. రిఫ్రెష్ చేయడానికి కిందికి లాగండి.';
+
+  @override
+  String get poojaSatyanarayan => 'సత్యనారాయణ వ్రతం';
+
+  @override
+  String get poojaGrihaPravesh => 'గృహప్రవేశం';
+
+  @override
+  String get poojaGanesh => 'వినాయక పూజ';
+
+  @override
+  String get poojaLakshmi => 'లక్ష్మీ పూజ';
+
+  @override
+  String get poojaRudrabhishek => 'రుద్రాభిషేకం';
+
+  @override
+  String get poojaNavgraha => 'నవగ్రహ శాంతి';
+
+  @override
+  String get poojaHavan => 'హోమం';
+
+  @override
+  String get poojaVastuShanti => 'వాస్తు శాంతి';
+
+  @override
+  String get poojaSundarkand => 'సుందరకాండ పారాయణం';
+
+  @override
+  String get poojaMahamrityunjaya => 'మహామృత్యుంజయ జపం';
+
+  @override
+  String get poojaNamkaran => 'నామకరణం';
+
+  @override
+  String get poojaMundan => 'పుట్టు వెంట్రుకలు';
+
+  @override
+  String get poojaAnnaprashan => 'అన్నప్రాశన';
+
+  @override
+  String get poojaUpanayana => 'ఉపనయనం (జంధ్యం)';
+
+  @override
+  String get poojaVivah => 'వివాహం';
+
+  @override
+  String get poojaShraddh => 'శ్రాద్ధం (ఆబ్దికం)';
+
+  @override
+  String get poojaKaalSarp => 'కాలసర్ప దోష పూజ';
+
+  @override
+  String get poojaConsultation => 'సలహా';
+
+  @override
+  String get vidhiLiveNow =>
+      'ఇప్పుడు లైవ్: పండితుడితో పాటు ప్రతి అడుగునూ అనుసరించండి.';
+
+  @override
+  String get vidhiBeforeDay =>
+      'పూజకు ముందు సామగ్రి సిద్ధం చేసుకోండి. పూజ సమయంలో ప్రస్తుత అడుగు ఇక్కడ వెలుగుతుంది.';
+
+  @override
+  String get vidhiSamagri => 'సామగ్రి జాబితా';
+
+  @override
+  String vidhiSamagriCount(int have, int total) {
+    return '$totalలో $have సిద్ధం';
+  }
+
+  @override
+  String get vidhiSteps => 'విధానం, అడుగడుగునా';
+
+  @override
+  String vidhiNextStep(int step, int total) {
+    return 'అడుగు $step / $total';
+  }
+
+  @override
+  String get vidhiFullGuide => 'పూర్తి పూజా విధానం, కథ, హారతి';
+
+  @override
+  String get partnerMenu => 'పండిత భాగస్వామి లాగిన్';
+
+  @override
+  String get partnerTitle => 'Pandit partner';
+
+  @override
+  String get partnerJoinTitle => 'Join as a pandit';
+
+  @override
+  String get partnerSignInPrompt =>
+      'Pandits sign in with their own account to receive bookings, manage their calendar and get paid.';
+
+  @override
+  String get partnerSignIn => 'Sign in or create account';
+
+  @override
+  String get partnerSignInNeeded =>
+      'Please sign in with an email account first.';
+
+  @override
+  String get partnerWhy1 =>
+      'Families near you find you by ZIP code, pooja and language.';
+
+  @override
+  String get partnerWhy2 =>
+      'You set your poojas, prices and hours. Accept only what suits you.';
+
+  @override
+  String partnerWhy3(int keep) {
+    return 'Paid straight to your bank. You keep $keep% of your price.';
+  }
+
+  @override
+  String get partnerWhy4 =>
+      'Live vidhi on screen helps the family follow every step.';
+
+  @override
+  String get partnerDisplayName => 'Name shown to families';
+
+  @override
+  String get partnerBio => 'About you';
+
+  @override
+  String get partnerBioHint =>
+      'Training, traditions you follow, poojas you specialise in…';
+
+  @override
+  String get partnerYears => 'Years of experience';
+
+  @override
+  String get partnerBaseZip => 'Your ZIP code';
+
+  @override
+  String partnerRadius(int miles) {
+    return 'I travel up to $miles miles';
+  }
+
+  @override
+  String get partnerTimeZone => 'Time zone';
+
+  @override
+  String get partnerLanguages => 'Languages you perform in';
+
+  @override
+  String get partnerNotifyBy => 'Tell me about new requests by';
+
+  @override
+  String get partnerAgree =>
+      'I confirm the details are true, I will perform poojas as booked, and I agree to the partner terms and the cancellation policy.';
+
+  @override
+  String get partnerAgreeRequired => 'Please confirm the partner terms';
+
+  @override
+  String get partnerPickLanguage => 'Choose at least one language';
+
+  @override
+  String get partnerApply => 'Apply to join';
+
+  @override
+  String get partnerSaveProfile => 'Save profile';
+
+  @override
+  String get partnerReviewNote =>
+      'We review every pandit before they appear to families, usually within 2 days.';
+
+  @override
+  String get partnerPending =>
+      'Your profile is being reviewed. Meanwhile, add your poojas, hours and payouts.';
+
+  @override
+  String get partnerSuspended =>
+      'Your partner account is paused. Please contact support.';
+
+  @override
+  String get partnerRequests => 'Requests';
+
+  @override
+  String get partnerSchedule => 'Schedule';
+
+  @override
+  String get partnerSetup => 'Setup';
+
+  @override
+  String get partnerEarnings => 'Earnings';
+
+  @override
+  String get partnerNoRequests =>
+      'No new requests. You\'ll be notified the moment one arrives.';
+
+  @override
+  String get partnerNotListedYet =>
+      'You\'ll get requests once you\'re approved and payouts are set up.';
+
+  @override
+  String get partnerNoUpcoming => 'No upcoming poojas.';
+
+  @override
+  String partnerYouGet(String net, String price) {
+    return 'You get $net (family pays $price)';
+  }
+
+  @override
+  String partnerAnswerBy(String time) {
+    return 'Answer by $time';
+  }
+
+  @override
+  String get partnerAccept => 'Accept';
+
+  @override
+  String get partnerDecline => 'Decline';
+
+  @override
+  String get partnerDeclineTitle => 'Decline this request?';
+
+  @override
+  String get partnerCancelTitle =>
+      'Cancel this pooja? The family gets a full refund.';
+
+  @override
+  String get partnerReasonHint => 'Reason (optional)';
+
+  @override
+  String get partnerConfirm => 'Confirm';
+
+  @override
+  String get partnerDone => 'Done';
+
+  @override
+  String get partnerDirections => 'Directions';
+
+  @override
+  String get partnerOnMyWay => 'On my way';
+
+  @override
+  String get partnerStartPooja => 'Start pooja';
+
+  @override
+  String get partnerContinuePooja => 'Continue pooja';
+
+  @override
+  String get partnerComplete => 'Pooja complete';
+
+  @override
+  String get partnerChecklist => 'To start receiving bookings';
+
+  @override
+  String get partnerStepProfile => 'Profile';
+
+  @override
+  String get partnerStepPoojas => 'Poojas and prices';
+
+  @override
+  String get partnerStepHours => 'Weekly hours';
+
+  @override
+  String get partnerStepPayouts => 'Payouts';
+
+  @override
+  String get partnerStepApproval => 'Approval';
+
+  @override
+  String get partnerPayouts => 'Payouts';
+
+  @override
+  String get partnerPayoutsOn =>
+      'Payouts are on. Your share of each pooja is sent 24 hours after it (unless the family reports a problem), then Stripe pays it to your bank.';
+
+  @override
+  String partnerPayoutsOff(int keep) {
+    return 'Set up payouts with Stripe (2–5 minutes: ID and bank account). You keep $keep% of your price; Stripe sends your tax forms.';
+  }
+
+  @override
+  String get partnerPayoutsSetup => 'Set up payouts';
+
+  @override
+  String get partnerPayoutsContinue => 'Finish payout setup';
+
+  @override
+  String get partnerPayoutsCheck => 'I\'ve finished, check again';
+
+  @override
+  String get partnerPayoutsDashboard => 'Payouts and tax forms';
+
+  @override
+  String get partnerPoojas => 'Poojas and prices';
+
+  @override
+  String partnerYouReceive(int keep) {
+    return 'Families see your price; you receive $keep% of it.';
+  }
+
+  @override
+  String partnerNet(String amount) {
+    return 'you get $amount';
+  }
+
+  @override
+  String get partnerAddPooja => 'Add a pooja';
+
+  @override
+  String get partnerPrice => 'Price (dakshina)';
+
+  @override
+  String get partnerPriceInvalid => 'Enter a price of at least \$10';
+
+  @override
+  String get partnerDuration => 'Takes about';
+
+  @override
+  String get partnerOffered => 'Offered';
+
+  @override
+  String get partnerRemove => 'Remove';
+
+  @override
+  String get partnerSave => 'Save';
+
+  @override
+  String get partnerSaved => 'Saved';
+
+  @override
+  String get partnerHours => 'Weekly hours';
+
+  @override
+  String get partnerHoursNote =>
+      'Families can book poojas that fit inside these hours, at least a day ahead.';
+
+  @override
+  String get partnerOff => 'Off';
+
+  @override
+  String get partnerDaysOff => 'Days off';
+
+  @override
+  String get partnerAddDayOff => 'Add a day off';
+
+  @override
+  String get partnerProfile => 'Profile';
+
+  @override
+  String get partnerThisMonth => 'This month';
+
+  @override
+  String get partnerUpcomingPay => 'Upcoming';
+
+  @override
+  String get partnerAllTime => 'All time';
+
+  @override
+  String get partnerPayoutNote =>
+      'Amounts after the platform commission. Each pooja\'s share is sent 24 hours after it; Stripe then pays out to your bank on its usual schedule.';
+
+  @override
+  String get partnerHistory => 'History';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminOnly => 'Only admins can open this page.';
+
+  @override
+  String get adminPandits => 'Pandits';
+
+  @override
+  String get adminIssues => 'Problems';
+
+  @override
+  String get adminNoPandits => 'No pandits yet.';
+
+  @override
+  String get adminNoIssues => 'No reported problems.';
+
+  @override
+  String get adminPending => 'Pending';
+
+  @override
+  String get adminApproved => 'Approved';
+
+  @override
+  String get adminSuspended => 'Suspended';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminSuspend => 'Suspend';
+
+  @override
+  String get adminPayoutsReady => 'Payouts ready';
+
+  @override
+  String get adminPayoutsNotReady => 'Payouts not set up';
+
+  @override
+  String get adminRefund => 'Refund';
+
+  @override
+  String adminRefundMax(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String adminRefunded(String amount) {
+    return '$amount refunded';
+  }
+
+  @override
+  String get adminResolve => 'Mark resolved';
+
+  @override
+  String panditDurationHours(String hours) {
+    return '$hours గంటలు';
+  }
+
+  @override
+  String get partnerSignInTitle => 'RV Astro Vastu Partner';
+
+  @override
+  String get partnerSignInButton => 'Sign in';
+
+  @override
+  String get partnerNewHere =>
+      'New pandit? Registration is free and takes about 15 minutes.';
+
+  @override
+  String get partnerRegister => 'Register as a pandit';
+
+  @override
+  String joinResume(int step, int total) {
+    return 'Continue your application (step $step of $total)';
+  }
+
+  @override
+  String get joinHowLong =>
+      'About 15 minutes. Your progress is saved after each step.';
+
+  @override
+  String joinStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get joinStepAccount => 'Your account';
+
+  @override
+  String get joinStepAbout => 'About you';
+
+  @override
+  String get joinStepTraining => 'Training and experience';
+
+  @override
+  String get joinStepWork => 'Current work and references';
+
+  @override
+  String get joinStepIdentity => 'Verify your identity';
+
+  @override
+  String get joinStepAddress => 'Verify your address';
+
+  @override
+  String get joinStepServices => 'Poojas, prices and hours';
+
+  @override
+  String get joinStepPayouts => 'Payouts and agreements';
+
+  @override
+  String get joinContinue => 'Continue';
+
+  @override
+  String get joinSubmit => 'Submit application';
+
+  @override
+  String get joinAccountNote =>
+      'This is your own pandit sign-in, separate from the family app. We\'ll send booking requests to this mobile number.';
+
+  @override
+  String get joinMobile => 'Mobile number';
+
+  @override
+  String get joinAddPhoto => 'Add a profile photo';
+
+  @override
+  String get joinLegalName => 'Full legal name (as on your ID)';
+
+  @override
+  String get joinDob => 'Date of birth';
+
+  @override
+  String get joinDobRequired => 'Enter your date of birth';
+
+  @override
+  String get joinHomeAddress => 'Home address';
+
+  @override
+  String get joinStreet => 'Street and apartment';
+
+  @override
+  String get joinCity => 'City';
+
+  @override
+  String get joinState => 'State';
+
+  @override
+  String get joinAddressPrivate =>
+      'Kept private. Families only see your city and distance.';
+
+  @override
+  String get joinTraining => 'Training';
+
+  @override
+  String get joinTrainingGurukul => 'Gurukul / Veda Pathshala';
+
+  @override
+  String get joinTrainingUniversity => 'Sanskrit university degree';
+
+  @override
+  String get joinTrainingFamily => 'Family tradition (parampara)';
+
+  @override
+  String get joinTrainingTemple => 'Temple training';
+
+  @override
+  String get joinOther => 'Other';
+
+  @override
+  String get joinNone => 'None';
+
+  @override
+  String get joinInstitution => 'Institution and year';
+
+  @override
+  String get joinQualification => 'Qualification';
+
+  @override
+  String get joinSpecialities => 'Poojas you specialise in';
+
+  @override
+  String joinCertificates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count certificates added · add another',
+      one: '1 certificate added · add another',
+      zero: 'Upload certificates (optional)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get joinTrainingRequired => 'Choose your training';
+
+  @override
+  String get joinWorkNote =>
+      'Tell families where you serve today. Temple priests are welcome; poojas here fit around your temple hours.';
+
+  @override
+  String get joinCurrentWork => 'Current work';
+
+  @override
+  String get joinWorkTemple => 'Temple priest, part of my week';
+
+  @override
+  String get joinWorkIndependent => 'Independent pandit, full time';
+
+  @override
+  String get joinWorkOtherJob => 'Pandit alongside another job';
+
+  @override
+  String get joinTemple => 'Temple or organisation (optional)';
+
+  @override
+  String get joinRole => 'Role';
+
+  @override
+  String get joinSince => 'Since (year)';
+
+  @override
+  String get joinFreeDays => 'Days you\'re free for home poojas';
+
+  @override
+  String get joinFreeWeekends => 'Weekends and evenings';
+
+  @override
+  String get joinFreeAny => 'Any day';
+
+  @override
+  String get joinFreeWeekdays => 'Weekdays';
+
+  @override
+  String get joinReferences => 'Two references';
+
+  @override
+  String get joinReferencesNote =>
+      'A temple trustee, a family you have served, or another pandit. We call them before approval.';
+
+  @override
+  String joinRefName(int number) {
+    return 'Reference $number: name';
+  }
+
+  @override
+  String get joinRefRelation => 'How they know you';
+
+  @override
+  String get joinRefRelationHint =>
+      'Temple trustee, family served, fellow pandit…';
+
+  @override
+  String get joinWorkRequired =>
+      'Choose your current work and add two references';
+
+  @override
+  String get joinIdNote =>
+      'Families let you into their homes, so every pandit verifies their identity. It takes about 2 minutes with Stripe Identity; we never see or store your ID images.';
+
+  @override
+  String get joinIdStep1 => 'Photograph a government ID';
+
+  @override
+  String get joinIdStep1Detail =>
+      'US driver\'s license or state ID (also checks your address), US or Indian passport';
+
+  @override
+  String get joinIdStep2 => 'Take a selfie';
+
+  @override
+  String get joinIdStep2Detail => 'Matched to the photo on your ID';
+
+  @override
+  String get joinVerifyId => 'Verify with ID and selfie';
+
+  @override
+  String get joinVerifyIdAgain => 'Try the ID check again';
+
+  @override
+  String joinIdVerified(String name) {
+    return 'Identity verified: $name.';
+  }
+
+  @override
+  String get joinIdChecking =>
+      'Stripe is checking your ID. This usually takes a minute; you can continue meanwhile.';
+
+  @override
+  String get joinIdReview =>
+      'Your ID was checked, but the name or details differ from your application. Our team will review it; you can continue.';
+
+  @override
+  String get joinIdRetry =>
+      'The ID check couldn\'t be completed (for example a blurry photo). Please try again.';
+
+  @override
+  String get joinIdRequired => 'Please verify your identity to continue';
+
+  @override
+  String get joinCheckAgain => 'Check again';
+
+  @override
+  String joinAddressMatched(String address) {
+    return 'Address verified. Your ID shows $address, the same as your home address. No document needed.';
+  }
+
+  @override
+  String get joinAddressInReview =>
+      'Document received. Our team checks it, usually the same day. You can continue.';
+
+  @override
+  String get joinAddressDifferent =>
+      'Your ID shows a different address, so we need one document with your name and current home address, dated in the last 90 days.';
+
+  @override
+  String get joinAddressPending =>
+      'If the address on your driver\'s license matches your home address, it\'s verified automatically once the ID check finishes. Otherwise, upload one document with your name and current address, dated in the last 90 days.';
+
+  @override
+  String joinAddressRejected(String reason) {
+    return 'Your last document wasn\'t accepted: $reason';
+  }
+
+  @override
+  String get joinDocType => 'Document type';
+
+  @override
+  String get joinDocUtility => 'Utility bill (electric, water, gas, internet)';
+
+  @override
+  String get joinDocLease => 'Lease or mortgage statement';
+
+  @override
+  String get joinDocBank => 'Bank statement';
+
+  @override
+  String get joinDocGovernment => 'Government letter';
+
+  @override
+  String get joinUploadDoc => 'Upload a photo of the document';
+
+  @override
+  String joinDocPrivate(String address) {
+    return 'We check it against $address. Kept private: only our review team can open it.';
+  }
+
+  @override
+  String get joinAddressRequired => 'Please verify your address to continue';
+
+  @override
+  String get joinServicesRequired =>
+      'Add at least one pooja with a price, and your weekly hours';
+
+  @override
+  String get joinPayoutsLater =>
+      'You can submit now and finish payouts later; you\'ll appear to families once payouts are on.';
+
+  @override
+  String get joinAgreements => 'Agreements';
+
+  @override
+  String get joinAgreeTerms =>
+      'I agree to the partner terms and the platform commission.';
+
+  @override
+  String get joinAgreeConduct =>
+      'Code of conduct: I\'ll arrive on time, perform the pooja as described, and keep families\' details private.';
+
+  @override
+  String get joinAgreeCancel =>
+      'Cancellation policy: I\'ll answer requests within 12 hours; if I cancel, the family is refunded in full.';
+
+  @override
+  String get joinMissingAbout =>
+      'Please complete About you: legal name, date of birth, address and languages';
+
+  @override
+  String get joinMissingAge => 'Pandits must be 18 or older';
+
+  @override
+  String get trackTitle => 'మీ దరఖాస్తు';
+
+  @override
+  String get trackReceived => 'దరఖాస్తు అందింది';
+
+  @override
+  String get trackReceivedNote =>
+      'సాధారణంగా 2–3 రోజుల్లో ఆమోదం వస్తుంది. మేము మీకు SMS మరియు ఇమెయిల్ పంపుతాం.';
+
+  @override
+  String get trackIdentity => 'గుర్తింపు';
+
+  @override
+  String get trackIdentityDone =>
+      'Stripe Identity ద్వారా ID మరియు సెల్ఫీ సరిపోయాయి';
+
+  @override
+  String get trackIdentityChecking => 'Stripe మీ IDని తనిఖీ చేస్తోంది';
+
+  @override
+  String get trackIdentityReview => 'మా బృందం మీ IDని పరిశీలిస్తోంది';
+
+  @override
+  String get trackIdentityRetry => 'దయచేసి ID తనిఖీని మళ్లీ చేయండి';
+
+  @override
+  String get trackAddress => 'చిరునామా';
+
+  @override
+  String get trackAddressMatched => 'మీ IDలోని చిరునామాతో సరిపోయింది';
+
+  @override
+  String get trackAddressVerified => 'పత్రం ఆమోదించబడింది';
+
+  @override
+  String get trackAddressReview => 'మా బృందం మీ పత్రాన్ని పరిశీలిస్తోంది';
+
+  @override
+  String get trackAddressRejected =>
+      'పత్రం ఆమోదించబడలేదు; దయచేసి మరొకటి అప్‌లోడ్ చేయండి';
+
+  @override
+  String get trackReferences => 'రెఫరెన్స్‌లు మరియు చిన్న కాల్';
+
+  @override
+  String get trackReferencesNote =>
+      'మేము మీ రెఫరెన్స్‌లకు ఫోన్ చేస్తాం, మీ శిక్షణ గురించి 15 నిమిషాల వీడియో కాల్ కూడా ఏర్పాటు చేయవచ్చు';
+
+  @override
+  String get trackPayoutsDone => 'చెల్లింపులు ఆన్‌లో ఉన్నాయి';
+
+  @override
+  String get trackPayoutsTodo =>
+      'బుకింగ్‌లు పొందడానికి Setupలో చెల్లింపులు సెట్ చేయండి';
+
+  @override
+  String get trackApproved => 'ఆమోదించబడి జాబితాలో ఉంది';
+
+  @override
+  String get trackApprovedNote => 'దగ్గరి కుటుంబాలు మిమ్మల్ని బుక్ చేయవచ్చు';
+
+  @override
+  String get trackFix => 'దీన్ని సరిచేయండి';
+
+  @override
+  String get adminSubmitted => 'Application submitted';
+
+  @override
+  String get adminNotSubmitted => 'Application not submitted yet';
+
+  @override
+  String adminIdentity(String status, String name, String note) {
+    return 'ID: $status · name on ID: $name $note';
+  }
+
+  @override
+  String get adminAcceptId => 'Accept ID';
+
+  @override
+  String get adminRejectId => 'Ask for a new ID check';
+
+  @override
+  String adminAddress(String status) {
+    return 'Address: $status';
+  }
+
+  @override
+  String get adminViewDocument => 'View document';
+
+  @override
+  String get adminAddressOk => 'Address OK';
+
+  @override
+  String get adminAddressReject => 'Reject document';
+
+  @override
+  String get adminReferences => 'References';
+
+  @override
+  String get adminReferencesChecked => 'Mark references checked';
+
+  @override
+  String get adminCertificate => 'Certificate';
+
+  @override
+  String get adminRejectTitle => 'Reason';
+
+  @override
+  String get adminRejectHint => 'Shown to the pandit, e.g. older than 90 days';
+
+  @override
+  String get partnerLoginTagline =>
+      'For pandits and purohits: your bookings, calendar and payments';
+
+  @override
+  String partnerSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get partnerContinue => 'Continue to the partner portal';
+
+  @override
+  String get partnerUseAnotherAccount => 'Use a different account';
+
+  @override
+  String get partnerYourName => 'Your name';
+
+  @override
+  String get partnerCreateAndRegister => 'Create account and register';
+
+  @override
+  String get partnerSameAccount =>
+      'Already use RV Astro Vastu? Sign in with the same email; your pandit profile is added to it.';
+
+  @override
+  String get partnerFamilyApp => 'Go to the family app';
+
+  @override
+  String get partnerSignOut => 'Sign out';
+
+  @override
+  String get accountTabMine => 'నా ఖాతా';
+
+  @override
+  String get accountTabPartner => 'పండిత పార్టనర్';
+
+  @override
+  String get navPandit => 'Pandit';
+
+  @override
+  String get panditAtHome => 'నా ఇంట్లో';
+
+  @override
+  String get panditOnline => 'ఆన్‌లైన్ (వీడియో)';
+
+  @override
+  String get panditOnlineShort => 'ఆన్‌లైన్';
+
+  @override
+  String get panditHomeNote => 'మీ ఇంటికి వచ్చే ధృవీకరించిన పండితులు.';
+
+  @override
+  String get panditOnlineNote =>
+      'పండితుడు మీ కుటుంబ పేర్లు మరియు గోత్రంతో వీడియోలో లైవ్‌గా పూజ చేస్తారు. ఎక్కడి నుండైనా బుక్ చేయండి.';
+
+  @override
+  String get panditNotOnline => 'ఈ పండితుడు ఈ పూజను ఆన్‌లైన్‌లో చేయరు.';
+
+  @override
+  String get panditAddressNeeded => 'దయచేసి చిరునామా జోడించండి.';
+
+  @override
+  String get partnerVideoLinkNeeded =>
+      'Add a meeting link that starts with https://';
+
+  @override
+  String panditYourLocalTime(String time) {
+    return 'మీ సమయం: $time';
+  }
+
+  @override
+  String get panditShipPrasad => 'ప్రసాదం పోస్ట్‌లో పంపండి';
+
+  @override
+  String get panditShipPrasadNote =>
+      'పూజ తర్వాత పండితుడు ప్రసాదాన్ని మీ చిరునామాకు పోస్ట్ చేస్తారు.';
+
+  @override
+  String get panditSankalp => 'సంకల్పం';
+
+  @override
+  String get panditSankalpNote =>
+      'పండితుడు సంకల్పంలో చెప్పే పేర్లు. మీరు సేవ్ చేసిన కుటుంబ సభ్యులు ఇక్కడ ఉన్నారు; గోత్రం తదుపరి సారి కోసం వాటిలో సేవ్ అవుతుంది.';
+
+  @override
+  String get panditSankalpAdd => 'పేరు జోడించు';
+
+  @override
+  String panditGotraOf(String gotra) {
+    return '$gotra గోత్రం';
+  }
+
+  @override
+  String get profileGotra => 'గోత్రం (ఐచ్ఛికం)';
+
+  @override
+  String get profileGotraHint => 'ఉదా. కాశ్యప';
+
+  @override
+  String get profileGotraHelp => 'Said in the sankalp when you book a pandit.';
+
+  @override
+  String get panditJoinVideo => 'వీడియోలో చేరండి';
+
+  @override
+  String get partnerOpenVideo => 'Open video';
+
+  @override
+  String get partnerVideoLinkTitle => 'Meeting link';
+
+  @override
+  String get partnerVideoLinkHelp =>
+      'Zoom, Google Meet or any https link the family can open.';
+
+  @override
+  String get partnerChangeLink => 'Change link';
+
+  @override
+  String get partnerOnlineTitle => 'Perform poojas online';
+
+  @override
+  String get partnerOnlineNote =>
+      'Families anywhere can book you for a pooja on video.';
+
+  @override
+  String get partnerOnlinePriceNote =>
+      'Set an online price on each pooja you perform online (tap the pooja below).';
+
+  @override
+  String get partnerOnlinePrice => 'Online price (optional)';
+
+  @override
+  String get partnerOnlinePriceHelp =>
+      'Leave empty if you don\'t do this pooja online.';
+
+  @override
+  String partnerOnlinePriceShort(String price) {
+    return '$price online';
+  }
+
+  @override
+  String get panditHubNext => 'మీ తదుపరి పూజ';
+
+  @override
+  String panditHubInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count రోజుల్లో',
+      one: 'రేపు',
+      zero: 'ఈరోజు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get panditHubDetails => 'వివరాలు';
+
+  @override
+  String get panditHubSearchHint => 'పూజ కోసం వెతకండి, ఉదా. సత్యనారాయణ';
+
+  @override
+  String get panditHubSetZip => 'ZIP కోడ్';
+
+  @override
+  String get panditHubZipPrompt =>
+      'దగ్గరి పండితులు మరియు ధరలు చూడటానికి మీ ZIP కోడ్ జోడించండి.';
+
+  @override
+  String get panditHubForYou => 'మీ కోసం';
+
+  @override
+  String get panditHubForYouNote =>
+      'మీ జాతకం, పంచాంగం, వాస్తు ప్లాన్‌లు మరియు కుటుంబం నుండి';
+
+  @override
+  String panditSuggestionSource(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'kundali': 'మీ జాతకం నుండి',
+      'calendar': 'పంచాంగం నుండి',
+      'vastu': 'మీ వాస్తు ప్లాన్ నుండి',
+      'family': 'కుటుంబం',
+      'other': 'మీ కోసం',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String panditSuggestManglik(String name) {
+    return '$name జాతకంలో కుజ దోషం ఉంది. కుటుంబాలు తరచుగా దీనికి నవగ్రహ శాంతి పూజ చేయిస్తాయి.';
+  }
+
+  @override
+  String panditSuggestKaalSarp(String name) {
+    return '$name జాతకంలో కాలసర్ప దోషం ఉంది. సాధారణ పరిహారం కాలసర్ప దోష పూజ.';
+  }
+
+  @override
+  String panditSuggestSadeSati(String name) {
+    return '$name ఏలినాటి శనిలో ఉన్నారు. ఈ సమయంలో తరచుగా నవగ్రహ శాంతి పూజ చేస్తారు.';
+  }
+
+  @override
+  String panditSuggestPitra(String name) {
+    return '$name జాతకంలో పితృ దోష సూచనలు ఉన్నాయి. సాధారణ పరిహారం శ్రాద్ధం లేదా పితృ పూజ.';
+  }
+
+  @override
+  String panditSuggestFestival(String festival, String date) {
+    return '$festival $dateన. పూజ కోసం పండితుడిని బుక్ చేయండి.';
+  }
+
+  @override
+  String panditSuggestPurnima(String date) {
+    return 'పౌర్ణమి $dateన: సత్యనారాయణ వ్రతానికి సాంప్రదాయ రోజు.';
+  }
+
+  @override
+  String panditSuggestVastu(String plan) {
+    return 'మీ ప్లాన్ “$plan”లో పెద్ద వాస్తు దోషాలు ఉన్నాయి. సాధారణ పరిహారం వాస్తు శాంతి.';
+  }
+
+  @override
+  String panditSuggestNamkaran(String name) {
+    return '$name నామకరణం సాధారణంగా మొదటి కొన్ని వారాల్లో చేస్తారు.';
+  }
+
+  @override
+  String panditSuggestAnnaprashan(String name) {
+    return '$name అన్నప్రాశన (మొదటి అన్నం) సాధారణ వయసుకు దగ్గరలో ఉన్నారు.';
+  }
+
+  @override
+  String panditSuggestMundan(String name) {
+    return '$name ముండనం సాధారణ వయసులో ఉన్నారు.';
+  }
+
+  @override
+  String panditSuggestUpanayana(String name) {
+    return '$name ఉపనయనం (యజ్ఞోపవీతం) సాధారణ వయసులో ఉన్నారు.';
+  }
+
+  @override
+  String get panditSeePandits => 'పండితులను చూడండి';
+
+  @override
+  String get panditHubBrowse => 'సందర్భం ప్రకారం చూడండి';
+
+  @override
+  String panditCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'popular': 'ప్రసిద్ధం',
+      'home': 'ఇల్లు',
+      'family': 'కుటుంబం',
+      'planets': 'గ్రహాలు & దోషం',
+      'festivals': 'పండుగలు',
+      'remembrance': 'స్మరణ',
+      'talk': 'పండితుడితో మాట్లాడండి',
+      'other': 'పూజలు',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String panditFromPrice(String price) {
+    return '$price నుండి';
+  }
+
+  @override
+  String get panditNoneYet => 'ఇంకా పండితులు లేరు';
+
+  @override
+  String get panditHubTopNear => 'దగ్గరి అగ్ర పండితులు';
+
+  @override
+  String get panditHubTopOnline => 'అగ్ర ఆన్‌లైన్ పండితులు';
+
+  @override
+  String get panditHubTopEmpty =>
+      'మీ దగ్గర ఇంకా పండితులు లేరు. ఆన్‌లైన్ ప్రయత్నించండి.';
+
+  @override
+  String get panditHubTopEmptyOnline => 'ఇంకా ఆన్‌లైన్ పండితులు లేరు.';
+
+  @override
+  String get panditIdVerified => 'ID ధృవీకరించబడింది';
+
+  @override
+  String panditPickServiceTitle(String name) {
+    return '$nameని బుక్ చేయండి';
+  }
+
+  @override
+  String get panditHubNoServices => 'ఈ పండితుడి పూజలు ఇక్కడ జాబితాలో లేవు.';
+
+  @override
+  String get panditHubTalk => 'పండితుడితో మాట్లాడండి';
+
+  @override
+  String get panditHubTalkAstrologer => 'మా జ్యోతిష్యుడిని సంప్రదించండి';
+
+  @override
+  String get panditHubTalkAstrologerNote =>
+      'జాతకం, వివాహం, ఉద్యోగం లేదా వాస్తు, ఫోన్, WhatsApp లేదా వీడియోలో.';
+
+  @override
+  String get panditHubTalkPandit => 'వీడియోలో పండితుడిని అడగండి';
+
+  @override
+  String get panditHubTalkPanditNote =>
+      'ముహూర్తం, ఏ పూజ చేయాలి, సామగ్రి ప్రశ్నలు: చిన్న వీడియో సంప్రదింపు.';
+
+  @override
+  String get panditHubRepeat => 'మళ్లీ చేయండి మరియు గతవి';
+
+  @override
+  String panditHubDue(String date) {
+    return 'తదుపరి తేదీ $date నిర్ధారించడానికి సిద్ధంగా ఉంది';
+  }
+
+  @override
+  String get panditConfirm => 'నిర్ధారించండి';
+
+  @override
+  String get panditRateShort => 'రేట్ చేయండి';
+
+  @override
+  String get panditHubWhy => 'కుటుంబాలు ఇక్కడ ఎందుకు బుక్ చేస్తాయి';
+
+  @override
+  String get panditHubTrust1 =>
+      'ప్రతి పండితుడి గుర్తింపు (ప్రభుత్వ ID మరియు లైవ్ సెల్ఫీ) కనిపించే ముందే ధృవీకరిస్తాం.';
+
+  @override
+  String get panditHubTrust2 =>
+      'మీ కార్డు కేవలం హోల్డ్ అవుతుంది; పండితుడు అంగీకరిస్తేనే చెల్లింపు. 24 గంటల ముందు వరకు ఉచిత రద్దు.';
+
+  @override
+  String get panditHubTrust3 =>
+      'సామగ్రి జాబితా మరియు దశలవారీ విధి మీ ఫోన్‌లో పండితుడితో పాటు లైవ్‌గా కదులుతాయి.';
+
+  @override
+  String get panditHubTrust4 =>
+      'సంకల్ప పేర్లు మరియు గోత్రం మీ కుటుంబ ప్రొఫైల్‌ల నుండి వస్తాయి, మళ్లీ టైప్ చేయనక్కర్లేదు.';
+
+  @override
+  String panditLinkNext(String pooja) {
+    return 'మీ తదుపరి పూజ: $pooja';
+  }
+
+  @override
+  String get panditLinkBookRemedy => 'దీని కోసం పండితుడిని బుక్ చేయండి';
+
+  @override
+  String get panditLinkBookForDay => 'పండితుడిని బుక్ చేయండి';
+
+  @override
+  String get panditLinkVastuShanti => 'వాస్తు శాంతి బుక్ చేయండి';
+
+  @override
+  String get panditLinkVastuShantiNote =>
+      'ఈ ప్లాన్‌లోని దోషాలకు పండితుడు ఇంట్లో లేదా ఆన్‌లైన్‌లో వాస్తు శాంతి చేయగలరు.';
+
+  @override
+  String get partnerPaidOut => 'Payment sent';
+
+  @override
+  String get partnerPayoutAfter => 'Paid 24 hours after the pooja';
+
+  @override
+  String get joinIdLocked =>
+      'Matches your verified ID, so it can\'t be changed here. Contact us if it\'s wrong.';
+
+  @override
+  String get joinAddressRecheck =>
+      'Your address has been checked. If you change it, you\'ll need to send a new proof of address, and your profile is reviewed again before families see it.';
+
+  @override
+  String get panditTooManyHolds =>
+      'మీకు ఇప్పటికే రెండు బుకింగ్‌లు చెల్లింపు కోసం వేచి ఉన్నాయి. ఒకదానికి చెల్లించండి లేదా కొన్ని నిమిషాలు ఆగి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get accountDeleteBlockedTitle => 'మీ ఖాతాను ఇంకా తొలగించలేరు';
+
+  @override
+  String get accountDeleteBlockedBookings =>
+      'ఇంకా జరగని ఒక పూజ బుక్ అయి ఉంది. పండితుడు → నా బుకింగ్‌లులో రద్దు చేయండి లేదా అది పూర్తయ్యే వరకు ఆగి, తర్వాత ఖాతా తొలగించండి.';
+
+  @override
+  String get accountDeleteBlockedPoojas =>
+      'పండితుడిగా మీకు రాబోయే పూజలు లేదా వేచి ఉన్న అభ్యర్థనలు ఉన్నాయి. ముందు వాటిని పూర్తి చేయండి, తిరస్కరించండి లేదా రద్దు చేయండి.';
+
+  @override
+  String get accountDeleteBlockedPayouts =>
+      'ఇటీవలి పూజ డబ్బు ఇంకా మీకు వస్తోంది (పూజ తర్వాత 24 గంటలకు పంపబడుతుంది). అది చేరాక మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get panditCountryUs => 'అమెరికా';
+
+  @override
+  String get panditCountryIndia => 'భారతదేశం';
+
+  @override
+  String get panditPinLabel => 'PIN కోడ్';
+
+  @override
+  String get panditPinOrCity => 'PIN కోడ్ లేదా నగరం';
+
+  @override
+  String get panditPinInvalid =>
+      '6 అంకెల PIN కోడ్ నమోదు చేయండి, లేదా జాబితా నుండి నగరం ఎంచుకోండి.';
+
+  @override
+  String get panditPostalInvalid =>
+      'ఈ ZIP లేదా PIN కోడ్ ఈ పండితుడి దేశంతో సరిపోలడం లేదు.';
+
+  @override
+  String get panditHubSetPin => 'PIN లేదా నగరం సెట్ చేయండి';
+
+  @override
+  String get panditHubPinPrompt =>
+      'దగ్గరి పండితులు మరియు వారి ధరలు చూడటానికి మీ PIN కోడ్ లేదా నగరం సెట్ చేయండి.';
+
+  @override
+  String panditKmAway(int km) {
+    return '$km కి.మీ. దూరంలో';
+  }
+
+  @override
+  String get panditPriceOnRequest => 'అడిగితే ధర';
+
+  @override
+  String get panditPriceToConfirm => 'ధర నిర్ధారించాల్సి ఉంది';
+
+  @override
+  String get panditPayDirectShort =>
+      'ఆన్‌లైన్ చెల్లింపు లేదు: పండితుడు ధర నిర్ధారిస్తారు, పూజ తర్వాత మీరు నేరుగా చెల్లిస్తారు (UPI లేదా నగదు).';
+
+  @override
+  String get panditHow2Direct =>
+      'మీ అభ్యర్థన పంపండి: ఇప్పుడు ఏమీ చెల్లించనక్కర్లేదు. పండితుడు ధర నిర్ధారిస్తారు, పూజ తర్వాత UPI లేదా నగదుతో నేరుగా చెల్లిస్తారు.';
+
+  @override
+  String panditDirectNote(int hours) {
+    return 'ఇప్పుడు ఏమీ చెల్లించనక్కర్లేదు. పండితుడు $hours గంటల్లో జవాబిచ్చి ధర నిర్ధారిస్తారు; పూజ తర్వాత మీరు నేరుగా చెల్లిస్తారు (UPI లేదా నగదు). అంతకు ముందు ఎప్పుడైనా రద్దు చేయవచ్చు.';
+  }
+
+  @override
+  String get panditSendRequest => 'అభ్యర్థన పంపండి';
+
+  @override
+  String get panditRequestSentDirect =>
+      'అభ్యర్థన పంపబడింది. పండితుడు ధర నిర్ధారిస్తారు; పూజ తర్వాత మీరు నేరుగా చెల్లిస్తారు.';
+
+  @override
+  String panditRequestedDirectNote(String time) {
+    return 'పండితుడు అంగీకరించి ధర నిర్ధారించడం కోసం వేచి ఉంది ($time వరకు). ఇప్పుడు ఏమీ చెల్లించనక్కర్లేదు.';
+  }
+
+  @override
+  String panditAcceptedDirectNote(String price) {
+    return '$priceకి నిర్ధారించబడింది. పూజ తర్వాత పండితుడికి UPI లేదా నగదుతో నేరుగా చెల్లించండి.';
+  }
+
+  @override
+  String get panditNotAvailableNote =>
+      'ఈ సమయానికి పండితుడు అందుబాటులో లేరు. దయచేసి మరో పండితుడిని ఎంచుకోండి.';
+
+  @override
+  String get panditCancelDirect =>
+      'ఈ బుకింగ్ రద్దు చేయాలా? సమయం మళ్లీ ఖాళీగా ఉందని పండితుడికి తెలియజేస్తాం.';
+
+  @override
+  String panditPayByUpi(String price) {
+    return 'UPI ద్వారా $price చెల్లించండి';
+  }
+
+  @override
+  String panditUpiOfPandit(String upi) {
+    return 'పండితుడి UPI ID: $upi';
+  }
+
+  @override
+  String get panditCopyUpi => 'UPI ID కాపీ చేయండి';
+
+  @override
+  String get panditUpiCopied => 'UPI ID కాపీ అయింది';
+
+  @override
+  String get partnerCountry => 'Country';
+
+  @override
+  String get partnerIndiaNote =>
+      'In India, families pay you directly (UPI or cash) after the pooja. You pay the RV Astro Vastu commission by UPI.';
+
+  @override
+  String get partnerBasePin => 'Your PIN code';
+
+  @override
+  String partnerRadiusKm(int km) {
+    return 'I travel up to $km km';
+  }
+
+  @override
+  String get partnerStepUpi => 'UPI ID added';
+
+  @override
+  String get partnerUpiTitle => 'Your UPI ID';
+
+  @override
+  String partnerUpiNote(int pct) {
+    return 'Families pay you here after the pooja. Each completed pooja adds a $pct% commission, which you pay to RV Astro Vastu by UPI.';
+  }
+
+  @override
+  String get partnerUpiLabel => 'UPI ID';
+
+  @override
+  String get partnerUpiInvalid => 'Enter a UPI ID like name@okicici.';
+
+  @override
+  String get partnerPriceOnRequest => 'Price on request';
+
+  @override
+  String get partnerPriceOnRequestNote =>
+      'You quote the price for each booking when you accept it.';
+
+  @override
+  String get partnerPriceOutOfRange =>
+      'Enter a price between ₹100 and ₹5,00,000.';
+
+  @override
+  String get partnerPriceNeeded => 'Please confirm your price to accept.';
+
+  @override
+  String get partnerConfirmPriceTitle => 'Confirm your price';
+
+  @override
+  String get partnerConfirmPriceNote =>
+      'The family pays you this amount directly after the pooja.';
+
+  @override
+  String partnerCommissionOnPrice(int pct, String amount) {
+    return 'Commission $pct%: $amount';
+  }
+
+  @override
+  String partnerDirectPrice(String price) {
+    return 'Your price $price, paid to you by the family. You can change it when accepting.';
+  }
+
+  @override
+  String get partnerDirectQuote =>
+      'Price on request: set your price when you accept.';
+
+  @override
+  String get partnerDirectEarningsNote =>
+      'Families pay you directly after each pooja. The commission is shown above.';
+
+  @override
+  String get partnerPaidDirect => 'Paid to you by the family';
+
+  @override
+  String get partnerCommissionTitle => 'Commission due';
+
+  @override
+  String partnerCommissionHow(int pct, String limit, int days) {
+    return '$pct% of each completed pooja. Pay within $days days, and keep it under $limit, to stay listed.';
+  }
+
+  @override
+  String get partnerCommissionNothing => 'Nothing due. Thank you!';
+
+  @override
+  String partnerCommissionPending(String amount) {
+    return '$amount waiting for confirmation';
+  }
+
+  @override
+  String partnerCommissionPayBy(String date) {
+    return 'Please pay by $date to stay listed.';
+  }
+
+  @override
+  String get partnerCommissionBlocked =>
+      'You are hidden from search until the commission is paid.';
+
+  @override
+  String partnerCommissionPayTo(String upi) {
+    return 'Pay to UPI ID $upi';
+  }
+
+  @override
+  String get partnerCommissionPayNow => 'Pay now by UPI';
+
+  @override
+  String get partnerCommissionUpiNote => 'RV Astro Vastu commission';
+
+  @override
+  String get partnerReportPayment => 'I\'ve paid';
+
+  @override
+  String get partnerUtrHelp =>
+      'After paying, enter the amount and the UPI transaction ID (UTR, 12 digits) from your UPI app.';
+
+  @override
+  String get partnerAmountLabel => 'Amount paid';
+
+  @override
+  String get partnerAmountInvalid => 'Enter the amount you paid.';
+
+  @override
+  String get partnerUtrLabel => 'UPI transaction ID (UTR)';
+
+  @override
+  String get partnerUtrInvalid =>
+      'Enter the UTR from your UPI app (usually 12 digits).';
+
+  @override
+  String get partnerUtrUsed => 'This UTR was already entered.';
+
+  @override
+  String get partnerTooManyPending =>
+      'You have 3 payments waiting for confirmation. Please wait until we check them.';
+
+  @override
+  String get partnerSendUtr => 'Send';
+
+  @override
+  String get partnerPaymentReported =>
+      'Thank you! We\'ll confirm your payment shortly.';
+
+  @override
+  String partnerPaymentStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'confirmed': 'Confirmed',
+      'rejected': 'Not received',
+      'other': 'Waiting',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get joinStepUpi => 'Payments';
+
+  @override
+  String get joinUpiNote =>
+      'Families pay you directly at this UPI ID. You can change it later in Setup.';
+
+  @override
+  String get joinMissingUpi => 'Add your UPI ID so families can pay you.';
+
+  @override
+  String get joinIdUploadNote =>
+      'Upload a clear photo of your Aadhaar, PAN, voter ID, passport or driving licence. We check it by hand, usually within 2 days.';
+
+  @override
+  String get joinIdTypeLabel => 'ID type';
+
+  @override
+  String joinIdType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'aadhaar': 'Aadhaar card',
+      'pan': 'PAN card',
+      'voter': 'Voter ID',
+      'passport': 'Passport',
+      'driving': 'Driving licence',
+      'other': 'ID',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get joinIdShowsAddress => 'This ID shows my current home address';
+
+  @override
+  String get joinIdUpload => 'Upload ID photo';
+
+  @override
+  String get joinIdUploadAgain => 'Upload a different photo';
+
+  @override
+  String get joinIdUploaded =>
+      'ID received. We\'ll check it soon, usually within 2 days.';
+
+  @override
+  String get joinIdVerifiedManual => 'ID verified.';
+
+  @override
+  String get joinIdPrivate =>
+      'Your ID is stored privately. Only you and our verification team can see it.';
+
+  @override
+  String get joinAddressIndia =>
+      'Upload a proof of your home address: Aadhaar, an electricity or phone bill, a rent agreement or a bank statement.';
+
+  @override
+  String get adminCommission => 'Commission';
+
+  @override
+  String get adminCommissionNote =>
+      'Indian pandits pay commission by UPI and enter the UTR. Check your bank or UPI app, then confirm.';
+
+  @override
+  String get adminNoPayments => 'No commission payments yet.';
+
+  @override
+  String get adminConfirmPayment => 'Received';
+
+  @override
+  String get adminRejectPayment => 'Not received';
+
+  @override
+  String adminStillDue(String amount) {
+    return 'Still due after this: $amount';
+  }
+
+  @override
+  String adminOwes(String amount) {
+    return 'Owes $amount in commission';
+  }
+
+  @override
+  String get adminNoUpi => 'No UPI ID yet';
+
+  @override
+  String get adminPaidDirect => 'paid to the pandit';
+
+  @override
+  String adminViewId(String type) {
+    return 'View ID ($type)';
+  }
+
+  @override
+  String get accountDeleteBlockedCommission =>
+      'పూర్తైన పూజల కమిషన్ ఇంకా బాకీ ఉంది. పార్టనర్ → Setupలో చెల్లించి, తర్వాత ఖాతా తొలగించండి.';
+
+  @override
+  String panditTimesYours(String zone) {
+    return 'సమయాలు మీ టైమ్ జోన్‌లో: $zone';
+  }
+
+  @override
+  String panditPanditTime(String time) {
+    return 'పండితుడి సమయం: $time';
+  }
+
+  @override
+  String get consultWhoTitle => 'Who would you like to talk to?';
+
+  @override
+  String get consultHouseAstrologer => 'RV Astro Vastu astrologer';
+
+  @override
+  String get consultHouseAstrologerNote =>
+      'Kundli, marriage, career and Vastu · book below';
+
+  @override
+  String get consultOrPandit =>
+      'Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.';
+
+  @override
+  String get consultWithHouse => 'Book with the RV Astro Vastu astrologer';
+
+  @override
+  String get fabConsultAstro => 'Consult Astro';
+
+  @override
+  String get fabConsultTooltip =>
+      'Book a consultation with an astrologer or pandit';
+
+  @override
+  String get consultPickIntro =>
+      'Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.';
+
+  @override
+  String consultHouseAbout(String price) {
+    return 'Kundli, marriage, career and Vastu · from $price';
+  }
+
+  @override
+  String get consultBookButton => 'Book';
+
+  @override
+  String get consultFilterAll => 'All';
+
+  @override
+  String get consultPanditsTitle => 'Pandits and astrologers';
+
+  @override
+  String get consultNoPandits =>
+      'No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.';
+
+  @override
+  String get consultPanditsError => 'Couldn\'t load pandits and astrologers.';
+
+  @override
+  String get reviewStars1 => 'బాగాలేదు';
+
+  @override
+  String get reviewStars2 => 'పర్వాలేదు';
+
+  @override
+  String get reviewStars3 => 'బాగుంది';
+
+  @override
+  String get reviewStars4 => 'చాలా బాగుంది';
+
+  @override
+  String get reviewStars5 => 'అద్భుతం';
+
+  @override
+  String get reviewEditTitle => 'మీ సమీక్షను మార్చండి';
+
+  @override
+  String get reviewRateConsultTitle => 'How was your consultation?';
+
+  @override
+  String get reviewRateConsult => 'Rate your consultation';
+
+  @override
+  String get reviewConsultHint =>
+      'Tell other families about your consultation (optional)';
+
+  @override
+  String get reviewYourRating => 'మీ రేటింగ్';
+
+  @override
+  String get reviewEdit => 'మార్చు';
+
+  @override
+  String get reviewThanks => 'మీ సమీక్షకు ధన్యవాదాలు!';
+
+  @override
+  String get reviewEdited => 'మార్చబడింది';
+
+  @override
+  String reviewReplyFrom(String name) {
+    return '$name జవాబు';
+  }
+
+  @override
+  String reviewSeeAll(int count) {
+    return 'మొత్తం $count సమీక్షలు చూడండి';
+  }
+
+  @override
+  String get reviewsTitle => 'రేటింగ్‌లు మరియు సమీక్షలు';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count సమీక్షలు',
+      one: '1 సమీక్ష',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewHowRated =>
+      'పూజ లేదా సంప్రదింపు పూర్తయ్యాక కుటుంబాలు రేటింగ్ ఇస్తాయి: 1 నుండి 5 నక్షత్రాలు, ఒక్కో బుకింగ్‌కు ఒక సమీక్ష. సమీక్షలను 60 రోజుల వరకు మార్చవచ్చు.';
+
+  @override
+  String get reviewClosed => 'సమీక్షలను 60 రోజుల వరకు మాత్రమే మార్చవచ్చు.';
+
+  @override
+  String get reviewNone => 'ఇంకా సమీక్షలు లేవు.';
+
+  @override
+  String get partnerReviews => 'Reviews';
+
+  @override
+  String get partnerReviewsEmpty =>
+      'No reviews yet. Families can rate you after a completed pooja.';
+
+  @override
+  String get partnerReply => 'Reply';
+
+  @override
+  String get partnerEditReply => 'Edit reply';
+
+  @override
+  String get partnerReplyHint =>
+      'Thank the family or answer politely. Everyone can see your reply.';
+
+  @override
+  String get partnerReviewHidden =>
+      'Hidden by RV Astro Vastu: not shown to families and not counted in your rating.';
+
+  @override
+  String get adminReviews => 'Reviews';
+
+  @override
+  String get adminHideReview => 'Hide';
+
+  @override
+  String get adminShowReview => 'Show again';
+
+  @override
+  String get adminHideReason =>
+      'Why hide it? (abuse, personal details, not about the service)';
+
+  @override
+  String get adminHiddenLabel => 'Hidden';
+
+  @override
+  String get adminReplyHouse => 'Reply as RV Astro Vastu';
+
+  @override
+  String todayRahuIn(String time) {
+    return 'రాహు కాలం $time లో';
+  }
+
+  @override
+  String todayRahuNow(String time) {
+    return 'రాహు కాలం ఇప్పుడు · $time వరకు';
+  }
+
+  @override
+  String get todaySendFamily => 'కుటుంబానికి పంపండి';
+
+  @override
+  String get todayListen => 'వినండి · 30 సెకన్లు';
+
+  @override
+  String get todayListenStop => 'ఆపు';
+
+  @override
+  String get todayListenNoVoice =>
+      'ఈ ఫోన్‌లో ఇంకా ఈ భాషకు గొంతు లేదు. ఫోన్ టెక్స్ట్-టు-స్పీచ్ సెట్టింగ్‌లలో జోడించండి.';
+
+  @override
+  String todayScore(int score) {
+    return 'రోజు $score/10';
+  }
+
+  @override
+  String todayGoodFor(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      'h1': 'కొత్త ప్రారంభాలకు మంచిది',
+      'h2': 'కుటుంబంతో సమయానికి మంచిది',
+      'h3': 'కాల్స్, చిన్న ప్రయాణాలకు మంచిది',
+      'h4': 'ఇంటి పనులకు మంచిది',
+      'h5': 'చదువు, కొత్త ఆలోచనలకు మంచిది',
+      'h6': 'పెండింగ్ పనులు పూర్తి చేయడానికి మంచిది',
+      'h7': 'సమావేశాలకు మంచిది',
+      'h8': 'విశ్రాంతి, పూజకు మంచిది',
+      'h9': 'పూజ, నేర్చుకోవడానికి మంచిది',
+      'h10': 'పనికి మంచిది',
+      'h11': 'లాభాలు, స్నేహితులకు మంచిది',
+      'h12': 'విశ్రాంతి, దానానికి మంచిది',
+      'other': '$house',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get todayAddWidget => 'విడ్జెట్ జోడించండి';
+
+  @override
+  String get todayWidgetBody =>
+      'యాప్ తెరవకుండానే హోమ్ స్క్రీన్‌పై నేటి తిథి, రాహు కాలం, అభిజిత్ చూడండి.';
+
+  @override
+  String get todayWidgetPin => 'హోమ్ స్క్రీన్‌కు జోడించండి';
+
+  @override
+  String get todayWidgetSteps =>
+      'లేదా మీరే: హోమ్ స్క్రీన్‌పై ఖాళీ చోటును నొక్కి పట్టుకోండి, విడ్జెట్‌లు నొక్కండి, RV Astro Vastu కనుగొని విడ్జెట్‌ను హోమ్ స్క్రీన్‌పైకి లాగండి.';
 }

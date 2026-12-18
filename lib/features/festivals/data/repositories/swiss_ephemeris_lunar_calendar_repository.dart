@@ -1,4 +1,3 @@
-
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
@@ -20,6 +19,7 @@ class SwissEphemerisLunarCalendarRepository implements LunarCalendarRepository {
   static const int _flags = seFlgSwiEph | seFlgSidereal;
   static const double _unixEpochJd = 2440587.5;
   static const double _precision = 1 / 1440; // one minute
+  static const double _eveningOffsetDays = 72 / 1440; // 72 minutes
 
   /// Extra lunar data so the months at the range edges can be named.
   static const Duration _leadIn = Duration(days: 45);
@@ -41,17 +41,20 @@ class SwissEphemerisLunarCalendarRepository implements LunarCalendarRepository {
   }) async {
     if (!kIsWeb) {
       try {
-        return await Isolate.run(() async {
-          // Each isolate has its own copy of the time zone database.
-          tzdata.initializeTimeZones();
-          return _calculateHere(
-            fromDate: fromDate,
-            toDate: toDate,
-            latitude: latitude,
-            longitude: longitude,
-            timezone: timezone,
-          );
-        });
+        // Never at the same time as another use of the library.
+        return await SwissEphGate.runExclusive(
+          () => Isolate.run(() async {
+            // Each isolate has its own copy of the time zone database.
+            tzdata.initializeTimeZones();
+            return _calculateHere(
+              fromDate: fromDate,
+              toDate: toDate,
+              latitude: latitude,
+              longitude: longitude,
+              timezone: timezone,
+            );
+          }),
+        );
       } catch (error) {
         debugPrint('[FESTIVALS] background calculation failed: $error');
       }
@@ -91,6 +94,9 @@ class SwissEphemerisLunarCalendarRepository implements LunarCalendarRepository {
       }
 
       int sunSignAt(double jd) => (longitudeOf(jd, seSun) / 30).floor() % 12;
+
+      int nakshatraAt(double jd) =>
+          (longitudeOf(jd, seMoon) * 27 / 360).floor() % 27;
 
       // Let the UI draw a frame now and then. Other screens use Swiss
       // Ephemeris in between and may reset its global state, so restore
@@ -193,13 +199,22 @@ class SwissEphemerisLunarCalendarRepository implements LunarCalendarRepository {
                 ? null
                 : riseOrSet(sunrise + 0.1, seSun, seCalcRise));
 
+        final keptSunrise = _within(sunrise, midnight, nextMidnight);
+        final keptSunset = _within(sunset, midnight, nextMidnight);
         days.add(
           SolarDay(
             date: date,
-            sunrise: _within(sunrise, midnight, nextMidnight),
-            sunset: _within(sunset, midnight, nextMidnight),
+            sunrise: keptSunrise,
+            sunset: keptSunset,
             nextSunrise: nextSunrise == null ? null : _fromJd(nextSunrise),
             moonrise: _within(moonrise, midnight, nextMidnight),
+            sunSign: keptSunrise == null ? null : sunSignAt(sunrise!),
+            nakshatraAtSunrise: keptSunrise == null
+                ? null
+                : nakshatraAt(sunrise!),
+            nakshatraAtEvening: keptSunset == null
+                ? null
+                : nakshatraAt(sunset! + _eveningOffsetDays),
           ),
         );
 

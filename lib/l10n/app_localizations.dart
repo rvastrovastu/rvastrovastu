@@ -2584,7 +2584,7 @@ abstract class AppLocalizations {
   /// No description provided for @doshaCheckSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Manglik, Kaal Sarp and Sade Sati from your birth chart'**
+  /// **'Manglik, Kaal Sarp, Sade Sati, Pitra and Grahan from your birth chart'**
   String get doshaCheckSubtitle;
 
   /// No description provided for @doshaCalculating.
@@ -2818,7 +2818,7 @@ abstract class AppLocalizations {
   /// No description provided for @festivalFilter.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, all{All} festival{Festivals} ekadashi{Ekadashi} fullNewMoon{Purnima & Amavasya} vrat{Vrats} other{{category}}}'**
+  /// **'{category, select, all{All} festival{Festivals} ekadashi{Ekadashi} fullNewMoon{Purnima & Amavasya} vrat{Vrats} regional{Regional} otherFaiths{Other faiths} other{{category}}}'**
   String festivalFilter(String category);
 
   /// No description provided for @festivalNone.
@@ -2860,7 +2860,7 @@ abstract class AppLocalizations {
   /// No description provided for @festivalName.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, makarSankranti{Makar Sankranti} vasantPanchami{Vasant Panchami} mahaShivaratri{Maha Shivaratri} holi{Holi} ugadi{Ugadi / Gudi Padwa} ramNavami{Ram Navami} hanumanJayanti{Hanuman Jayanti} akshayaTritiya{Akshaya Tritiya} nirjalaEkadashi{Nirjala Ekadashi} devshayaniEkadashi{Devshayani Ekadashi} guruPurnima{Guru Purnima} rakshaBandhan{Raksha Bandhan} janmashtami{Krishna Janmashtami} ganeshChaturthi{Ganesh Chaturthi} navratri{Sharad Navratri begins} dussehra{Dussehra} karvaChauth{Karva Chauth} dhanteras{Dhanteras} diwali{Diwali (Lakshmi Puja)} devUthaniEkadashi{Dev Uthani Ekadashi} ekadashi{Ekadashi} purnima{Purnima} amavasya{Amavasya} pradosh{Pradosh Vrat} sankashti{Sankashti Chaturthi} masikShivaratri{Masik Shivaratri} other{{id}}}'**
+  /// **'{id, select, makarSankranti{Makar Sankranti} vasantPanchami{Vasant Panchami} mahaShivaratri{Maha Shivaratri} holi{Holi} ugadi{Ugadi / Gudi Padwa} ramNavami{Ram Navami} hanumanJayanti{Hanuman Jayanti} akshayaTritiya{Akshaya Tritiya} nirjalaEkadashi{Nirjala Ekadashi} devshayaniEkadashi{Devshayani Ekadashi} guruPurnima{Guru Purnima} rakshaBandhan{Raksha Bandhan} janmashtami{Krishna Janmashtami} ganeshChaturthi{Ganesh Chaturthi} navratri{Sharad Navratri begins} dussehra{Dussehra} karvaChauth{Karva Chauth} dhanteras{Dhanteras} diwali{Diwali (Lakshmi Puja)} devUthaniEkadashi{Dev Uthani Ekadashi} ekadashi{Ekadashi} purnima{Purnima} amavasya{Amavasya} pradosh{Pradosh Vrat} sankashti{Sankashti Chaturthi} masikShivaratri{Masik Shivaratri} lohri{Lohri} pongal{Pongal} uttarayan{Uttarayan (Kite Festival)} maghBihu{Magh Bihu} thaiPusam{Thai Pusam} luiNgaiNi{Lui-Ngai-Ni} sekrenyi{Sekrenyi} nyokum{Nyokum} phoolDei{Phool Dei} dolJatra{Dol Jatra} yaoshang{Yaoshang} gangaur{Gangaur} sarhul{Sarhul} cheiraoba{Cheiraoba (Manipuri New Year)} navreh{Navreh (Kashmiri New Year)} mopin{Mopin} baisakhi{Baisakhi} vishu{Vishu} puthandu{Puthandu (Tamil New Year)} bohagBihu{Bohag Bihu} pohelaBoishakh{Pohela Boishakh (Bengali New Year)} panaSankranti{Pana Sankranti (Odia New Year)} moatsu{Moatsu} buddhaPurnima{Buddha Purnima} jamaiSasthi{Jamai Sasthi} rajaParba{Raja Parba} rathYatra{Rath Yatra} harela{Harela} kharchiPuja{Kharchi Puja} hareli{Hareli} aadiPerukku{Aadi Perukku} hariyaliTeej{Hariyali Teej} onam{Onam (Thiruvonam)} pola{Pola} solung{Solung} hartalikaTeej{Hartalika Teej} nuakhai{Nuakhai} karmaPuja{Karma Puja} jitiya{Jitiya (Jivitputrika)} mahalaya{Mahalaya} bathukamma{Bathukamma begins} katiBihu{Kati Bihu} durgaPuja{Durga Puja (Maha Ashtami)} kojagariLakshmiPuja{Kojagari Lakshmi Puja} kaliPuja{Kali Puja} gujaratiNewYear{Gujarati New Year (Bestu Varas)} ningolChakouba{Ningol Chakouba} chhathPuja{Chhath Puja} guruNanakJayanti{Guru Nanak Jayanti} devDeepawali{Dev Deepawali} boitaBandana{Boita Bandana} karthigaiDeepam{Karthigai Deepam} hornbillFestival{Hornbill Festival begins} vaikunthaEkadashi{Vaikuntha Ekadashi} ramadanBegins{Ramadan begins} shabEBarat{Shab-e-Barat} eidUlFitr{Eid al-Fitr} eidUlAdha{Eid al-Adha (Bakrid)} islamicNewYear{Islamic New Year} ashura{Muharram (Ashura)} miladUnNabi{Milad-un-Nabi} ashWednesday{Ash Wednesday} palmSunday{Palm Sunday} goodFriday{Good Friday} easter{Easter} christmas{Christmas} guruGobindSinghJayanti{Guru Gobind Singh Jayanti} holaMohalla{Hola Mohalla} guruArjanDevMartyrdom{Guru Arjan Dev Martyrdom Day} guruTeghBahadurMartyrdom{Guru Tegh Bahadur Martyrdom Day} mahavirJayanti{Mahavir Jayanti} paryushanBegins{Paryushan begins} samvatsari{Samvatsari} jamshediNavroz{Jamshedi Navroz} parsiNewYear{Parsi New Year (Navroz)} khordadSal{Khordad Sal} other{{id}}}'**
   String festivalName(String id);
 
   /// No description provided for @festivalDisclaimer.
@@ -3292,19 +3292,19 @@ abstract class AppLocalizations {
   /// No description provided for @chartYogaName.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, gajakesari{Gajakesari Yoga} budhaditya{Budhaditya Yoga} chandraMangal{Chandra-Mangal Yoga} ruchaka{Ruchaka Yoga} bhadra{Bhadra Yoga} hamsa{Hamsa Yoga} malavya{Malavya Yoga} shasha{Shasha Yoga} rajYoga{Raj Yoga} yogakaraka{Yogakaraka planet} dhanaYoga{Dhana Yoga} viparitaRajYoga{Viparita Raj Yoga} amala{Amala Yoga} kemadruma{Kemadruma Yoga} other{{id}}}'**
+  /// **'{id, select, gajakesari{Gajakesari Yoga} budhaditya{Budhaditya Yoga} chandraMangal{Chandra-Mangal Yoga} ruchaka{Ruchaka Yoga} bhadra{Bhadra Yoga} hamsa{Hamsa Yoga} malavya{Malavya Yoga} shasha{Shasha Yoga} rajYoga{Raj Yoga} yogakaraka{Yogakaraka planet} dhanaYoga{Dhana Yoga} viparitaRajYoga{Viparita Raj Yoga} amala{Amala Yoga} kemadruma{Kemadruma Yoga} sunapha{Sunapha Yoga} anapha{Anapha Yoga} durudhara{Durudhara Yoga} vesi{Vesi Yoga} vasi{Vasi Yoga} ubhayachari{Ubhayachari Yoga} adhi{Adhi Yoga} vasumati{Vasumati Yoga} shakata{Shakata Yoga} lakshmi{Lakshmi Yoga} saraswati{Saraswati Yoga} chamara{Chamara Yoga} kahala{Kahala Yoga} parvata{Parvata Yoga} dharmaKarmadhipati{Dharma-Karmadhipati Yoga} neechaBhangaRaj{Neecha Bhanga Raj Yoga} parivartana{Parivartana Yoga} shubhaKartari{Shubha Kartari Yoga} chatussagara{Chatussagara Yoga} harsha{Harsha Yoga} sarala{Sarala Yoga} vimala{Vimala Yoga} guruMangal{Guru-Mangal Yoga} guruChandal{Guru-Chandal Yoga} vish{Vish Yoga} angarak{Angarak Yoga} papaKartari{Papa Kartari Yoga} daridra{Daridra Yoga} gola{Gola Yoga} yuga{Yuga Yoga} shoola{Shoola Yoga} kedara{Kedara Yoga} pasha{Pasha Yoga} dama{Dama Yoga} veena{Veena Yoga} other{{id}}}'**
   String chartYogaName(String id);
 
   /// No description provided for @chartYogaMeaning.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, gajakesari{Traditionally linked with wisdom, respect and the ability to recover from setbacks.} budhaditya{Traditionally linked with intelligence, communication skills and recognition for one\'s work.} chandraMangal{Traditionally linked with drive, enterprise and earning through one\'s own effort.} ruchaka{One of the five Mahapurusha yogas: courage, energy and leadership.} bhadra{One of the five Mahapurusha yogas: sharp intellect, eloquence and skill with trade or learning.} hamsa{One of the five Mahapurusha yogas: wisdom, ethics and a respected, generous nature.} malavya{One of the five Mahapurusha yogas: refinement, comfort and an eye for beauty and the arts.} shasha{One of the five Mahapurusha yogas: discipline, endurance and authority built over time.} rajYoga{A combination of effort and fortune, traditionally linked with rise in status and responsibility.} yogakaraka{For your Lagna this planet rules both an angle and a trine, so its periods and placement carry extra weight.} dhanaYoga{A combination of the houses of income and fortune, traditionally linked with accumulating wealth.} viparitaRajYoga{Lords of difficult houses placed in difficult houses; traditionally gives success after obstacles.} amala{Traditionally linked with a good reputation and conduct that earns lasting respect.} kemadruma{Traditionally read as a need for emotional self-reliance. It is very often cancelled by other placements.} other{{id}}}'**
+  /// **'{id, select, gajakesari{Traditionally linked with wisdom, respect and the ability to recover from setbacks.} budhaditya{Traditionally linked with intelligence, communication skills and recognition for one\'s work.} chandraMangal{Traditionally linked with drive, enterprise and earning through one\'s own effort.} ruchaka{One of the five Mahapurusha yogas: courage, energy and leadership.} bhadra{One of the five Mahapurusha yogas: sharp intellect, eloquence and skill with trade or learning.} hamsa{One of the five Mahapurusha yogas: wisdom, ethics and a respected, generous nature.} malavya{One of the five Mahapurusha yogas: refinement, comfort and an eye for beauty and the arts.} shasha{One of the five Mahapurusha yogas: discipline, endurance and authority built over time.} rajYoga{A combination of effort and fortune, traditionally linked with rise in status and responsibility.} yogakaraka{For your Lagna this planet rules both an angle and a trine, so its periods and placement carry extra weight.} dhanaYoga{A combination of the houses of income and fortune, traditionally linked with accumulating wealth.} viparitaRajYoga{Lords of difficult houses placed in difficult houses; traditionally gives success after obstacles.} amala{Traditionally linked with a good reputation and conduct that earns lasting respect.} kemadruma{Traditionally read as a need for emotional self-reliance. It is very often cancelled by other placements.} sunapha{Traditionally linked with self-earned wealth, a good name and a sharp mind.} anapha{Traditionally linked with good health, a pleasing manner and inner contentment.} durudhara{Traditionally linked with comforts, generosity and steady support from others.} vesi{Traditionally linked with truthfulness, balance and a hard-working nature.} vasi{Traditionally linked with generosity, skill and recognition.} ubhayachari{Traditionally linked with eloquence, resources and standing among peers.} adhi{Traditionally linked with leadership, trust and a comfortable life.} vasumati{Traditionally linked with growing prosperity and financial independence.} shakata{Traditionally linked with ups and downs in fortune, like a turning wheel; steady effort smooths them.} lakshmi{Traditionally linked with wealth, grace and good fortune.} saraswati{Traditionally linked with learning, the arts and a gift with words.} chamara{Traditionally linked with honour, eloquence and the favour of people in authority.} kahala{Traditionally linked with courage, initiative and the drive to lead.} parvata{Traditionally linked with generosity, a good reputation and steady prosperity.} dharmaKarmadhipati{Traditionally linked with meaningful work, integrity and success in one\'s career.} neechaBhangaRaj{A weak planet whose weakness is cancelled; traditionally linked with rising after early struggles.} parivartana{Two planets in each other\'s signs support each other and link the houses they rule.} shubhaKartari{The Lagna is guarded by benefics on both sides; traditionally linked with support and good health.} chatussagara{Traditionally linked with a wide reputation and a stable, well-provided life.} harsha{A Viparita Raj yoga, traditionally linked with good health and overcoming rivals.} sarala{A Viparita Raj yoga, traditionally linked with resilience, long life and fearlessness.} vimala{A Viparita Raj yoga, traditionally linked with thrift, independence and good conduct.} guruMangal{Traditionally linked with energy guided by wisdom, and success with property and leadership.} guruChandal{Traditionally linked with unconventional views and tests of one\'s values; respect for teachers helps.} vish{Traditionally linked with low moods and worry; routine, rest and devotion help.} angarak{Traditionally linked with impatience and sudden anger; calm, discipline and exercise help.} papaKartari{The Lagna is hemmed by malefics on both sides; traditionally linked with pressure from circumstances.} daridra{Traditionally linked with uneven gains; careful saving and planning help.} gola{A Sankhya yoga: all planets in one sign, a narrow but intense focus in life.} yuga{A Sankhya yoga: planets in two signs, a life shaped by two main themes.} shoola{A Sankhya yoga: planets in three signs, a sharp and determined nature.} kedara{A Sankhya yoga: planets in four signs, traditionally linked with being useful to many.} pasha{A Sankhya yoga: planets in five signs, traditionally linked with many ties and responsibilities.} dama{A Sankhya yoga: planets in six signs, traditionally linked with generosity and helping others.} veena{A Sankhya yoga: planets in seven signs, traditionally linked with a love of music, art and many interests.} other{{id}}}'**
   String chartYogaMeaning(String id);
 
   /// No description provided for @chartYogaRule.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, gajakesari{Jupiter in a kendra (1st, 4th, 7th or 10th) from the Moon.} budhaditya{Sun and Mercury in the same sign.} chandraMangal{Moon and Mars in the same sign.} ruchaka{Mars in its own or exaltation sign, in a kendra from Lagna.} bhadra{Mercury in its own or exaltation sign, in a kendra from Lagna.} hamsa{Jupiter in its own or exaltation sign, in a kendra from Lagna.} malavya{Venus in its own or exaltation sign, in a kendra from Lagna.} shasha{Saturn in its own or exaltation sign, in a kendra from Lagna.} rajYoga{A kendra lord and a trikona lord in the same sign.} yogakaraka{Rules one of the 4th, 7th or 10th and one of the 5th or 9th from Lagna.} dhanaYoga{The lord of the 2nd or 11th in the same sign as the lord of the 1st, 5th or 9th (or each other).} viparitaRajYoga{The lord of the 6th, 8th or 12th placed in the 6th, 8th or 12th.} amala{Mercury, Jupiter or Venus in the 10th from Lagna or the Moon.} kemadruma{No planet other than the Sun, Rahu or Ketu in the 2nd or 12th from the Moon.} other{{id}}}'**
+  /// **'{id, select, gajakesari{Jupiter in a kendra (1st, 4th, 7th or 10th) from the Moon.} budhaditya{Sun and Mercury in the same sign.} chandraMangal{Moon and Mars in the same sign.} ruchaka{Mars in its own or exaltation sign, in a kendra from Lagna.} bhadra{Mercury in its own or exaltation sign, in a kendra from Lagna.} hamsa{Jupiter in its own or exaltation sign, in a kendra from Lagna.} malavya{Venus in its own or exaltation sign, in a kendra from Lagna.} shasha{Saturn in its own or exaltation sign, in a kendra from Lagna.} rajYoga{A kendra lord and a trikona lord in the same sign.} yogakaraka{Rules one of the 4th, 7th or 10th and one of the 5th or 9th from Lagna.} dhanaYoga{The lord of the 2nd or 11th in the same sign as the lord of the 1st, 5th or 9th (or each other).} viparitaRajYoga{The lord of the 6th, 8th or 12th placed in the 6th, 8th or 12th.} amala{Mercury, Jupiter or Venus in the 10th from Lagna or the Moon.} kemadruma{No planet other than the Sun, Rahu or Ketu in the 2nd or 12th from the Moon.} sunapha{A planet other than the Sun in the 2nd from the Moon, none in the 12th.} anapha{A planet other than the Sun in the 12th from the Moon, none in the 2nd.} durudhara{Planets other than the Sun in both the 2nd and the 12th from the Moon.} vesi{A planet other than the Moon in the 2nd from the Sun, none in the 12th.} vasi{A planet other than the Moon in the 12th from the Sun, none in the 2nd.} ubhayachari{Planets other than the Moon in both the 2nd and the 12th from the Sun.} adhi{At least two of Mercury, Jupiter and Venus in the 6th, 7th or 8th from the Moon.} vasumati{At least two of Mercury, Jupiter and Venus in the 3rd, 6th, 10th or 11th from the Moon.} shakata{The Moon in the 6th or 8th from Jupiter; cancelled when the Moon is in a kendra from Lagna.} lakshmi{The 9th lord in its own or exaltation sign in a kendra or trikona, with the Lagna lord also in a kendra or trikona.} saraswati{Mercury, Jupiter and Venus all in kendras, trikonas or the 2nd house, with Jupiter not debilitated.} chamara{The Lagna lord exalted in a kendra.} kahala{The 4th and 9th lords in kendras from each other, with the Lagna lord in a kendra or trikona.} parvata{A benefic in a kendra and no malefic in the 6th or 8th.} dharmaKarmadhipati{The 9th and 10th lords in the same sign, or in each other\'s signs.} neechaBhangaRaj{A debilitated planet whose sign lord, or the lord of its exaltation sign, is in a kendra from Lagna or the Moon.} parivartana{Two planets, each in the sign of the other.} shubhaKartari{Benefics in both the 2nd and the 12th from Lagna.} chatussagara{Planets in all four kendras (1st, 4th, 7th and 10th).} harsha{The 6th lord in the 6th, 8th or 12th.} sarala{The 8th lord in the 6th, 8th or 12th.} vimala{The 12th lord in the 6th, 8th or 12th.} guruMangal{Jupiter and Mars in the same sign.} guruChandal{Jupiter and Rahu in the same sign.} vish{The Moon and Saturn in the same sign.} angarak{Mars and Rahu in the same sign.} papaKartari{Malefics (Sun, Mars, Saturn, Rahu or Ketu) in both the 2nd and the 12th from Lagna.} daridra{The 11th lord in the 6th, 8th or 12th.} gola{All seven planets in one sign.} yuga{The seven planets in two signs.} shoola{The seven planets in three signs.} kedara{The seven planets in four signs.} pasha{The seven planets in five signs.} dama{The seven planets in six signs.} veena{The seven planets in seven different signs.} other{{id}}}'**
   String chartYogaRule(String id);
 
   /// No description provided for @compatTitle.
@@ -4248,6 +4248,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscriptions renew automatically at the price shown until you cancel in your App Store or Google Play account settings at least 24 hours before the period (or free trial) ends. Payment is charged to your store account.'**
   String get premiumLegal;
+
+  /// No description provided for @premiumLegalWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions renew automatically at the price shown until you cancel. You can cancel any time from your account before the period (or free trial) ends. Payments are processed securely by Stripe.'**
+  String get premiumLegalWeb;
 
   /// No description provided for @premiumTerms.
   ///
@@ -7673,6 +7679,3930 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{purpose}: best times left today'**
   String forYouBestTimesFor(String purpose);
+
+  /// No description provided for @pitraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitra Dosha'**
+  String get pitraTitle;
+
+  /// No description provided for @pitraSummaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No placements in your chart are read as Pitra dosha.'**
+  String get pitraSummaryNone;
+
+  /// No description provided for @pitraSummaryPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chart has placements commonly read as Pitra dosha (ancestral karma). Traditional remedies include Shraddha, tarpan on Amavasya and caring for elders.'**
+  String get pitraSummaryPresent;
+
+  /// No description provided for @pitraFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'{factor, select, sunWithRahu{The Sun is with Rahu.} sunWithKetu{The Sun is with Ketu.} sunWithSaturn{The Sun is with Saturn.} rahuInNinth{Rahu is in the 9th house (father and ancestors).} ketuInNinth{Ketu is in the 9th house (father and ancestors).} ninthLordWithNode{The 9th lord, {lord}, is with Rahu or Ketu.} other{{factor}}}'**
+  String pitraFactor(String factor, String lord);
+
+  /// No description provided for @grahanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grahan Dosha'**
+  String get grahanTitle;
+
+  /// No description provided for @grahanSummaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither the Sun nor the Moon is with Rahu or Ketu.'**
+  String get grahanSummaryNone;
+
+  /// No description provided for @grahanSummaryPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'A luminary sits with a node, which is read as Grahan (eclipse) dosha. Traditional remedies include mantra japa and charity, especially on eclipse days.'**
+  String get grahanSummaryPresent;
+
+  /// No description provided for @grahanFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'{factor, select, sunWithRahu{Surya Grahan: the Sun is with Rahu.} sunWithKetu{Surya Grahan: the Sun is with Ketu.} moonWithRahu{Chandra Grahan: the Moon is with Rahu.} moonWithKetu{Chandra Grahan: the Moon is with Ketu.} other{{factor}}}'**
+  String grahanFactor(String factor);
+
+  /// No description provided for @pastDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past days'**
+  String get pastDaysTitle;
+
+  /// No description provided for @pastDaysLinkSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Look back at your recent daily guidance'**
+  String get pastDaysLinkSub;
+
+  /// No description provided for @pastDaysPremiumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium shows the last {days} days.'**
+  String pastDaysPremiumNote(int days);
+
+  /// No description provided for @muhuratWizardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a muhurat'**
+  String get muhuratWizardTitle;
+
+  /// No description provided for @muhuratWizardStepPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get muhuratWizardStepPurpose;
+
+  /// No description provided for @muhuratWizardStepWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get muhuratWizardStepWhen;
+
+  /// No description provided for @muhuratWizardStepResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Best days'**
+  String get muhuratWizardStepResults;
+
+  /// No description provided for @muhuratWizardPurposeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the muhurat for?'**
+  String get muhuratWizardPurposeQuestion;
+
+  /// No description provided for @muhuratWizardWhenQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'From when should we look for {purpose}?'**
+  String muhuratWizardWhenQuestion(String purpose);
+
+  /// No description provided for @muhuratWizardStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start looking from'**
+  String get muhuratWizardStartLabel;
+
+  /// No description provided for @muhuratWizardChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get muhuratWizardChange;
+
+  /// No description provided for @muhuratWizardRangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We check {days} days from this date for your current location.'**
+  String muhuratWizardRangeNote(int days);
+
+  /// No description provided for @muhuratWizardForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Match my birth star'**
+  String get muhuratWizardForMe;
+
+  /// No description provided for @muhuratWizardForMeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Puts the days that suit your birth nakshatra (Tara Bala) first.'**
+  String get muhuratWizardForMeNote;
+
+  /// No description provided for @muhuratWizardFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the best days'**
+  String get muhuratWizardFind;
+
+  /// No description provided for @muhuratWizardResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best days for {purpose}'**
+  String muhuratWizardResultsTitle(String purpose);
+
+  /// No description provided for @muhuratWizardNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No suitable days in this range. Try a later start date.'**
+  String get muhuratWizardNone;
+
+  /// No description provided for @muhuratWizardGoodForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for you · {tara}'**
+  String muhuratWizardGoodForYou(String tara);
+
+  /// No description provided for @muhuratWizardWeakForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak for you · {tara}'**
+  String muhuratWizardWeakForYou(String tara);
+
+  /// No description provided for @muhuratWizardChangeDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Change dates'**
+  String get muhuratWizardChangeDates;
+
+  /// No description provided for @muhuratWizardStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get muhuratWizardStartOver;
+
+  /// No description provided for @privacyPromise.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birth details stay private: we never sell them or use them for ads.'**
+  String get privacyPromise;
+
+  /// Name of an Indian state or union territory.
+  ///
+  /// In en, this message translates to:
+  /// **'{region, select, andhraPradesh{Andhra Pradesh} arunachalPradesh{Arunachal Pradesh} assam{Assam} bihar{Bihar} chhattisgarh{Chhattisgarh} goa{Goa} gujarat{Gujarat} haryana{Haryana} himachalPradesh{Himachal Pradesh} jharkhand{Jharkhand} karnataka{Karnataka} kerala{Kerala} madhyaPradesh{Madhya Pradesh} maharashtra{Maharashtra} manipur{Manipur} meghalaya{Meghalaya} mizoram{Mizoram} nagaland{Nagaland} odisha{Odisha} punjab{Punjab} rajasthan{Rajasthan} sikkim{Sikkim} tamilNadu{Tamil Nadu} telangana{Telangana} tripura{Tripura} uttarPradesh{Uttar Pradesh} uttarakhand{Uttarakhand} westBengal{West Bengal} andamanNicobar{Andaman and Nicobar Islands} chandigarh{Chandigarh} dadraNagarHaveliDamanDiu{Dadra and Nagar Haveli and Daman and Diu} delhi{Delhi} jammuKashmir{Jammu and Kashmir} ladakh{Ladakh} lakshadweep{Lakshadweep} puducherry{Puducherry} other{{region}}}'**
+  String indianRegion(String region);
+
+  /// One-line description of a regional festival.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, lohri{Bonfire festival on the eve of Makar Sankranti, with sesame, jaggery and folk songs.} pongal{Tamil harvest festival: fresh rice is boiled with milk and jaggery and offered to the Sun.} uttarayan{Gujarat\'s kite festival, marking the Sun\'s northward journey.} maghBihu{Assam\'s harvest festival of feasts, Meji bonfires and games.} thaiPusam{Festival of Lord Murugan in the Tamil month of Thai, with kavadi offerings.} luiNgaiNi{Seed-sowing festival of the Naga tribes of Manipur and Nagaland.} sekrenyi{Purification festival of the Angami Nagas that begins their new year.} nyokum{Festival of the Nyishi people, praying for a good harvest and prosperity.} phoolDei{Spring festival: children place fresh flowers at every doorstep.} dolJatra{Festival of colours with Radha and Krishna on a swing, on Phalguna Purnima.} yaoshang{Manipur\'s five-day Holi festival, known for the Thabal Chongba dance.} gangaur{Women worship Gauri (Parvati) for a happy married life.} sarhul{Tribal spring festival worshipping the sal tree and nature.} cheiraoba{Meitei New Year: homes are cleaned, a feast is shared and hills are climbed.} navreh{Kashmiri Pandit New Year, begun by looking at a thali of auspicious items.} mopin{Galo festival of prosperity, with rice-flour blessings and the Popir dance.} baisakhi{Harvest festival and the day the Khalsa was founded.} vishu{Malayalam New Year: the day begins with the sight of the Vishukkani.} puthandu{Tamil New Year, the first day of the month of Chithirai.} bohagBihu{Assamese New Year and spring festival, with Bihu songs and dances.} pohelaBoishakh{Bengali New Year, when traders open new account books (Haal Khata).} panaSankranti{Odia New Year: a sweet bel pana drink is offered and shared.} moatsu{Ao Naga festival celebrated after the sowing is done.} buddhaPurnima{The birth, enlightenment and passing of Gautama Buddha.} jamaiSasthi{Bengali festival on which mothers-in-law honour their sons-in-law.} rajaParba{Odisha\'s festival celebrating Mother Earth and womanhood.} rathYatra{Lord Jagannath\'s chariot festival, celebrated grandly in Puri.} harela{Uttarakhand\'s festival of greenery at the start of Shravan.} kharchiPuja{Worship of the fourteen deities at the Chaturdasha Devata temple near Agartala.} hareli{Chhattisgarh\'s festival of greenery, honouring farm tools and cattle.} aadiPerukku{Thanksgiving to rivers and water on the 18th day of the Tamil month Aadi.} hariyaliTeej{Monsoon festival of swings, green clothes and worship of Parvati.} onam{Kerala\'s harvest festival welcoming King Mahabali, with pookalam and sadya.} pola{Farmers decorate and worship their bullocks.} solung{Adi festival for a good harvest and healthy livestock.} hartalikaTeej{Women fast and worship Shiva and Parvati.} nuakhai{Western Odisha\'s festival of eating the season\'s new rice.} karmaPuja{Tribal festival worshipping the Karam tree for prosperity.} jitiya{Mothers keep a waterless fast for their children\'s long life.} mahalaya{Last day of Pitru Paksha, when Bengal invokes Goddess Durga.} bathukamma{Telangana\'s nine-day flower festival for Goddess Gauri begins.} katiBihu{Quiet Bihu of Assam: lamps are lit for the growing paddy.} durgaPuja{Maha Ashtami of Durga Puja, with Kumari Puja and Sandhi Puja.} kojagariLakshmiPuja{Night-long worship of Goddess Lakshmi on Sharad Purnima.} kaliPuja{Worship of Goddess Kali on the new-moon night of Diwali.} gujaratiNewYear{Gujarati New Year, after Diwali, when new account books are opened.} ningolChakouba{Manipur\'s festival when married women are invited home for a feast.} chhathPuja{Offerings to the setting and rising Sun, made while standing in water.} guruNanakJayanti{Birth anniversary of Guru Nanak Dev Ji, the first Sikh Guru.} devDeepawali{Varanasi\'s ghats glow with lamps for the gods on Kartik Purnima.} boitaBandana{Odisha floats small boats to remember its seafaring traders.} karthigaiDeepam{Festival of lamps; the great flame is lit on Tiruvannamalai hill.} hornbillFestival{Nagaland\'s ten-day festival of tribal culture begins.} vaikunthaEkadashi{The gate to Vaikuntha opens in Vishnu temples.} ramadanBegins{The month of fasting from dawn to sunset begins.} shabEBarat{Night of forgiveness and prayer in the month of Sha\'ban.} eidUlFitr{Festival marking the end of Ramadan, with Eid prayers, sevaiyan and charity.} eidUlAdha{Festival of sacrifice, remembering Prophet Ibrahim\'s devotion.} islamicNewYear{First day of Muharram, the start of the Hijri year.} ashura{Tenth of Muharram, remembering the martyrdom of Imam Hussain at Karbala.} miladUnNabi{Birth anniversary of Prophet Muhammad.} ashWednesday{Start of Lent, forty days of prayer and fasting before Easter.} palmSunday{Remembers Jesus\' entry into Jerusalem; the start of Holy Week.} goodFriday{Remembers the crucifixion of Jesus Christ.} easter{Celebrates the resurrection of Jesus Christ.} christmas{Celebrates the birth of Jesus Christ.} guruGobindSinghJayanti{Birth anniversary of Guru Gobind Singh Ji, the tenth Sikh Guru.} holaMohalla{Sikh festival of martial skills and processions, the day after Holi, at Anandpur Sahib.} guruArjanDevMartyrdom{Remembers the martyrdom of Guru Arjan Dev Ji, the fifth Sikh Guru.} guruTeghBahadurMartyrdom{Remembers the martyrdom of Guru Tegh Bahadur Ji, the ninth Sikh Guru.} mahavirJayanti{Birth anniversary of Bhagwan Mahavir, the 24th Tirthankara.} paryushanBegins{Eight days of Jain fasting, prayer and reflection begin.} samvatsari{Day of forgiveness that ends Paryushan: Micchami Dukkadam.} jamshediNavroz{Parsi spring New Year at the equinox, named after King Jamshed.} parsiNewYear{New Year in the Shahenshahi calendar, with fire-temple prayers and feasts.} khordadSal{Birth anniversary of Prophet Zarathustra.} other{{id}}}'**
+  String regionalFestivalAbout(String id);
+
+  /// No description provided for @festivalRegionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your state'**
+  String get festivalRegionTitle;
+
+  /// No description provided for @festivalRegionAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All states'**
+  String get festivalRegionAll;
+
+  /// No description provided for @festivalRegionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your state to see its festivals on Home and get reminders for them. With All states, the calendar lists every state\'s festivals.'**
+  String get festivalRegionHint;
+
+  /// No description provided for @festivalCelebratedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrated in'**
+  String get festivalCelebratedIn;
+
+  /// No description provided for @festivalMoreStates.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String festivalMoreStates(int count);
+
+  /// No description provided for @regionalFestivalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional festivals follow each state\'s own tradition. Local almanacs can differ by a day, so check with your family or temple.'**
+  String get regionalFestivalNote;
+
+  /// Name of a religion.
+  ///
+  /// In en, this message translates to:
+  /// **'{faith, select, islam{Islam} christianity{Christianity} sikhism{Sikhism} jainism{Jainism} buddhism{Buddhism} zoroastrianism{Zoroastrianism} other{{faith}}}'**
+  String festivalFaith(String faith);
+
+  /// No description provided for @festivalFaithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Faith'**
+  String get festivalFaithTitle;
+
+  /// No description provided for @faithFestivalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These dates follow each faith\'s own calendar. Check with your community for local practice.'**
+  String get faithFestivalNote;
+
+  /// No description provided for @islamicFestivalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic dates depend on the local sighting of the crescent moon and can move by a day.'**
+  String get islamicFestivalNote;
+
+  /// No description provided for @installAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install app'**
+  String get installAppTitle;
+
+  /// No description provided for @installAppMenuSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it from your home screen'**
+  String get installAppMenuSubtitle;
+
+  /// No description provided for @installAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Put RV Astro Vastu on your home screen and open it in one tap, like any other app. No download from a store needed.'**
+  String get installAppSubtitle;
+
+  /// No description provided for @installAppStepsIos.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone or iPad, in Safari: tap the Share button, then Add to Home Screen, then Add.'**
+  String get installAppStepsIos;
+
+  /// No description provided for @installAppStepsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chrome: tap the menu (⋮) at the top right, then Add to Home screen or Install app.'**
+  String get installAppStepsAndroid;
+
+  /// No description provided for @installAppStepsDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chrome or Edge: click the install icon at the right end of the address bar, or open the browser menu and choose Install RV Astro Vastu.'**
+  String get installAppStepsDesktop;
+
+  /// No description provided for @installAppPlayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android you can also get the app from Google Play, with daily reminders and a home-screen widget.'**
+  String get installAppPlayHint;
+
+  /// No description provided for @installAppGooglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it on Google Play'**
+  String get installAppGooglePlay;
+
+  /// No description provided for @installAppDone.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu is installed. Open it from your home screen.'**
+  String get installAppDone;
+
+  /// No description provided for @panditBookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a Pandit'**
+  String get panditBookTitle;
+
+  /// No description provided for @panditFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a pandit'**
+  String get panditFindTitle;
+
+  /// No description provided for @panditFindIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified pandits near you for any pooja or a consultation. Choose a pandit and a free time; your card is only charged when the pandit accepts.'**
+  String get panditFindIntro;
+
+  /// No description provided for @panditMyBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get panditMyBookings;
+
+  /// No description provided for @panditZipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP code'**
+  String get panditZipLabel;
+
+  /// No description provided for @panditZipInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 5-digit US ZIP code'**
+  String get panditZipInvalid;
+
+  /// No description provided for @panditPoojaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooja or service'**
+  String get panditPoojaLabel;
+
+  /// No description provided for @panditLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get panditLanguageLabel;
+
+  /// No description provided for @panditAnyLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Any language'**
+  String get panditAnyLanguage;
+
+  /// No description provided for @panditSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find pandits'**
+  String get panditSearch;
+
+  /// No description provided for @panditFoundCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pandit serves {place}} other{{count} pandits serve {place}}}'**
+  String panditFoundCount(int count, String place);
+
+  /// No description provided for @panditNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandit offers {pooja} near {place} yet. Try another pooja or a nearby ZIP code.'**
+  String panditNoneFound(String pooja, String place);
+
+  /// No description provided for @panditChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pandit'**
+  String get panditChoose;
+
+  /// No description provided for @panditMilesAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{miles} mi away'**
+  String panditMilesAway(int miles);
+
+  /// No description provided for @panditYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} yrs experience'**
+  String panditYears(int years);
+
+  /// No description provided for @panditDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String panditDurationMinutes(int minutes);
+
+  /// No description provided for @panditNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get panditNew;
+
+  /// No description provided for @panditJoinAsPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you a pandit? Join as a partner'**
+  String get panditJoinAsPartner;
+
+  /// No description provided for @panditHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get panditHowTitle;
+
+  /// No description provided for @panditHow1.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your ZIP code and pick the pooja. You see verified pandits near you with prices and free times.'**
+  String get panditHow1;
+
+  /// No description provided for @panditHow2.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a request. Your card is only held; you are charged when the pandit accepts.'**
+  String get panditHow2;
+
+  /// No description provided for @panditHow3.
+  ///
+  /// In en, this message translates to:
+  /// **'The pandit is notified at once and accepts within hours. You get updates by email, text or WhatsApp.'**
+  String get panditHow3;
+
+  /// No description provided for @panditHow4.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the samagri checklist and follow the vidhi live, step by step, during the pooja.'**
+  String get panditHow4;
+
+  /// No description provided for @panditNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit booking isn\'t available yet. Please try again later.'**
+  String get panditNotSetUp;
+
+  /// No description provided for @panditLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load. Check your connection and try again.'**
+  String get panditLoadFailed;
+
+  /// No description provided for @panditRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get panditRetry;
+
+  /// No description provided for @panditUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This pandit is no longer available for this pooja.'**
+  String get panditUnavailable;
+
+  /// No description provided for @panditFindAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Find another pandit'**
+  String get panditFindAnother;
+
+  /// No description provided for @panditReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get panditReviews;
+
+  /// No description provided for @panditChooseDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day and time'**
+  String get panditChooseDay;
+
+  /// No description provided for @panditTimesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in the pandit\'s time zone ({zone})'**
+  String panditTimesIn(String zone);
+
+  /// No description provided for @panditNoTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times in the coming weeks. Please choose another pandit.'**
+  String get panditNoTimes;
+
+  /// No description provided for @panditCheckMuhurat.
+  ///
+  /// In en, this message translates to:
+  /// **'Check auspicious times (muhurat)'**
+  String get panditCheckMuhurat;
+
+  /// No description provided for @panditYourDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get panditYourDetails;
+
+  /// No description provided for @panditName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get panditName;
+
+  /// No description provided for @panditPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get panditPhone;
+
+  /// No description provided for @panditPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phone number with area code'**
+  String get panditPhoneInvalid;
+
+  /// No description provided for @panditEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get panditEmail;
+
+  /// No description provided for @panditEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get panditEmailInvalid;
+
+  /// No description provided for @panditAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address where the pooja will be held'**
+  String get panditAddress;
+
+  /// No description provided for @panditRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get panditRequired;
+
+  /// No description provided for @panditNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for the pandit (optional)'**
+  String get panditNotes;
+
+  /// No description provided for @panditNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion, family tradition, gotra, number of people…'**
+  String get panditNotesHint;
+
+  /// No description provided for @panditUpdatesBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me updates by'**
+  String get panditUpdatesBy;
+
+  /// No description provided for @panditByEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get panditByEmail;
+
+  /// No description provided for @panditByText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text (SMS)'**
+  String get panditByText;
+
+  /// No description provided for @panditByWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get panditByWhatsApp;
+
+  /// No description provided for @panditRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get panditRepeat;
+
+  /// No description provided for @panditRepeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get panditRepeatNone;
+
+  /// No description provided for @panditRepeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get panditRepeatMonthly;
+
+  /// No description provided for @panditRepeatYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get panditRepeatYearly;
+
+  /// No description provided for @panditRepeatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll book the same pandit and time for the next date and remind you to confirm it.'**
+  String get panditRepeatNote;
+
+  /// No description provided for @panditHoldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card is only held now. You\'re charged when the pandit accepts (within {hours} hours); otherwise the hold is released.'**
+  String panditHoldNote(int hours);
+
+  /// No description provided for @panditCancelRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation up to {hours} hours before. Full refund if the pandit cancels.'**
+  String panditCancelRule(int hours);
+
+  /// No description provided for @panditRequestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Request · {price}'**
+  String panditRequestButton(String price);
+
+  /// No description provided for @panditPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time first'**
+  String get panditPickTime;
+
+  /// No description provided for @panditPickContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one way to get updates'**
+  String get panditPickContact;
+
+  /// No description provided for @panditSlotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken. Please choose another.'**
+  String get panditSlotTaken;
+
+  /// No description provided for @panditSignInToBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to book.'**
+  String get panditSignInToBook;
+
+  /// No description provided for @panditBookFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the request. Please try again.'**
+  String get panditBookFailed;
+
+  /// No description provided for @panditNoBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandit bookings yet.'**
+  String get panditNoBookings;
+
+  /// No description provided for @panditStatusDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get panditStatusDue;
+
+  /// No description provided for @panditStatusPendingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get panditStatusPendingPayment;
+
+  /// No description provided for @panditStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for pandit'**
+  String get panditStatusRequested;
+
+  /// No description provided for @panditStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get panditStatusAccepted;
+
+  /// No description provided for @panditStatusOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get panditStatusOnTheWay;
+
+  /// No description provided for @panditStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get panditStatusInProgress;
+
+  /// No description provided for @panditStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get panditStatusCompleted;
+
+  /// No description provided for @panditStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get panditStatusDeclined;
+
+  /// No description provided for @panditStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get panditStatusExpired;
+
+  /// No description provided for @panditStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get panditStatusCancelled;
+
+  /// No description provided for @panditDueNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next date is ready. Confirm and pay to send the request.'**
+  String get panditDueNote;
+
+  /// No description provided for @panditPendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment wasn\'t completed, so the request wasn\'t sent.'**
+  String get panditPendingNote;
+
+  /// No description provided for @panditRequestedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card is held. The pandit answers by {time}.'**
+  String panditRequestedNote(String time);
+
+  /// No description provided for @panditAcceptedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed. Get the samagri ready with the checklist.'**
+  String get panditAcceptedNote;
+
+  /// No description provided for @panditOnTheWayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pandit is on the way.'**
+  String get panditOnTheWayNote;
+
+  /// No description provided for @panditReleasedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The hold on your card was released. You weren\'t charged.'**
+  String get panditReleasedNote;
+
+  /// No description provided for @panditRefundedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} refunded.'**
+  String panditRefundedNote(String amount);
+
+  /// No description provided for @panditIssueOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem reported. We\'ll contact you.'**
+  String get panditIssueOpen;
+
+  /// No description provided for @panditIssueResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem resolved.'**
+  String get panditIssueResolved;
+
+  /// No description provided for @panditPayToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {price} and send'**
+  String panditPayToSend(String price);
+
+  /// No description provided for @panditCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get panditCall;
+
+  /// No description provided for @panditSamagriAndVidhi.
+  ///
+  /// In en, this message translates to:
+  /// **'Samagri and vidhi'**
+  String get panditSamagriAndVidhi;
+
+  /// No description provided for @panditRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the pandit'**
+  String get panditRate;
+
+  /// No description provided for @panditBookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Book again'**
+  String get panditBookAgain;
+
+  /// No description provided for @panditCancelBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get panditCancelBooking;
+
+  /// No description provided for @panditReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get panditReport;
+
+  /// No description provided for @panditCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get panditCancelTitle;
+
+  /// No description provided for @panditCancelRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get your money back in full (or the hold is released).'**
+  String get panditCancelRefund;
+
+  /// No description provided for @panditCancelNoRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s less than {hours} hours before the pooja, so there\'s no refund.'**
+  String panditCancelNoRefund(int hours);
+
+  /// No description provided for @panditKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get panditKeep;
+
+  /// No description provided for @panditRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was {name}?'**
+  String panditRateTitle(String name);
+
+  /// No description provided for @panditRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell other families about your pooja (optional)'**
+  String get panditRateHint;
+
+  /// No description provided for @panditLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get panditLater;
+
+  /// No description provided for @panditSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get panditSend;
+
+  /// No description provided for @panditReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get panditReportTitle;
+
+  /// No description provided for @panditReportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get panditReportHint;
+
+  /// No description provided for @panditReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. We\'ll look into it and contact you.'**
+  String get panditReportSent;
+
+  /// No description provided for @panditActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get panditActionFailed;
+
+  /// No description provided for @panditTooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s only possible closer to the pooja time.'**
+  String get panditTooEarly;
+
+  /// No description provided for @panditPaymentExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The card hold expired, so the booking couldn\'t be confirmed.'**
+  String get panditPaymentExpired;
+
+  /// No description provided for @panditWrongStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking has already changed. Pull down to refresh.'**
+  String get panditWrongStatus;
+
+  /// No description provided for @poojaSatyanarayan.
+  ///
+  /// In en, this message translates to:
+  /// **'Satyanarayan Puja'**
+  String get poojaSatyanarayan;
+
+  /// No description provided for @poojaGrihaPravesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Griha Pravesh'**
+  String get poojaGrihaPravesh;
+
+  /// No description provided for @poojaGanesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Ganesh Puja'**
+  String get poojaGanesh;
+
+  /// No description provided for @poojaLakshmi.
+  ///
+  /// In en, this message translates to:
+  /// **'Lakshmi Puja'**
+  String get poojaLakshmi;
+
+  /// No description provided for @poojaRudrabhishek.
+  ///
+  /// In en, this message translates to:
+  /// **'Rudrabhishek'**
+  String get poojaRudrabhishek;
+
+  /// No description provided for @poojaNavgraha.
+  ///
+  /// In en, this message translates to:
+  /// **'Navgraha Shanti'**
+  String get poojaNavgraha;
+
+  /// No description provided for @poojaHavan.
+  ///
+  /// In en, this message translates to:
+  /// **'Havan'**
+  String get poojaHavan;
+
+  /// No description provided for @poojaVastuShanti.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastu Shanti'**
+  String get poojaVastuShanti;
+
+  /// No description provided for @poojaSundarkand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sundarkand Path'**
+  String get poojaSundarkand;
+
+  /// No description provided for @poojaMahamrityunjaya.
+  ///
+  /// In en, this message translates to:
+  /// **'Mahamrityunjaya Jaap'**
+  String get poojaMahamrityunjaya;
+
+  /// No description provided for @poojaNamkaran.
+  ///
+  /// In en, this message translates to:
+  /// **'Namkaran (naming)'**
+  String get poojaNamkaran;
+
+  /// No description provided for @poojaMundan.
+  ///
+  /// In en, this message translates to:
+  /// **'Mundan'**
+  String get poojaMundan;
+
+  /// No description provided for @poojaAnnaprashan.
+  ///
+  /// In en, this message translates to:
+  /// **'Annaprashan (first food)'**
+  String get poojaAnnaprashan;
+
+  /// No description provided for @poojaUpanayana.
+  ///
+  /// In en, this message translates to:
+  /// **'Upanayana (sacred thread)'**
+  String get poojaUpanayana;
+
+  /// No description provided for @poojaVivah.
+  ///
+  /// In en, this message translates to:
+  /// **'Vivah (wedding)'**
+  String get poojaVivah;
+
+  /// No description provided for @poojaShraddh.
+  ///
+  /// In en, this message translates to:
+  /// **'Shraddh'**
+  String get poojaShraddh;
+
+  /// No description provided for @poojaKaalSarp.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaal Sarp Dosh Puja'**
+  String get poojaKaalSarp;
+
+  /// No description provided for @poojaConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get poojaConsultation;
+
+  /// No description provided for @vidhiLiveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now: follow along as the pandit moves through each step.'**
+  String get vidhiLiveNow;
+
+  /// No description provided for @vidhiBeforeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the samagri ready before the day. During the pooja, the current step lights up here.'**
+  String get vidhiBeforeDay;
+
+  /// No description provided for @vidhiSamagri.
+  ///
+  /// In en, this message translates to:
+  /// **'Samagri checklist'**
+  String get vidhiSamagri;
+
+  /// No description provided for @vidhiSamagriCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{have} of {total} ready'**
+  String vidhiSamagriCount(int have, int total);
+
+  /// No description provided for @vidhiSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidhi, step by step'**
+  String get vidhiSteps;
+
+  /// No description provided for @vidhiNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String vidhiNextStep(int step, int total);
+
+  /// No description provided for @vidhiFullGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Full puja guide, katha and aarti'**
+  String get vidhiFullGuide;
+
+  /// No description provided for @partnerMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit partner login'**
+  String get partnerMenu;
+
+  /// No description provided for @partnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit partner'**
+  String get partnerTitle;
+
+  /// No description provided for @partnerJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as a pandit'**
+  String get partnerJoinTitle;
+
+  /// No description provided for @partnerSignInPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandits sign in with their own account to receive bookings, manage their calendar and get paid.'**
+  String get partnerSignInPrompt;
+
+  /// No description provided for @partnerSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create account'**
+  String get partnerSignIn;
+
+  /// No description provided for @partnerSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in with an email account first.'**
+  String get partnerSignInNeeded;
+
+  /// No description provided for @partnerWhy1.
+  ///
+  /// In en, this message translates to:
+  /// **'Families near you find you by ZIP code, pooja and language.'**
+  String get partnerWhy1;
+
+  /// No description provided for @partnerWhy2.
+  ///
+  /// In en, this message translates to:
+  /// **'You set your poojas, prices and hours. Accept only what suits you.'**
+  String get partnerWhy2;
+
+  /// No description provided for @partnerWhy3.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid straight to your bank. You keep {keep}% of your price.'**
+  String partnerWhy3(int keep);
+
+  /// No description provided for @partnerWhy4.
+  ///
+  /// In en, this message translates to:
+  /// **'Live vidhi on screen helps the family follow every step.'**
+  String get partnerWhy4;
+
+  /// No description provided for @partnerDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name shown to families'**
+  String get partnerDisplayName;
+
+  /// No description provided for @partnerBio.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get partnerBio;
+
+  /// No description provided for @partnerBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Training, traditions you follow, poojas you specialise in…'**
+  String get partnerBioHint;
+
+  /// No description provided for @partnerYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience'**
+  String get partnerYears;
+
+  /// No description provided for @partnerBaseZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ZIP code'**
+  String get partnerBaseZip;
+
+  /// No description provided for @partnerRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'I travel up to {miles} miles'**
+  String partnerRadius(int miles);
+
+  /// No description provided for @partnerTimeZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get partnerTimeZone;
+
+  /// No description provided for @partnerLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages you perform in'**
+  String get partnerLanguages;
+
+  /// No description provided for @partnerNotifyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about new requests by'**
+  String get partnerNotifyBy;
+
+  /// No description provided for @partnerAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm the details are true, I will perform poojas as booked, and I agree to the partner terms and the cancellation policy.'**
+  String get partnerAgree;
+
+  /// No description provided for @partnerAgreeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm the partner terms'**
+  String get partnerAgreeRequired;
+
+  /// No description provided for @partnerPickLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one language'**
+  String get partnerPickLanguage;
+
+  /// No description provided for @partnerApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to join'**
+  String get partnerApply;
+
+  /// No description provided for @partnerSaveProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save profile'**
+  String get partnerSaveProfile;
+
+  /// No description provided for @partnerReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We review every pandit before they appear to families, usually within 2 days.'**
+  String get partnerReviewNote;
+
+  /// No description provided for @partnerPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is being reviewed. Meanwhile, add your poojas, hours and payouts.'**
+  String get partnerPending;
+
+  /// No description provided for @partnerSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner account is paused. Please contact support.'**
+  String get partnerSuspended;
+
+  /// No description provided for @partnerRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get partnerRequests;
+
+  /// No description provided for @partnerSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get partnerSchedule;
+
+  /// No description provided for @partnerSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get partnerSetup;
+
+  /// No description provided for @partnerEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get partnerEarnings;
+
+  /// No description provided for @partnerNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No new requests. You\'ll be notified the moment one arrives.'**
+  String get partnerNoRequests;
+
+  /// No description provided for @partnerNotListedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get requests once you\'re approved and payouts are set up.'**
+  String get partnerNotListedYet;
+
+  /// No description provided for @partnerNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming poojas.'**
+  String get partnerNoUpcoming;
+
+  /// No description provided for @partnerYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **'You get {net} (family pays {price})'**
+  String partnerYouGet(String net, String price);
+
+  /// No description provided for @partnerAnswerBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer by {time}'**
+  String partnerAnswerBy(String time);
+
+  /// No description provided for @partnerAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get partnerAccept;
+
+  /// No description provided for @partnerDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get partnerDecline;
+
+  /// No description provided for @partnerDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this request?'**
+  String get partnerDeclineTitle;
+
+  /// No description provided for @partnerCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this pooja? The family gets a full refund.'**
+  String get partnerCancelTitle;
+
+  /// No description provided for @partnerReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get partnerReasonHint;
+
+  /// No description provided for @partnerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get partnerConfirm;
+
+  /// No description provided for @partnerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get partnerDone;
+
+  /// No description provided for @partnerDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get partnerDirections;
+
+  /// No description provided for @partnerOnMyWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On my way'**
+  String get partnerOnMyWay;
+
+  /// No description provided for @partnerStartPooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Start pooja'**
+  String get partnerStartPooja;
+
+  /// No description provided for @partnerContinuePooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue pooja'**
+  String get partnerContinuePooja;
+
+  /// No description provided for @partnerComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooja complete'**
+  String get partnerComplete;
+
+  /// No description provided for @partnerChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'To start receiving bookings'**
+  String get partnerChecklist;
+
+  /// No description provided for @partnerStepProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get partnerStepProfile;
+
+  /// No description provided for @partnerStepPoojas.
+  ///
+  /// In en, this message translates to:
+  /// **'Poojas and prices'**
+  String get partnerStepPoojas;
+
+  /// No description provided for @partnerStepHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly hours'**
+  String get partnerStepHours;
+
+  /// No description provided for @partnerStepPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get partnerStepPayouts;
+
+  /// No description provided for @partnerStepApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval'**
+  String get partnerStepApproval;
+
+  /// No description provided for @partnerPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get partnerPayouts;
+
+  /// No description provided for @partnerPayoutsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts are on. Your share of each pooja is sent 24 hours after it (unless the family reports a problem), then Stripe pays it to your bank.'**
+  String get partnerPayoutsOn;
+
+  /// No description provided for @partnerPayoutsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up payouts with Stripe (2–5 minutes: ID and bank account). You keep {keep}% of your price; Stripe sends your tax forms.'**
+  String partnerPayoutsOff(int keep);
+
+  /// No description provided for @partnerPayoutsSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up payouts'**
+  String get partnerPayoutsSetup;
+
+  /// No description provided for @partnerPayoutsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish payout setup'**
+  String get partnerPayoutsContinue;
+
+  /// No description provided for @partnerPayoutsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve finished, check again'**
+  String get partnerPayoutsCheck;
+
+  /// No description provided for @partnerPayoutsDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts and tax forms'**
+  String get partnerPayoutsDashboard;
+
+  /// No description provided for @partnerPoojas.
+  ///
+  /// In en, this message translates to:
+  /// **'Poojas and prices'**
+  String get partnerPoojas;
+
+  /// No description provided for @partnerYouReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Families see your price; you receive {keep}% of it.'**
+  String partnerYouReceive(int keep);
+
+  /// No description provided for @partnerNet.
+  ///
+  /// In en, this message translates to:
+  /// **'you get {amount}'**
+  String partnerNet(String amount);
+
+  /// No description provided for @partnerAddPooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a pooja'**
+  String get partnerAddPooja;
+
+  /// No description provided for @partnerPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (dakshina)'**
+  String get partnerPrice;
+
+  /// No description provided for @partnerPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price of at least \$10'**
+  String get partnerPriceInvalid;
+
+  /// No description provided for @partnerDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about'**
+  String get partnerDuration;
+
+  /// No description provided for @partnerOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered'**
+  String get partnerOffered;
+
+  /// No description provided for @partnerRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get partnerRemove;
+
+  /// No description provided for @partnerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get partnerSave;
+
+  /// No description provided for @partnerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get partnerSaved;
+
+  /// No description provided for @partnerHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly hours'**
+  String get partnerHours;
+
+  /// No description provided for @partnerHoursNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families can book poojas that fit inside these hours, at least a day ahead.'**
+  String get partnerHoursNote;
+
+  /// No description provided for @partnerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get partnerOff;
+
+  /// No description provided for @partnerDaysOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off'**
+  String get partnerDaysOff;
+
+  /// No description provided for @partnerAddDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a day off'**
+  String get partnerAddDayOff;
+
+  /// No description provided for @partnerProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get partnerProfile;
+
+  /// No description provided for @partnerThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get partnerThisMonth;
+
+  /// No description provided for @partnerUpcomingPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get partnerUpcomingPay;
+
+  /// No description provided for @partnerAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get partnerAllTime;
+
+  /// No description provided for @partnerPayoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts after the platform commission. Each pooja\'s share is sent 24 hours after it; Stripe then pays out to your bank on its usual schedule.'**
+  String get partnerPayoutNote;
+
+  /// No description provided for @partnerHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get partnerHistory;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminTitle;
+
+  /// No description provided for @adminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only admins can open this page.'**
+  String get adminOnly;
+
+  /// No description provided for @adminPandits.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandits'**
+  String get adminPandits;
+
+  /// No description provided for @adminIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get adminIssues;
+
+  /// No description provided for @adminNoPandits.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits yet.'**
+  String get adminNoPandits;
+
+  /// No description provided for @adminNoIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'No reported problems.'**
+  String get adminNoIssues;
+
+  /// No description provided for @adminPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get adminPending;
+
+  /// No description provided for @adminApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminApproved;
+
+  /// No description provided for @adminSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminSuspended;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get adminSuspend;
+
+  /// No description provided for @adminPayoutsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts ready'**
+  String get adminPayoutsReady;
+
+  /// No description provided for @adminPayoutsNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts not set up'**
+  String get adminPayoutsNotReady;
+
+  /// No description provided for @adminRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get adminRefund;
+
+  /// No description provided for @adminRefundMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {amount}'**
+  String adminRefundMax(String amount);
+
+  /// No description provided for @adminRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} refunded'**
+  String adminRefunded(String amount);
+
+  /// No description provided for @adminResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark resolved'**
+  String get adminResolve;
+
+  /// No description provided for @panditDurationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hr'**
+  String panditDurationHours(String hours);
+
+  /// No description provided for @partnerSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu Partner'**
+  String get partnerSignInTitle;
+
+  /// No description provided for @partnerSignInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get partnerSignInButton;
+
+  /// No description provided for @partnerNewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New pandit? Registration is free and takes about 15 minutes.'**
+  String get partnerNewHere;
+
+  /// No description provided for @partnerRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register as a pandit'**
+  String get partnerRegister;
+
+  /// No description provided for @joinResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your application (step {step} of {total})'**
+  String joinResume(int step, int total);
+
+  /// No description provided for @joinHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'About 15 minutes. Your progress is saved after each step.'**
+  String get joinHowLong;
+
+  /// No description provided for @joinStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String joinStepOf(int step, int total);
+
+  /// No description provided for @joinStepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get joinStepAccount;
+
+  /// No description provided for @joinStepAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get joinStepAbout;
+
+  /// No description provided for @joinStepTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training and experience'**
+  String get joinStepTraining;
+
+  /// No description provided for @joinStepWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Current work and references'**
+  String get joinStepWork;
+
+  /// No description provided for @joinStepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your identity'**
+  String get joinStepIdentity;
+
+  /// No description provided for @joinStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your address'**
+  String get joinStepAddress;
+
+  /// No description provided for @joinStepServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Poojas, prices and hours'**
+  String get joinStepServices;
+
+  /// No description provided for @joinStepPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts and agreements'**
+  String get joinStepPayouts;
+
+  /// No description provided for @joinContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get joinContinue;
+
+  /// No description provided for @joinSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit application'**
+  String get joinSubmit;
+
+  /// No description provided for @joinAccountNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own pandit sign-in, separate from the family app. We\'ll send booking requests to this mobile number.'**
+  String get joinAccountNote;
+
+  /// No description provided for @joinMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get joinMobile;
+
+  /// No description provided for @joinAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile photo'**
+  String get joinAddPhoto;
+
+  /// No description provided for @joinLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full legal name (as on your ID)'**
+  String get joinLegalName;
+
+  /// No description provided for @joinDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get joinDob;
+
+  /// No description provided for @joinDobRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your date of birth'**
+  String get joinDobRequired;
+
+  /// No description provided for @joinHomeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Home address'**
+  String get joinHomeAddress;
+
+  /// No description provided for @joinStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street and apartment'**
+  String get joinStreet;
+
+  /// No description provided for @joinCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get joinCity;
+
+  /// No description provided for @joinState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get joinState;
+
+  /// No description provided for @joinAddressPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept private. Families only see your city and distance.'**
+  String get joinAddressPrivate;
+
+  /// No description provided for @joinTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get joinTraining;
+
+  /// No description provided for @joinTrainingGurukul.
+  ///
+  /// In en, this message translates to:
+  /// **'Gurukul / Veda Pathshala'**
+  String get joinTrainingGurukul;
+
+  /// No description provided for @joinTrainingUniversity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanskrit university degree'**
+  String get joinTrainingUniversity;
+
+  /// No description provided for @joinTrainingFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family tradition (parampara)'**
+  String get joinTrainingFamily;
+
+  /// No description provided for @joinTrainingTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple training'**
+  String get joinTrainingTemple;
+
+  /// No description provided for @joinOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get joinOther;
+
+  /// No description provided for @joinNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get joinNone;
+
+  /// No description provided for @joinInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution and year'**
+  String get joinInstitution;
+
+  /// No description provided for @joinQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get joinQualification;
+
+  /// No description provided for @joinSpecialities.
+  ///
+  /// In en, this message translates to:
+  /// **'Poojas you specialise in'**
+  String get joinSpecialities;
+
+  /// No description provided for @joinCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Upload certificates (optional)} =1{1 certificate added · add another} other{{count} certificates added · add another}}'**
+  String joinCertificates(int count);
+
+  /// No description provided for @joinTrainingRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your training'**
+  String get joinTrainingRequired;
+
+  /// No description provided for @joinWorkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell families where you serve today. Temple priests are welcome; poojas here fit around your temple hours.'**
+  String get joinWorkNote;
+
+  /// No description provided for @joinCurrentWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Current work'**
+  String get joinCurrentWork;
+
+  /// No description provided for @joinWorkTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple priest, part of my week'**
+  String get joinWorkTemple;
+
+  /// No description provided for @joinWorkIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent pandit, full time'**
+  String get joinWorkIndependent;
+
+  /// No description provided for @joinWorkOtherJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit alongside another job'**
+  String get joinWorkOtherJob;
+
+  /// No description provided for @joinTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple or organisation (optional)'**
+  String get joinTemple;
+
+  /// No description provided for @joinRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get joinRole;
+
+  /// No description provided for @joinSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since (year)'**
+  String get joinSince;
+
+  /// No description provided for @joinFreeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days you\'re free for home poojas'**
+  String get joinFreeDays;
+
+  /// No description provided for @joinFreeWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends and evenings'**
+  String get joinFreeWeekends;
+
+  /// No description provided for @joinFreeAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any day'**
+  String get joinFreeAny;
+
+  /// No description provided for @joinFreeWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get joinFreeWeekdays;
+
+  /// No description provided for @joinReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Two references'**
+  String get joinReferences;
+
+  /// No description provided for @joinReferencesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A temple trustee, a family you have served, or another pandit. We call them before approval.'**
+  String get joinReferencesNote;
+
+  /// No description provided for @joinRefName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {number}: name'**
+  String joinRefName(int number);
+
+  /// No description provided for @joinRefRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'How they know you'**
+  String get joinRefRelation;
+
+  /// No description provided for @joinRefRelationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple trustee, family served, fellow pandit…'**
+  String get joinRefRelationHint;
+
+  /// No description provided for @joinWorkRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your current work and add two references'**
+  String get joinWorkRequired;
+
+  /// No description provided for @joinIdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families let you into their homes, so every pandit verifies their identity. It takes about 2 minutes with Stripe Identity; we never see or store your ID images.'**
+  String get joinIdNote;
+
+  /// No description provided for @joinIdStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph a government ID'**
+  String get joinIdStep1;
+
+  /// No description provided for @joinIdStep1Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'US driver\'s license or state ID (also checks your address), US or Indian passport'**
+  String get joinIdStep1Detail;
+
+  /// No description provided for @joinIdStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a selfie'**
+  String get joinIdStep2;
+
+  /// No description provided for @joinIdStep2Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to the photo on your ID'**
+  String get joinIdStep2Detail;
+
+  /// No description provided for @joinVerifyId.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with ID and selfie'**
+  String get joinVerifyId;
+
+  /// No description provided for @joinVerifyIdAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the ID check again'**
+  String get joinVerifyIdAgain;
+
+  /// No description provided for @joinIdVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified: {name}.'**
+  String joinIdVerified(String name);
+
+  /// No description provided for @joinIdChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe is checking your ID. This usually takes a minute; you can continue meanwhile.'**
+  String get joinIdChecking;
+
+  /// No description provided for @joinIdReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID was checked, but the name or details differ from your application. Our team will review it; you can continue.'**
+  String get joinIdReview;
+
+  /// No description provided for @joinIdRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'The ID check couldn\'t be completed (for example a blurry photo). Please try again.'**
+  String get joinIdRetry;
+
+  /// No description provided for @joinIdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your identity to continue'**
+  String get joinIdRequired;
+
+  /// No description provided for @joinCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get joinCheckAgain;
+
+  /// No description provided for @joinAddressMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Address verified. Your ID shows {address}, the same as your home address. No document needed.'**
+  String joinAddressMatched(String address);
+
+  /// No description provided for @joinAddressInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Document received. Our team checks it, usually the same day. You can continue.'**
+  String get joinAddressInReview;
+
+  /// No description provided for @joinAddressDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID shows a different address, so we need one document with your name and current home address, dated in the last 90 days.'**
+  String get joinAddressDifferent;
+
+  /// No description provided for @joinAddressPending.
+  ///
+  /// In en, this message translates to:
+  /// **'If the address on your driver\'s license matches your home address, it\'s verified automatically once the ID check finishes. Otherwise, upload one document with your name and current address, dated in the last 90 days.'**
+  String get joinAddressPending;
+
+  /// No description provided for @joinAddressRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last document wasn\'t accepted: {reason}'**
+  String joinAddressRejected(String reason);
+
+  /// No description provided for @joinDocType.
+  ///
+  /// In en, this message translates to:
+  /// **'Document type'**
+  String get joinDocType;
+
+  /// No description provided for @joinDocUtility.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility bill (electric, water, gas, internet)'**
+  String get joinDocUtility;
+
+  /// No description provided for @joinDocLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease or mortgage statement'**
+  String get joinDocLease;
+
+  /// No description provided for @joinDocBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank statement'**
+  String get joinDocBank;
+
+  /// No description provided for @joinDocGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government letter'**
+  String get joinDocGovernment;
+
+  /// No description provided for @joinUploadDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo of the document'**
+  String get joinUploadDoc;
+
+  /// No description provided for @joinDocPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'We check it against {address}. Kept private: only our review team can open it.'**
+  String joinDocPrivate(String address);
+
+  /// No description provided for @joinAddressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your address to continue'**
+  String get joinAddressRequired;
+
+  /// No description provided for @joinServicesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one pooja with a price, and your weekly hours'**
+  String get joinServicesRequired;
+
+  /// No description provided for @joinPayoutsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can submit now and finish payouts later; you\'ll appear to families once payouts are on.'**
+  String get joinPayoutsLater;
+
+  /// No description provided for @joinAgreements.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreements'**
+  String get joinAgreements;
+
+  /// No description provided for @joinAgreeTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the partner terms and the platform commission.'**
+  String get joinAgreeTerms;
+
+  /// No description provided for @joinAgreeConduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Code of conduct: I\'ll arrive on time, perform the pooja as described, and keep families\' details private.'**
+  String get joinAgreeConduct;
+
+  /// No description provided for @joinAgreeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation policy: I\'ll answer requests within 12 hours; if I cancel, the family is refunded in full.'**
+  String get joinAgreeCancel;
+
+  /// No description provided for @joinMissingAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete About you: legal name, date of birth, address and languages'**
+  String get joinMissingAbout;
+
+  /// No description provided for @joinMissingAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandits must be 18 or older'**
+  String get joinMissingAge;
+
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application'**
+  String get trackTitle;
+
+  /// No description provided for @trackReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get trackReceived;
+
+  /// No description provided for @trackReceivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually approved within 2–3 days. We\'ll text and email you.'**
+  String get trackReceivedNote;
+
+  /// No description provided for @trackIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get trackIdentity;
+
+  /// No description provided for @trackIdentityDone.
+  ///
+  /// In en, this message translates to:
+  /// **'ID and selfie matched by Stripe Identity'**
+  String get trackIdentityDone;
+
+  /// No description provided for @trackIdentityChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe is checking your ID'**
+  String get trackIdentityChecking;
+
+  /// No description provided for @trackIdentityReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is reviewing your ID'**
+  String get trackIdentityReview;
+
+  /// No description provided for @trackIdentityRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try the ID check again'**
+  String get trackIdentityRetry;
+
+  /// No description provided for @trackAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get trackAddress;
+
+  /// No description provided for @trackAddressMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched the address on your ID'**
+  String get trackAddressMatched;
+
+  /// No description provided for @trackAddressVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Document accepted'**
+  String get trackAddressVerified;
+
+  /// No description provided for @trackAddressReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is checking your document'**
+  String get trackAddressReview;
+
+  /// No description provided for @trackAddressRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Document not accepted; please upload another'**
+  String get trackAddressRejected;
+
+  /// No description provided for @trackReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References and a short call'**
+  String get trackReferences;
+
+  /// No description provided for @trackReferencesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We call your references and may set up a 15-minute video call about your training'**
+  String get trackReferencesNote;
+
+  /// No description provided for @trackPayoutsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts are on'**
+  String get trackPayoutsDone;
+
+  /// No description provided for @trackPayoutsTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up payouts in Setup to receive bookings'**
+  String get trackPayoutsTodo;
+
+  /// No description provided for @trackApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved and listed'**
+  String get trackApproved;
+
+  /// No description provided for @trackApprovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families near you can book you'**
+  String get trackApprovedNote;
+
+  /// No description provided for @trackFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix this'**
+  String get trackFix;
+
+  /// No description provided for @adminSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Application submitted'**
+  String get adminSubmitted;
+
+  /// No description provided for @adminNotSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Application not submitted yet'**
+  String get adminNotSubmitted;
+
+  /// No description provided for @adminIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'ID: {status} · name on ID: {name} {note}'**
+  String adminIdentity(String status, String name, String note);
+
+  /// No description provided for @adminAcceptId.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept ID'**
+  String get adminAcceptId;
+
+  /// No description provided for @adminRejectId.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a new ID check'**
+  String get adminRejectId;
+
+  /// No description provided for @adminAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address: {status}'**
+  String adminAddress(String status);
+
+  /// No description provided for @adminViewDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'View document'**
+  String get adminViewDocument;
+
+  /// No description provided for @adminAddressOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Address OK'**
+  String get adminAddressOk;
+
+  /// No description provided for @adminAddressReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject document'**
+  String get adminAddressReject;
+
+  /// No description provided for @adminReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References'**
+  String get adminReferences;
+
+  /// No description provided for @adminReferencesChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark references checked'**
+  String get adminReferencesChecked;
+
+  /// No description provided for @adminCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate'**
+  String get adminCertificate;
+
+  /// No description provided for @adminRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get adminRejectTitle;
+
+  /// No description provided for @adminRejectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to the pandit, e.g. older than 90 days'**
+  String get adminRejectHint;
+
+  /// No description provided for @partnerLoginTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'For pandits and purohits: your bookings, calendar and payments'**
+  String get partnerLoginTagline;
+
+  /// No description provided for @partnerSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String partnerSignedInAs(String email);
+
+  /// No description provided for @partnerContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to the partner portal'**
+  String get partnerContinue;
+
+  /// No description provided for @partnerUseAnotherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different account'**
+  String get partnerUseAnotherAccount;
+
+  /// No description provided for @partnerYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get partnerYourName;
+
+  /// No description provided for @partnerCreateAndRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account and register'**
+  String get partnerCreateAndRegister;
+
+  /// No description provided for @partnerSameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already use RV Astro Vastu? Sign in with the same email; your pandit profile is added to it.'**
+  String get partnerSameAccount;
+
+  /// No description provided for @partnerFamilyApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the family app'**
+  String get partnerFamilyApp;
+
+  /// No description provided for @partnerSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get partnerSignOut;
+
+  /// No description provided for @accountTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get accountTabMine;
+
+  /// No description provided for @accountTabPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit partner'**
+  String get accountTabPartner;
+
+  /// No description provided for @navPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit'**
+  String get navPandit;
+
+  /// No description provided for @panditAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At my home'**
+  String get panditAtHome;
+
+  /// No description provided for @panditOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online (video)'**
+  String get panditOnline;
+
+  /// No description provided for @panditOnlineShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get panditOnlineShort;
+
+  /// No description provided for @panditHomeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified pandits who come to your home.'**
+  String get panditHomeNote;
+
+  /// No description provided for @panditOnlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A pandit performs the pooja live on video, in your family\'s names and gotra. Book from anywhere.'**
+  String get panditOnlineNote;
+
+  /// No description provided for @panditNotOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'This pandit doesn\'t do this pooja online.'**
+  String get panditNotOnline;
+
+  /// No description provided for @panditAddressNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add the address.'**
+  String get panditAddressNeeded;
+
+  /// No description provided for @partnerVideoLinkNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meeting link that starts with https://'**
+  String get partnerVideoLinkNeeded;
+
+  /// No description provided for @panditYourLocalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time: {time}'**
+  String panditYourLocalTime(String time);
+
+  /// No description provided for @panditShipPrasad.
+  ///
+  /// In en, this message translates to:
+  /// **'Send prasad by post'**
+  String get panditShipPrasad;
+
+  /// No description provided for @panditShipPrasadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The pandit posts the prasad to your address after the pooja.'**
+  String get panditShipPrasadNote;
+
+  /// No description provided for @panditSankalp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp'**
+  String get panditSankalp;
+
+  /// No description provided for @panditSankalpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Names the pandit says in the sankalp. Your saved family profiles are listed; the gotra is saved on them for next time.'**
+  String get panditSankalpNote;
+
+  /// No description provided for @panditSankalpAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get panditSankalpAdd;
+
+  /// No description provided for @panditGotraOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{gotra} gotra'**
+  String panditGotraOf(String gotra);
+
+  /// No description provided for @profileGotra.
+  ///
+  /// In en, this message translates to:
+  /// **'Gotra (optional)'**
+  String get profileGotra;
+
+  /// No description provided for @profileGotraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kashyap'**
+  String get profileGotraHint;
+
+  /// No description provided for @profileGotraHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Said in the sankalp when you book a pandit.'**
+  String get profileGotraHelp;
+
+  /// No description provided for @panditJoinVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Join video'**
+  String get panditJoinVideo;
+
+  /// No description provided for @partnerOpenVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video'**
+  String get partnerOpenVideo;
+
+  /// No description provided for @partnerVideoLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting link'**
+  String get partnerVideoLinkTitle;
+
+  /// No description provided for @partnerVideoLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom, Google Meet or any https link the family can open.'**
+  String get partnerVideoLinkHelp;
+
+  /// No description provided for @partnerChangeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Change link'**
+  String get partnerChangeLink;
+
+  /// No description provided for @partnerOnlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Perform poojas online'**
+  String get partnerOnlineTitle;
+
+  /// No description provided for @partnerOnlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families anywhere can book you for a pooja on video.'**
+  String get partnerOnlineNote;
+
+  /// No description provided for @partnerOnlinePriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an online price on each pooja you perform online (tap the pooja below).'**
+  String get partnerOnlinePriceNote;
+
+  /// No description provided for @partnerOnlinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Online price (optional)'**
+  String get partnerOnlinePrice;
+
+  /// No description provided for @partnerOnlinePriceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if you don\'t do this pooja online.'**
+  String get partnerOnlinePriceHelp;
+
+  /// No description provided for @partnerOnlinePriceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} online'**
+  String partnerOnlinePriceShort(String price);
+
+  /// No description provided for @panditHubNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next pooja'**
+  String get panditHubNext;
+
+  /// No description provided for @panditHubInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{today} =1{tomorrow} other{in {count} days}}'**
+  String panditHubInDays(int count);
+
+  /// No description provided for @panditHubDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get panditHubDetails;
+
+  /// No description provided for @panditHubSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a pooja, e.g. Satyanarayan'**
+  String get panditHubSearchHint;
+
+  /// No description provided for @panditHubSetZip.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP code'**
+  String get panditHubSetZip;
+
+  /// No description provided for @panditHubZipPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your ZIP code to see pandits and prices near you.'**
+  String get panditHubZipPrompt;
+
+  /// No description provided for @panditHubForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get panditHubForYou;
+
+  /// No description provided for @panditHubForYouNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Kundali, Calendar, Vastu plans and family'**
+  String get panditHubForYouNote;
+
+  /// No description provided for @panditSuggestionSource.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, kundali{FROM YOUR KUNDALI} calendar{FROM THE CALENDAR} vastu{FROM YOUR VASTU PLAN} family{FAMILY} other{FOR YOU}}'**
+  String panditSuggestionSource(String source);
+
+  /// No description provided for @panditSuggestManglik.
+  ///
+  /// In en, this message translates to:
+  /// **'Manglik dosha in {name}\'s chart. Families often do a Navgraha Shanti puja for it.'**
+  String panditSuggestManglik(String name);
+
+  /// No description provided for @panditSuggestKaalSarp.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaal Sarp dosha in {name}\'s chart. A Kaal Sarp dosh puja is the usual remedy.'**
+  String panditSuggestKaalSarp(String name);
+
+  /// No description provided for @panditSuggestSadeSati.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in Sade Sati. A Navgraha Shanti puja is often done during it.'**
+  String panditSuggestSadeSati(String name);
+
+  /// No description provided for @panditSuggestPitra.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitru dosha signs in {name}\'s chart. A Shraddh or pitru puja is the usual remedy.'**
+  String panditSuggestPitra(String name);
+
+  /// No description provided for @panditSuggestFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'{festival} is on {date}. Book a pandit for the puja.'**
+  String panditSuggestFestival(String festival, String date);
+
+  /// No description provided for @panditSuggestPurnima.
+  ///
+  /// In en, this message translates to:
+  /// **'Purnima is on {date}: the traditional day for Satyanarayan katha.'**
+  String panditSuggestPurnima(String date);
+
+  /// No description provided for @panditSuggestVastu.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan \"{plan}\" has major Vastu issues. Vastu Shanti is the usual remedy.'**
+  String panditSuggestVastu(String plan);
+
+  /// No description provided for @panditSuggestNamkaran.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s naming ceremony is usually done in the first weeks.'**
+  String panditSuggestNamkaran(String name);
+
+  /// No description provided for @panditSuggestAnnaprashan.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is near the usual age for Annaprashan, the first rice.'**
+  String panditSuggestAnnaprashan(String name);
+
+  /// No description provided for @panditSuggestMundan.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at the usual age for Mundan.'**
+  String panditSuggestMundan(String name);
+
+  /// No description provided for @panditSuggestUpanayana.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at the usual age for Upanayana (sacred thread).'**
+  String panditSuggestUpanayana(String name);
+
+  /// No description provided for @panditSeePandits.
+  ///
+  /// In en, this message translates to:
+  /// **'See pandits'**
+  String get panditSeePandits;
+
+  /// No description provided for @panditHubBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by occasion'**
+  String get panditHubBrowse;
+
+  /// No description provided for @panditCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, popular{Popular} home{Home} family{Family} planets{Planets & dosha} festivals{Festivals} remembrance{Remembrance} talk{Talk to a pandit} other{Poojas}}'**
+  String panditCategory(String category);
+
+  /// No description provided for @panditFromPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'from {price}'**
+  String panditFromPrice(String price);
+
+  /// No description provided for @panditNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits yet'**
+  String get panditNoneYet;
+
+  /// No description provided for @panditHubTopNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Top pandits near you'**
+  String get panditHubTopNear;
+
+  /// No description provided for @panditHubTopOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Top pandits online'**
+  String get panditHubTopOnline;
+
+  /// No description provided for @panditHubTopEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits listed near you yet. Try Online.'**
+  String get panditHubTopEmpty;
+
+  /// No description provided for @panditHubTopEmptyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'No pandits online yet.'**
+  String get panditHubTopEmptyOnline;
+
+  /// No description provided for @panditIdVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'ID verified'**
+  String get panditIdVerified;
+
+  /// No description provided for @panditPickServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {name}'**
+  String panditPickServiceTitle(String name);
+
+  /// No description provided for @panditHubNoServices.
+  ///
+  /// In en, this message translates to:
+  /// **'This pandit has no poojas listed here.'**
+  String get panditHubNoServices;
+
+  /// No description provided for @panditHubTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a Pandit'**
+  String get panditHubTalk;
+
+  /// No description provided for @panditHubTalkAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Consult our astrologer'**
+  String get panditHubTalkAstrologer;
+
+  /// No description provided for @panditHubTalkAstrologerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundali, marriage, career or Vastu, by phone, WhatsApp or video.'**
+  String get panditHubTalkAstrologerNote;
+
+  /// No description provided for @panditHubTalkPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a pandit on video'**
+  String get panditHubTalkPandit;
+
+  /// No description provided for @panditHubTalkPanditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurat, which pooja to do, samagri questions: a short video consultation.'**
+  String get panditHubTalkPanditNote;
+
+  /// No description provided for @panditHubRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat and past'**
+  String get panditHubRepeat;
+
+  /// No description provided for @panditHubDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next date {date} is ready to confirm'**
+  String panditHubDue(String date);
+
+  /// No description provided for @panditConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get panditConfirm;
+
+  /// No description provided for @panditRateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get panditRateShort;
+
+  /// No description provided for @panditHubWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why families book here'**
+  String get panditHubWhy;
+
+  /// No description provided for @panditHubTrust1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pandit is ID-verified (government ID and a live selfie) before they appear.'**
+  String get panditHubTrust1;
+
+  /// No description provided for @panditHubTrust2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card is only held; you pay when the pandit accepts. Free cancellation up to 24 hours before.'**
+  String get panditHubTrust2;
+
+  /// No description provided for @panditHubTrust3.
+  ///
+  /// In en, this message translates to:
+  /// **'The samagri checklist and the vidhi, step by step, follow the pandit live on your phone.'**
+  String get panditHubTrust3;
+
+  /// No description provided for @panditHubTrust4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalp names and gotra come from your family profiles, so you never type them twice.'**
+  String get panditHubTrust4;
+
+  /// No description provided for @panditLinkNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next pooja: {pooja}'**
+  String panditLinkNext(String pooja);
+
+  /// No description provided for @panditLinkBookRemedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a pandit for this'**
+  String get panditLinkBookRemedy;
+
+  /// No description provided for @panditLinkBookForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a pandit'**
+  String get panditLinkBookForDay;
+
+  /// No description provided for @panditLinkVastuShanti.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Vastu Shanti'**
+  String get panditLinkVastuShanti;
+
+  /// No description provided for @panditLinkVastuShantiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A pandit can do Vastu Shanti for the issues in this plan, at home or online.'**
+  String get panditLinkVastuShantiNote;
+
+  /// No description provided for @partnerPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment sent'**
+  String get partnerPaidOut;
+
+  /// No description provided for @partnerPayoutAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid 24 hours after the pooja'**
+  String get partnerPayoutAfter;
+
+  /// No description provided for @joinIdLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your verified ID, so it can\'t be changed here. Contact us if it\'s wrong.'**
+  String get joinIdLocked;
+
+  /// No description provided for @joinAddressRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address has been checked. If you change it, you\'ll need to send a new proof of address, and your profile is reviewed again before families see it.'**
+  String get joinAddressRecheck;
+
+  /// No description provided for @panditTooManyHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have two bookings waiting for payment. Pay for one or wait a few minutes, then try again.'**
+  String get panditTooManyHolds;
+
+  /// No description provided for @accountDeleteBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account can\'t be deleted yet'**
+  String get accountDeleteBlockedTitle;
+
+  /// No description provided for @accountDeleteBlockedBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a pooja booked that hasn\'t happened yet. Cancel it under Pandit → My bookings, or wait until it\'s done, then delete your account.'**
+  String get accountDeleteBlockedBookings;
+
+  /// No description provided for @accountDeleteBlockedPoojas.
+  ///
+  /// In en, this message translates to:
+  /// **'As a pandit you have poojas coming up or requests waiting. Finish, decline or cancel them first.'**
+  String get accountDeleteBlockedPoojas;
+
+  /// No description provided for @accountDeleteBlockedPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Money for a recent pooja is still on its way to you (it\'s sent 24 hours after the pooja). Try again once it has arrived.'**
+  String get accountDeleteBlockedPayouts;
+
+  /// No description provided for @panditCountryUs.
+  ///
+  /// In en, this message translates to:
+  /// **'USA'**
+  String get panditCountryUs;
+
+  /// No description provided for @panditCountryIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'India'**
+  String get panditCountryIndia;
+
+  /// No description provided for @panditPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get panditPinLabel;
+
+  /// No description provided for @panditPinOrCity.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code or city'**
+  String get panditPinOrCity;
+
+  /// No description provided for @panditPinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 6-digit PIN code, or pick a city from the list.'**
+  String get panditPinInvalid;
+
+  /// No description provided for @panditPostalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That ZIP or PIN code doesn\'t match this pandit\'s country.'**
+  String get panditPostalInvalid;
+
+  /// No description provided for @panditHubSetPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set PIN or city'**
+  String get panditHubSetPin;
+
+  /// No description provided for @panditHubPinPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your PIN code or city to see pandits near you and their prices.'**
+  String get panditHubPinPrompt;
+
+  /// No description provided for @panditKmAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String panditKmAway(int km);
+
+  /// No description provided for @panditPriceOnRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request'**
+  String get panditPriceOnRequest;
+
+  /// No description provided for @panditPriceToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Price to be confirmed'**
+  String get panditPriceToConfirm;
+
+  /// No description provided for @panditPayDirectShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No online payment: the pandit confirms the price, and you pay them directly (UPI or cash) after the pooja.'**
+  String get panditPayDirectShort;
+
+  /// No description provided for @panditHow2Direct.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your request: nothing to pay now. The pandit confirms the price, and you pay them directly by UPI or cash after the pooja.'**
+  String get panditHow2Direct;
+
+  /// No description provided for @panditDirectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay now. The pandit answers within {hours} hours and confirms the price; you pay them directly (UPI or cash) after the pooja. You can cancel any time before.'**
+  String panditDirectNote(int hours);
+
+  /// No description provided for @panditSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get panditSendRequest;
+
+  /// No description provided for @panditRequestSentDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The pandit will confirm the price; you pay them directly after the pooja.'**
+  String get panditRequestSentDirect;
+
+  /// No description provided for @panditRequestedDirectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the pandit to accept and confirm the price (by {time}). Nothing to pay now.'**
+  String panditRequestedDirectNote(String time);
+
+  /// No description provided for @panditAcceptedDirectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed for {price}. Pay the pandit directly after the pooja, by UPI or cash.'**
+  String panditAcceptedDirectNote(String price);
+
+  /// No description provided for @panditNotAvailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The pandit isn\'t available for this time. Please choose another pandit.'**
+  String get panditNotAvailableNote;
+
+  /// No description provided for @panditCancelDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking? The pandit will be told the time is free again.'**
+  String get panditCancelDirect;
+
+  /// No description provided for @panditPayByUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {price} by UPI'**
+  String panditPayByUpi(String price);
+
+  /// No description provided for @panditUpiOfPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit\'s UPI ID: {upi}'**
+  String panditUpiOfPandit(String upi);
+
+  /// No description provided for @panditCopyUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy UPI ID'**
+  String get panditCopyUpi;
+
+  /// No description provided for @panditUpiCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID copied'**
+  String get panditUpiCopied;
+
+  /// No description provided for @partnerCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get partnerCountry;
+
+  /// No description provided for @partnerIndiaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'In India, families pay you directly (UPI or cash) after the pooja. You pay the RV Astro Vastu commission by UPI.'**
+  String get partnerIndiaNote;
+
+  /// No description provided for @partnerBasePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN code'**
+  String get partnerBasePin;
+
+  /// No description provided for @partnerRadiusKm.
+  ///
+  /// In en, this message translates to:
+  /// **'I travel up to {km} km'**
+  String partnerRadiusKm(int km);
+
+  /// No description provided for @partnerStepUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID added'**
+  String get partnerStepUpi;
+
+  /// No description provided for @partnerUpiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your UPI ID'**
+  String get partnerUpiTitle;
+
+  /// No description provided for @partnerUpiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families pay you here after the pooja. Each completed pooja adds a {pct}% commission, which you pay to RV Astro Vastu by UPI.'**
+  String partnerUpiNote(int pct);
+
+  /// No description provided for @partnerUpiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get partnerUpiLabel;
+
+  /// No description provided for @partnerUpiInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a UPI ID like name@okicici.'**
+  String get partnerUpiInvalid;
+
+  /// No description provided for @partnerPriceOnRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request'**
+  String get partnerPriceOnRequest;
+
+  /// No description provided for @partnerPriceOnRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You quote the price for each booking when you accept it.'**
+  String get partnerPriceOnRequestNote;
+
+  /// No description provided for @partnerPriceOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price between ₹100 and ₹5,00,000.'**
+  String get partnerPriceOutOfRange;
+
+  /// No description provided for @partnerPriceNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your price to accept.'**
+  String get partnerPriceNeeded;
+
+  /// No description provided for @partnerConfirmPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your price'**
+  String get partnerConfirmPriceTitle;
+
+  /// No description provided for @partnerConfirmPriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The family pays you this amount directly after the pooja.'**
+  String get partnerConfirmPriceNote;
+
+  /// No description provided for @partnerCommissionOnPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission {pct}%: {amount}'**
+  String partnerCommissionOnPrice(int pct, String amount);
+
+  /// No description provided for @partnerDirectPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price {price}, paid to you by the family. You can change it when accepting.'**
+  String partnerDirectPrice(String price);
+
+  /// No description provided for @partnerDirectQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request: set your price when you accept.'**
+  String get partnerDirectQuote;
+
+  /// No description provided for @partnerDirectEarningsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families pay you directly after each pooja. The commission is shown above.'**
+  String get partnerDirectEarningsNote;
+
+  /// No description provided for @partnerPaidDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to you by the family'**
+  String get partnerPaidDirect;
+
+  /// No description provided for @partnerCommissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission due'**
+  String get partnerCommissionTitle;
+
+  /// No description provided for @partnerCommissionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of each completed pooja. Pay within {days} days, and keep it under {limit}, to stay listed.'**
+  String partnerCommissionHow(int pct, String limit, int days);
+
+  /// No description provided for @partnerCommissionNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due. Thank you!'**
+  String get partnerCommissionNothing;
+
+  /// No description provided for @partnerCommissionPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} waiting for confirmation'**
+  String partnerCommissionPending(String amount);
+
+  /// No description provided for @partnerCommissionPayBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay by {date} to stay listed.'**
+  String partnerCommissionPayBy(String date);
+
+  /// No description provided for @partnerCommissionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are hidden from search until the commission is paid.'**
+  String get partnerCommissionBlocked;
+
+  /// No description provided for @partnerCommissionPayTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay to UPI ID {upi}'**
+  String partnerCommissionPayTo(String upi);
+
+  /// No description provided for @partnerCommissionPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now by UPI'**
+  String get partnerCommissionPayNow;
+
+  /// No description provided for @partnerCommissionUpiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu commission'**
+  String get partnerCommissionUpiNote;
+
+  /// No description provided for @partnerReportPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve paid'**
+  String get partnerReportPayment;
+
+  /// No description provided for @partnerUtrHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'After paying, enter the amount and the UPI transaction ID (UTR, 12 digits) from your UPI app.'**
+  String get partnerUtrHelp;
+
+  /// No description provided for @partnerAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get partnerAmountLabel;
+
+  /// No description provided for @partnerAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount you paid.'**
+  String get partnerAmountInvalid;
+
+  /// No description provided for @partnerUtrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI transaction ID (UTR)'**
+  String get partnerUtrLabel;
+
+  /// No description provided for @partnerUtrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the UTR from your UPI app (usually 12 digits).'**
+  String get partnerUtrInvalid;
+
+  /// No description provided for @partnerUtrUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This UTR was already entered.'**
+  String get partnerUtrUsed;
+
+  /// No description provided for @partnerTooManyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 3 payments waiting for confirmation. Please wait until we check them.'**
+  String get partnerTooManyPending;
+
+  /// No description provided for @partnerSendUtr.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get partnerSendUtr;
+
+  /// No description provided for @partnerPaymentReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! We\'ll confirm your payment shortly.'**
+  String get partnerPaymentReported;
+
+  /// No description provided for @partnerPaymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, confirmed{Confirmed} rejected{Not received} other{Waiting}}'**
+  String partnerPaymentStatus(String status);
+
+  /// No description provided for @joinStepUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get joinStepUpi;
+
+  /// No description provided for @joinUpiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Families pay you directly at this UPI ID. You can change it later in Setup.'**
+  String get joinUpiNote;
+
+  /// No description provided for @joinMissingUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your UPI ID so families can pay you.'**
+  String get joinMissingUpi;
+
+  /// No description provided for @joinIdUploadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a clear photo of your Aadhaar, PAN, voter ID, passport or driving licence. We check it by hand, usually within 2 days.'**
+  String get joinIdUploadNote;
+
+  /// No description provided for @joinIdTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID type'**
+  String get joinIdTypeLabel;
+
+  /// No description provided for @joinIdType.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, aadhaar{Aadhaar card} pan{PAN card} voter{Voter ID} passport{Passport} driving{Driving licence} other{ID}}'**
+  String joinIdType(String type);
+
+  /// No description provided for @joinIdShowsAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'This ID shows my current home address'**
+  String get joinIdShowsAddress;
+
+  /// No description provided for @joinIdUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload ID photo'**
+  String get joinIdUpload;
+
+  /// No description provided for @joinIdUploadAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a different photo'**
+  String get joinIdUploadAgain;
+
+  /// No description provided for @joinIdUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'ID received. We\'ll check it soon, usually within 2 days.'**
+  String get joinIdUploaded;
+
+  /// No description provided for @joinIdVerifiedManual.
+  ///
+  /// In en, this message translates to:
+  /// **'ID verified.'**
+  String get joinIdVerifiedManual;
+
+  /// No description provided for @joinIdPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID is stored privately. Only you and our verification team can see it.'**
+  String get joinIdPrivate;
+
+  /// No description provided for @joinAddressIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a proof of your home address: Aadhaar, an electricity or phone bill, a rent agreement or a bank statement.'**
+  String get joinAddressIndia;
+
+  /// No description provided for @adminCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get adminCommission;
+
+  /// No description provided for @adminCommissionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian pandits pay commission by UPI and enter the UTR. Check your bank or UPI app, then confirm.'**
+  String get adminCommissionNote;
+
+  /// No description provided for @adminNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No commission payments yet.'**
+  String get adminNoPayments;
+
+  /// No description provided for @adminConfirmPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get adminConfirmPayment;
+
+  /// No description provided for @adminRejectPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not received'**
+  String get adminRejectPayment;
+
+  /// No description provided for @adminStillDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Still due after this: {amount}'**
+  String adminStillDue(String amount);
+
+  /// No description provided for @adminOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes {amount} in commission'**
+  String adminOwes(String amount);
+
+  /// No description provided for @adminNoUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'No UPI ID yet'**
+  String get adminNoUpi;
+
+  /// No description provided for @adminPaidDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'paid to the pandit'**
+  String get adminPaidDirect;
+
+  /// No description provided for @adminViewId.
+  ///
+  /// In en, this message translates to:
+  /// **'View ID ({type})'**
+  String adminViewId(String type);
+
+  /// No description provided for @accountDeleteBlockedCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'You still owe commission for completed poojas. Pay it under Partner → Setup, then delete your account.'**
+  String get accountDeleteBlockedCommission;
+
+  /// No description provided for @panditTimesYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in your time zone: {zone}'**
+  String panditTimesYours(String zone);
+
+  /// No description provided for @panditPanditTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandit\'s time: {time}'**
+  String panditPanditTime(String time);
+
+  /// No description provided for @consultWhoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who would you like to talk to?'**
+  String get consultWhoTitle;
+
+  /// No description provided for @consultHouseAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Astro Vastu astrologer'**
+  String get consultHouseAstrologer;
+
+  /// No description provided for @consultHouseAstrologerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli, marriage, career and Vastu · book below'**
+  String get consultHouseAstrologerNote;
+
+  /// No description provided for @consultOrPandit.
+  ///
+  /// In en, this message translates to:
+  /// **'Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.'**
+  String get consultOrPandit;
+
+  /// No description provided for @consultWithHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Book with the RV Astro Vastu astrologer'**
+  String get consultWithHouse;
+
+  /// No description provided for @fabConsultAstro.
+  ///
+  /// In en, this message translates to:
+  /// **'Consult Astro'**
+  String get fabConsultAstro;
+
+  /// No description provided for @fabConsultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a consultation with an astrologer or pandit'**
+  String get fabConsultTooltip;
+
+  /// No description provided for @consultPickIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.'**
+  String get consultPickIntro;
+
+  /// No description provided for @consultHouseAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli, marriage, career and Vastu · from {price}'**
+  String consultHouseAbout(String price);
+
+  /// No description provided for @consultBookButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get consultBookButton;
+
+  /// No description provided for @consultFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get consultFilterAll;
+
+  /// No description provided for @consultPanditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandits and astrologers'**
+  String get consultPanditsTitle;
+
+  /// No description provided for @consultNoPandits.
+  ///
+  /// In en, this message translates to:
+  /// **'No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.'**
+  String get consultNoPandits;
+
+  /// No description provided for @consultPanditsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load pandits and astrologers.'**
+  String get consultPanditsError;
+
+  /// No description provided for @reviewStars1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get reviewStars1;
+
+  /// No description provided for @reviewStars2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get reviewStars2;
+
+  /// No description provided for @reviewStars3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewStars3;
+
+  /// No description provided for @reviewStars4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get reviewStars4;
+
+  /// No description provided for @reviewStars5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get reviewStars5;
+
+  /// No description provided for @reviewEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your review'**
+  String get reviewEditTitle;
+
+  /// No description provided for @reviewRateConsultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your consultation?'**
+  String get reviewRateConsultTitle;
+
+  /// No description provided for @reviewRateConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your consultation'**
+  String get reviewRateConsult;
+
+  /// No description provided for @reviewConsultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell other families about your consultation (optional)'**
+  String get reviewConsultHint;
+
+  /// No description provided for @reviewYourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get reviewYourRating;
+
+  /// No description provided for @reviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get reviewEdit;
+
+  /// No description provided for @reviewThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your review!'**
+  String get reviewThanks;
+
+  /// No description provided for @reviewEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'edited'**
+  String get reviewEdited;
+
+  /// No description provided for @reviewReplyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply from {name}'**
+  String reviewReplyFrom(String name);
+
+  /// No description provided for @reviewSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} reviews'**
+  String reviewSeeAll(int count);
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings and reviews'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String reviewCount(int count);
+
+  /// No description provided for @reviewHowRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings come from families after a completed pooja or consultation: 1 to 5 stars, one review per booking. Reviews can be edited for 60 days.'**
+  String get reviewHowRated;
+
+  /// No description provided for @reviewClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews can only be changed for 60 days.'**
+  String get reviewClosed;
+
+  /// No description provided for @reviewNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get reviewNone;
+
+  /// No description provided for @partnerReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get partnerReviews;
+
+  /// No description provided for @partnerReviewsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet. Families can rate you after a completed pooja.'**
+  String get partnerReviewsEmpty;
+
+  /// No description provided for @partnerReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get partnerReply;
+
+  /// No description provided for @partnerEditReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reply'**
+  String get partnerEditReply;
+
+  /// No description provided for @partnerReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank the family or answer politely. Everyone can see your reply.'**
+  String get partnerReplyHint;
+
+  /// No description provided for @partnerReviewHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden by RV Astro Vastu: not shown to families and not counted in your rating.'**
+  String get partnerReviewHidden;
+
+  /// No description provided for @adminReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get adminReviews;
+
+  /// No description provided for @adminHideReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get adminHideReview;
+
+  /// No description provided for @adminShowReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get adminShowReview;
+
+  /// No description provided for @adminHideReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why hide it? (abuse, personal details, not about the service)'**
+  String get adminHideReason;
+
+  /// No description provided for @adminHiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get adminHiddenLabel;
+
+  /// No description provided for @adminReplyHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply as RV Astro Vastu'**
+  String get adminReplyHouse;
+
+  /// Countdown pill on Today: time left until Rahu Kaal starts, such as 1h 42m.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu Kaal in {time}'**
+  String todayRahuIn(String time);
+
+  /// Pill on Today while Rahu Kaal is on; time is when it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu Kaal now · until {time}'**
+  String todayRahuNow(String time);
+
+  /// Button on Today that shares the day's reading on WhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to family'**
+  String get todaySendFamily;
+
+  /// Button on Today that reads the day aloud with the phone's voice, in about 30 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen · 30 sec'**
+  String get todayListen;
+
+  /// The Listen button while it is speaking; stops the voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get todayListenStop;
+
+  /// Shown when the phone has no text-to-speech voice for the chosen language.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no voice for this language yet. Add one in its text-to-speech settings.'**
+  String get todayListenNoVoice;
+
+  /// Chip on Today: the day out of 10, from Tara Bala and Chandra Bala.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {score}/10'**
+  String todayScore(int score);
+
+  /// Chip on Today: what the day suits, from the Moon's house counted from the natal Moon (h1 to h12).
+  ///
+  /// In en, this message translates to:
+  /// **'{house, select, h1{Good for fresh starts} h2{Good for family time} h3{Good for calls and short trips} h4{Good for home tasks} h5{Good for study and ideas} h6{Good for clearing pending work} h7{Good for meetings} h8{Good for rest and prayer} h9{Good for prayer and learning} h10{Good for work} h11{Good for gains and friends} h12{Good for rest and charity} other{{house}}}'**
+  String todayGoodFor(String house);
+
+  /// Link on Today and title of the page that adds the home-screen widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get todayAddWidget;
+
+  /// What the home-screen widget shows.
+  ///
+  /// In en, this message translates to:
+  /// **'See today\'s tithi, Rahu Kaal and Abhijit on your home screen, without opening the app.'**
+  String get todayWidgetBody;
+
+  /// Button that asks Android to place the widget on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get todayWidgetPin;
+
+  /// How to add the widget by hand on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.'**
+  String get todayWidgetSteps;
 }
 
 class _AppLocalizationsDelegate

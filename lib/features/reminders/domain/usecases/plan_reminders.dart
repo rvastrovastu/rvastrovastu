@@ -35,6 +35,10 @@ class TransitAlert {
   /// 'start' or 'end' when this Saturn move begins or ends Sade Sati.
   final String? sadeSati;
 
+  /// The moment of the sign change, for the facts-only alerts of the App
+  /// Store pooja app (no house or tone there).
+  final DateTime? exact;
+
   const TransitAlert({
     required this.planet,
     required this.signIndex,
@@ -42,6 +46,7 @@ class TransitAlert {
     required this.favourable,
     required this.date,
     this.sadeSati,
+    this.exact,
   });
 }
 
@@ -127,7 +132,8 @@ class PlanReminders {
         final todays =
             observances.where((o) => _sameDay(o.date, day.date)).toList()
               ..sort((a, b) {
-                final major = (b.id.isMajorFestival ? 1 : 0) -
+                final major =
+                    (b.id.isMajorFestival ? 1 : 0) -
                     (a.id.isMajorFestival ? 1 : 0);
                 return major != 0 ? major : a.id.index - b.id.index;
               });

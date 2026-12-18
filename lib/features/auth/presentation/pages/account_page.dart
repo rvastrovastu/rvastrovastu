@@ -11,6 +11,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/storage/personal_data_reset.dart';
 import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../../membership/domain/legal_links.dart';
+import '../../../pandit/presentation/partner/partner_widgets.dart';
+import '../../data/auth_service.dart' show AccountDeletionBlocked;
+import '../../domain/auth_errors.dart';
 import '../../../membership/domain/membership.dart';
 import '../../../membership/presentation/providers/membership_provider.dart';
 import '../../../membership/presentation/widgets/premium_gate.dart';
@@ -18,8 +21,6 @@ import '../../../vastu/layout/presentation/vastu_layout_providers.dart';
 import '../providers/auth_provider.dart';
 import '../../domain/password_rule.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
-
-final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 /// Email sign-in (6-digit code) and membership status.
 class AccountPage extends ConsumerStatefulWidget {
@@ -31,7 +32,10 @@ class AccountPage extends ConsumerStatefulWidget {
   /// differs.
   final String? mode;
 
-  const AccountPage({super.key, this.next, this.mode});
+  /// Open on the "Pandit partner" tab.
+  final bool partnerTab;
+
+  const AccountPage({super.key, this.next, this.mode, this.partnerTab = false});
 
   @override
   ConsumerState<AccountPage> createState() => _AccountPageState();
@@ -44,6 +48,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
   late bool _creating;
   String? _error;
   bool _busy = false;
+  bool _awaitingConfirmation = false;
 
   @override
   void initState() {
@@ -59,31 +64,8 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     super.dispose();
   }
 
-  /// Turns the auth error into a plain reason. Debug builds also show the raw
-  /// error so problems can be traced while testing.
-  String _explain(Object error, String failure) {
-    final text = error.toString();
-    final lower = text.toLowerCase();
-    final l10n = context.l10n;
-    final String reason;
-    if (lower.contains('invalid login credentials')) {
-      reason = l10n.authWrongCredentials;
-    } else if (lower.contains('already registered') ||
-        lower.contains('already exists')) {
-      reason = l10n.authEmailExists;
-    } else if (lower.contains('email not confirmed')) {
-      reason = l10n.authConfirmEmailFirst;
-    } else if (lower.contains('password should be')) {
-      reason = l10n.authPasswordRule;
-    } else if (lower.contains('rate limit') || lower.contains('too many')) {
-      reason = l10n.authTooManyAttempts;
-    } else if (lower.contains('signup') && lower.contains('disabled')) {
-      reason = l10n.authSignupClosed;
-    } else {
-      reason = failure;
-    }
-    return kDebugMode ? '$reason\n[debug] $text' : reason;
-  }
+  String _explain(Object error, String failure) =>
+      explainAuthError(context.l10n, error, failure);
 
   Future<void> _guard(Future<void> Function() action, String failure) async {
     if (_busy) return;
@@ -105,7 +87,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     final l10n = context.l10n;
     final email = _email.text.trim();
     final password = _password.text;
-    if (!_emailPattern.hasMatch(email) || password.isEmpty) {
+    if (!emailPattern.hasMatch(email) || password.isEmpty) {
       setState(() => _error = l10n.accountInvalidEmail);
       return;
     }
@@ -125,35 +107,39 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       final signedIn = ref.read(authServiceProvider).isSignedInAccount;
       if (!signedIn) {
         // Sign-up with email confirmation on: the account exists but has no
-        // session until the email link is opened.
+        // session until the email link is opened. When it is opened on this
+        // device, build() moves on to Today.
+        _awaitingConfirmation = true;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.authCheckEmailToConfirm)),
         );
         return;
       }
-      // Go straight to Today. Birth profiles sync in the background.
-      final repo = ref.read(birthProfileRepositoryProvider);
-      if (!mounted) return;
-      // Reloading the plans list brings in the account's Vastu plans.
+      // Bring in the account's birth profiles before Today opens, so a
+      // profile made on another phone or browser is already there (capped,
+      // so a slow network never holds sign-in up; it finishes in the
+      // background and the screens refresh when it does).
+      final sync = ref.read(accountProfileSyncProvider)();
       ref.invalidate(vastuLayoutsProvider);
+      await sync.timeout(const Duration(seconds: 6), onTimeout: () {});
+      if (!mounted) return;
       context.go(widget.next ?? '/home');
-      unawaited(repo.syncWithAccount());
     }, l10n.accountErrorGeneric);
   }
 
   Future<void> _forgotPassword() async {
     final l10n = context.l10n;
     final email = _email.text.trim();
-    if (!_emailPattern.hasMatch(email)) {
+    if (!emailPattern.hasMatch(email)) {
       setState(() => _error = l10n.accountInvalidEmail);
       return;
     }
     await _guard(() async {
       await ref.read(authServiceProvider).sendPasswordReset(email);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.authResetLinkSent)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.authResetLinkSent)));
     }, l10n.accountErrorGeneric);
   }
 
@@ -202,11 +188,37 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       ref
         ..invalidate(birthProfilesProvider)
         ..invalidate(birthProfileProvider);
+    } on AccountDeletionBlocked catch (blocked) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          key: const ValueKey('accountDeleteBlocked'),
+          title: Text(l10n.accountDeleteBlockedTitle),
+          content: Text(
+            [
+              if (blocked.reasons.contains('upcoming_bookings'))
+                l10n.accountDeleteBlockedBookings,
+              if (blocked.reasons.contains('upcoming_poojas'))
+                l10n.accountDeleteBlockedPoojas,
+              if (blocked.reasons.contains('payouts_pending'))
+                l10n.accountDeleteBlockedPayouts,
+              if (blocked.reasons.contains('commission_due'))
+                l10n.accountDeleteBlockedCommission,
+            ].join('\n\n'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(MaterialLocalizations.of(context).okButtonLabel),
+            ),
+          ],
+        ),
+      );
+      return;
     } catch (error) {
       debugPrint('[ACCOUNT] delete failed: $error');
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.accountDeleteFailed)),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.accountDeleteFailed)));
       return;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -221,52 +233,116 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     final l10n = context.l10n;
     // Rebuild on every sign-in or sign-out.
     ref.watch(authUserIdProvider);
+    ref.listen(authUserIdProvider, (_, _) {
+      if (!_awaitingConfirmation) return;
+      if (!ref.read(authServiceProvider).isSignedInAccount) return;
+      _awaitingConfirmation = false;
+      GoRouter.maybeOf(context)?.go(widget.next ?? '/home');
+    });
     final auth = ref.watch(authServiceProvider);
+    final router = GoRouter.maybeOf(context);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.accountTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: [
-          if (!auth.isAvailable)
-            _Section(child: Text(l10n.accountUnavailable))
-          else if (!auth.isAnonymous && auth.email != null)
-            _SignedIn(
-              email: auth.email!,
-              busy: _busy,
-              onSignOut: _signOut,
-            )
-          else
-            _signInForm(context),
-          const SizedBox(height: 16),
-          const _MembershipSection(),
-          if (auth.isAvailable) ...[
-            const SizedBox(height: 24),
+    return DefaultTabController(
+      // A new key when ?tab= changes, so a link to the partner tab opens it.
+      key: ValueKey(widget.partnerTab),
+      length: 2,
+      initialIndex: widget.partnerTab ? 1 : 0,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.accountTitle),
+          // Family account and pandit partner side by side: same accounts,
+          // but pandits never see the membership section.
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                key: const ValueKey('accountTabMine'),
+                icon: const Icon(Icons.person_outline_rounded),
+                text: l10n.accountTabMine,
+              ),
+              Tab(
+                key: const ValueKey('accountTabPartner'),
+                icon: const Icon(Icons.temple_hindu_outlined),
+                text: l10n.accountTabPartner,
+              ),
+            ],
+          ),
+          // A labelled Home button where people look first, in place of the
+          // back arrow, whether Account was opened from a screen or a link.
+          leadingWidth: router == null ? null : 132,
+          leading: router == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8),
+                  child: TextButton.icon(
+                    key: const ValueKey('accountHome'),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                    icon: const Icon(Icons.home_rounded),
+                    label: Text(
+                      l10n.home,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onPressed: () => router.go('/home'),
+                  ),
+                ),
+        ),
+        body: TabBarView(
+          children: [
+            ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              children: [
+                if (!auth.isAvailable)
+                  _Section(child: Text(l10n.accountUnavailable))
+                else if (!auth.isAnonymous && auth.email != null)
+                  _SignedIn(
+                    email: auth.email!,
+                    busy: _busy,
+                    onSignOut: _signOut,
+                  )
+                else
+                  _signInForm(context),
+                const SizedBox(height: 16),
+                const _MembershipSection(),
+                if (auth.isAvailable) ...[
+                  const SizedBox(height: 24),
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: _busy ? null : _deleteAccount,
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.error,
+                      ),
+                      icon: const Icon(Icons.delete_forever_outlined),
+                      label: Text(l10n.accountDeleteButton),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () => _openLink(LegalLinks.terms),
+                      child: Text(l10n.premiumTerms),
+                    ),
+                    if (LegalLinks.privacy.isNotEmpty)
+                      TextButton(
+                        onPressed: () => _openLink(LegalLinks.privacy),
+                        child: Text(l10n.premiumPrivacy),
+                      ),
+                  ],
+                ),
+              ],
+            ),
             Center(
-              child: TextButton.icon(
-                onPressed: _busy ? null : _deleteAccount,
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                icon: const Icon(Icons.delete_forever_outlined),
-                label: Text(l10n.accountDeleteButton),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: const PartnerSignIn(),
               ),
             ),
           ],
-          const SizedBox(height: 8),
-          Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              TextButton(
-                onPressed: () => _openLink(LegalLinks.terms),
-                child: Text(l10n.premiumTerms),
-              ),
-              if (LegalLinks.privacy.isNotEmpty)
-                TextButton(
-                  onPressed: () => _openLink(LegalLinks.privacy),
-                  child: Text(l10n.premiumPrivacy),
-                ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -391,8 +467,7 @@ class _MembershipSection extends ConsumerStatefulWidget {
   const _MembershipSection();
 
   @override
-  ConsumerState<_MembershipSection> createState() =>
-      _MembershipSectionState();
+  ConsumerState<_MembershipSection> createState() => _MembershipSectionState();
 }
 
 class _MembershipSectionState extends ConsumerState<_MembershipSection> {
@@ -485,7 +560,8 @@ class _MembershipSectionState extends ConsumerState<_MembershipSection> {
                   icon: const Icon(Icons.workspace_premium_rounded),
                   label: Text(l10n.accountSeePremium),
                 ),
-              if (membership.managementUrl case final url? when membership.premium)
+              if (membership.managementUrl case final url?
+                  when membership.premium)
                 OutlinedButton(
                   onPressed: () => launchUrl(
                     Uri.parse(url),
@@ -493,7 +569,7 @@ class _MembershipSectionState extends ConsumerState<_MembershipSection> {
                   ),
                   child: Text(l10n.premiumManage),
                 ),
-              if (available)
+              if (available && !kIsWeb)
                 TextButton(
                   onPressed: _restoring ? null : _restore,
                   child: Text(l10n.premiumRestore),

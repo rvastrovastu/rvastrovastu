@@ -46,10 +46,10 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
     try {
       await ref.read(authServiceProvider).updatePassword(password);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.authPasswordUpdated)),
-      );
-      context.go('/account');
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.authPasswordUpdated)));
+      context.go('/home');
     } catch (error) {
       debugPrint('[AUTH] password update failed: $error');
       if (mounted) {

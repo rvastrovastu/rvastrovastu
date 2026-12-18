@@ -14,7 +14,10 @@ import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
 
 /// Chat with the AI astrologer about the active profile's chart.
 class AiChatPage extends ConsumerStatefulWidget {
-  const AiChatPage({super.key});
+  /// A question typed on Today, sent as soon as the page opens.
+  final String? question;
+
+  const AiChatPage({super.key, this.question});
 
   @override
   ConsumerState<AiChatPage> createState() => _AiChatPageState();
@@ -23,6 +26,17 @@ class AiChatPage extends ConsumerStatefulWidget {
 class _AiChatPageState extends ConsumerState<AiChatPage> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    final question = widget.question?.trim() ?? '';
+    if (question.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _send(question);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -162,7 +176,13 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            for (final key in const ['s1', 's2', 's3', 's4', 's5'])
+                            for (final key in const [
+                              's1',
+                              's2',
+                              's3',
+                              's4',
+                              's5',
+                            ])
                               ActionChip(
                                 label: Text(l10n.aiSuggestion(key)),
                                 onPressed: locked || chat.sending
@@ -181,10 +201,15 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                               const SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               ),
                               const SizedBox(width: 10),
-                              Text(l10n.aiThinking, style: theme.textTheme.bodySmall),
+                              Text(
+                                l10n.aiThinking,
+                                style: theme.textTheme.bodySmall,
+                              ),
                             ],
                           ),
                         ),
@@ -320,8 +345,12 @@ class _Bubble extends StatelessWidget {
             width: 0.8,
           ),
         ),
-        child: SelectableText(
-          message.text,
+        // The astrologer's answers use light formatting (bold, bullets);
+        // the user's own words are shown as typed.
+        child: SelectableText.rich(
+          user
+              ? TextSpan(text: message.text)
+              : TextSpan(children: answerSpans(message.text)),
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.45),
         ),
       ),
@@ -345,10 +374,50 @@ class _NeedProfile extends StatelessWidget {
           children: [
             Text(l10n.aiNeedProfile, textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            FilledButton(onPressed: onCreate, child: Text(l10n.createBirthProfile)),
+            FilledButton(
+              onPressed: onCreate,
+              child: Text(l10n.createBirthProfile),
+            ),
           ],
         ),
       ),
     );
   }
+}
+
+/// The light formatting AI answers use, as text styles: **bold** becomes
+/// bold, "- " and "* " list lines get a bullet, "# " heading marks are
+/// dropped (the heading is kept, in bold). Anything else stays as written.
+List<TextSpan> answerSpans(String text) {
+  final spans = <TextSpan>[];
+  final lines = text.replaceAll('\r\n', '\n').split('\n');
+  for (final (i, raw) in lines.indexed) {
+    var line = raw;
+    var heading = false;
+    final hashes = RegExp(r'^\s{0,3}#{1,6}\s+').firstMatch(line);
+    if (hashes != null) {
+      line = line.substring(hashes.end);
+      heading = true;
+    }
+    final bullet = RegExp(r'^(\s*)[-*•]\s+').firstMatch(line);
+    if (bullet != null) {
+      line = '${bullet.group(1)}•  ${line.substring(bullet.end)}';
+    }
+    // Split on ** pairs; odd pieces are bold. A lone ** stays as text.
+    final parts = line.split('**');
+    final paired = parts.length.isOdd;
+    for (final (j, part) in parts.indexed) {
+      if (part.isEmpty) continue;
+      final bold = heading || (paired && j.isOdd);
+      final text = !paired && j > 0 ? '**$part' : part;
+      spans.add(
+        TextSpan(
+          text: text,
+          style: bold ? const TextStyle(fontWeight: FontWeight.w700) : null,
+        ),
+      );
+    }
+    if (i < lines.length - 1) spans.add(const TextSpan(text: '\n'));
+  }
+  return spans;
 }

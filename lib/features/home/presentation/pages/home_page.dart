@@ -1,36 +1,37 @@
 import 'package:flutter/material.dart';
-
-import '../widgets/app_drawer.dart';
-import '../widgets/home_header.dart';
-import '../widgets/dashboard_state_widgets.dart';
-import '../widgets/cosmic_snapshot.dart';
-import '../widgets/panchang_section.dart';
-import '../widgets/quick_actions.dart';
-import '../widgets/home_festival_card.dart';
-import '../widgets/today_highlight_card.dart';
-import '../../../panchang/presentation/widgets/plan_your_day_strip.dart';
-import '../../../reminders/presentation/widgets/reminder_prompt_card.dart';
-import '../../../../core/widgets/celestial_background.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/time/app_clock_provider.dart';
+import '../../../../core/widgets/celestial_background.dart';
+import '../../../ai_astrologer/presentation/widgets/ask_astrologer_box.dart';
 import '../../../astrology/presentation/providers/astrology_provider.dart';
 import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
-import '../../../ai_astrologer/presentation/widgets/ask_ai_astrologer_fab.dart';
-import '../../../numerology/presentation/widgets/numerology_today_section.dart';
-import '../../../dasha/presentation/providers/dasha_provider.dart';
-import '../../../horoscope/presentation/providers/daily_horoscope_provider.dart';
-import '../../../horoscope/presentation/widgets/daily_horoscope_section.dart';
-import '../../../daily_loop/presentation/widgets/daily_remedy_card.dart';
-import '../../../daily_loop/presentation/widgets/family_day_card.dart';
+import '../../../daily_loop/presentation/widgets/family_avatar_row.dart';
 import '../../../daily_loop/presentation/widgets/night_check_in_card.dart';
-import '../../../daily_loop/presentation/widgets/personal_muhurat_body.dart';
-import '../../../daily_loop/presentation/widgets/today_for_you_card.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/time/app_clock_provider.dart';
-import 'package:rv_astro_vastu/features/dasha/domain/dasha_birth_instant.dart';
+import '../../../daily_loop/presentation/widgets/ritual_tiles.dart';
+import '../../../horoscope/presentation/widgets/life_area_tiles.dart';
+import '../../../pandit/presentation/widgets/pandit_links.dart';
+import '../../../reminders/presentation/widgets/reminder_prompt_card.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/dashboard_state_widgets.dart';
+import '../widgets/home_for_you_row.dart';
+import '../widgets/home_more_links.dart';
+import '../widgets/quick_actions.dart';
+import '../widgets/today_hero.dart';
 
+/// Today, built for the first five seconds.
+///
+/// The first screen answers "what is today for me?" without scrolling: the
+/// scrolling strip, the logo row with the streak, and the sky card (the
+/// greeting, a Rahu Kaal countdown, the real sun with today's tithi, the
+/// day's line with its chips and Send to family). Right under it, the three
+/// small rituals (remedy, japa, diya). Below, one short block each: the
+/// next pooja, a swipeable row of what is coming, the evening check-in,
+/// love and career today, a box to ask the AI astrologer, the tools as a
+/// row of tiles, the family as a row of faces, Premium and a few links. The long sections that used to live
+/// here (full horoscope, numerology, Panchang, timings, chart summary) are
+/// one tap away from those links and the menu.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -38,185 +39,86 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(birthProfileProvider);
     final kundaliAsync = ref.watch(kundaliProvider);
-    final dailyHoroscopeAsync = ref.watch(dailyHoroscopeProvider);
-
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    final colors = theme.colorScheme;
     final now = ref.watch(appClockProvider);
-
-    final greeting = _greeting(context, now.hour);
-    final profileGreeting = _profileGreeting(context, profile?.name);
-    final dateText = _formatDate(l10n, now);
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    final hasChart = profile != null && kundaliAsync.value != null;
 
     return Scaffold(
-      floatingActionButton: const AskAiAstrologerFab(),
-      backgroundColor: colors.surface,
       drawer: const AppDrawer(),
       body: CelestialBackground(
-        child: SafeArea(
-          child: CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(
-                child: HomeHeader(
-                  greeting: greeting,
-                  profileGreeting: profileGreeting,
-                  dateText: dateText,
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            // The first five seconds: the sky, today's timings and the
+            // user's lucky numbers and colour.
+            SliverToBoxAdapter(
+              child: Builder(
+                builder: (context) => TodayHero(
+                  now: now,
+                  onMenu: () => Scaffold.of(context).openDrawer(),
                 ),
               ),
-              // Today's Panchang depends only on where you are, so it
-              // loads independently of the birth chart.
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                  child: Column(
-                    children: [
-                      const TodayHighlightStripe(),
-                      const SizedBox(height: 10),
-                      // Your horoscope first, then the day in five
-                      // seconds: best hour and where today's ritual
-                      // stands.
-                      if (profile != null)
-                        if (kundaliAsync.value case final kundali?) ...[
-                          const TodayForYouCard(),
-                          const SizedBox(height: 12),
-                          DailyHoroscopeSection(
-                            horoscopeAsync: dailyHoroscopeAsync,
-                            onRetry: () =>
-                                ref.invalidate(dailyHoroscopeProvider),
-                            natalMoonLongitude: kundali.moonLongitude,
-                          ),
-                          const SizedBox(height: 12),
-                          NumerologySection(
-                            birthDate: profile.dateOfBirth,
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                      PanchangSection(now: now),
-                      const SizedBox(height: 12),
-                      const HomeFestivalCard(),
-                      const SizedBox(height: 12),
-                      // Timings: the day's Panchang timings, then your own
-                      // best hours for what you want to do.
-                      const PlanYourDayStrip(),
-                      if (profile != null) ...[
-                        const SizedBox(height: 12),
-                        const ForYouTimingsCard(),
-                      ],
-                      const SizedBox(height: 12),
-                      const ReminderPromptCard(),
-                    ],
-                  ),
-                ),
-              ),
-              // Then the daily loop and your chart now.
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                  child: kundaliAsync.when(
-                    loading: () => const DashboardLoading(),
-                    error: (error, stack) => DashboardError(
-                      onRetry: () => ref.invalidate(kundaliProvider),
-                    ),
-                    data: (kundali) {
-                      if (profile == null || kundali == null) {
-                        return NoProfileCard(
-                          onTap: () {
-                            context.push('/birth-profile?edit=true');
-                          },
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, 14, 20, 28 + bottom),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    kundaliAsync.when(
+                      loading: () => const DashboardLoading(),
+                      error: (error, stack) => DashboardError(
+                        onRetry: () => ref.invalidate(kundaliProvider),
+                      ),
+                      data: (kundali) {
+                        if (profile == null || kundali == null) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: NoProfileCard(
+                              onTap: () =>
+                                  context.push('/birth-profile?edit=true'),
+                            ),
+                          );
+                        }
+                        // Today's three small rituals, right under the sky.
+                        return const Padding(
+                          padding: EdgeInsets.only(bottom: 16),
+                          child: RitualTiles(),
                         );
-                      }
-
-                      final dashaBirthData = dashaBirthDataFor(profile, kundali);
-
-                      return Column(
-                        children: [
-                          // The daily loop: a small remedy, the evening
-                          // check-in and the family's day. Each card
-                          // brings its own space below.
-                          const DailyRemedyCard(),
-                          const NightCheckInCard(),
-                          const FamilyDayCard(),
-                          CosmicSnapshot(
-                            kundali: kundali,
-                            mahadasha: ref.watch(
-                              currentDashaProvider(dashaBirthData),
-                            ),
-                            antardasha: ref.watch(
-                              currentAntardashaProvider(dashaBirthData),
-                            ),
-                            onOpenKundali: () => context.go('/kundali'),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ),
-              // A few shortcuts; the full list is in the menu.
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.homeExplore, style: theme.textTheme.titleLarge),
-                      const SizedBox(height: 10),
-                      const QuickActions(),
+                      },
+                    ),
+                    // A pooja booked for this week, when there is one.
+                    const PanditTodayCard(),
+                    // What is coming: festival, dasha, year, week, Vastu.
+                    const HomeForYouRow(),
+                    const SizedBox(height: 16),
+                    // The evening check-in, which brings its own space.
+                    if (hasChart) const NightCheckInCard(),
+                    const SizedBox(height: 4),
+                    if (hasChart) ...[
+                      const LifeAreaTiles(),
+                      const SizedBox(height: 16),
                     ],
-                  ),
+                    // Ask a question right here; the chat opens with it.
+                    const AskAstrologerBox(),
+                    const SizedBox(height: 14),
+                    // The tools, as one swipeable row of tiles.
+                    const QuickActions(),
+                    const SizedBox(height: 12),
+                    if (hasChart) ...[
+                      const FamilyAvatarRow(),
+                      const SizedBox(height: 12),
+                    ],
+                    const ReminderPromptCard(),
+                    const SizedBox(height: 16),
+                    const HomeMoreLinks(),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
-  }
-
-  String _profileGreeting(BuildContext context, String? profileName) {
-    final name = profileName?.trim();
-
-    return name != null && name.isNotEmpty
-        ? name
-        : context.l10n.homeYourCosmicJourney;
-  }
-
-  String _greeting(BuildContext context, int hour) {
-    final l10n = context.l10n;
-    if (hour < 12) return l10n.homeGreetingMorning;
-    if (hour < 17) return l10n.homeGreetingAfternoon;
-    if (hour < 21) return l10n.homeGreetingEvening;
-    return l10n.homeGreetingNight;
-  }
-
-  String _formatDate(AppLocalizations l10n, DateTime date) {
-    final weekdays = [
-      l10n.homeWeekdayMonday,
-      l10n.homeWeekdayTuesday,
-      l10n.homeWeekdayWednesday,
-      l10n.homeWeekdayThursday,
-      l10n.homeWeekdayFriday,
-      l10n.homeWeekdaySaturday,
-      l10n.homeWeekdaySunday,
-    ];
-
-    final months = [
-      l10n.homeMonthJanuary,
-      l10n.homeMonthFebruary,
-      l10n.homeMonthMarch,
-      l10n.homeMonthApril,
-      l10n.homeMonthMay,
-      l10n.homeMonthJune,
-      l10n.homeMonthJuly,
-      l10n.homeMonthAugust,
-      l10n.homeMonthSeptember,
-      l10n.homeMonthOctober,
-      l10n.homeMonthNovember,
-      l10n.homeMonthDecember,
-    ];
-
-    return '${weekdays[date.weekday - 1]}, ${months[date.month - 1]} ${date.day}, ${date.year}';
   }
 }

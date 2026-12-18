@@ -124,6 +124,41 @@ class DayStrength {
     }
     return DayVerdict.mixed;
   }
+
+  /// The day out of 10: Tara Bala and Chandra Bala, each worth up to 5,
+  /// weighted by how strongly classical muhurta rates them. Kept in step
+  /// with [verdict]: a good day is 7–10, a mixed one 4–7, a careful one
+  /// 1–5.
+  int get score {
+    final taraPoints = switch (tara) {
+      Tara.paramaMitra => 5.0,
+      Tara.mitra || Tara.sadhaka || Tara.sampat => 4.5,
+      Tara.kshema => 4.0,
+      Tara.janma => 2.5,
+      Tara.vipat || Tara.pratyari => 1.0,
+      Tara.vadha => 0.0,
+    };
+    final moonPoints = switch (chandraHouse) {
+      11 || 10 => 5.0,
+      3 || 6 => 4.5,
+      1 || 7 => 4.0,
+      2 || 5 || 9 => 2.5,
+      4 => 2.0,
+      12 => 1.5,
+      _ => 0.0, // 8th: Chandrashtama
+    };
+    final raw = (taraPoints + moonPoints).round();
+    return switch (verdict) {
+      DayVerdict.good => raw.clamp(7, 10),
+      DayVerdict.mixed => raw.clamp(4, 7),
+      DayVerdict.caution => raw.clamp(1, 5),
+    };
+  }
+
+  /// What the day suits, from the house the Moon is in counted from the
+  /// natal Moon: 'h3' (communication) is calls and short trips, 'h10'
+  /// work, and so on. A key for the `todayGoodFor` string.
+  String get goodForKey => 'h$chandraHouse';
 }
 
 /// The transiting Moon now, and when it next changes nakshatra and sign.

@@ -6,25 +6,26 @@ import '../../../festivals/guide/presentation/puja_guide_route.dart';
 import '../../../festivals/presentation/providers/festival_calendar_provider.dart';
 import '../../../festivals/presentation/widgets/observance_tile.dart';
 
-/// The next major festival, linking to its puja guide. Renders nothing
-/// while loading or if dates can't be calculated, so Home never waits on it.
+/// The next festival, or every festival on that day when there are several,
+/// each linking to its page. Renders nothing while loading or if dates
+/// can't be calculated, so Home never waits on it.
 class HomeFestivalCard extends ConsumerWidget {
   const HomeFestivalCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final calendar = ref.watch(upcomingFestivalsProvider).value;
+    final calendar = ref.watch(upcomingAllFestivalsProvider).value;
     if (calendar == null) return const SizedBox.shrink();
 
     final today = ref.watch(festivalTodayProvider);
-    final upcoming = calendar.upcoming(today, majorOnly: true);
-    if (upcoming.isEmpty) return const SizedBox.shrink();
+    final region = ref.watch(festivalRegionProvider).value;
+    final next = calendar.nextFestivals(today, region);
+    if (next.isEmpty) return const SizedBox.shrink();
 
-    final next = upcoming.first;
     return NextFestivalCard(
-      observance: next,
+      observances: next,
       today: today,
-      onTap: () => context.push(pujaGuidePath(next.id, next.date)),
+      onTap: (o) => context.push(pujaGuidePath(o.id, o.date)),
     );
   }
 }

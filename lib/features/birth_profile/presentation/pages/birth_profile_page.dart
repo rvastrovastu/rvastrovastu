@@ -34,9 +34,9 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
 
   final _nameController = TextEditingController();
   final _placeController = TextEditingController();
+  final _gotraController = TextEditingController();
 
-  final LocationSearchService _locationService = PlaceSearchService()
-    ..warmUp();
+  final LocationSearchService _locationService = PlaceSearchService()..warmUp();
 
   Timer? _searchTimer;
 
@@ -92,6 +92,7 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
     setState(() {
       _editingProfile = profile;
       _nameController.text = profile!.name;
+      _gotraController.text = profile.gotra ?? '';
       _placeController.text = profile.location.displayName;
       _selectedGender = profile.gender;
       _dateOfBirth = profile.dateOfBirth;
@@ -107,6 +108,7 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
     _searchTimer?.cancel();
     _nameController.dispose();
     _placeController.dispose();
+    _gotraController.dispose();
     super.dispose();
   }
 
@@ -297,6 +299,7 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
           birthTime: birthTime,
           birthTimeKnown: !_timeUnknown,
           location: _selectedLocation!,
+          gotra: _gotraController.text.trim(),
           updatedAt: DateTime.now(),
         );
 
@@ -305,7 +308,9 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
             .updateProfile(updatedProfile);
       } else {
         // Free accounts keep a limited number of profiles.
-        final saved = await ref.read(birthProfileRepositoryProvider).getProfiles();
+        final saved = await ref
+            .read(birthProfileRepositoryProvider)
+            .getProfiles();
         final membership = ref.read(membershipProvider).value;
         if (!canAddProfile(membership, saved.length)) {
           if (!mounted) return;
@@ -322,6 +327,9 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
           birthTime: birthTime,
           birthTimeKnown: !_timeUnknown,
           location: _selectedLocation!,
+          gotra: _gotraController.text.trim().isEmpty
+              ? null
+              : _gotraController.text.trim(),
         );
 
         await ref
@@ -448,6 +456,21 @@ class _BirthProfilePageState extends ConsumerState<BirthProfilePage> {
                 ),
 
                 const SizedBox(height: 16),
+
+                TextFormField(
+                  key: const ValueKey('profileGotra'),
+                  controller: _gotraController,
+                  textCapitalization: TextCapitalization.words,
+                  maxLength: 60,
+                  decoration: InputDecoration(
+                    labelText: l10n.profileGotra,
+                    hintText: l10n.profileGotraHint,
+                    helperText: l10n.profileGotraHelp,
+                    prefixIcon: const Icon(Icons.family_restroom_outlined),
+                    border: const OutlineInputBorder(),
+                    counterText: '',
+                  ),
+                ),
 
                 const SizedBox(height: 28),
 

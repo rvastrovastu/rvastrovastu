@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/onboarding_status.dart';
 import '../../../../app/startup_route_resolver.dart';
 import '../../../../core/config/app_initialization.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -28,11 +29,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
     super.dispose();
   }
 
-  void _finish() => context.go(
-    StartupRouteResolver.routeAfterOnboarding(
-      supabaseConfigured: AppInitialization.supabaseAvailable,
-    ),
-  );
+  void _finish() {
+    OnboardingStatus.markDone();
+    context.go(
+      StartupRouteResolver.routeAfterOnboarding(
+        supabaseConfigured: AppInitialization.supabaseAvailable,
+      ),
+    );
+  }
 
   void _next(int pageCount) {
     if (_index >= pageCount - 1) {

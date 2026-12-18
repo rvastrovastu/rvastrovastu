@@ -59,6 +59,16 @@ void main() {
           ),
         ),
         GoRoute(
+          path: '/ask',
+          builder: (context, state) =>
+              Scaffold(body: Text('Ask: ${state.uri.queryParameters['q']}')),
+        ),
+        GoRoute(
+          path: '/language',
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('Language destination'))),
+        ),
+        GoRoute(
           path: '/vastu',
           builder: (context, state) =>
               const Scaffold(body: Center(child: Text('Vastu destination'))),
@@ -71,12 +81,20 @@ void main() {
     router.dispose();
   });
 
-  Future<void> pumpHomePage(WidgetTester tester) async {
-    // Tall, phone-shaped window: the setup card sits below today's
-    // Panchang, outside the default 800×600 test surface.
-    tester.view.physicalSize = const Size(430, 1400);
+  Future<void> pumpHomePage(
+    WidgetTester tester, {
+    Size size = const Size(430, 1400),
+  }) async {
+    // Tall, phone-shaped window: the setup card sits below the sky, outside
+    // the default 800×600 test surface.
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
+    // Reduce motion, as a phone can: the strip stops scrolling and the stars
+    // stop twinkling, so the page can settle.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -128,5 +146,55 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Birth profile destination'), findsOneWidget);
+  });
+
+  testWidgets('the sky header fits a narrow phone without overflowing', (
+    tester,
+  ) async {
+    await pumpHomePage(tester, size: const Size(360, 1400));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('RV ASTRO VASTU'), findsOneWidget);
+  });
+
+  testWidgets('today ends with links to the pages moved off it', (
+    tester,
+  ) async {
+    await pumpHomePage(tester);
+
+    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+    for (final label in [
+      'Full Panchang and timings',
+      'Choghadiya & Hora',
+      l10n.rashifalTitle,
+      l10n.festivalCalendarTitle,
+    ]) {
+      expect(find.widgetWithText(ActionChip, label), findsOneWidget);
+    }
+  });
+
+  testWidgets('the language button next to the menu opens languages', (
+    tester,
+  ) async {
+    await pumpHomePage(tester);
+
+    await tester.tap(find.byIcon(Icons.translate_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Language destination'), findsOneWidget);
+  });
+
+  testWidgets('a question asked on Today opens the AI chat with it', (
+    tester,
+  ) async {
+    await pumpHomePage(tester);
+
+    final box = find.byType(TextField);
+    await tester.ensureVisible(box);
+    await tester.enterText(box, 'Should I take the new job?');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ask: Should I take the new job?'), findsOneWidget);
   });
 }

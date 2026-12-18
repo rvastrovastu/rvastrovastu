@@ -7,6 +7,26 @@ final birthProfileRepositoryProvider = Provider<BirthProfileRepository>((ref) {
   return BirthProfileRepository();
 });
 
+/// Brings the signed-in account's birth profiles onto this device and
+/// refreshes every screen showing them. Call after signing in, when a saved
+/// session is restored, and when the app comes back to the foreground, so a
+/// profile made on any phone or browser is there without making it again.
+final accountProfileSyncProvider = Provider<Future<void> Function()>((ref) {
+  Future<void>? running;
+  return () {
+    return running ??= () async {
+      try {
+        await ref.read(birthProfileRepositoryProvider).syncWithAccount();
+        if (!ref.mounted) return;
+        await ref.read(birthProfileProvider.notifier).loadProfile();
+        await ref.read(birthProfilesProvider.notifier).reload();
+      } finally {
+        running = null;
+      }
+    }();
+  };
+});
+
 /// All saved birth profiles.
 final birthProfilesProvider =
     NotifierProvider<BirthProfilesNotifier, List<BirthProfileModel>>(

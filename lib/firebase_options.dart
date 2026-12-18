@@ -26,10 +26,15 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        // Filled in at build time from ios/Runner/GoogleService-Info.plist by
+        // tools/build_ios.sh and tools/run_ios.sh (see _iosFromPlist).
+        if (_iosFromPlist.apiKey.isEmpty) {
+          throw UnsupportedError(
+            'DefaultFirebaseOptions have not been configured for ios - '
+            'build with tools/build_ios.sh or run with tools/run_ios.sh.',
+          );
+        }
+        return _iosFromPlist;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -58,5 +63,17 @@ class DefaultFirebaseOptions {
     messagingSenderId: '396520030594',
     projectId: 'rvastrovastu-8c91e',
     storageBucket: 'rvastrovastu-8c91e.firebasestorage.app',
+  );
+
+  /// The iPhone app's Firebase settings, passed in with --dart-define from
+  /// its GoogleService-Info.plist (bundle com.rvastrovastu.pooja), so the
+  /// plist needs no place in the Xcode project.
+  static const FirebaseOptions _iosFromPlist = FirebaseOptions(
+    apiKey: String.fromEnvironment('FIREBASE_IOS_API_KEY'),
+    appId: String.fromEnvironment('FIREBASE_IOS_APP_ID'),
+    messagingSenderId: String.fromEnvironment('FIREBASE_IOS_SENDER_ID'),
+    projectId: String.fromEnvironment('FIREBASE_IOS_PROJECT_ID'),
+    storageBucket: String.fromEnvironment('FIREBASE_IOS_STORAGE_BUCKET'),
+    iosBundleId: String.fromEnvironment('FIREBASE_IOS_BUNDLE_ID'),
   );
 }

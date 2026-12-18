@@ -62,7 +62,8 @@ int _festivalScore(ObservanceId id) {
     ObservanceCategory.fullNewMoon => 75,
     ObservanceCategory.ekadashi => 70,
     ObservanceCategory.vrat => 55,
-    ObservanceCategory.festival => 90,
+    ObservanceCategory.otherFaiths => 50,
+    ObservanceCategory.festival || ObservanceCategory.regional => 90,
   };
 }
 

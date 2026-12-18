@@ -27,6 +27,41 @@ abstract final class AppTheme {
   static String familyFor(String languageCode) =>
       _scriptFamilies[languageCode] ?? latinFamily;
 
+  /// The font for [family], called by name rather than through
+  /// GoogleFonts.getFont: the lookup by name keeps every Google font in the
+  /// web build (about 3.7 MB of JavaScript), direct calls keep only these.
+  static TextStyle _font(
+    String family, {
+    TextStyle? textStyle,
+  }) => switch (family) {
+    'Noto Sans Devanagari' => GoogleFonts.notoSansDevanagari(
+      textStyle: textStyle,
+    ),
+    'Noto Sans Gujarati' => GoogleFonts.notoSansGujarati(textStyle: textStyle),
+    'Noto Sans Bengali' => GoogleFonts.notoSansBengali(textStyle: textStyle),
+    'Noto Sans Gurmukhi' => GoogleFonts.notoSansGurmukhi(textStyle: textStyle),
+    'Noto Sans Tamil' => GoogleFonts.notoSansTamil(textStyle: textStyle),
+    'Noto Sans Telugu' => GoogleFonts.notoSansTelugu(textStyle: textStyle),
+    'Noto Sans Kannada' => GoogleFonts.notoSansKannada(textStyle: textStyle),
+    'Noto Sans Malayalam' => GoogleFonts.notoSansMalayalam(
+      textStyle: textStyle,
+    ),
+    _ => GoogleFonts.notoSans(textStyle: textStyle),
+  };
+
+  static TextTheme _textTheme(String family, TextTheme base) =>
+      switch (family) {
+        'Noto Sans Devanagari' => GoogleFonts.notoSansDevanagariTextTheme(base),
+        'Noto Sans Gujarati' => GoogleFonts.notoSansGujaratiTextTheme(base),
+        'Noto Sans Bengali' => GoogleFonts.notoSansBengaliTextTheme(base),
+        'Noto Sans Gurmukhi' => GoogleFonts.notoSansGurmukhiTextTheme(base),
+        'Noto Sans Tamil' => GoogleFonts.notoSansTamilTextTheme(base),
+        'Noto Sans Telugu' => GoogleFonts.notoSansTeluguTextTheme(base),
+        'Noto Sans Kannada' => GoogleFonts.notoSansKannadaTextTheme(base),
+        'Noto Sans Malayalam' => GoogleFonts.notoSansMalayalamTextTheme(base),
+        _ => GoogleFonts.notoSansTextTheme(base),
+      };
+
   static ThemeData dark([String languageCode = 'en']) {
     final family = familyFor(languageCode);
     final base = ThemeData.dark(useMaterial3: true);
@@ -58,7 +93,7 @@ abstract final class AppTheme {
       outlineVariant: AppColors.outline,
     );
 
-    final body = GoogleFonts.getTextTheme(family, base.textTheme).apply(
+    final body = _textTheme(family, base.textTheme).apply(
       bodyColor: AppColors.textPrimary,
       displayColor: AppColors.textPrimary,
     );
@@ -68,7 +103,7 @@ abstract final class AppTheme {
       TextStyle? style, {
       double? height,
       FontWeight weight = FontWeight.w700,
-    }) => GoogleFonts.getFont(
+    }) => _font(
       family,
       textStyle: style?.copyWith(height: height, fontWeight: weight),
     );

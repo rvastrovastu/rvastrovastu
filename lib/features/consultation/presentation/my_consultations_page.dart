@@ -12,6 +12,13 @@ import '../data/consultation_repository.dart';
 import '../domain/consultation.dart';
 import 'consultation_providers.dart';
 import '../../home/presentation/widgets/app_drawer.dart' show supportEmail;
+import '../../pandit/data/pandit_repository.dart'
+    show PanditNotSetUp, PanditRefused;
+import '../../pandit/domain/pandit.dart' show MyReview, ReviewKind;
+import '../../pandit/presentation/pandit_providers.dart'
+    show myReviewsProvider, panditRepositoryProvider;
+import '../../pandit/presentation/widgets/pandit_widgets.dart' show refusalText;
+import '../../pandit/presentation/widgets/review_widgets.dart';
 import 'widgets/consultation_timeline.dart';
 import 'widgets/refund_policy.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
@@ -241,6 +248,9 @@ class _BookingCard extends ConsumerWidget {
             else
               const SizedBox(height: 10),
           ],
+          if (request.status == ConsultationStatus.completed &&
+              request.id != null)
+            _ConsultationReview(requestId: request.id!),
           if (canCancel)
             Align(
               alignment: AlignmentDirectional.centerEnd,
@@ -335,5 +345,83 @@ class _BookingCard extends ConsumerWidget {
       debugPrint('[CONSULT] payment failed: $error');
       messenger.showSnackBar(SnackBar(content: Text(l10n.consultPayFailed)));
     }
+  }
+}
+
+/// Rate a finished consultation, or see and change the family's rating.
+class _ConsultationReview extends ConsumerWidget {
+  final String requestId;
+
+  const _ConsultationReview({required this.requestId});
+
+  Future<void> _rate(
+    BuildContext context,
+    WidgetRef ref,
+    MyReview? mine,
+  ) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await showReviewDialog(
+      context,
+      title: l10n.reviewRateConsultTitle,
+      hint: l10n.reviewConsultHint,
+      rating: mine?.rating,
+      comment: mine?.comment,
+    );
+    if (result == null) return;
+    String message;
+    try {
+      await ref
+          .read(panditRepositoryProvider)
+          .saveReview(
+            ReviewKind.consultation,
+            requestId,
+            rating: result.$1,
+            comment: result.$2,
+          );
+      message = l10n.reviewThanks;
+    } on PanditRefused catch (e) {
+      message = refusalText(l10n, e.code);
+    } on PanditNotSetUp {
+      message = l10n.panditNotSetUp;
+    } catch (_) {
+      message = l10n.panditActionFailed;
+    }
+    ref.invalidate(myReviewsProvider);
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final reviews = ref.watch(myReviewsProvider);
+    MyReview? mine;
+    for (final r in reviews.value ?? const <MyReview>[]) {
+      if (r.kind == ReviewKind.consultation && r.id == requestId) mine = r;
+    }
+    if (mine != null) {
+      final review = mine;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: YourReviewLine(
+          review: review,
+          onEdit: () => _rate(context, ref, review),
+        ),
+      );
+    }
+    // Don't offer a second review while the family's own are loading.
+    if (!reviews.hasValue) return const SizedBox(height: 8);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 8),
+      child: SizedBox(
+        width: double.infinity,
+        child: FilledButton.icon(
+          key: ValueKey('consultRate_$requestId'),
+          onPressed: () => _rate(context, ref, null),
+          icon: const Icon(Icons.star_rounded),
+          label: Text(l10n.reviewRateConsult),
+        ),
+      ),
+    );
   }
 }

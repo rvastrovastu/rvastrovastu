@@ -50,7 +50,7 @@ class FamilyDayCard extends ConsumerWidget {
                       height: 10,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: _verdictColor(member.strength.verdict),
+                        color: familyVerdictColor(member.strength.verdict),
                       ),
                     ),
                   ),
@@ -75,7 +75,7 @@ class FamilyDayCard extends ConsumerWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
                             child: Text(
-                              _changeLine(l10n, member.nextChange!),
+                              dashaChangeLine(l10n, member.nextChange!),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: AppColors.accent,
                                 fontWeight: FontWeight.w600,
@@ -113,7 +113,7 @@ class FamilyDayCard extends ConsumerWidget {
               Expanded(
                 child: Builder(
                   builder: (buttonContext) => FilledButton.icon(
-                    onPressed: () => _share(
+                    onPressed: () => shareFamilyDay(
                       buttonContext,
                       familyShareText(l10n, family, DateTime.now()),
                     ),
@@ -130,7 +130,8 @@ class FamilyDayCard extends ConsumerWidget {
   }
 
   /// WhatsApp when it's installed, otherwise the system share sheet.
-  static Future<void> _share(BuildContext context, String text) async {
+  /// WhatsApp when it is installed, else the system share sheet.
+  static Future<void> shareFamilyDay(BuildContext context, String text) async {
     final box = context.findRenderObject() as RenderBox?;
     final origin = box == null || !box.hasSize
         ? null
@@ -171,7 +172,7 @@ String familyShareText(
 }
 
 /// "Venus antardasha begins Jan 12" or the same for a mahadasha.
-String _changeLine(AppLocalizations l10n, DashaChange change) {
+String dashaChangeLine(AppLocalizations l10n, DashaChange change) {
   final planet = l10n.planetName(change.planet.name);
   final date = DateFormat.MMMd(l10n.localeName).format(change.date);
   return change.isMahadasha
@@ -179,7 +180,8 @@ String _changeLine(AppLocalizations l10n, DashaChange change) {
       : l10n.familyNextAntardasha(planet, date);
 }
 
-Color _verdictColor(DayVerdict verdict) => switch (verdict) {
+/// Green, lilac or red for a good, mixed or careful day.
+Color familyVerdictColor(DayVerdict verdict) => switch (verdict) {
   DayVerdict.good => AppColors.success,
   DayVerdict.mixed => AppColors.accent,
   DayVerdict.caution => AppColors.error,

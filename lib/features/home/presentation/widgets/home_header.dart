@@ -101,7 +101,7 @@ class HomeHeader extends StatelessWidget {
               ),
               IconButton(
                 tooltip: context.l10n.accountTitle,
-                onPressed: () => context.push('/account'),
+                onPressed: () => context.push('/account?next=/home'),
                 icon: const Icon(Icons.account_circle_outlined),
               ),
             ],

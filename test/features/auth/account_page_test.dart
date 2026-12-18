@@ -42,10 +42,12 @@ class _FakeAuth extends AuthService {
 
   int deletions = 0;
   bool failDelete = false;
+  List<String>? blockers;
 
   @override
   Future<void> deleteAccount() async {
     if (failDelete) throw StateError('offline');
+    if (blockers != null) throw AccountDeletionBlocked(blockers!);
     deletions++;
     signedInEmail = null;
   }
@@ -68,6 +70,10 @@ Future<AppLocalizations> _pumpRouted(
       GoRoute(
         path: '/onboarding',
         builder: (_, _) => const Scaffold(body: Text('onboarding')),
+      ),
+      GoRoute(
+        path: '/home',
+        builder: (_, _) => const Scaffold(body: Text('today')),
       ),
     ],
   );
@@ -130,6 +136,43 @@ Future<void> _settleRealIo(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('a labelled Home button opens Today', (tester) async {
+    final l10n = await _pumpRouted(
+      tester,
+      auth: _FakeAuth(),
+      store: FakePurchasesService(),
+    );
+    final home = find.byKey(const ValueKey('accountHome'));
+    expect(home, findsOneWidget);
+    expect(
+      find.descendant(of: home, matching: find.text(l10n.home)),
+      findsOneWidget,
+    );
+
+    await tester.tap(home);
+    await tester.pumpAndSettle();
+    expect(find.text('today'), findsOneWidget);
+  });
+
+  testWidgets(
+    'pandit partner is a tab beside the account, without membership',
+    (tester) async {
+      final l10n = await _pumpRouted(
+        tester,
+        auth: _FakeAuth(),
+        store: FakePurchasesService(),
+      );
+      expect(find.byKey(const ValueKey('accountPartnerLink')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('accountTabPartner')));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.partnerSignInTitle), findsOneWidget);
+      expect(find.byKey(const ValueKey('partnerLoginEmail')), findsOneWidget);
+      expect(find.text(l10n.accountMembershipTitle), findsNothing);
+    },
+  );
+
   testWidgets('signs in with email and password', (tester) async {
     final auth = _FakeAuth();
     final l10n = await _pump(tester, auth: auth, store: FakePurchasesService());
@@ -284,6 +327,41 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(l10n.accountDeleteFailed), findsOneWidget);
+      expect(find.text('onboarding'), findsNothing);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('birth_profiles'), isNotNull);
+    });
+
+    testWidgets('explains what to finish first when deletion is blocked', (
+      tester,
+    ) async {
+      final auth = _FakeAuth()
+        ..signedInEmail = 'ritu@example.com'
+        ..blockers = ['upcoming_bookings', 'payouts_pending'];
+      final l10n = await _pumpRouted(
+        tester,
+        auth: auth,
+        store: FakePurchasesService(),
+      );
+
+      await openDialog(tester, l10n);
+      await tester.tap(find.text(l10n.accountDeleteConfirm));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.accountDeleteBlockedTitle), findsOneWidget);
+      expect(
+        find.textContaining(l10n.accountDeleteBlockedBookings),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(l10n.accountDeleteBlockedPayouts),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(l10n.accountDeleteBlockedPoojas),
+        findsNothing,
+      );
+      expect(auth.deletions, 0);
       expect(find.text('onboarding'), findsNothing);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('birth_profiles'), isNotNull);

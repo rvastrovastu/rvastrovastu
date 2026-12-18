@@ -128,6 +128,8 @@ class SupabaseAiAstrologerService implements AiAstrologerService {
       return AiAnswer(data['answer'] as String, AiAllowance.fromJson(data));
     } on FunctionException catch (error) {
       final details = error.details;
+      // The server's own reason, such as providers_failed or database.
+      debugPrint('[AI] ask failed: ${error.status} $details');
       if (error.status == 402 && details is Map) {
         throw AiLimitReached(
           AiAllowance.fromJson(Map<String, dynamic>.from(details)),
@@ -136,6 +138,7 @@ class SupabaseAiAstrologerService implements AiAstrologerService {
       throw AiUnavailable(error);
     } catch (error) {
       if (error is AiLimitReached || error is AiUnavailable) rethrow;
+      debugPrint('[AI] ask failed: $error');
       throw AiUnavailable(error);
     }
   }

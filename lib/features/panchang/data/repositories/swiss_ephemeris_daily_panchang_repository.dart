@@ -221,7 +221,11 @@ class SwissEphemerisDailyPanchangRepository implements DailyPanchangRepository {
       geolat: latitude,
     );
 
-    if (result.returnFlag < 0 || result.transitTime == 0) {
+    // A failed or circumpolar rise/set comes back as an error, 0 or a
+    // non-finite time: show "—" rather than failing the whole day.
+    if (result.returnFlag < 0 ||
+        result.transitTime == 0 ||
+        !result.transitTime.isFinite) {
       return const _RiseSetEvent(transitTime: 0, formatted: '—');
     }
 

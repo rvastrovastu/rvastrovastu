@@ -45,7 +45,16 @@ with their email first.
    supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_...
    ```
 
-5. When you go live, repeat steps 2–4 with live keys.
+5. When you go live, repeat steps 2–4 with live keys (`sk_live_…` and the
+   live endpoint's `whsec_…`). The live endpoint needs every event the
+   webhook handles: `checkout.session.completed`,
+   `checkout.session.async_payment_succeeded`,
+   `identity.verification_session.processing`,
+   `identity.verification_session.verified`,
+   `identity.verification_session.requires_input`,
+   `identity.verification_session.canceled`. Connect's `account.updated`
+   goes on a second live endpoint that listens to **connected accounts**;
+   put its secret in `STRIPE_CONNECT_WEBHOOK_SECRET`.
 
 Optional secrets:
 

@@ -17,14 +17,14 @@ import '../panchang/presentation/utils/panchang_localization.dart';
 import '../rashifal/domain/rashifal.dart';
 import '../rashifal/presentation/rashifal_providers.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
+import '../../core/config/app_edition.dart';
 
 /// Names shared with the native widgets (iOS kind, Android provider) and
 /// the App Group the iOS widget reads from.
 abstract final class TodayWidgetIds {
   static const appGroup = 'group.com.rvastrovastu.rvAstroVastu';
   static const iOSKind = 'TodayWidget';
-  static const androidProvider =
-      'com.rvastrovastu.app.TodayWidgetProvider';
+  static const androidProvider = 'com.rvastrovastu.app.TodayWidgetProvider';
 }
 
 /// One day as the widget shows it; every string already localized.
@@ -128,19 +128,19 @@ class TodayWidgetSync {
     }
 
     int? sign;
-    try {
-      sign = await ref.read(userMoonSignProvider.future);
-    } catch (error, stack) {
-      Telemetry.recordError(error, stack, reason: 'widget_moon_sign');
+    if (!AppEdition.pooja) {
+      try {
+        sign = await ref.read(userMoonSignProvider.future);
+      } catch (error, stack) {
+        Telemetry.recordError(error, stack, reason: 'widget_moon_sign');
+      }
     }
     final skies = sign == null
         ? null
-        : await ref
-              .read(skyRepositoryProvider)
-              .snapshots([
-                for (var i = 0; i < days; i++)
-                  DateTime(today.year, today.month, today.day + i, 12),
-              ]);
+        : await ref.read(skyRepositoryProvider).snapshots([
+            for (var i = 0; i < days; i++)
+              DateTime(today.year, today.month, today.day + i, 12),
+          ]);
 
     final repository = ref.read(dailyPanchangRepositoryProvider);
     final entries = <TodayWidgetDay>[];

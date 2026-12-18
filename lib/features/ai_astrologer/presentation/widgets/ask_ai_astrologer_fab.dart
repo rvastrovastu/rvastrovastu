@@ -1,10 +1,13 @@
 // lib/features/ai_astrologer/presentation/widgets/ask_ai_astrologer_fab.dart
 //
-// Round floating "Ask AI" button with a gold-to-lilac glow. Opens the AI chat at /ask.
+// Round floating "Consult Astro" button with a gold-to-lilac glow. Opens
+// Book a consultation at /consult, where families pick an astrologer or
+// pandit. The AI chat stays in the quick actions and the menu.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class AskAiAstrologerFab extends StatelessWidget {
@@ -13,7 +16,7 @@ class AskAiAstrologerFab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Ask AI Astrologer',
+      message: context.l10n.fabConsultTooltip,
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
@@ -30,7 +33,7 @@ class AskAiAstrologerFab extends StatelessWidget {
           shape: const CircleBorder(),
           child: InkWell(
             customBorder: const CircleBorder(),
-            onTap: () => context.push('/ask'),
+            onTap: () => context.go('/consult'),
             child: Ink(
               width: 68,
               height: 68,
@@ -42,17 +45,29 @@ class AskAiAstrologerFab extends StatelessWidget {
                   end: Alignment.bottomRight,
                 ),
               ),
-              child: const Column(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.auto_awesome, color: AppColors.onPrimary, size: 22),
-                  SizedBox(height: 2),
-                  Text(
-                    'Ask AI',
-                    style: TextStyle(
-                      color: AppColors.onPrimary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
+                  const Icon(
+                    Icons.support_agent_rounded,
+                    color: AppColors.onPrimary,
+                    size: 22,
+                  ),
+                  const SizedBox(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text(
+                      context.l10n.fabConsultAstro,
+                      key: const ValueKey('fabConsultAstro'),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppColors.onPrimary,
+                        fontSize: 10,
+                        height: 1.05,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ],

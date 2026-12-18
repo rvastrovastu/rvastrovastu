@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,9 +7,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/web/install_app.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../membership/domain/legal_links.dart';
+import 'install_app_sheet.dart';
 
 /// Support address shown in the menu.
 const supportEmail = 'rvastrovastu@gmail.com';
@@ -66,10 +69,7 @@ class AppDrawer extends ConsumerWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _Header(
-            appName: l10n.appName,
-            tagline: l10n.authTagline,
-          ),
+          _Header(appName: l10n.appName, tagline: l10n.authTagline),
           if (auth.isAvailable)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
@@ -88,6 +88,12 @@ class AppDrawer extends ConsumerWidget {
             tab: true,
           ),
           item(Icons.calendar_month, l10n.muhuratPlannerTitle, '/muhurat'),
+          item(
+            Icons.event_available_outlined,
+            l10n.muhuratWizardTitle,
+            '/muhurat-finder',
+          ),
+          item(Icons.history_rounded, l10n.pastDaysTitle, '/past-days'),
           item(Icons.public_rounded, l10n.gocharTitle, '/gochar'),
           item(Icons.forum_outlined, l10n.aiTitle, '/ask'),
           item(
@@ -96,6 +102,8 @@ class AppDrawer extends ConsumerWidget {
             '/consult',
             tab: true,
           ),
+          item(Icons.temple_hindu_outlined, l10n.panditBookTitle, '/pandit'),
+          item(Icons.handshake_outlined, l10n.partnerMenu, '/partner'),
           section(l10n.menuSectionCharts),
           item(Icons.auto_awesome, l10n.homeMyKundali, '/kundali', tab: true),
           item(Icons.shield_moon_outlined, l10n.doshaCheckTitle, '/dosha'),
@@ -122,18 +130,34 @@ class AppDrawer extends ConsumerWidget {
           ),
           section(l10n.menuSectionYou),
           item(Icons.people_outline, l10n.homeBirthProfile, '/saved-profiles'),
-          item(
-            Icons.notifications_active_outlined,
-            l10n.remindersTitle,
-            '/reminders',
-          ),
+          // Phone notifications only; browsers can't schedule them.
+          if (!kIsWeb)
+            item(
+              Icons.notifications_active_outlined,
+              l10n.remindersTitle,
+              '/reminders',
+            ),
           item(Icons.language, l10n.homeLanguage, '/language?edit=true'),
-          item(
-            Icons.workspace_premium_rounded,
-            l10n.premiumTitle,
-            '/premium',
-          ),
+          item(Icons.workspace_premium_rounded, l10n.premiumTitle, '/premium'),
           item(Icons.account_circle_outlined, l10n.accountTitle, '/account'),
+          // In a browser only: put the web app on the home screen, or get
+          // the Google Play app.
+          if (kIsWeb && canOfferInstall)
+            ListTile(
+              key: const ValueKey('menuInstallApp'),
+              dense: true,
+              leading: const Icon(
+                Icons.install_mobile_rounded,
+                color: AppColors.primary,
+                size: 22,
+              ),
+              title: Text(
+                l10n.installAppTitle,
+                style: theme.textTheme.bodyLarge,
+              ),
+              subtitle: Text(l10n.installAppMenuSubtitle),
+              onTap: () => openInstallApp(context),
+            ),
           section(l10n.menuSectionHelp),
           ListTile(
             dense: true,

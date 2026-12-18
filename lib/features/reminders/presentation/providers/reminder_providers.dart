@@ -34,7 +34,10 @@ import '../../data/local_notification_service.dart';
 import '../../data/reminder_settings_storage.dart';
 import '../../domain/entities/reminder_settings.dart';
 import '../../domain/usecases/plan_reminders.dart';
+import '../../../../pooja/pooja_text.dart';
+import '../../../../pooja/sky/sky_providers.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/dasha_birth_instant.dart';
+import '../../../../core/config/app_edition.dart';
 
 final reminderSettingsStorageProvider = Provider<ReminderSettingsStorage>(
   (ref) => const ReminderSettingsStorage(),
@@ -107,7 +110,12 @@ class ReminderScheduler {
   }
 
   Future<void> _sync() async {
-    final settings = await ref.read(reminderSettingsStorageProvider).load();
+    final saved = await ref.read(reminderSettingsStorageProvider).load();
+    // The App Store pooja app has no chart reminders: the morning
+    // Panchang, festivals, vrats and plain planet sign changes.
+    final settings = AppEdition.pooja
+        ? saved.copyWith(checkInEnabled: false, dashaEnabled: false)
+        : saved;
 
     // Never touch the plugin before the user has made a choice.
     if (!settings.configured) return;
@@ -157,9 +165,11 @@ class ReminderScheduler {
       debugPrint('[REMINDERS] festival calendar unavailable: $error');
     }
 
-    final transitAlerts = settings.transitsEnabled
-        ? await _transitAlerts(location)
-        : const <TransitAlert>[];
+    final transitAlerts = !settings.transitsEnabled
+        ? const <TransitAlert>[]
+        : AppEdition.pooja
+        ? await _skyAlerts(location)
+        : await _transitAlerts(location);
 
     final dashaChanges = settings.dashaEnabled
         ? await _dashaChanges(location, now)
@@ -181,7 +191,9 @@ class ReminderScheduler {
     // The user's own daily Rashifal for each morning, when there is a
     // profile.
     final rashifal = <DateTime, Rashifal>{};
-    if (settings.morningEnabled && panchangDays.isNotEmpty) {
+    if (!AppEdition.pooja &&
+        settings.morningEnabled &&
+        panchangDays.isNotEmpty) {
       try {
         final sign = await ref.read(userMoonSignProvider.future);
         if (sign != null) {
@@ -201,7 +213,7 @@ class ReminderScheduler {
 
     // The user's own morning briefing: their reading, best hour, today's
     // small remedy and Rahu Kaal.
-    final personal = settings.morningEnabled
+    final personal = settings.morningEnabled && !AppEdition.pooja
         ? await _personalBriefings(
             l10n,
             location,
@@ -241,9 +253,7 @@ class ReminderScheduler {
       if (profile == null || kundali == null) return const [];
 
       final timeline = ref.read(
-        dashaTimelineProvider(
-          dashaBirthDataFor(profile, kundali),
-        ),
+        dashaTimelineProvider(dashaBirthDataFor(profile, kundali)),
       );
       final limit = now.add(PlanReminders.transitHorizon);
 
@@ -308,9 +318,7 @@ class ReminderScheduler {
       final moons = ref.read(moonRepositoryProvider);
       final sunTimes = ref.read(sunTimesRepositoryProvider);
       final timeline = ref.read(
-        dashaTimelineProvider(
-          dashaBirthDataFor(profile, kundali),
-        ),
+        dashaTimelineProvider(dashaBirthDataFor(profile, kundali)),
       );
       final birthNakshatra = nakshatraIndexOf(kundali.moonLongitude);
       final clock = DateFormat.jm(l10n.localeName);
@@ -425,9 +433,9 @@ class ReminderScheduler {
       if (report == null) return const [];
       var premium = false;
       try {
-        premium = (await ref.read(membershipProvider.future)).canUse(
-          PremiumFeature.transitAlerts,
-        );
+        premium = (await ref.read(
+          membershipProvider.future,
+        )).canUse(PremiumFeature.transitAlerts);
       } catch (_) {}
       return [
         for (final i in report.upcoming)
@@ -436,6 +444,34 @@ class ReminderScheduler {
       ];
     } catch (error) {
       debugPrint('[REMINDERS] transits unavailable: $error');
+      return const [];
+    }
+  }
+
+  /// The App Store pooja app: every graha but the Moon moving into a new
+  /// sign in the next 45 days, as facts (no reading from the user's chart).
+  Future<List<TransitAlert>> _skyAlerts(tz.Location location) async {
+    try {
+      final facts = await calculateSkyFacts(
+        DateTime.now().toUtc(),
+        upcomingDays: 45,
+      );
+      return [
+        for (final c in facts.upcoming)
+          () {
+            final local = tz.TZDateTime.from(c.at, location);
+            return TransitAlert(
+              planet: c.planet.key,
+              signIndex: c.to,
+              houseFromMoon: 0,
+              favourable: true,
+              date: DateTime(local.year, local.month, local.day),
+              exact: local,
+            );
+          }(),
+      ];
+    } catch (error) {
+      debugPrint('[REMINDERS] sky alerts unavailable: $error');
       return const [];
     }
   }
@@ -508,6 +544,18 @@ class ReminderScheduler {
         final t = reminder.transit!;
         final planet = l10n.planetName(t.planet);
         final sign = l10n.rashiName(zodiacSigns[t.signIndex]);
+        if (t.exact case final exact?) {
+          final text = PoojaText.forLanguage(l10n.localeName);
+          return NotificationRequest(
+            id: reminder.id,
+            at: at,
+            isDaily: false,
+            title: text.skyEnters(planet: planet, sign: sign),
+            body: text.skyNotifyBody(
+              time: DateFormat.jm(l10n.localeName).format(exact),
+            ),
+          );
+        }
         return NotificationRequest(
           id: reminder.id,
           at: at,
