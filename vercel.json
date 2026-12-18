@@ -2,5 +2,8 @@
   "framework": null,
   "installCommand": "echo skip",
   "buildCommand": "echo skip",
-  "outputDirectory": "legal"
+  "outputDirectory": "legal",
+  "git": {
+    "deploymentEnabled": false
+  }
 }
