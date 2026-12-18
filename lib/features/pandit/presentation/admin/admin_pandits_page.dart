@@ -62,7 +62,9 @@ class AdminPanditsPage extends ConsumerWidget {
                     ? null
                     : FilledButton(
                         key: const ValueKey('admin_sign_in'),
-                        onPressed: () => context.push('/account'),
+                        onPressed: () => context.push(
+                          '/account?next=${Uri.encodeComponent('/admin/pandits')}',
+                        ),
                         child: Text(l10n.authSignIn),
                       ),
               ),
