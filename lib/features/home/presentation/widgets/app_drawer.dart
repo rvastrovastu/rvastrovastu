@@ -11,6 +11,7 @@ import '../../../../core/web/install_app.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../membership/domain/legal_links.dart';
+import '../../../pandit/presentation/pandit_providers.dart';
 import 'install_app_sheet.dart';
 
 /// Support address shown in the menu.
@@ -28,6 +29,8 @@ class AppDrawer extends ConsumerWidget {
     // Rebuild on sign-in and sign-out.
     ref.watch(authUserIdProvider);
     final auth = ref.watch(authServiceProvider);
+    final isAdmin =
+        !auth.isAnonymous && (ref.watch(isAppAdminProvider).value ?? false);
 
     void open(String route, {bool tab = false}) {
       final router = GoRouter.of(context);
@@ -140,6 +143,14 @@ class AppDrawer extends ConsumerWidget {
           item(Icons.language, l10n.homeLanguage, '/language?edit=true'),
           item(Icons.workspace_premium_rounded, l10n.premiumTitle, '/premium'),
           item(Icons.account_circle_outlined, l10n.accountTitle, '/account'),
+          // Only for accounts listed in app_admins: approve pandits, settle
+          // problems and confirm commission.
+          if (isAdmin)
+            item(
+              Icons.admin_panel_settings_outlined,
+              l10n.adminTitle,
+              '/admin/pandits',
+            ),
           // In a browser only: put the web app on the home screen, or get
           // the Google Play app.
           if (kIsWeb && canOfferInstall)

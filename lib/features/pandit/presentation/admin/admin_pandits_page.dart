@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
@@ -75,6 +76,21 @@ class AdminPanditsPage extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.adminTitle),
+          actions: [
+            IconButton(
+              key: const ValueKey('admin_sign_out'),
+              tooltip: l10n.accountSignOut,
+              icon: const Icon(Icons.logout_rounded),
+              onPressed: () async {
+                await ref.read(authServiceProvider).signOutToGuest();
+                // Birth profiles stay on the device, as on the Account page.
+                ref
+                  ..invalidate(birthProfilesProvider)
+                  ..invalidate(birthProfileProvider);
+                if (context.mounted) context.go('/home');
+              },
+            ),
+          ],
           bottom: TabBar(
             isScrollable: true,
             tabs: [
