@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../data/pandit_repository.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
@@ -45,13 +47,24 @@ class AdminPanditsPage extends ConsumerWidget {
     final l10n = context.l10n;
     final isAdmin = ref.watch(isAppAdminProvider);
     if (isAdmin.value != true) {
+      // Guests (and anyone not signed in with email) get a way to sign in
+      // here; the admin check re-runs when the account changes.
+      ref.watch(authUserIdProvider);
+      final signedIn = ref.watch(authServiceProvider).isSignedInAccount;
       return Scaffold(
         appBar: AppBar(title: Text(l10n.adminTitle)),
         body: isAdmin.isLoading
             ? const Center(child: CircularProgressIndicator())
             : PanditMessage(
                 icon: Icons.lock_outline_rounded,
-                text: l10n.adminOnly,
+                text: signedIn ? l10n.adminOnly : l10n.partnerSignInNeeded,
+                action: signedIn
+                    ? null
+                    : FilledButton(
+                        key: const ValueKey('admin_sign_in'),
+                        onPressed: () => context.push('/account'),
+                        child: Text(l10n.authSignIn),
+                      ),
               ),
       );
     }
