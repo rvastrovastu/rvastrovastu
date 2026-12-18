@@ -204,8 +204,9 @@ class _Tile extends StatelessWidget {
                   children: [
                     art,
                     if (done)
+                      // Bottom corner, so the tick never covers the art.
                       const PositionedDirectional(
-                        top: -2,
+                        bottom: -2,
                         end: -6,
                         child: CircleAvatar(
                           radius: 9,
