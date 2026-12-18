@@ -43,9 +43,28 @@ Deno.serve(async (req) => {
   // Pandits in India are paid by families directly (UPI), not through Stripe.
   if (pandit.country === "IN") return json({ error: "not_available_in_country" }, 409);
 
+  // An account made with the test key does not exist for the live key
+  // (and the other way round). Forget it so the pandit onboards again.
+  function missing(e: unknown) {
+    const err = e as { code?: string; statusCode?: number };
+    return err?.code === "resource_missing" || err?.statusCode === 404;
+  }
+  async function forgetAccount() {
+    await db.from("pandits")
+      .update({ stripe_account_id: null, payouts_enabled: false })
+      .eq("id", pandit.id);
+  }
+
   async function refresh(accountId: string) {
     // v1 reads work for v2 accounts too.
-    const account = await pay!.accounts.retrieve(accountId);
+    let account;
+    try {
+      account = await pay!.accounts.retrieve(accountId);
+    } catch (e) {
+      if (!missing(e)) throw e;
+      await forgetAccount();
+      return false;
+    }
     const ready = canReceivePayouts(account);
     await db.from("pandits").update({ payouts_enabled: ready }).eq("id", pandit.id);
     return ready;
@@ -53,7 +72,16 @@ Deno.serve(async (req) => {
 
   try {
     if (action === "onboard") {
-      let accountId: string = pandit.stripe_account_id;
+      let accountId: string | null = pandit.stripe_account_id;
+      if (accountId) {
+        try {
+          await pay!.accounts.retrieve(accountId);
+        } catch (e) {
+          if (!missing(e)) throw e;
+          await forgetAccount();
+          accountId = null;
+        }
+      }
       if (!accountId) {
         const account = await stripeV2<{ id: string }>("/v2/core/accounts", {
           contact_email: pandit.email ?? user.email ?? undefined,
