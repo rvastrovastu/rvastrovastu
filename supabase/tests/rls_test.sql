@@ -789,6 +789,24 @@ do $$ begin
     if (select address_status from public.pandits) <> 'submitted' then
         raise exception 'ID upload not recorded';
     end if;
+    -- India: a selfie goes with the ID before the application can go in.
+    begin
+        perform public.pandit_submit_application();
+        raise exception 'submitted without a selfie';
+    exception when invalid_parameter_value then
+        if sqlerrm <> 'incomplete:identity' then raise; end if;
+    end;
+    begin
+        perform public.pandit_submit_id_selfie('55555555-5555-5555-5555-555555555555/selfie.jpg');
+        raise exception 'selfie from another folder accepted';
+    exception when invalid_parameter_value then null;
+    end;
+    begin
+        update public.pandits set id_selfie_path = '77777777-7777-7777-7777-777777777777/x.jpg';
+        raise exception 'pandit wrote the selfie path directly';
+    exception when insufficient_privilege then null;
+    end;
+    perform public.pandit_submit_id_selfie('77777777-7777-7777-7777-777777777777/selfie-1.jpg');
     -- No UPI ID yet: can't be submitted.
     begin
         perform public.pandit_submit_application();
