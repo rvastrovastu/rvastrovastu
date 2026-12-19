@@ -8912,4 +8912,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'மேலே உள்ள அனைத்தும்';
+
+  @override
+  String get adminReinstate => 'மீண்டும் செயல்படுத்து';
+
+  @override
+  String get adminSendToReview => 'மீண்டும் சரிபார்ப்புக்கு அனுப்பு';
+
+  @override
+  String get adminNotReady => 'இப்போது ஒப்புதல் அளிக்க முடியாது: விண்ணப்பம் சமர்ப்பிக்கப்பட்டு, அடையாள அட்டையும் முகவரியும் சரிபார்க்கப்பட்டிருக்க வேண்டும்.';
 }

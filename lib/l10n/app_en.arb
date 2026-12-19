@@ -4386,5 +4386,8 @@
   "adminAltContact": "Also: {contact}",
   "@adminAltContact": {"placeholders": {"contact": {"type": "String"}}},
   "adminViewSelfie": "View selfie",
-  "joinWhereAll": "All of the above"
+  "joinWhereAll": "All of the above",
+  "adminReinstate": "Reinstate",
+  "adminSendToReview": "Send back for review",
+  "adminNotReady": "Can't approve yet: the application must be submitted, and the ID and address verified."
 }

@@ -1649,5 +1649,8 @@
   "joinSelfieRequired": "Añade una selfie después de la foto de tu identificación",
   "adminAltContact": "También: {contact}",
   "adminViewSelfie": "Ver selfie",
-  "joinWhereAll": "Todas las anteriores"
+  "joinWhereAll": "Todas las anteriores",
+  "adminReinstate": "Reactivar",
+  "adminSendToReview": "Devolver a revisión",
+  "adminNotReady": "Aún no se puede aprobar: la solicitud debe estar enviada y la identificación y la dirección verificadas."
 }

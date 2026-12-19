@@ -1649,5 +1649,8 @@
   "joinSelfieRequired": "దయచేసి ఐడీ ఫోటో తర్వాత ఒక సెల్ఫీ జోడించండి",
   "adminAltContact": "మరో సంప్రదింపు: {contact}",
   "adminViewSelfie": "సెల్ఫీ చూడండి",
-  "joinWhereAll": "పైవన్నీ"
+  "joinWhereAll": "పైవన్నీ",
+  "adminReinstate": "మళ్లీ సక్రియం చేయండి",
+  "adminSendToReview": "మళ్లీ పరిశీలనకు పంపండి",
+  "adminNotReady": "ఇంకా ఆమోదించలేరు: దరఖాస్తు సమర్పించి ఉండాలి, ఐడీ మరియు చిరునామా ధృవీకరించబడి ఉండాలి."
 }

@@ -8816,4 +8816,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'పైవన్నీ';
+
+  @override
+  String get adminReinstate => 'మళ్లీ సక్రియం చేయండి';
+
+  @override
+  String get adminSendToReview => 'మళ్లీ పరిశీలనకు పంపండి';
+
+  @override
+  String get adminNotReady => 'ఇంకా ఆమోదించలేరు: దరఖాస్తు సమర్పించి ఉండాలి, ఐడీ మరియు చిరునామా ధృవీకరించబడి ఉండాలి.';
 }

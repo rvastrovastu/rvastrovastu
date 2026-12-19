@@ -8789,4 +8789,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'ऊपर दिए सभी';
+
+  @override
+  String get adminReinstate => 'फिर से चालू करें';
+
+  @override
+  String get adminSendToReview => 'दोबारा जाँच के लिए भेजें';
+
+  @override
+  String get adminNotReady => 'अभी मंज़ूरी नहीं दे सकते: आवेदन जमा होना चाहिए और आईडी व पता सत्यापित होने चाहिए।';
 }

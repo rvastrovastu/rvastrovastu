@@ -1649,5 +1649,8 @@
   "joinSelfieRequired": "कृपया ओळखपत्राच्या फोटोनंतर एक सेल्फी जोडा",
   "adminAltContact": "दुसरा संपर्क: {contact}",
   "adminViewSelfie": "सेल्फी पाहा",
-  "joinWhereAll": "वरील सर्व"
+  "joinWhereAll": "वरील सर्व",
+  "adminReinstate": "पुन्हा सुरू करा",
+  "adminSendToReview": "पुन्हा तपासणीसाठी पाठवा",
+  "adminNotReady": "अजून मंजुरी देता येत नाही: अर्ज सादर झालेला असावा आणि ओळखपत्र व पत्ता पडताळलेले असावेत."
 }

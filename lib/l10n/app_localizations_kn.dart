@@ -8813,4 +8813,13 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'ಮೇಲಿನ ಎಲ್ಲವೂ';
+
+  @override
+  String get adminReinstate => 'ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ';
+
+  @override
+  String get adminSendToReview => 'ಮತ್ತೆ ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿ';
+
+  @override
+  String get adminNotReady => 'ಇನ್ನೂ ಅನುಮೋದಿಸಲಾಗದು: ಅರ್ಜಿ ಸಲ್ಲಿಸಿರಬೇಕು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ ಹಾಗೂ ವಿಳಾಸ ಪರಿಶೀಲನೆಯಾಗಿರಬೇಕು.';
 }

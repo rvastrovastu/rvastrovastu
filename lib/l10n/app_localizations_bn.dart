@@ -8770,4 +8770,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'উপরের সবগুলো';
+
+  @override
+  String get adminReinstate => 'আবার চালু করুন';
+
+  @override
+  String get adminSendToReview => 'আবার যাচাইয়ের জন্য পাঠান';
+
+  @override
+  String get adminNotReady => 'এখনও অনুমোদন দেওয়া যাবে না: আবেদন জমা দিতে হবে এবং পরিচয়পত্র ও ঠিকানা যাচাই হতে হবে।';
 }

@@ -8914,4 +8914,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'Todas las anteriores';
+
+  @override
+  String get adminReinstate => 'Reactivar';
+
+  @override
+  String get adminSendToReview => 'Devolver a revisión';
+
+  @override
+  String get adminNotReady => 'Aún no se puede aprobar: la solicitud debe estar enviada y la identificación y la dirección verificadas.';
 }

@@ -8890,4 +8890,13 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'മുകളിലുള്ളവയെല്ലാം';
+
+  @override
+  String get adminReinstate => 'വീണ്ടും സജീവമാക്കുക';
+
+  @override
+  String get adminSendToReview => 'വീണ്ടും പരിശോധനയ്ക്ക് അയയ്ക്കുക';
+
+  @override
+  String get adminNotReady => 'ഇപ്പോൾ അംഗീകരിക്കാൻ കഴിയില്ല: അപേക്ഷ സമർപ്പിച്ചിരിക്കണം, ഐഡിയും വിലാസവും പരിശോധിച്ചിരിക്കണം.';
 }

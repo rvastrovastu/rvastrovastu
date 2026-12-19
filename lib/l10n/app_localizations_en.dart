@@ -8859,4 +8859,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'All of the above';
+
+  @override
+  String get adminReinstate => 'Reinstate';
+
+  @override
+  String get adminSendToReview => 'Send back for review';
+
+  @override
+  String get adminNotReady => 'Can\'t approve yet: the application must be submitted, and the ID and address verified.';
 }

@@ -8796,4 +8796,13 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'ਉੱਪਰ ਦਿੱਤੇ ਸਾਰੇ';
+
+  @override
+  String get adminReinstate => 'ਮੁੜ ਚਾਲੂ ਕਰੋ';
+
+  @override
+  String get adminSendToReview => 'ਮੁੜ ਜਾਂਚ ਲਈ ਭੇਜੋ';
+
+  @override
+  String get adminNotReady => 'ਅਜੇ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦੇ ਸਕਦੇ: ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਆਈਡੀ ਤੇ ਪਤਾ ਪ੍ਰਮਾਣਿਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';
 }

@@ -1639,5 +1639,8 @@
   "joinSelfieRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਈਡੀ ਫੋਟੋ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸੈਲਫੀ ਜੋੜੋ",
   "adminAltContact": "ਦੂਜਾ ਸੰਪਰਕ: {contact}",
   "adminViewSelfie": "ਸੈਲਫੀ ਵੇਖੋ",
-  "joinWhereAll": "ਉੱਪਰ ਦਿੱਤੇ ਸਾਰੇ"
+  "joinWhereAll": "ਉੱਪਰ ਦਿੱਤੇ ਸਾਰੇ",
+  "adminReinstate": "ਮੁੜ ਚਾਲੂ ਕਰੋ",
+  "adminSendToReview": "ਮੁੜ ਜਾਂਚ ਲਈ ਭੇਜੋ",
+  "adminNotReady": "ਅਜੇ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦੇ ਸਕਦੇ: ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਆਈਡੀ ਤੇ ਪਤਾ ਪ੍ਰਮਾਣਿਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।"
 }
