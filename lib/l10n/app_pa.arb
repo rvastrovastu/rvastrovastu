@@ -1624,5 +1624,19 @@
   "todayAddWidget": "ਵਿਜੇਟ ਜੋੜੋ",
   "todayWidgetBody": "ਐਪ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਅੱਜ ਦੀ ਤਿਥੀ, ਰਾਹੂ ਕਾਲ ਅਤੇ ਅਭਿਜੀਤ ਵੇਖੋ।",
   "todayWidgetPin": "ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ",
-  "todayWidgetSteps": "ਜਾਂ ਆਪ: ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਖਾਲੀ ਥਾਂ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿਜੇਟ 'ਤੇ ਟੈਪ ਕਰੋ, RV Astro Vastu ਲੱਭੋ ਅਤੇ ਵਿਜੇਟ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਖਿੱਚ ਲਿਆਓ।"
+  "todayWidgetSteps": "ਜਾਂ ਆਪ: ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਖਾਲੀ ਥਾਂ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿਜੇਟ 'ਤੇ ਟੈਪ ਕਰੋ, RV Astro Vastu ਲੱਭੋ ਅਤੇ ਵਿਜੇਟ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਖਿੱਚ ਲਿਆਓ।",
+  "joinAltPhone": "ਦੂਜਾ ਮੋਬਾਈਲ ਨੰਬਰ (ਵਿਕਲਪਿਕ)",
+  "joinAltEmail": "ਦੂਜੀ ਈਮੇਲ (ਵਿਕਲਪਿਕ)",
+  "joinAltEmailInvalid": "ਸਹੀ ਈਮੇਲ ਪਤਾ ਲਿਖੋ",
+  "joinWhere": "ਤੁਸੀਂ ਪੂਜਾ ਕਿੱਥੇ ਕਰਦੇ ਹੋ?",
+  "joinWhereHome": "ਪਰਿਵਾਰ ਦੇ ਘਰ",
+  "joinWhereOnline": "ਔਨਲਾਈਨ (ਵੀਡੀਓ ਕਾਲ)",
+  "joinWhereRequired": "ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚੁਣੋ: ਘਰ ਜਾਂ ਔਨਲਾਈਨ",
+  "joinSelfieNote": "ਹੁਣ ਇੱਕ ਸੈਲਫੀ ਲਓ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਡਾ ਚਿਹਰਾ ਤੁਹਾਡੀ ਆਈਡੀ ਨਾਲ ਮਿਲਾ ਸਕੀਏ। ਚੰਗੀ ਰੋਸ਼ਨੀ ਵਿੱਚ, ਐਨਕ ਜਾਂ ਟੋਪੀ ਤੋਂ ਬਿਨਾਂ ਕੈਮਰੇ ਵੱਲ ਦੇਖੋ।",
+  "joinSelfieTake": "ਸੈਲਫੀ ਲਓ",
+  "joinSelfieAgain": "ਸੈਲਫੀ ਦੁਬਾਰਾ ਲਓ",
+  "joinSelfieUploaded": "ਸੈਲਫੀ ਜੋੜੀ ਗਈ",
+  "joinSelfieRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਈਡੀ ਫੋਟੋ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸੈਲਫੀ ਜੋੜੋ",
+  "adminAltContact": "ਦੂਜਾ ਸੰਪਰਕ: {contact}",
+  "adminViewSelfie": "ਸੈਲਫੀ ਵੇਖੋ"
 }

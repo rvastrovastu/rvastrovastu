@@ -8724,4 +8724,48 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'અથવા જાતે: હોમ સ્ક્રીન પર ખાલી જગ્યા દબાવી રાખો, વિજેટ પર ટેપ કરો, RV Astro Vastu શોધો અને વિજેટ હોમ સ્ક્રીન પર ખેંચો.';
+
+  @override
+  String get joinAltPhone => 'બીજો મોબાઇલ નંબર (વૈકલ્પિક)';
+
+  @override
+  String get joinAltEmail => 'બીજો ઇમેઇલ (વૈકલ્પિક)';
+
+  @override
+  String get joinAltEmailInvalid => 'સાચું ઇમેઇલ સરનામું લખો';
+
+  @override
+  String get joinWhere => 'તમે પૂજા ક્યાં કરો છો?';
+
+  @override
+  String get joinWhereHome => 'પરિવારના ઘરે';
+
+  @override
+  String get joinWhereOnline => 'ઓનલાઇન (વિડિઓ કૉલ)';
+
+  @override
+  String get joinWhereRequired => 'ઓછામાં ઓછું એક પસંદ કરો: ઘરે અથવા ઓનલાઇન';
+
+  @override
+  String get joinSelfieNote => 'હવે એક સેલ્ફી લો, જેથી અમે તમારો ચહેરો તમારા ઓળખપત્ર સાથે મેળવી શકીએ. સારા પ્રકાશમાં, ચશ્મા કે ટોપી વગર કૅમેરા સામે જુઓ.';
+
+  @override
+  String get joinSelfieTake => 'સેલ્ફી લો';
+
+  @override
+  String get joinSelfieAgain => 'સેલ્ફી ફરીથી લો';
+
+  @override
+  String get joinSelfieUploaded => 'સેલ્ફી ઉમેરાઈ';
+
+  @override
+  String get joinSelfieRequired => 'કૃપા કરીને ઓળખપત્રના ફોટા પછી એક સેલ્ફી ઉમેરો';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'બીજો સંપર્ક: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'સેલ્ફી જુઓ';
 }

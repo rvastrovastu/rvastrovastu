@@ -8749,4 +8749,48 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'ਜਾਂ ਆਪ: ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਖਾਲੀ ਥਾਂ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿਜੇਟ \'ਤੇ ਟੈਪ ਕਰੋ, RV Astro Vastu ਲੱਭੋ ਅਤੇ ਵਿਜੇਟ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਖਿੱਚ ਲਿਆਓ।';
+
+  @override
+  String get joinAltPhone => 'ਦੂਜਾ ਮੋਬਾਈਲ ਨੰਬਰ (ਵਿਕਲਪਿਕ)';
+
+  @override
+  String get joinAltEmail => 'ਦੂਜੀ ਈਮੇਲ (ਵਿਕਲਪਿਕ)';
+
+  @override
+  String get joinAltEmailInvalid => 'ਸਹੀ ਈਮੇਲ ਪਤਾ ਲਿਖੋ';
+
+  @override
+  String get joinWhere => 'ਤੁਸੀਂ ਪੂਜਾ ਕਿੱਥੇ ਕਰਦੇ ਹੋ?';
+
+  @override
+  String get joinWhereHome => 'ਪਰਿਵਾਰ ਦੇ ਘਰ';
+
+  @override
+  String get joinWhereOnline => 'ਔਨਲਾਈਨ (ਵੀਡੀਓ ਕਾਲ)';
+
+  @override
+  String get joinWhereRequired => 'ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚੁਣੋ: ਘਰ ਜਾਂ ਔਨਲਾਈਨ';
+
+  @override
+  String get joinSelfieNote => 'ਹੁਣ ਇੱਕ ਸੈਲਫੀ ਲਓ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਡਾ ਚਿਹਰਾ ਤੁਹਾਡੀ ਆਈਡੀ ਨਾਲ ਮਿਲਾ ਸਕੀਏ। ਚੰਗੀ ਰੋਸ਼ਨੀ ਵਿੱਚ, ਐਨਕ ਜਾਂ ਟੋਪੀ ਤੋਂ ਬਿਨਾਂ ਕੈਮਰੇ ਵੱਲ ਦੇਖੋ।';
+
+  @override
+  String get joinSelfieTake => 'ਸੈਲਫੀ ਲਓ';
+
+  @override
+  String get joinSelfieAgain => 'ਸੈਲਫੀ ਦੁਬਾਰਾ ਲਓ';
+
+  @override
+  String get joinSelfieUploaded => 'ਸੈਲਫੀ ਜੋੜੀ ਗਈ';
+
+  @override
+  String get joinSelfieRequired => 'ਕਿਰਪਾ ਕਰਕੇ ਆਈਡੀ ਫੋਟੋ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸੈਲਫੀ ਜੋੜੋ';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'ਦੂਜਾ ਸੰਪਰਕ: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'ਸੈਲਫੀ ਵੇਖੋ';
 }

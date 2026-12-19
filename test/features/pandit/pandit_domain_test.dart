@@ -242,6 +242,55 @@ void main() {
     );
   });
 
+  test('India: the identity step waits for a selfie after the ID photo', () {
+    PanditProfile india({String? selfie, IdStatus id = IdStatus.review}) =>
+        PanditProfile(
+          name: 'Pt',
+          phone: '9876543210',
+          zip: '',
+          pin: '411001',
+          country: PanditCountry.india,
+          languages: const ['hi'],
+          legalName: 'R S',
+          street: '1 MG Road',
+          training: 'family',
+          currentWork: 'independent',
+          referees: const [
+            Referee(name: 'a', phone: '1'),
+            Referee(name: 'b', phone: '2'),
+          ],
+          idStatus: id,
+          idDocPath: 'u/id-aadhaar-1.jpg',
+          idSelfiePath: selfie,
+          addressStatus: AddressStatus.submitted,
+        );
+    expect(india().nextStep, 5);
+    expect(india(selfie: 'u/selfie-1.jpg').nextStep, 7);
+    // Once the ID is accepted, no selfie is asked for.
+    expect(india(id: IdStatus.verified).nextStep, 7);
+  });
+
+  test('alternate contacts and where pandits perform poojas', () {
+    final p = PanditProfile.fromRow({
+      'display_name': 'Pt',
+      'phone': '1',
+      'zip': '75062',
+      'alt_phone': '+1 214 555 0100',
+      'alt_email': 'pt@example.com',
+      'offers_home': false,
+      'offers_online': true,
+    });
+    expect(p.altPhone, '+1 214 555 0100');
+    expect(p.altEmail, 'pt@example.com');
+    expect(p.offersHome, isFalse);
+    expect(p.offersOnline, isTrue);
+    expect(
+      PanditProfile.fromRow({'display_name': 'Pt', 'phone': '1', 'zip': '1'})
+          .offersHome,
+      isTrue,
+    );
+  });
+
   test('registration fields and verification read from the database row', () {
     final p = PanditProfile.fromRow({
       'id': 'p1',

@@ -8769,4 +8769,48 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'లేదా మీరే: హోమ్ స్క్రీన్‌పై ఖాళీ చోటును నొక్కి పట్టుకోండి, విడ్జెట్‌లు నొక్కండి, RV Astro Vastu కనుగొని విడ్జెట్‌ను హోమ్ స్క్రీన్‌పైకి లాగండి.';
+
+  @override
+  String get joinAltPhone => 'మరో మొబైల్ నంబర్ (ఐచ్ఛికం)';
+
+  @override
+  String get joinAltEmail => 'మరో ఇమెయిల్ (ఐచ్ఛికం)';
+
+  @override
+  String get joinAltEmailInvalid => 'సరైన ఇమెయిల్ చిరునామా ఇవ్వండి';
+
+  @override
+  String get joinWhere => 'మీరు పూజ ఎక్కడ చేస్తారు?';
+
+  @override
+  String get joinWhereHome => 'కుటుంబం ఇంట్లో';
+
+  @override
+  String get joinWhereOnline => 'ఆన్‌లైన్ (వీడియో కాల్)';
+
+  @override
+  String get joinWhereRequired => 'కనీసం ఒకటి ఎంచుకోండి: ఇంట్లో లేదా ఆన్‌లైన్';
+
+  @override
+  String get joinSelfieNote => 'ఇప్పుడు ఒక సెల్ఫీ తీయండి, మీ ముఖాన్ని మీ ఐడీతో సరిపోల్చడానికి. మంచి వెలుతురులో, కళ్లద్దాలు లేదా టోపీ లేకుండా కెమెరా వైపు చూడండి.';
+
+  @override
+  String get joinSelfieTake => 'సెల్ఫీ తీయండి';
+
+  @override
+  String get joinSelfieAgain => 'సెల్ఫీ మళ్లీ తీయండి';
+
+  @override
+  String get joinSelfieUploaded => 'సెల్ఫీ జోడించబడింది';
+
+  @override
+  String get joinSelfieRequired => 'దయచేసి ఐడీ ఫోటో తర్వాత ఒక సెల్ఫీ జోడించండి';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'మరో సంప్రదింపు: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'సెల్ఫీ చూడండి';
 }

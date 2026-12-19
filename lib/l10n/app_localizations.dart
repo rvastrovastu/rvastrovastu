@@ -11603,6 +11603,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.'**
   String get todayWidgetSteps;
+
+  /// No description provided for @joinAltPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate mobile number (optional)'**
+  String get joinAltPhone;
+
+  /// No description provided for @joinAltEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate email (optional)'**
+  String get joinAltEmail;
+
+  /// No description provided for @joinAltEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get joinAltEmailInvalid;
+
+  /// No description provided for @joinWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you perform poojas?'**
+  String get joinWhere;
+
+  /// No description provided for @joinWhereHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At the family\'s home'**
+  String get joinWhereHome;
+
+  /// No description provided for @joinWhereOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online (video call)'**
+  String get joinWhereOnline;
+
+  /// No description provided for @joinWhereRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one: at home or online'**
+  String get joinWhereRequired;
+
+  /// No description provided for @joinSelfieNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, take a selfie so we can match your face with your ID. Face the camera in good light, without glasses or a cap.'**
+  String get joinSelfieNote;
+
+  /// No description provided for @joinSelfieTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a selfie'**
+  String get joinSelfieTake;
+
+  /// No description provided for @joinSelfieAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the selfie again'**
+  String get joinSelfieAgain;
+
+  /// No description provided for @joinSelfieUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Selfie added'**
+  String get joinSelfieUploaded;
+
+  /// No description provided for @joinSelfieRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a selfie after your ID photo'**
+  String get joinSelfieRequired;
+
+  /// No description provided for @adminAltContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Also: {contact}'**
+  String adminAltContact(String contact);
+
+  /// No description provided for @adminViewSelfie.
+  ///
+  /// In en, this message translates to:
+  /// **'View selfie'**
+  String get adminViewSelfie;
 }
 
 class _AppLocalizationsDelegate

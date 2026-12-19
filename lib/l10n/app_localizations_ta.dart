@@ -8865,4 +8865,48 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'அல்லது நீங்களே: முகப்புத் திரையில் காலியான இடத்தை அழுத்திப் பிடியுங்கள், விட்ஜெட்கள் என்பதைத் தட்டி, RV Astro Vastu-ஐத் தேடி, விட்ஜெட்டை முகப்புத் திரைக்கு இழுத்து வையுங்கள்.';
+
+  @override
+  String get joinAltPhone => 'மற்றொரு மொபைல் எண் (விருப்பத்தேர்வு)';
+
+  @override
+  String get joinAltEmail => 'மற்றொரு மின்னஞ்சல் (விருப்பத்தேர்வு)';
+
+  @override
+  String get joinAltEmailInvalid => 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
+
+  @override
+  String get joinWhere => 'நீங்கள் பூஜையை எங்கே செய்கிறீர்கள்?';
+
+  @override
+  String get joinWhereHome => 'குடும்பத்தின் வீட்டில்';
+
+  @override
+  String get joinWhereOnline => 'ஆன்லைனில் (வீடியோ அழைப்பு)';
+
+  @override
+  String get joinWhereRequired => 'குறைந்தது ஒன்றைத் தேர்ந்தெடுக்கவும்: வீட்டில் அல்லது ஆன்லைனில்';
+
+  @override
+  String get joinSelfieNote => 'இப்போது ஒரு செல்ஃபி எடுக்கவும், உங்கள் முகத்தை உங்கள் அடையாள அட்டையுடன் பொருத்த. நல்ல வெளிச்சத்தில், கண்ணாடி அல்லது தொப்பி இல்லாமல் கேமராவைப் பாருங்கள்.';
+
+  @override
+  String get joinSelfieTake => 'செல்ஃபி எடுக்கவும்';
+
+  @override
+  String get joinSelfieAgain => 'செல்ஃபியை மீண்டும் எடுக்கவும்';
+
+  @override
+  String get joinSelfieUploaded => 'செல்ஃபி சேர்க்கப்பட்டது';
+
+  @override
+  String get joinSelfieRequired => 'அடையாள அட்டைப் புகைப்படத்திற்குப் பிறகு ஒரு செல்ஃபி சேர்க்கவும்';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'மற்றொரு தொடர்பு: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'செல்ஃபியைப் பார்க்கவும்';
 }

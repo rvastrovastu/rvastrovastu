@@ -8812,4 +8812,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.';
+
+  @override
+  String get joinAltPhone => 'Alternate mobile number (optional)';
+
+  @override
+  String get joinAltEmail => 'Alternate email (optional)';
+
+  @override
+  String get joinAltEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get joinWhere => 'Where do you perform poojas?';
+
+  @override
+  String get joinWhereHome => 'At the family\'s home';
+
+  @override
+  String get joinWhereOnline => 'Online (video call)';
+
+  @override
+  String get joinWhereRequired => 'Choose at least one: at home or online';
+
+  @override
+  String get joinSelfieNote => 'Next, take a selfie so we can match your face with your ID. Face the camera in good light, without glasses or a cap.';
+
+  @override
+  String get joinSelfieTake => 'Take a selfie';
+
+  @override
+  String get joinSelfieAgain => 'Take the selfie again';
+
+  @override
+  String get joinSelfieUploaded => 'Selfie added';
+
+  @override
+  String get joinSelfieRequired => 'Please add a selfie after your ID photo';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'Also: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'View selfie';
 }

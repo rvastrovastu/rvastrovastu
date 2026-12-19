@@ -8843,4 +8843,48 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'അല്ലെങ്കിൽ സ്വയം: ഹോം സ്ക്രീനിലെ ഒഴിഞ്ഞ സ്ഥലത്ത് അമർത്തിപ്പിടിക്കുക, വിജറ്റുകൾ ടാപ്പ് ചെയ്യുക, RV Astro Vastu കണ്ടെത്തി വിജറ്റ് ഹോം സ്ക്രീനിലേക്ക് വലിച്ചിടുക.';
+
+  @override
+  String get joinAltPhone => 'മറ്റൊരു മൊബൈൽ നമ്പർ (ഐച്ഛികം)';
+
+  @override
+  String get joinAltEmail => 'മറ്റൊരു ഇമെയിൽ (ഐച്ഛികം)';
+
+  @override
+  String get joinAltEmailInvalid => 'ശരിയായ ഇമെയിൽ വിലാസം നൽകുക';
+
+  @override
+  String get joinWhere => 'നിങ്ങൾ എവിടെയാണ് പൂജ ചെയ്യുന്നത്?';
+
+  @override
+  String get joinWhereHome => 'കുടുംബത്തിന്റെ വീട്ടിൽ';
+
+  @override
+  String get joinWhereOnline => 'ഓൺലൈനിൽ (വീഡിയോ കോൾ)';
+
+  @override
+  String get joinWhereRequired => 'കുറഞ്ഞത് ഒന്ന് തിരഞ്ഞെടുക്കുക: വീട്ടിൽ അല്ലെങ്കിൽ ഓൺലൈനിൽ';
+
+  @override
+  String get joinSelfieNote => 'ഇനി ഒരു സെൽഫി എടുക്കുക, നിങ്ങളുടെ മുഖം ഐഡിയുമായി ഒത്തുനോക്കാൻ. നല്ല വെളിച്ചത്തിൽ, കണ്ണടയോ തൊപ്പിയോ ഇല്ലാതെ ക്യാമറയിലേക്ക് നോക്കുക.';
+
+  @override
+  String get joinSelfieTake => 'സെൽഫി എടുക്കുക';
+
+  @override
+  String get joinSelfieAgain => 'സെൽഫി വീണ്ടും എടുക്കുക';
+
+  @override
+  String get joinSelfieUploaded => 'സെൽഫി ചേർത്തു';
+
+  @override
+  String get joinSelfieRequired => 'ഐഡി ഫോട്ടോയ്ക്ക് ശേഷം ഒരു സെൽഫി ചേർക്കുക';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'മറ്റൊരു ബന്ധപ്പെടൽ: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'സെൽഫി കാണുക';
 }

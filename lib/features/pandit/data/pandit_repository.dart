@@ -742,6 +742,16 @@ class PanditRepository {
             as String?,
   );
 
+  /// India: records the selfie that goes with the uploaded ID.
+  Future<String?> submitIdSelfie(String path) => _run(
+    () async =>
+        await _account().rpc(
+              'pandit_submit_id_selfie',
+              params: {'p_path': path},
+            )
+            as String?,
+  );
+
   /// India: the commission due and where to pay it.
   Future<PanditCommission> myCommission() => _run(() async {
     final rows = await _account().rpc('my_commission');

@@ -595,6 +595,20 @@ class _Verification extends ConsumerWidget {
               ].join(' · '),
               style: small,
             ),
+          // Where they perform poojas, and the second way to reach them.
+          Text(
+            [
+              [
+                if (p.offersHome) l10n.joinWhereHome,
+                if (p.offersOnline) l10n.joinWhereOnline,
+              ].join(', '),
+              if (p.altPhone != null || p.altEmail != null)
+                l10n.adminAltContact(
+                  [?p.altPhone, ?p.altEmail].join(', '),
+                ),
+            ].where((t) => t.isNotEmpty).join(' · '),
+            style: small,
+          ),
           if (p.training != null || p.currentWork != null)
             Text(
               [
@@ -626,6 +640,13 @@ class _Verification extends ConsumerWidget {
               onPressed: () => _open(ref, p.idDocPath!),
               icon: const Icon(Icons.badge_outlined, size: 18),
               label: Text(l10n.adminViewId(p.idDocType ?? '')),
+            ),
+          if (p.idSelfiePath != null)
+            TextButton.icon(
+              key: ValueKey('idSelfie_${p.id}'),
+              onPressed: () => _open(ref, p.idSelfiePath!),
+              icon: const Icon(Icons.face_outlined, size: 18),
+              label: Text(l10n.adminViewSelfie),
             ),
           if (p.idStatus == IdStatus.review)
             Wrap(

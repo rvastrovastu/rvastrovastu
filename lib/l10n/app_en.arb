@@ -4370,5 +4370,20 @@
   "todayWidgetSteps": "Or by hand: touch and hold an empty spot on your home screen, tap Widgets, find RV Astro Vastu and drag the widget onto your home screen.",
   "@todayWidgetSteps": {
     "description": "How to add the widget by hand on Android."
-  }
+  },
+  "joinAltPhone": "Alternate mobile number (optional)",
+  "joinAltEmail": "Alternate email (optional)",
+  "joinAltEmailInvalid": "Enter a valid email address",
+  "joinWhere": "Where do you perform poojas?",
+  "joinWhereHome": "At the family's home",
+  "joinWhereOnline": "Online (video call)",
+  "joinWhereRequired": "Choose at least one: at home or online",
+  "joinSelfieNote": "Next, take a selfie so we can match your face with your ID. Face the camera in good light, without glasses or a cap.",
+  "joinSelfieTake": "Take a selfie",
+  "joinSelfieAgain": "Take the selfie again",
+  "joinSelfieUploaded": "Selfie added",
+  "joinSelfieRequired": "Please add a selfie after your ID photo",
+  "adminAltContact": "Also: {contact}",
+  "@adminAltContact": {"placeholders": {"contact": {"type": "String"}}},
+  "adminViewSelfie": "View selfie"
 }

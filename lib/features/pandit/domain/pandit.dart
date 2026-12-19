@@ -493,6 +493,16 @@ class PanditProfile {
   /// Also performs poojas live on video.
   final bool offersOnline;
 
+  /// Goes to families' homes (false: online only).
+  final bool offersHome;
+
+  /// A second number and email to reach the pandit (admins only).
+  final String? altPhone;
+  final String? altEmail;
+
+  /// India: the selfie an admin matches with the uploaded ID.
+  final String? idSelfiePath;
+
   /// Default meeting link for online poojas.
   final String? videoLink;
 
@@ -545,6 +555,10 @@ class PanditProfile {
     this.refereesChecked = false,
     this.submittedAt,
     this.offersOnline = false,
+    this.offersHome = true,
+    this.altPhone,
+    this.altEmail,
+    this.idSelfiePath,
     this.videoLink,
   });
 
@@ -605,6 +619,10 @@ class PanditProfile {
     refereesChecked: row['referees_checked'] as bool? ?? false,
     submittedAt: DateTime.tryParse('${row['submitted_at'] ?? ''}'),
     offersOnline: row['offers_online'] as bool? ?? false,
+    offersHome: row['offers_home'] as bool? ?? true,
+    altPhone: row['alt_phone'] as String?,
+    altEmail: row['alt_email'] as String?,
+    idSelfiePath: row['id_selfie_path'] as String?,
     videoLink: row['video_link'] as String?,
   );
 
@@ -636,6 +654,9 @@ class PanditProfile {
   /// India: verified by an admin from an uploaded ID instead of Stripe.
   bool get usesIdUpload => country == PanditCountry.india;
 
+  /// India: a selfie goes with the uploaded ID until an admin accepts it.
+  bool get needsSelfie => usesIdUpload && idStatus != IdStatus.verified;
+
   bool get isSubmitted => submittedAt != null;
 
   /// Identity and address both checked: an admin may approve.
@@ -647,7 +668,9 @@ class PanditProfile {
     if (legalName == null || street == null || languages.isEmpty) return 2;
     if (training == null) return 3;
     if (currentWork == null || referees.length < 2) return 4;
-    if (idStatus == IdStatus.notStarted || idStatus == IdStatus.requiresInput) {
+    if (idStatus == IdStatus.notStarted ||
+        idStatus == IdStatus.requiresInput ||
+        (needsSelfie && idSelfiePath == null)) {
       return 5;
     }
     if (addressStatus == AddressStatus.notStarted ||

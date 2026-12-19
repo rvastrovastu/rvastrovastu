@@ -1634,5 +1634,19 @@
   "todayAddWidget": "Añadir widget",
   "todayWidgetBody": "Mira el tithi de hoy, Rahu Kaal y Abhijit en tu pantalla de inicio sin abrir la app.",
   "todayWidgetPin": "Añadir a la pantalla de inicio",
-  "todayWidgetSteps": "O a mano: mantén pulsado un espacio vacío de la pantalla de inicio, toca Widgets, busca RV Astro Vastu y arrastra el widget a la pantalla."
+  "todayWidgetSteps": "O a mano: mantén pulsado un espacio vacío de la pantalla de inicio, toca Widgets, busca RV Astro Vastu y arrastra el widget a la pantalla.",
+  "joinAltPhone": "Otro número de móvil (opcional)",
+  "joinAltEmail": "Otro correo electrónico (opcional)",
+  "joinAltEmailInvalid": "Escribe un correo electrónico válido",
+  "joinWhere": "¿Dónde realizas las poojas?",
+  "joinWhereHome": "En casa de la familia",
+  "joinWhereOnline": "En línea (videollamada)",
+  "joinWhereRequired": "Elige al menos una opción: en casa o en línea",
+  "joinSelfieNote": "Ahora hazte una selfie para que podamos comparar tu cara con tu identificación. Mira a la cámara con buena luz, sin gafas ni gorra.",
+  "joinSelfieTake": "Hacerme una selfie",
+  "joinSelfieAgain": "Repetir la selfie",
+  "joinSelfieUploaded": "Selfie añadida",
+  "joinSelfieRequired": "Añade una selfie después de la foto de tu identificación",
+  "adminAltContact": "También: {contact}",
+  "adminViewSelfie": "Ver selfie"
 }

@@ -8766,4 +8766,48 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get todayWidgetSteps =>
       'ಅಥವಾ ನೀವೇ: ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನ ಖಾಲಿ ಜಾಗವನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ವಿಜೆಟ್‌ಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, RV Astro Vastu ಹುಡುಕಿ ವಿಜೆಟ್ ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಎಳೆಯಿರಿ.';
+
+  @override
+  String get joinAltPhone => 'ಇನ್ನೊಂದು ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get joinAltEmail => 'ಇನ್ನೊಂದು ಇಮೇಲ್ (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get joinAltEmailInvalid => 'ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ';
+
+  @override
+  String get joinWhere => 'ನೀವು ಪೂಜೆಯನ್ನು ಎಲ್ಲಿ ಮಾಡುತ್ತೀರಿ?';
+
+  @override
+  String get joinWhereHome => 'ಕುಟುಂಬದ ಮನೆಯಲ್ಲಿ';
+
+  @override
+  String get joinWhereOnline => 'ಆನ್‌ಲೈನ್ (ವೀಡಿಯೊ ಕರೆ)';
+
+  @override
+  String get joinWhereRequired => 'ಕನಿಷ್ಠ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ: ಮನೆಯಲ್ಲಿ ಅಥವಾ ಆನ್‌ಲೈನ್';
+
+  @override
+  String get joinSelfieNote => 'ಈಗ ಒಂದು ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ, ನಿಮ್ಮ ಮುಖವನ್ನು ನಿಮ್ಮ ಗುರುತಿನ ಚೀಟಿಯೊಂದಿಗೆ ಹೊಂದಿಸಲು. ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ, ಕನ್ನಡಕ ಅಥವಾ ಟೋಪಿ ಇಲ್ಲದೆ ಕ್ಯಾಮೆರಾ ನೋಡಿ.';
+
+  @override
+  String get joinSelfieTake => 'ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ';
+
+  @override
+  String get joinSelfieAgain => 'ಸೆಲ್ಫಿ ಮತ್ತೆ ತೆಗೆಯಿರಿ';
+
+  @override
+  String get joinSelfieUploaded => 'ಸೆಲ್ಫಿ ಸೇರಿಸಲಾಗಿದೆ';
+
+  @override
+  String get joinSelfieRequired => 'ಗುರುತಿನ ಚೀಟಿಯ ಫೋಟೋ ನಂತರ ಒಂದು ಸೆಲ್ಫಿ ಸೇರಿಸಿ';
+
+  @override
+  String adminAltContact(String contact) {
+    return 'ಇನ್ನೊಂದು ಸಂಪರ್ಕ: $contact';
+  }
+
+  @override
+  String get adminViewSelfie => 'ಸೆಲ್ಫಿ ನೋಡಿ';
 }

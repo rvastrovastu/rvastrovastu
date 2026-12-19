@@ -117,6 +117,10 @@ class _WizardState extends ConsumerState<_Wizard> {
 
   // Step 1–2
   late final _phone = TextEditingController(text: p?.phone);
+  late final _altPhone = TextEditingController(text: p?.altPhone);
+  late final _altEmail = TextEditingController(text: p?.altEmail);
+  late bool _atHome = p?.offersHome ?? true;
+  late bool _online = p?.offersOnline ?? false;
   late final _legal = TextEditingController(text: p?.legalName);
 
   /// Name and date of birth are fixed once the ID check has passed.
@@ -195,6 +199,8 @@ class _WizardState extends ConsumerState<_Wizard> {
     _lifecycle.dispose();
     for (final c in [
       _phone,
+      _altPhone,
+      _altEmail,
       _legal,
       _display,
       _street,
@@ -245,9 +251,12 @@ class _WizardState extends ConsumerState<_Wizard> {
     }
   }
 
-  Future<(String, Uint8List, String)?> _pickImage() async {
+  Future<(String, Uint8List, String)?> _pickImage({
+    ImageSource source = ImageSource.gallery,
+  }) async {
     final file = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
+      source: source,
+      preferredCameraDevice: CameraDevice.front,
       maxWidth: 1800,
       imageQuality: 85,
     );
@@ -330,6 +339,27 @@ class _WizardState extends ConsumerState<_Wizard> {
     });
   }
 
+  /// India: a selfie (front camera where there is one) for the admin to
+  /// match with the ID photo.
+  Future<void> _uploadSelfie() async {
+    final picked = await _pickImage(
+      source: kIsWeb ? ImageSource.gallery : ImageSource.camera,
+    );
+    if (picked == null) return;
+    final (ext, bytes, type) = picked;
+    await _guard(() async {
+      final path = await repo.uploadFile(
+        bucket: PanditRepository.docsBucket,
+        name: 'selfie-${DateTime.now().millisecondsSinceEpoch}.$ext',
+        bytes: bytes,
+        contentType: type,
+      );
+      await repo.submitIdSelfie(path);
+      ref.invalidate(myPanditProfileProvider);
+      return false;
+    });
+  }
+
   Future<void> _startIdentity() => _guard(() async {
     final url = await repo.identity('start');
     ref.invalidate(myPanditProfileProvider);
@@ -347,6 +377,7 @@ class _WizardState extends ConsumerState<_Wizard> {
       case 2:
         if (_dob == null) return _toast(l10n.joinDobRequired);
         if (_languages.isEmpty) return _toast(l10n.partnerPickLanguage);
+        if (!_atHome && !_online) return _toast(l10n.joinWhereRequired);
         await _guard(() async {
           final fields = {
             'legal_name': _legal.text.trim(),
@@ -355,6 +386,14 @@ class _WizardState extends ConsumerState<_Wizard> {
             'city': _city.text.trim(),
             'state': _state,
             'photo_path': _photoPath,
+            'alt_phone': _altPhone.text.trim().isEmpty
+                ? null
+                : _altPhone.text.trim(),
+            'alt_email': _altEmail.text.trim().isEmpty
+                ? null
+                : _altEmail.text.trim(),
+            'offers_home': _atHome,
+            'offers_online': _online,
           };
           final basic = PanditProfile(
             id: p?.id,
@@ -429,6 +468,9 @@ class _WizardState extends ConsumerState<_Wizard> {
         final s = p?.idStatus ?? IdStatus.notStarted;
         if (s == IdStatus.notStarted || s == IdStatus.requiresInput) {
           return _toast(l10n.joinIdRequired);
+        }
+        if ((p?.needsSelfie ?? false) && p?.idSelfiePath == null) {
+          return _toast(l10n.joinSelfieRequired);
         }
         setState(() => _step = 6);
       case 6:
@@ -612,6 +654,32 @@ class _WizardState extends ConsumerState<_Wizard> {
           ? l10n.panditPhoneInvalid
           : null,
     ),
+    _gap,
+    TextFormField(
+      key: const ValueKey('joinAltPhone'),
+      controller: _altPhone,
+      keyboardType: TextInputType.phone,
+      decoration: InputDecoration(labelText: l10n.joinAltPhone),
+      validator: (v) {
+        final digits = (v ?? '').replaceAll(RegExp(r'\D'), '');
+        return digits.isNotEmpty && digits.length < 10
+            ? l10n.panditPhoneInvalid
+            : null;
+      },
+    ),
+    _gap,
+    TextFormField(
+      key: const ValueKey('joinAltEmail'),
+      controller: _altEmail,
+      keyboardType: TextInputType.emailAddress,
+      decoration: InputDecoration(labelText: l10n.joinAltEmail),
+      validator: (v) {
+        final t = (v ?? '').trim();
+        return t.isNotEmpty && !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(t)
+            ? l10n.joinAltEmailInvalid
+            : null;
+      },
+    ),
   ];
 
   List<Widget> _about(AppLocalizations l10n) {
@@ -790,19 +858,43 @@ class _WizardState extends ConsumerState<_Wizard> {
         ],
       ),
       _note(l10n.joinAddressPrivate),
-      Text(
-        _india
-            ? l10n.partnerRadiusKm(milesToKm(_radius))
-            : l10n.partnerRadius(_radius.round()),
+      _gap,
+      Text(l10n.joinWhere, style: Theme.of(context).textTheme.titleSmall),
+      Wrap(
+        spacing: 6,
+        children: [
+          FilterChip(
+            key: const ValueKey('joinAtHome'),
+            avatar: const Icon(Icons.home_outlined, size: 18),
+            label: Text(l10n.joinWhereHome),
+            selected: _atHome,
+            onSelected: (on) => setState(() => _atHome = on),
+          ),
+          FilterChip(
+            key: const ValueKey('joinOnline'),
+            avatar: const Icon(Icons.videocam_outlined, size: 18),
+            label: Text(l10n.joinWhereOnline),
+            selected: _online,
+            onSelected: (on) => setState(() => _online = on),
+          ),
+        ],
       ),
-      Slider(
-        value: _radius,
-        min: 5,
-        max: 150,
-        divisions: 29,
-        label: _india ? '${milesToKm(_radius)} km' : '${_radius.round()}',
-        onChanged: (v) => setState(() => _radius = v),
-      ),
+      // How far they travel only matters for poojas at home.
+      if (_atHome) ...[
+        Text(
+          _india
+              ? l10n.partnerRadiusKm(milesToKm(_radius))
+              : l10n.partnerRadius(_radius.round()),
+        ),
+        Slider(
+          value: _radius,
+          min: 5,
+          max: 150,
+          divisions: 29,
+          label: _india ? '${milesToKm(_radius)} km' : '${_radius.round()}',
+          onChanged: (v) => setState(() => _radius = v),
+        ),
+      ],
       // India has one time zone (IST).
       if (!_india)
         _dropdown(
@@ -1041,6 +1133,22 @@ class _WizardState extends ConsumerState<_Wizard> {
             s == IdStatus.review ? l10n.joinIdUploadAgain : l10n.joinIdUpload,
           ),
         ),
+        // Then a selfie, once the ID photo is in.
+        if (p?.idDocPath != null) ...[
+          _gap,
+          _note(l10n.joinSelfieNote),
+          if (p?.idSelfiePath != null) _card(l10n.joinSelfieUploaded, ok: true),
+          OutlinedButton.icon(
+            key: const ValueKey('joinUploadSelfie'),
+            onPressed: _busy ? null : _uploadSelfie,
+            icon: const Icon(Icons.face_retouching_natural_outlined),
+            label: Text(
+              p?.idSelfiePath == null
+                  ? l10n.joinSelfieTake
+                  : l10n.joinSelfieAgain,
+            ),
+          ),
+        ],
         _note(l10n.joinIdPrivate),
       ],
     ];
