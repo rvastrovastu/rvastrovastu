@@ -45,7 +45,11 @@ class LocalVastuTipRepository implements VastuTipRepository {
 
   @override
   VastuTip getTipForDate(DateTime date) {
-    final dayIndex = date.difference(DateTime(2026, 1, 1)).inDays;
+    // Count calendar days in UTC: with local times, a daylight-saving
+    // change shortens or lengthens a day and the count skips or repeats.
+    final dayIndex = DateTime.utc(date.year, date.month, date.day)
+        .difference(DateTime.utc(2026, 1, 1))
+        .inDays;
     final index = dayIndex % _tips.length;
 
     return _tips[index < 0 ? index + _tips.length : index];
