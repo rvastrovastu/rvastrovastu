@@ -103,7 +103,7 @@ void main() {
     final timeline = CalculateVimshottariDasha().call(birthData: birthData);
 
     expect(timeline.periods.first.planet, DashaPlanet.ketu);
-    expect(timeline.periods.first.endDate, DateTime.utc(2003, 7, 3, 6));
+    expect(timeline.periods.first.endDate.toUtc(), DateTime.utc(2003, 7, 3, 6));
   });
 
   test('Antardasha produces 9 nested periods inside a Mahadasha', () {
