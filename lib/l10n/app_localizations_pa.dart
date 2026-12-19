@@ -8793,4 +8793,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'ਸੈਲਫੀ ਵੇਖੋ';
+
+  @override
+  String get joinWhereAll => 'ਉੱਪਰ ਦਿੱਤੇ ਸਾਰੇ';
 }

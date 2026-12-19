@@ -8786,4 +8786,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'सेल्फ़ी देखें';
+
+  @override
+  String get joinWhereAll => 'ऊपर दिए सभी';
 }

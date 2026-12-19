@@ -11687,6 +11687,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View selfie'**
   String get adminViewSelfie;
+
+  /// No description provided for @joinWhereAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the above'**
+  String get joinWhereAll;
 }
 
 class _AppLocalizationsDelegate

@@ -8887,4 +8887,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'സെൽഫി കാണുക';
+
+  @override
+  String get joinWhereAll => 'മുകളിലുള്ളവയെല്ലാം';
 }

@@ -8909,4 +8909,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'செல்ஃபியைப் பார்க்கவும்';
+
+  @override
+  String get joinWhereAll => 'மேலே உள்ள அனைத்தும்';
 }

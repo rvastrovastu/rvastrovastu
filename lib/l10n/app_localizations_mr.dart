@@ -8805,4 +8805,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'सेल्फी पाहा';
+
+  @override
+  String get joinWhereAll => 'वरील सर्व';
 }

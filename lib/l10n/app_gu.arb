@@ -1648,5 +1648,6 @@
   "joinSelfieUploaded": "સેલ્ફી ઉમેરાઈ",
   "joinSelfieRequired": "કૃપા કરીને ઓળખપત્રના ફોટા પછી એક સેલ્ફી ઉમેરો",
   "adminAltContact": "બીજો સંપર્ક: {contact}",
-  "adminViewSelfie": "સેલ્ફી જુઓ"
+  "adminViewSelfie": "સેલ્ફી જુઓ",
+  "joinWhereAll": "ઉપરના બધા"
 }

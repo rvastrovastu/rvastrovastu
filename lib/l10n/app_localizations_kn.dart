@@ -8810,4 +8810,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'ಸೆಲ್ಫಿ ನೋಡಿ';
+
+  @override
+  String get joinWhereAll => 'ಮೇಲಿನ ಎಲ್ಲವೂ';
 }

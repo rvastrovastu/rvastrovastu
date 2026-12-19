@@ -8911,4 +8911,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'Ver selfie';
+
+  @override
+  String get joinWhereAll => 'Todas las anteriores';
 }

@@ -8767,4 +8767,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'সেলফি দেখুন';
+
+  @override
+  String get joinWhereAll => 'উপরের সবগুলো';
 }

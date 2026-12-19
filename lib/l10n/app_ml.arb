@@ -1648,5 +1648,6 @@
   "joinSelfieUploaded": "സെൽഫി ചേർത്തു",
   "joinSelfieRequired": "ഐഡി ഫോട്ടോയ്ക്ക് ശേഷം ഒരു സെൽഫി ചേർക്കുക",
   "adminAltContact": "മറ്റൊരു ബന്ധപ്പെടൽ: {contact}",
-  "adminViewSelfie": "സെൽഫി കാണുക"
+  "adminViewSelfie": "സെൽഫി കാണുക",
+  "joinWhereAll": "മുകളിലുള്ളവയെല്ലാം"
 }

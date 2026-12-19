@@ -1638,5 +1638,6 @@
   "joinSelfieUploaded": "ਸੈਲਫੀ ਜੋੜੀ ਗਈ",
   "joinSelfieRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਈਡੀ ਫੋਟੋ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸੈਲਫੀ ਜੋੜੋ",
   "adminAltContact": "ਦੂਜਾ ਸੰਪਰਕ: {contact}",
-  "adminViewSelfie": "ਸੈਲਫੀ ਵੇਖੋ"
+  "adminViewSelfie": "ਸੈਲਫੀ ਵੇਖੋ",
+  "joinWhereAll": "ਉੱਪਰ ਦਿੱਤੇ ਸਾਰੇ"
 }

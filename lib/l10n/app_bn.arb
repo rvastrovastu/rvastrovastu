@@ -1648,5 +1648,6 @@
   "joinSelfieUploaded": "সেলফি যোগ হয়েছে",
   "joinSelfieRequired": "পরিচয়পত্রের ছবির পরে একটি সেলফি যোগ করুন",
   "adminAltContact": "আরেকটি যোগাযোগ: {contact}",
-  "adminViewSelfie": "সেলফি দেখুন"
+  "adminViewSelfie": "সেলফি দেখুন",
+  "joinWhereAll": "উপরের সবগুলো"
 }

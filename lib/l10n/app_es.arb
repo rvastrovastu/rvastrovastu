@@ -1648,5 +1648,6 @@
   "joinSelfieUploaded": "Selfie añadida",
   "joinSelfieRequired": "Añade una selfie después de la foto de tu identificación",
   "adminAltContact": "También: {contact}",
-  "adminViewSelfie": "Ver selfie"
+  "adminViewSelfie": "Ver selfie",
+  "joinWhereAll": "Todas las anteriores"
 }

@@ -8813,4 +8813,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'సెల్ఫీ చూడండి';
+
+  @override
+  String get joinWhereAll => 'పైవన్నీ';
 }

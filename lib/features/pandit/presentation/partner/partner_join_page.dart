@@ -877,6 +877,14 @@ class _WizardState extends ConsumerState<_Wizard> {
             selected: _online,
             onSelected: (on) => setState(() => _online = on),
           ),
+          // Picks (or clears) every option at once.
+          FilterChip(
+            key: const ValueKey('joinWhereAll'),
+            avatar: const Icon(Icons.done_all_rounded, size: 18),
+            label: Text(l10n.joinWhereAll),
+            selected: _atHome && _online,
+            onSelected: (on) => setState(() => _atHome = _online = on),
+          ),
         ],
       ),
       // How far they travel only matters for poojas at home.

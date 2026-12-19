@@ -8856,4 +8856,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'View selfie';
+
+  @override
+  String get joinWhereAll => 'All of the above';
 }

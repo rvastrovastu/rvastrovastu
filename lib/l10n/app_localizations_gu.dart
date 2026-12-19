@@ -8768,4 +8768,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get adminViewSelfie => 'સેલ્ફી જુઓ';
+
+  @override
+  String get joinWhereAll => 'ઉપરના બધા';
 }

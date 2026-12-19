@@ -4385,5 +4385,6 @@
   "joinSelfieRequired": "Please add a selfie after your ID photo",
   "adminAltContact": "Also: {contact}",
   "@adminAltContact": {"placeholders": {"contact": {"type": "String"}}},
-  "adminViewSelfie": "View selfie"
+  "adminViewSelfie": "View selfie",
+  "joinWhereAll": "All of the above"
 }

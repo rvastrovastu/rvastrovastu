@@ -1648,5 +1648,6 @@
   "joinSelfieUploaded": "ಸೆಲ್ಫಿ ಸೇರಿಸಲಾಗಿದೆ",
   "joinSelfieRequired": "ಗುರುತಿನ ಚೀಟಿಯ ಫೋಟೋ ನಂತರ ಒಂದು ಸೆಲ್ಫಿ ಸೇರಿಸಿ",
   "adminAltContact": "ಇನ್ನೊಂದು ಸಂಪರ್ಕ: {contact}",
-  "adminViewSelfie": "ಸೆಲ್ಫಿ ನೋಡಿ"
+  "adminViewSelfie": "ಸೆಲ್ಫಿ ನೋಡಿ",
+  "joinWhereAll": "ಮೇಲಿನ ಎಲ್ಲವೂ"
 }

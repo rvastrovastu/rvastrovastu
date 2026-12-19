@@ -1648,5 +1648,6 @@
   "joinSelfieUploaded": "सेल्फी जोडली",
   "joinSelfieRequired": "कृपया ओळखपत्राच्या फोटोनंतर एक सेल्फी जोडा",
   "adminAltContact": "दुसरा संपर्क: {contact}",
-  "adminViewSelfie": "सेल्फी पाहा"
+  "adminViewSelfie": "सेल्फी पाहा",
+  "joinWhereAll": "वरील सर्व"
 }
