@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tz;
 
 import 'package:rv_astro_vastu/core/location/device_time_zone.dart';
 import 'package:rv_astro_vastu/core/location/time_zone_coordinates.dart';
@@ -15,9 +15,12 @@ void main() {
     expect(unknown, isEmpty);
   });
 
-  test('Longyearbyen follows Central European time', () {
-    expect(knownZoneName('Arctic/Longyearbyen'), isNot('Arctic/Longyearbyen'));
-    expect(tzLocation('Arctic/Longyearbyen').name, 'Europe/Berlin');
+  test('Longyearbyen keeps Central European time and its own place', () {
+    final winter = DateTime.utc(2026, 12, 19, 12);
+    expect(
+      tzLocation('Arctic/Longyearbyen').timeZone(winter.millisecondsSinceEpoch).offset,
+      tzLocation('Europe/Berlin').timeZone(winter.millisecondsSinceEpoch).offset,
+    );
     expect(timeZonePlace('Arctic/Longyearbyen')?.city, 'Longyearbyen');
   });
 }

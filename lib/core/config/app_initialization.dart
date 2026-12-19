@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tz;
 
 import 'supabase_config.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
