@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:swisseph/swisseph.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:rv_astro_vastu/core/location/device_time_zone.dart';
+
 import '../../domain/entities/daily_panchang.dart';
 import '../../domain/repositories/daily_panchang_repository.dart';
 import 'package:rv_astro_vastu/core/astro/swiss_eph_loader.dart';
@@ -33,7 +35,7 @@ class SwissEphemerisDailyPanchangRepository implements DailyPanchangRepository {
        * using the timezone database. TZDateTime automatically applies
        * the correct historical/DST offset for this calendar date.
        */
-      final location = tz.getLocation(timezone);
+      final location = tzLocation(timezone);
 
       final localMidday = tz.TZDateTime(
         location,

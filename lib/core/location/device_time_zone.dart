@@ -37,11 +37,27 @@ CurrentLocation? timeZonePlace(String zone) {
 }
 
 /// Whichever of the two names the time zone database knows.
-String _knownZone(String zone, String canonical) {
-  try {
-    tz.getLocation(zone);
-    return zone;
-  } catch (_) {
-    return canonical;
+String _knownZone(String zone, String canonical) => knownZoneName(zone);
+
+/// Zones the time zone database has folded into another zone with the
+/// same clock, where the old name is no longer in the database but we
+/// keep its own place (coordinates and city).
+const Map<String, String> zoneClocks = {
+  'Arctic/Longyearbyen': 'Europe/Berlin',
+};
+
+/// [zone] itself if the time zone database has it, otherwise the zone
+/// whose clock it now follows (a renamed or merged zone). Returns [zone]
+/// unchanged if none is known, so the caller's error stays meaningful.
+String knownZoneName(String zone) {
+  for (final name in [zone, ?zoneAliases[zone], ?zoneClocks[zone]]) {
+    try {
+      tz.getLocation(name);
+      return name;
+    } catch (_) {}
   }
+  return zone;
 }
+
+/// The time zone database entry for [zone], following renamed zones.
+tz.Location tzLocation(String zone) => tz.getLocation(knownZoneName(zone));
