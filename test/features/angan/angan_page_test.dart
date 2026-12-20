@@ -130,10 +130,16 @@ void main() {
     expect(state().sadhana, 1);
 
     // 2. Press and hold to light the diya; the ritual tile's diya is lit too.
+    ScaffoldMessenger.of(
+      tester.element(find.byType(AnganPage)),
+    ).removeCurrentSnackBar();
+    await tester.pump();
     final hold = find.byKey(const ValueKey('anganHoldDiya'));
     await tester.ensureVisible(hold);
     final gesture = await tester.startGesture(tester.getCenter(hold));
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 700));
     await gesture.up();
     await settle(tester);
     expect(state().did(day, AnganAct.diya), isTrue);
