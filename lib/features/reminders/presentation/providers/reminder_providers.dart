@@ -29,6 +29,8 @@ import '../../../membership/domain/membership.dart';
 import '../../../membership/presentation/providers/membership_provider.dart';
 import '../../../rashifal/domain/rashifal.dart';
 import '../../../rashifal/presentation/rashifal_providers.dart';
+import '../../../angan/domain/angan.dart';
+import '../../../angan/presentation/angan_providers.dart';
 import '../../../today_widget/today_widget_sync.dart';
 import '../../data/local_notification_service.dart';
 import '../../data/reminder_settings_storage.dart';
@@ -96,11 +98,20 @@ class ReminderScheduler {
 
   static const int morningDays = 14;
 
+  bool _again = false;
+
   Future<void> sync() async {
-    if (_running) return;
+    // A change during a run (an angan act, say) runs it once more after.
+    if (_running) {
+      _again = true;
+      return;
+    }
     _running = true;
     try {
-      await _sync();
+      do {
+        _again = false;
+        await _sync();
+      } while (_again);
     } catch (error, stack) {
       debugPrint('[REMINDERS] sync failed: $error');
       debugPrint('$stack');
@@ -175,6 +186,17 @@ class ReminderScheduler {
         ? await _dashaChanges(location, now)
         : const <DashaChange>[];
 
+    // Tulsi Angan: nudges only once a plant is planted, and only for the
+    // acts still left today.
+    AnganState? angan;
+    if (!AppEdition.pooja && settings.anganEnabled) {
+      try {
+        angan = await ref.read(anganProvider.future);
+      } catch (error) {
+        debugPrint('[REMINDERS] angan unavailable: $error');
+      }
+    }
+
     final plan = const PlanReminders()(
       settings: settings,
       now: now,
@@ -182,6 +204,9 @@ class ReminderScheduler {
       observances: observances,
       transitAlerts: transitAlerts,
       dashaChanges: dashaChanges,
+      anganActive: angan?.setup ?? false,
+      anganTodayFlags:
+          angan?.flagsOn(DateTime(now.year, now.month, now.day)) ?? 0,
     );
 
     final l10n = lookupAppLocalizations(
@@ -223,6 +248,8 @@ class ReminderScheduler {
           )
         : const <DateTime, String>{};
 
+    final anganName = angan?.displayName(l10n.anganPlantName(angan.plant));
+
     final requests = [
       for (final reminder in plan)
         _request(
@@ -231,6 +258,7 @@ class ReminderScheduler {
           reminder,
           rashifal[_dateOnly(reminder.at)],
           personal[_dateOnly(reminder.at)],
+          anganName,
         ),
     ];
 
@@ -501,6 +529,7 @@ class ReminderScheduler {
     PlannedReminder reminder, [
     Rashifal? rashifal,
     String? personal,
+    String? anganName,
   ]) {
     final at = tz.TZDateTime(
       location,
@@ -590,6 +619,19 @@ class ReminderScheduler {
               ? l10n.reminderDashaAntarTitle(dashaPlanet)
               : l10n.reminderDashaMahaTitle(dashaPlanet),
           body: l10n.reminderDashaBody,
+        );
+      case ReminderKind.angan:
+        final name = anganName ?? l10n.anganPlantName('tulsi');
+        return NotificationRequest(
+          id: reminder.id,
+          at: at,
+          isDaily: true,
+          title: reminder.anganSlot == 0
+              ? l10n.reminderAnganMorningTitle(name)
+              : l10n.reminderAnganEveningTitle,
+          body: reminder.anganSlot == 0
+              ? l10n.reminderAnganMorningBody
+              : l10n.reminderAnganEveningBody(name),
         );
       case ReminderKind.festivalEve:
       case ReminderKind.vratEve:

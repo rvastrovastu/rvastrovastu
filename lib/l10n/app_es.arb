@@ -1781,5 +1781,19 @@
   "anganLineDevotion": "{value, select, n0{Ofrece agua al sol naciente con tres respiraciones lentas.} n1{Cinco minutos tranquilos después del amanecer te acompañarán todo el día.} n2{Lee un shloka y lleva su sentido contigo.} other{}}",
   "anganLineHealth": "{value, select, n0{Empieza con agua tibia y come ligero hoy.} n1{Diez minutos de paseo después de cenar te sentarán bien esta noche.} n2{Cuando haya mucho que hacer, respira despacio antes de responder.} other{}}",
   "anganNakQuality": "{value, select, Ashwini{comienzos rápidos y sanación} Bharani{llevar con cuidado lo importante} Krittika{claridad que corta la confusión} Rohini{crecimiento, belleza y abundancia} Mrigashira{curiosidad y búsqueda tranquila} Ardra{tormentas que limpian el aire} Punarvasu{la luz que vuelve, nuevos comienzos} Pushya{nutrir y cuidar a los demás} Ashlesha{intuición profunda; guarda tus palabras} Magha{ancestros y dignidad serena} Purva_Phalguni{descanso, alegría y celebración} Uttara_Phalguni{promesas y amistad leal} Hasta{la habilidad de las manos} Chitra{hacer bellas las cosas} Swati{doblarse como la hierba al viento, sin romperse} Vishakha{una meta, toda la atención} Anuradha{devoción y amistad verdadera} Jyeshtha{proteger a los tuyos} Mula{llegar a la raíz de las cosas} Purva_Ashadha{entusiasmo invencible} Uttara_Ashadha{victorias que duran} Shravana{escuchar y aprender} Dhanishtha{ritmo, música y prosperidad} Shatabhisha{sanación; cien remedios} Purva_Bhadrapada{fuego interior y sinceridad} Uttara_Bhadrapada{profundidad y aguas tranquilas} Revati{viajes seguros y finales suaves} other{}}",
-  "anganMilestoneText": "{milestone, select, m7{{name} ya tiene sus primeras hojas de verdad.} m21{21 días: una sadhana completa. Tu planta recibe un kot de latón.} m40{Un mandala de 40 días. ¡{name} está floreciendo!} m108{108 días. La mala está completa y tu angan se vuelve dorado.} other{}}"
+  "anganMilestoneText": "{milestone, select, m7{{name} ya tiene sus primeras hojas de verdad.} m21{21 días: una sadhana completa. Tu planta recibe un kot de latón.} m40{Un mandala de 40 días. ¡{name} está floreciendo!} m108{108 días. La mala está completa y tu angan se vuelve dorado.} other{}}",
+  "reminderAnganMorningTitle": "Riega a {name} 💧",
+  "reminderAnganMorningBody": "Tu frase de hoy está lista. Léela y tu planta crecerá un poco.",
+  "reminderAnganEveningTitle": "Sandhya: hora de encender el diya 🪔",
+  "reminderAnganEveningBody": "{name} te espera. Completa los gestos de hoy para un día purna y una caja de prasad.",
+  "remindersAnganTitle": "Tulsi Angan",
+  "remindersAnganSubtitle": "Un aviso por la mañana y otro al atardecer, solo si queda algo por hacer",
+  "anganLeftToday": "Pendiente hoy",
+  "anganNudgeMorning": "Empieza el día: lee tu frase y riega a {name}.",
+  "anganNudgeSandhya": "Es la hora de sandhya. Enciende el diya para {name}.",
+  "anganNudgePuzzle": "Solo uno más: resuelve Tara Path para un día purna.",
+  "anganRemindMe": "Recordármelo cada día",
+  "anganRemindOn": "Recordatorios activados: mañana y sandhya.",
+  "anganBackHome": "Volver al inicio",
+  "anganAllDone": "¡Los tres hechos hoy! Hasta mañana."
 }

@@ -9456,4 +9456,54 @@ class AppLocalizationsBn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String reminderAnganMorningTitle(String name) {
+    return '${name}-কে জল দিন 💧';
+  }
+
+  @override
+  String get reminderAnganMorningBody => 'আজকের লাইন তৈরি। পড়ুন, আপনার গাছ একটু বাড়বে।';
+
+  @override
+  String get reminderAnganEveningTitle => 'সন্ধ্যা: প্রদীপ জ্বালানোর সময় 🪔';
+
+  @override
+  String reminderAnganEveningBody(String name) {
+    return '${name} অপেক্ষা করছে। আজকের কাজ শেষ করুন, পূর্ণ দিন আর প্রসাদের বাক্স পান।';
+  }
+
+  @override
+  String get remindersAnganTitle => 'তুলসী উঠোন';
+
+  @override
+  String get remindersAnganSubtitle => 'আপনার গাছের জন্য সকাল আর সন্ধ্যায় মনে করানো, শুধু কোনো কাজ বাকি থাকলে';
+
+  @override
+  String get anganLeftToday => 'আজ বাকি';
+
+  @override
+  String anganNudgeMorning(String name) {
+    return 'দিনের শুরু: আপনার লাইন পড়ুন আর ${name}-কে জল দিন।';
+  }
+
+  @override
+  String anganNudgeSandhya(String name) {
+    return 'সন্ধ্যা হয়েছে। ${name}-এর জন্য প্রদীপ জ্বালান।';
+  }
+
+  @override
+  String get anganNudgePuzzle => 'আর একটা: তারা পথ সমাধান করে পূর্ণ দিন করুন।';
+
+  @override
+  String get anganRemindMe => 'রোজ মনে করান';
+
+  @override
+  String get anganRemindOn => 'মনে করানো চালু: সকাল আর সন্ধ্যা।';
+
+  @override
+  String get anganBackHome => 'হোমে ফিরুন';
+
+  @override
+  String get anganAllDone => 'আজকের তিনটিই হয়েছে। কাল দেখা হবে!';
 }

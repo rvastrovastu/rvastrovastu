@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/svg_lite/svg_lite.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../daily_loop/presentation/daily_loop_providers.dart';
 import '../../daily_loop/presentation/widgets/loop_card.dart';
@@ -56,12 +57,26 @@ class AnganCard extends ConsumerWidget {
       );
     }
 
+    final left = !angan.setup || angan.purnaOn(today)
+        ? const <(IconData, String)>[]
+        : [
+            if (!angan.did(today, AnganAct.read))
+              (Icons.water_drop_rounded, l10n.anganActRead),
+            if (!angan.did(today, AnganAct.diya))
+              (Icons.local_fire_department_rounded, l10n.anganActDiya),
+            if (!angan.did(today, AnganAct.puzzle))
+              (Icons.auto_awesome_rounded, l10n.anganActPuzzle),
+          ];
+
     return LoopCard(
       key: const ValueKey('anganCard'),
       icon: Icons.local_florist_rounded,
       title: l10n.anganTitle,
       subtitle: subtitle,
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
@@ -84,6 +99,30 @@ class AnganCard extends ConsumerWidget {
               ),
             ),
           ),
+        ],
+      ),
+          if (left.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              l10n.anganLeftToday,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final (icon, label) in left)
+                  ActionChip(
+                    avatar: Icon(icon, size: 16, color: AppColors.primary),
+                    label: Text(label),
+                    onPressed: () => context.push('/angan'),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
     );

@@ -17,6 +17,8 @@ import '../../birth_profile/presentation/providers/birth_profile_provider.dart';
 import '../../daily_loop/presentation/daily_loop_providers.dart';
 import '../../daily_loop/presentation/widgets/family_day_card.dart';
 import '../../panchang/presentation/utils/panchang_localization.dart';
+import '../../reminders/domain/entities/reminder_settings.dart';
+import '../../reminders/presentation/providers/reminder_providers.dart';
 import '../data/angan_widget_sync.dart';
 import '../domain/angan.dart';
 import 'angan_labels.dart';
@@ -308,6 +310,13 @@ class _AnganBody extends ConsumerWidget {
                 highlight: true,
               ),
           ],
+        ),
+        _NudgeCard(
+          angan: angan,
+          today: today,
+          morning: morning,
+          name: plantName,
+          prasadWaiting: purnaReady,
         ),
         _Section(
           title: l10n.anganActsTitle,
@@ -1184,6 +1193,128 @@ class _Tag extends StatelessWidget {
           border: Border.all(color: AppColors.outline),
         ),
         child: Text(text, style: Theme.of(context).textTheme.labelMedium),
+      ),
+    );
+  }
+}
+
+/// What to do next, by the time of day; Back to Home once all three are
+/// done; and a way to turn on the daily nudges.
+class _NudgeCard extends ConsumerWidget {
+  final AnganState angan;
+  final DateTime today;
+  final bool morning;
+  final String name;
+  final bool prasadWaiting;
+
+  const _NudgeCard({
+    required this.angan,
+    required this.today,
+    required this.morning,
+    required this.name,
+    required this.prasadWaiting,
+  });
+
+  static bool get _mobile =>
+      !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
+  Future<void> _remind(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final current = await ref.read(reminderSettingsProvider.future);
+    final next = current.configured
+        ? current.copyWith(anganEnabled: true)
+        : const ReminderSettings(configured: true);
+    final granted = await ref.read(reminderSettingsProvider.notifier).save(next);
+    if (granted) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.anganRemindOn)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final read = angan.did(today, AnganAct.read);
+    final diya = angan.did(today, AnganAct.diya);
+    final puzzle = angan.did(today, AnganAct.puzzle);
+    final allDone = read && diya && puzzle;
+
+    final (IconData icon, String text) = allDone
+        ? (Icons.check_circle_rounded, l10n.anganAllDone)
+        : !diya && !morning
+        ? (Icons.local_fire_department_rounded, l10n.anganNudgeSandhya(name))
+        : !read
+        ? (Icons.water_drop_rounded, l10n.anganNudgeMorning(name))
+        : !diya
+        ? (Icons.local_fire_department_rounded, l10n.anganNudgeSandhya(name))
+        : (Icons.auto_awesome_rounded, l10n.anganNudgePuzzle);
+
+    final settings = ref.watch(reminderSettingsProvider).value;
+    final offerReminders =
+        _mobile &&
+        settings != null &&
+        (!settings.configured || !settings.anganEnabled);
+    final showHome = allDone && !prasadWaiting;
+
+    return Container(
+      key: const ValueKey('anganNudge'),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: allDone ? 0.08 : 0.12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: allDone ? AppColors.success : AppColors.primary,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                icon,
+                color: allDone ? AppColors.success : AppColors.primary,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  text,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (showHome || offerReminders) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (showHome)
+                  FilledButton.icon(
+                    key: const ValueKey('anganBackHome'),
+                    onPressed: () => context.go('/home'),
+                    icon: const Icon(Icons.home_rounded, size: 18),
+                    label: Text(l10n.anganBackHome),
+                  ),
+                if (offerReminders)
+                  OutlinedButton.icon(
+                    key: const ValueKey('anganRemindMe'),
+                    onPressed: () => _remind(context, ref),
+                    icon: const Icon(
+                      Icons.notifications_active_rounded,
+                      size: 18,
+                    ),
+                    label: Text(l10n.anganRemindMe),
+                  ),
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }

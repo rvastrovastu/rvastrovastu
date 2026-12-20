@@ -9546,4 +9546,54 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String reminderAnganMorningTitle(String name) {
+    return 'Water ${name} 💧';
+  }
+
+  @override
+  String get reminderAnganMorningBody => 'Your line for today is ready. Read it and your plant grows a little.';
+
+  @override
+  String get reminderAnganEveningTitle => 'Sandhya: time to light the diya 🪔';
+
+  @override
+  String reminderAnganEveningBody(String name) {
+    return '${name} is waiting. Finish today\'s acts for a Purna day and a prasad box.';
+  }
+
+  @override
+  String get remindersAnganTitle => 'Tulsi Angan';
+
+  @override
+  String get remindersAnganSubtitle => 'A morning and a sandhya nudge for your plant, only when an act is still left';
+
+  @override
+  String get anganLeftToday => 'Still to do today';
+
+  @override
+  String anganNudgeMorning(String name) {
+    return 'Start the day: read your line and water ${name}.';
+  }
+
+  @override
+  String anganNudgeSandhya(String name) {
+    return 'It\'s sandhya. Light the diya for ${name}.';
+  }
+
+  @override
+  String get anganNudgePuzzle => 'One more: solve Tara Path to make it a Purna day.';
+
+  @override
+  String get anganRemindMe => 'Remind me daily';
+
+  @override
+  String get anganRemindOn => 'Reminders are on: morning and sandhya.';
+
+  @override
+  String get anganBackHome => 'Back to Home';
+
+  @override
+  String get anganAllDone => 'All three done today. See you tomorrow!';
 }

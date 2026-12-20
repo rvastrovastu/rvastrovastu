@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,6 +11,7 @@ import '../../daily_loop/presentation/daily_loop_providers.dart';
 import '../../games/presentation/tara_path_providers.dart';
 import '../../panchang/domain/entities/daily_panchang_input.dart';
 import '../../panchang/presentation/providers/daily_panchang_provider.dart';
+import '../../reminders/presentation/providers/reminder_providers.dart';
 import '../../../pooja/sadhana/sadhana_providers.dart';
 import '../../your_day/domain/day_strength.dart' show nakshatraNames;
 import '../data/angan_repository.dart';
@@ -104,6 +107,8 @@ class AnganNotifier extends AsyncNotifier<AnganState> {
     } catch (error) {
       debugPrint('[ANGAN] save failed: $error');
     }
+    // Drops the nudges for acts now done, or schedules them for a new plant.
+    if (!kIsWeb) unawaited(ref.read(reminderSchedulerProvider).sync());
   }
 }
 

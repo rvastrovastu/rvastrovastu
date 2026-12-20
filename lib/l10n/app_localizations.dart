@@ -12485,6 +12485,62 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **"{milestone, select, m7{{name} has grown its first true leaves.} m21{21 days: a full sadhana. Your plant gets a brass kot.} m40{A 40-day mandala. {name} is flowering!} m108{108 days. The mala is complete and your angan turns golden.} other{}}"**
   String anganMilestoneText(String milestone, String name);
+
+  /// In en, this message translates to:
+  /// **"Water {name} 💧"**
+  String reminderAnganMorningTitle(String name);
+
+  /// In en, this message translates to:
+  /// **"Your line for today is ready. Read it and your plant grows a little."**
+  String get reminderAnganMorningBody;
+
+  /// In en, this message translates to:
+  /// **"Sandhya: time to light the diya 🪔"**
+  String get reminderAnganEveningTitle;
+
+  /// In en, this message translates to:
+  /// **"{name} is waiting. Finish today's acts for a Purna day and a prasad box."**
+  String reminderAnganEveningBody(String name);
+
+  /// In en, this message translates to:
+  /// **"Tulsi Angan"**
+  String get remindersAnganTitle;
+
+  /// In en, this message translates to:
+  /// **"A morning and a sandhya nudge for your plant, only when an act is still left"**
+  String get remindersAnganSubtitle;
+
+  /// In en, this message translates to:
+  /// **"Still to do today"**
+  String get anganLeftToday;
+
+  /// In en, this message translates to:
+  /// **"Start the day: read your line and water {name}."**
+  String anganNudgeMorning(String name);
+
+  /// In en, this message translates to:
+  /// **"It's sandhya. Light the diya for {name}."**
+  String anganNudgeSandhya(String name);
+
+  /// In en, this message translates to:
+  /// **"One more: solve Tara Path to make it a Purna day."**
+  String get anganNudgePuzzle;
+
+  /// In en, this message translates to:
+  /// **"Remind me daily"**
+  String get anganRemindMe;
+
+  /// In en, this message translates to:
+  /// **"Reminders are on: morning and sandhya."**
+  String get anganRemindOn;
+
+  /// In en, this message translates to:
+  /// **"Back to Home"**
+  String get anganBackHome;
+
+  /// In en, this message translates to:
+  /// **"All three done today. See you tomorrow!"**
+  String get anganAllDone;
 }
 
 class _AppLocalizationsDelegate

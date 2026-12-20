@@ -24,6 +24,11 @@ class ReminderSettings {
   /// user can switch it off in reminder settings.
   final bool dashaEnabled;
 
+  /// Tulsi Angan: a morning nudge to water the plant and one at sandhya to
+  /// light the diya, each only while that act is still left. On by
+  /// default; only sent once the user has planted an angan.
+  final bool anganEnabled;
+
   static const int checkInHour = 21;
 
   const ReminderSettings({
@@ -36,6 +41,7 @@ class ReminderSettings {
     this.transitsEnabled = false,
     this.checkInEnabled = false,
     this.dashaEnabled = true,
+    this.anganEnabled = true,
   });
 
   /// What "Turn on reminders" enables in one tap.
@@ -47,6 +53,7 @@ class ReminderSettings {
     transitsEnabled: true,
     checkInEnabled: true,
     dashaEnabled: true,
+    anganEnabled: true,
   );
 
   bool get anyEnabled =>
@@ -55,7 +62,8 @@ class ReminderSettings {
       vratsEnabled ||
       transitsEnabled ||
       checkInEnabled ||
-      dashaEnabled;
+      dashaEnabled ||
+      anganEnabled;
 
   ReminderSettings copyWith({
     bool? configured,
@@ -67,6 +75,7 @@ class ReminderSettings {
     bool? transitsEnabled,
     bool? checkInEnabled,
     bool? dashaEnabled,
+    bool? anganEnabled,
   }) {
     return ReminderSettings(
       configured: configured ?? this.configured,
@@ -78,6 +87,7 @@ class ReminderSettings {
       transitsEnabled: transitsEnabled ?? this.transitsEnabled,
       checkInEnabled: checkInEnabled ?? this.checkInEnabled,
       dashaEnabled: dashaEnabled ?? this.dashaEnabled,
+      anganEnabled: anganEnabled ?? this.anganEnabled,
     );
   }
 
@@ -92,7 +102,8 @@ class ReminderSettings {
       other.vratsEnabled == vratsEnabled &&
       other.transitsEnabled == transitsEnabled &&
       other.checkInEnabled == checkInEnabled &&
-      other.dashaEnabled == dashaEnabled;
+      other.dashaEnabled == dashaEnabled &&
+      other.anganEnabled == anganEnabled;
 
   @override
   int get hashCode => Object.hash(
@@ -105,5 +116,6 @@ class ReminderSettings {
     transitsEnabled,
     checkInEnabled,
     dashaEnabled,
+    anganEnabled,
   );
 }

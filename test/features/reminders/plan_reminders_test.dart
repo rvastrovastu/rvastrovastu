@@ -205,4 +205,54 @@ void main() {
     expect(on.first.at, DateTime(2026, 10, 17, 21));
     expect(on.first.id, 5001);
   });
+
+  group('Tulsi Angan nudges', () {
+    List<PlannedReminder> angan({
+      bool active = true,
+      int todayFlags = 0,
+      bool enabled = true,
+      DateTime? at,
+    }) => plan(
+      settings: ReminderSettings(configured: true, anganEnabled: enabled),
+      now: at ?? now,
+      panchangDays: const [],
+      observances: const [],
+      anganActive: active,
+      anganTodayFlags: todayFlags,
+    ).where((r) => r.kind == ReminderKind.angan).toList();
+
+    test('morning and sandhya for three days, skipping what has passed', () {
+      // 9:30 am: today's 8:30 morning nudge has passed; sandhya hasn't.
+      final r = angan();
+      expect(r, hasLength(5));
+      expect(r.first.at, DateTime(2026, 10, 16, 18, 45));
+      expect(r.first.anganSlot, 1);
+      expect(r[1].at, DateTime(2026, 10, 17, 8, 30));
+      expect(r[1].anganSlot, 0);
+      expect(r.map((e) => e.id).toSet(), hasLength(5));
+    });
+
+    test("only the acts still left today", () {
+      final early = DateTime(2026, 10, 16, 6);
+      // Line read: no morning nudge today, sandhya still due.
+      final readOnly = angan(todayFlags: 1, at: early);
+      expect(readOnly.where((r) => r.at.day == 16).map((r) => r.anganSlot), [1]);
+      // All three done: nothing more today.
+      final done = angan(todayFlags: 7, at: early);
+      expect(done.where((r) => r.at.day == 16), isEmpty);
+      expect(done.where((r) => r.at.day == 17), hasLength(2));
+    });
+
+    test('none without a plant or with the switch off', () {
+      expect(angan(active: false), isEmpty);
+      expect(angan(enabled: false), isEmpty);
+    });
+
+    test('ids are stable for a day and differ by slot', () {
+      final d = DateTime(2026, 10, 17);
+      expect(PlanReminders.anganId(d, 0), isNot(PlanReminders.anganId(d, 1)));
+      expect(PlanReminders.anganId(d, 0), PlanReminders.anganId(DateTime(2026, 10, 17, 20), 0));
+      expect(PlanReminders.anganId(d, 1), inInclusiveRange(7100, 7199));
+    });
+  });
 }

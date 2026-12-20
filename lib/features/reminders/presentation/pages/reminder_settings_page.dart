@@ -143,6 +143,18 @@ class _SettingsList extends ConsumerWidget {
               // Chart-based reminders: not in the App Store pooja app.
               if (!AppEdition.pooja) ...[
                 SwitchListTile(
+                  key: const ValueKey('anganSwitch'),
+                  secondary: const Icon(Icons.local_florist_rounded),
+                  title: Text(l10n.remindersAnganTitle),
+                  subtitle: Text(l10n.remindersAnganSubtitle),
+                  value: settings.anganEnabled,
+                  onChanged: (value) => _save(
+                    context,
+                    ref,
+                    settings.copyWith(anganEnabled: value),
+                  ),
+                ),
+                SwitchListTile(
                   key: const ValueKey('checkInSwitch'),
                   secondary: const Icon(Icons.nightlight_round),
                   title: Text(l10n.remindersCheckInTitle),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/svg_lite/svg_lite.dart';
@@ -212,12 +213,27 @@ class _PrasadSheetState extends ConsumerState<_PrasadSheet>
       else
         _RewardView(reward: reward, angan: angan),
       const SizedBox(height: 18),
-      if (reward != null)
+      if (reward != null) ...[
         FilledButton(
           key: const ValueKey('anganLovely'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l10n.anganLovely),
         ),
+        // The day's acts are complete: straight back to Today.
+        if (widget.kind == PrasadKind.purna) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('anganPrasadHome'),
+            onPressed: () {
+              final router = GoRouter.of(context);
+              Navigator.of(context).pop();
+              router.go('/home');
+            },
+            icon: const Icon(Icons.home_rounded, size: 18),
+            label: Text(l10n.anganBackHome),
+          ),
+        ],
+      ],
     ]);
   }
 }

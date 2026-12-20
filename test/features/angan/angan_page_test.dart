@@ -166,9 +166,13 @@ void main() {
     expect(find.byKey(const ValueKey('anganLovely')), findsOneWidget);
     expect(state().did(day, AnganAct.prasad), isTrue);
     expect(repo.saved.did(day, AnganAct.prasad), isTrue);
+    // The day's acts are done: the box offers a way straight home.
+    expect(find.byKey(const ValueKey('anganPrasadHome')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('anganLovely')));
     await settle(tester);
     expect(find.byKey(const ValueKey('anganOpenPrasad')), findsNothing);
+    expect(find.text('All three done today. See you tomorrow!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('anganBackHome')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

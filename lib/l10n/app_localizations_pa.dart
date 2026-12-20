@@ -9483,4 +9483,54 @@ class AppLocalizationsPa extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String reminderAnganMorningTitle(String name) {
+    return '${name} ਨੂੰ ਪਾਣੀ ਦਿਓ 💧';
+  }
+
+  @override
+  String get reminderAnganMorningBody => 'ਅੱਜ ਦੀ ਪੰਕਤੀ ਤਿਆਰ ਹੈ। ਪੜ੍ਹੋ ਅਤੇ ਤੁਹਾਡਾ ਪੌਦਾ ਥੋੜ੍ਹਾ ਵਧੇਗਾ।';
+
+  @override
+  String get reminderAnganEveningTitle => 'ਸੰਧਿਆ: ਦੀਵਾ ਜਗਾਉਣ ਦਾ ਸਮਾਂ 🪔';
+
+  @override
+  String reminderAnganEveningBody(String name) {
+    return '${name} ਉਡੀਕ ਰਿਹਾ ਹੈ। ਅੱਜ ਦੇ ਕੰਮ ਪੂਰੇ ਕਰੋ, ਪੂਰਨ ਦਿਨ ਅਤੇ ਪ੍ਰਸਾਦ ਦਾ ਡੱਬਾ ਪਾਓ।';
+  }
+
+  @override
+  String get remindersAnganTitle => 'ਤੁਲਸੀ ਵਿਹੜਾ';
+
+  @override
+  String get remindersAnganSubtitle => 'ਤੁਹਾਡੇ ਪੌਦੇ ਲਈ ਸਵੇਰ ਅਤੇ ਸੰਧਿਆ ਦੀ ਯਾਦ, ਸਿਰਫ਼ ਜਦੋਂ ਕੋਈ ਕੰਮ ਬਾਕੀ ਹੋਵੇ';
+
+  @override
+  String get anganLeftToday => 'ਅੱਜ ਬਾਕੀ';
+
+  @override
+  String anganNudgeMorning(String name) {
+    return 'ਦਿਨ ਦੀ ਸ਼ੁਰੂਆਤ: ਆਪਣੀ ਪੰਕਤੀ ਪੜ੍ਹੋ ਅਤੇ ${name} ਨੂੰ ਪਾਣੀ ਦਿਓ।';
+  }
+
+  @override
+  String anganNudgeSandhya(String name) {
+    return 'ਸੰਧਿਆ ਹੋ ਗਈ। ${name} ਲਈ ਦੀਵਾ ਜਗਾਓ।';
+  }
+
+  @override
+  String get anganNudgePuzzle => 'ਬੱਸ ਇੱਕ ਹੋਰ: ਤਾਰਾ ਪੱਥ ਹੱਲ ਕਰੋ ਅਤੇ ਪੂਰਨ ਦਿਨ ਬਣਾਓ।';
+
+  @override
+  String get anganRemindMe => 'ਰੋਜ਼ ਯਾਦ ਕਰਾਓ';
+
+  @override
+  String get anganRemindOn => 'ਯਾਦ ਕਰਾਉਣਾ ਚਾਲੂ: ਸਵੇਰ ਅਤੇ ਸੰਧਿਆ।';
+
+  @override
+  String get anganBackHome => 'ਹੋਮ ਤੇ ਜਾਓ';
+
+  @override
+  String get anganAllDone => 'ਅੱਜ ਦੇ ਤਿੰਨੇ ਕੰਮ ਪੂਰੇ। ਕੱਲ੍ਹ ਮਿਲਦੇ ਹਾਂ!';
 }

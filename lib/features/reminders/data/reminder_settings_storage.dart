@@ -12,6 +12,7 @@ class ReminderSettingsStorage {
   static const _transits = 'reminders_transits';
   static const _checkIn = 'reminders_check_in';
   static const _dasha = 'reminders_dasha';
+  static const _angan = 'reminders_angan';
 
   /// Set once the old 7:00 default has been moved to 8:00.
   static const _eightAm = 'reminders_default_8am';
@@ -41,6 +42,7 @@ class ReminderSettingsStorage {
       transitsEnabled: prefs.getBool(_transits) ?? defaults.transitsEnabled,
       checkInEnabled: prefs.getBool(_checkIn) ?? defaults.checkInEnabled,
       dashaEnabled: prefs.getBool(_dasha) ?? defaults.dashaEnabled,
+      anganEnabled: prefs.getBool(_angan) ?? defaults.anganEnabled,
     );
   }
 
@@ -55,5 +57,6 @@ class ReminderSettingsStorage {
     await prefs.setBool(_transits, settings.transitsEnabled);
     await prefs.setBool(_checkIn, settings.checkInEnabled);
     await prefs.setBool(_dasha, settings.dashaEnabled);
+    await prefs.setBool(_angan, settings.anganEnabled);
   }
 }

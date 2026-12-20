@@ -2,7 +2,15 @@ import '../../../festivals/domain/entities/calendar_observance.dart';
 import '../../../panchang/domain/entities/daily_panchang.dart';
 import '../entities/reminder_settings.dart';
 
-enum ReminderKind { morning, festivalEve, vratEve, transit, checkIn, dasha }
+enum ReminderKind {
+  morning,
+  festivalEve,
+  vratEve,
+  transit,
+  checkIn,
+  dasha,
+  angan,
+}
 
 /// A Mahadasha or Antardasha beginning, from the user's birth Moon.
 class DashaChange {
@@ -72,6 +80,9 @@ class PlannedReminder {
   /// Dasha alerts: the period that begins.
   final DashaChange? dasha;
 
+  /// Tulsi Angan: 0 the morning nudge (water the plant), 1 sandhya (diya).
+  final int anganSlot;
+
   const PlannedReminder({
     required this.id,
     required this.kind,
@@ -80,6 +91,7 @@ class PlannedReminder {
     this.observances = const [],
     this.transit,
     this.dasha,
+    this.anganSlot = 0,
   });
 }
 
@@ -95,6 +107,23 @@ class PlanReminders {
   static const int transitHour = 9;
   static const Duration transitHorizon = Duration(days: 400);
   static const int checkInDays = 14;
+
+  /// Tulsi Angan nudges: this many days ahead, the morning one half an
+  /// hour after the morning reminder time, the sandhya one at 6:45 pm.
+  static const int anganDays = 3;
+  static const Duration anganMorningDelay = Duration(minutes: 30);
+  static const int anganEveHour = 18;
+  static const int anganEveMinute = 45;
+
+  /// A stable id for a day's angan nudge, so a finished act can cancel it
+  /// straight away: 7000+ morning, 7100+ sandhya.
+  static int anganId(DateTime day, int slot) =>
+      7000 +
+      slot * 100 +
+      DateTime.utc(day.year, day.month, day.day)
+              .difference(DateTime.utc(2020))
+              .inDays %
+          100;
 
   static const Set<ObservanceId> _vratIds = {
     ObservanceId.ekadashi,
@@ -114,6 +143,8 @@ class PlanReminders {
     required List<CalendarObservance> observances,
     List<TransitAlert> transitAlerts = const [],
     List<DashaChange> dashaChanges = const [],
+    bool anganActive = false,
+    int anganTodayFlags = 0,
   }) {
     final planned = <PlannedReminder>[];
 
@@ -250,6 +281,47 @@ class PlanReminders {
         planned.add(
           PlannedReminder(id: 5000 + i, kind: ReminderKind.checkIn, at: at),
         );
+      }
+    }
+
+    if (settings.anganEnabled && anganActive) {
+      for (var i = 0; i < anganDays; i++) {
+        final day = DateTime(now.year, now.month, now.day + i);
+        // Today's acts already done (1 read, 2 diya, 4 Tara Path).
+        final flags = i == 0 ? anganTodayFlags : 0;
+        final morningAt = DateTime(
+          day.year,
+          day.month,
+          day.day,
+          settings.morningHour,
+          settings.morningMinute,
+        ).add(anganMorningDelay);
+        if (flags & 1 == 0 && morningAt.isAfter(now)) {
+          planned.add(
+            PlannedReminder(
+              id: anganId(day, 0),
+              kind: ReminderKind.angan,
+              at: morningAt,
+            ),
+          );
+        }
+        final eveAt = DateTime(
+          day.year,
+          day.month,
+          day.day,
+          anganEveHour,
+          anganEveMinute,
+        );
+        if (flags & 7 != 7 && eveAt.isAfter(now)) {
+          planned.add(
+            PlannedReminder(
+              id: anganId(day, 1),
+              kind: ReminderKind.angan,
+              at: eveAt,
+              anganSlot: 1,
+            ),
+          );
+        }
       }
     }
 
