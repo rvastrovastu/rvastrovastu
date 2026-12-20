@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rv_astro_vastu/features/angan/data/angan_repository.dart';
 import 'package:rv_astro_vastu/features/angan/domain/angan.dart';
+import 'package:rv_astro_vastu/features/angan/presentation/angan_card.dart';
 import 'package:rv_astro_vastu/features/angan/presentation/angan_page.dart';
 import 'package:rv_astro_vastu/features/angan/presentation/angan_providers.dart';
 import 'package:rv_astro_vastu/features/daily_loop/presentation/daily_loop_providers.dart';
@@ -210,6 +211,51 @@ void main() {
     final s = container.read(anganProvider).value!;
     expect(s.welcomeDay, anganDayKey(day));
     expect(s.decor.length + s.visitors.length, 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Today card: tagline, act beads and Play now', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final key = anganDayKey(day);
+    final repo = _MemoryRepository(
+      AnganState(
+        setup: true,
+        plant: 'tulsi',
+        home: 'house',
+        days: {key: AnganAct.read},
+      ),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        loopTodayProvider.overrideWithValue(day),
+        anganRepositoryProvider.overrideWithValue(repo),
+        anganSkyProvider.overrideWith((ref, d) async => const AnganSky(5, 3)),
+        anganMorningProvider.overrideWithValue(true),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: [Locale('en')],
+          home: Scaffold(body: SingleChildScrollView(child: AnganCard())),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('3 small acts. 1 big surprise 🎁'), findsOneWidget);
+    expect(find.text('Play now'), findsOneWidget);
+    // The read act is done (green tick); the other two wait.
+    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.auto_awesome_rounded), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
