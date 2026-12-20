@@ -11711,6 +11711,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can\'t approve yet: the application must be submitted, and the ID and address verified.'**
   String get adminNotReady;
+
+  /// No description provided for @taraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tara Path'**
+  String get taraTitle;
+
+  /// No description provided for @taraCardTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s star puzzle · about a minute'**
+  String get taraCardTodo;
+
+  /// No description provided for @taraCardDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved in {time} · streak {days}'**
+  String taraCardDone(String time, int days);
+
+  /// No description provided for @taraPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get taraPlay;
+
+  /// No description provided for @taraSeeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'See today\'s result'**
+  String get taraSeeResult;
+
+  /// No description provided for @taraStreakShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak {days}'**
+  String taraStreakShort(int days);
+
+  /// No description provided for @taraRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw one line through the stars: start at 1, visit the nakshatras in order up to {count}, and fill every cell. Drag back to undo.'**
+  String taraRules(int count);
+
+  /// No description provided for @taraPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice puzzle, just for fun: it doesn\'t change your streak.'**
+  String get taraPractice;
+
+  /// No description provided for @taraUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get taraUndo;
+
+  /// No description provided for @taraClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get taraClear;
+
+  /// No description provided for @taraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get taraHint;
+
+  /// No description provided for @taraHintNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The line is right up to its end. +10 seconds.'**
+  String get taraHintNote;
+
+  /// No description provided for @taraStartAtOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Start on nakshatra 1.'**
+  String get taraStartAtOne;
+
+  /// No description provided for @taraReachFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {number} {name} first.'**
+  String taraReachFirst(int number, String name);
+
+  /// No description provided for @taraFillFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill every cell before the last nakshatra.'**
+  String get taraFillFirst;
+
+  /// No description provided for @taraSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Path complete'**
+  String get taraSolved;
+
+  /// No description provided for @taraTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get taraTimeLabel;
+
+  /// No description provided for @taraStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get taraStreakLabel;
+
+  /// No description provided for @taraShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get taraShare;
+
+  /// No description provided for @taraShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'RV Tara Path {date}: {time}, streak {days}\nPlay today\'s: {link}'**
+  String taraShareText(String date, String time, int days, String link);
+
+  /// No description provided for @taraLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'You traced {names}… Each day starts from a new nakshatra, so you\'ll meet all 27.'**
+  String taraLearn(String names);
+
+  /// No description provided for @taraPracticeAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice another'**
+  String get taraPracticeAnother;
+
+  /// No description provided for @taraBoardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Star grid, {size} by {size}'**
+  String taraBoardLabel(int size);
 }
 
 class _AppLocalizationsDelegate

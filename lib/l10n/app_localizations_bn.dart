@@ -8781,4 +8781,87 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get adminNotReady =>
       'এখনও অনুমোদন দেওয়া যাবে না: আবেদন জমা দিতে হবে এবং পরিচয়পত্র ও ঠিকানা যাচাই হতে হবে।';
+
+  @override
+  String get taraTitle => 'তারা পথ';
+
+  @override
+  String get taraCardTodo => 'আজকের তারা ধাঁধা · প্রায় এক মিনিট';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time}-এ সমাধান · টানা ${days} দিন';
+  }
+
+  @override
+  String get taraPlay => 'খেলুন';
+
+  @override
+  String get taraSeeResult => 'আজকের ফল দেখুন';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'টানা ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'তারাদের মধ্যে একটাই রেখা আঁকুন: 1 থেকে শুরু করুন, নক্ষত্রগুলো ক্রমে ${count} পর্যন্ত ছুঁয়ে যান, আর প্রতিটি ঘর ভরুন। পিছনে টেনে বাতিল করুন।';
+  }
+
+  @override
+  String get taraPractice => 'অনুশীলনের ধাঁধা, শুধু মজার জন্য: এতে আপনার ধারা বদলায় না।';
+
+  @override
+  String get taraUndo => 'বাতিল';
+
+  @override
+  String get taraClear => 'মুছুন';
+
+  @override
+  String get taraHint => 'ইঙ্গিত';
+
+  @override
+  String get taraHintNote => 'রেখাটি শেষ পর্যন্ত ঠিক আছে। +10 সেকেন্ড।';
+
+  @override
+  String get taraStartAtOne => 'নক্ষত্র 1 থেকে শুরু করুন।';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'আগে ${number} ${name}-এ পৌঁছান।';
+  }
+
+  @override
+  String get taraFillFirst => 'শেষ নক্ষত্রের আগে প্রতিটি ঘর ভরুন।';
+
+  @override
+  String get taraSolved => 'পথ সম্পূর্ণ';
+
+  @override
+  String get taraTimeLabel => 'সময়';
+
+  @override
+  String get taraStreakLabel => 'ধারা';
+
+  @override
+  String get taraShare => 'শেয়ার করুন';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV তারা পথ ${date}: ${time}, টানা ${days} দিন\nআজকেরটা খেলুন: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'আপনি ${names} ছুঁয়ে গেলেন… প্রতিদিন নতুন নক্ষত্র থেকে শুরু, তাই সব 27টির সঙ্গেই দেখা হবে।';
+  }
+
+  @override
+  String get taraPracticeAnother => 'আরেকটি অনুশীলন';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'তারার গ্রিড, ${size} গুণ ${size}';
+  }
 }

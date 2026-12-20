@@ -174,6 +174,40 @@ do $$ begin
 end $$;
 reset role;
 
+-- ---------- Daily game plays ----------
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+insert into public.game_plays (game, day, seconds, hints) values ('tara_path', current_date, 42, 0);
+do $$ begin
+    -- Not a past day, so a streak can't be filled in afterwards.
+    begin
+        insert into public.game_plays (game, day, seconds) values ('tara_path', current_date - 5, 30);
+        raise exception 'backfilled a past play';
+    exception when insufficient_privilege then null;
+    end;
+    -- Saved once: no changing the time afterwards.
+    begin
+        update public.game_plays set seconds = 1;
+        raise exception 'changed a saved time';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+    if exists (select 1 from public.game_plays) then
+        raise exception 'play visible to another account';
+    end if;
+end $$;
+set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333';
+do $$ begin
+    begin
+        insert into public.game_plays (game, day, seconds) values ('tara_path', current_date, 50);
+        raise exception 'guest saved a play';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+
 -- ============ Book a Pandit ============
 -- 4444 = a pandit, 5555 = a family, 6666 = the admin; 3333 is a guest.
 insert into auth.users values

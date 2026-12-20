@@ -8870,4 +8870,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminNotReady =>
       'Can\'t approve yet: the application must be submitted, and the ID and address verified.';
+
+  @override
+  String get taraTitle => 'Tara Path';
+
+  @override
+  String get taraCardTodo => 'Today\'s star puzzle · about a minute';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return 'Solved in ${time} · streak ${days}';
+  }
+
+  @override
+  String get taraPlay => 'Play';
+
+  @override
+  String get taraSeeResult => 'See today\'s result';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'Streak ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'Draw one line through the stars: start at 1, visit the nakshatras in order up to ${count}, and fill every cell. Drag back to undo.';
+  }
+
+  @override
+  String get taraPractice => 'Practice puzzle, just for fun: it doesn\'t change your streak.';
+
+  @override
+  String get taraUndo => 'Undo';
+
+  @override
+  String get taraClear => 'Clear';
+
+  @override
+  String get taraHint => 'Hint';
+
+  @override
+  String get taraHintNote => 'The line is right up to its end. +10 seconds.';
+
+  @override
+  String get taraStartAtOne => 'Start on nakshatra 1.';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'Reach ${number} ${name} first.';
+  }
+
+  @override
+  String get taraFillFirst => 'Fill every cell before the last nakshatra.';
+
+  @override
+  String get taraSolved => 'Path complete';
+
+  @override
+  String get taraTimeLabel => 'Time';
+
+  @override
+  String get taraStreakLabel => 'Streak';
+
+  @override
+  String get taraShare => 'Share';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV Tara Path ${date}: ${time}, streak ${days}\nPlay today\'s: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'You traced ${names}… Each day starts from a new nakshatra, so you\'ll meet all 27.';
+  }
+
+  @override
+  String get taraPracticeAnother => 'Practice another';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'Star grid, ${size} by ${size}';
+  }
 }

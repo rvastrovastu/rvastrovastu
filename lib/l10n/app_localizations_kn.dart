@@ -8825,4 +8825,87 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get adminNotReady =>
       'ಇನ್ನೂ ಅನುಮೋದಿಸಲಾಗದು: ಅರ್ಜಿ ಸಲ್ಲಿಸಿರಬೇಕು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ ಹಾಗೂ ವಿಳಾಸ ಪರಿಶೀಲನೆಯಾಗಿರಬೇಕು.';
+
+  @override
+  String get taraTitle => 'ತಾರಾ ಪಥ';
+
+  @override
+  String get taraCardTodo => 'ಇಂದಿನ ನಕ್ಷತ್ರ ಒಗಟು · ಸುಮಾರು ಒಂದು ನಿಮಿಷ';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time}ರಲ್ಲಿ ಬಿಡಿಸಲಾಗಿದೆ · ಸತತ ${days} ದಿನ';
+  }
+
+  @override
+  String get taraPlay => 'ಆಡಿ';
+
+  @override
+  String get taraSeeResult => 'ಇಂದಿನ ಫಲಿತಾಂಶ ನೋಡಿ';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'ಸತತ ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'ನಕ್ಷತ್ರಗಳ ಮೂಲಕ ಒಂದೇ ಗೆರೆ ಎಳೆಯಿರಿ: 1ರಿಂದ ಪ್ರಾರಂಭಿಸಿ, ನಕ್ಷತ್ರಗಳನ್ನು ಕ್ರಮವಾಗಿ ${count}ರವರೆಗೆ ತಲುಪಿ, ಪ್ರತಿ ಚೌಕವನ್ನೂ ತುಂಬಿ. ಹಿಂದೆ ಎಳೆದು ರದ್ದುಮಾಡಿ.';
+  }
+
+  @override
+  String get taraPractice => 'ಅಭ್ಯಾಸ ಒಗಟು, ಕೇವಲ ಮೋಜಿಗೆ: ಇದು ನಿಮ್ಮ ಸರಣಿಯನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ.';
+
+  @override
+  String get taraUndo => 'ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get taraClear => 'ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String get taraHint => 'ಸುಳಿವು';
+
+  @override
+  String get taraHintNote => 'ಗೆರೆ ಅದರ ಕೊನೆಯವರೆಗೆ ಸರಿ ಇದೆ. +10 ಸೆಕೆಂಡು.';
+
+  @override
+  String get taraStartAtOne => 'ನಕ್ಷತ್ರ 1ರಿಂದ ಪ್ರಾರಂಭಿಸಿ.';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'ಮೊದಲು ${number} ${name} ತಲುಪಿ.';
+  }
+
+  @override
+  String get taraFillFirst => 'ಕೊನೆಯ ನಕ್ಷತ್ರಕ್ಕೆ ಮೊದಲು ಪ್ರತಿ ಚೌಕವನ್ನೂ ತುಂಬಿ.';
+
+  @override
+  String get taraSolved => 'ಪಥ ಪೂರ್ಣ';
+
+  @override
+  String get taraTimeLabel => 'ಸಮಯ';
+
+  @override
+  String get taraStreakLabel => 'ಸರಣಿ';
+
+  @override
+  String get taraShare => 'ಹಂಚಿಕೊಳ್ಳಿ';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV ತಾರಾ ಪಥ ${date}: ${time}, ಸತತ ${days} ದಿನ\nಇಂದಿನದನ್ನು ಆಡಿ: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'ನೀವು ${names} ತಲುಪಿದಿರಿ… ಪ್ರತಿದಿನ ಹೊಸ ನಕ್ಷತ್ರದಿಂದ ಪ್ರಾರಂಭ, ಹಾಗಾಗಿ ಎಲ್ಲ 27 ನಿಮಗೆ ಸಿಗುತ್ತವೆ.';
+  }
+
+  @override
+  String get taraPracticeAnother => 'ಇನ್ನೊಂದು ಅಭ್ಯಾಸ';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'ನಕ್ಷತ್ರ ಜಾಲ, ${size} ಗುಣಿಸು ${size}';
+  }
 }

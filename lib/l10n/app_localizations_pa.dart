@@ -8808,4 +8808,87 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get adminNotReady =>
       'ਅਜੇ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦੇ ਸਕਦੇ: ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਆਈਡੀ ਤੇ ਪਤਾ ਪ੍ਰਮਾਣਿਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';
+
+  @override
+  String get taraTitle => 'ਤਾਰਾ ਪੱਥ';
+
+  @override
+  String get taraCardTodo => 'ਅੱਜ ਦੀ ਤਾਰਾ ਬੁਝਾਰਤ · ਲਗਭਗ ਇੱਕ ਮਿੰਟ';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time} ਵਿੱਚ ਹੱਲ · ਲਗਾਤਾਰ ${days} ਦਿਨ';
+  }
+
+  @override
+  String get taraPlay => 'ਖੇਡੋ';
+
+  @override
+  String get taraSeeResult => 'ਅੱਜ ਦਾ ਨਤੀਜਾ ਵੇਖੋ';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'ਲਗਾਤਾਰ ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'ਤਾਰਿਆਂ ਵਿੱਚੋਂ ਇੱਕੋ ਲਕੀਰ ਖਿੱਚੋ: 1 ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ, ਨਕਸ਼ੱਤਰਾਂ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ${count} ਤੱਕ ਛੂਹੋ, ਅਤੇ ਹਰ ਖਾਨਾ ਭਰੋ। ਪਿੱਛੇ ਖਿੱਚ ਕੇ ਵਾਪਸ ਕਰੋ।';
+  }
+
+  @override
+  String get taraPractice => 'ਅਭਿਆਸ ਬੁਝਾਰਤ, ਸਿਰਫ਼ ਮਜ਼ੇ ਲਈ: ਇਸ ਨਾਲ ਤੁਹਾਡਾ ਸਿਲਸਿਲਾ ਨਹੀਂ ਬਦਲਦਾ।';
+
+  @override
+  String get taraUndo => 'ਵਾਪਸ';
+
+  @override
+  String get taraClear => 'ਸਾਫ਼ ਕਰੋ';
+
+  @override
+  String get taraHint => 'ਸੰਕੇਤ';
+
+  @override
+  String get taraHintNote => 'ਲਕੀਰ ਆਪਣੇ ਸਿਰੇ ਤੱਕ ਸਹੀ ਹੈ। +10 ਸਕਿੰਟ।';
+
+  @override
+  String get taraStartAtOne => 'ਨਕਸ਼ੱਤਰ 1 ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ।';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'ਪਹਿਲਾਂ ${number} ${name} ਤੱਕ ਪਹੁੰਚੋ।';
+  }
+
+  @override
+  String get taraFillFirst => 'ਆਖ਼ਰੀ ਨਕਸ਼ੱਤਰ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਖਾਨਾ ਭਰੋ।';
+
+  @override
+  String get taraSolved => 'ਪੱਥ ਪੂਰਾ';
+
+  @override
+  String get taraTimeLabel => 'ਸਮਾਂ';
+
+  @override
+  String get taraStreakLabel => 'ਸਿਲਸਿਲਾ';
+
+  @override
+  String get taraShare => 'ਸਾਂਝਾ ਕਰੋ';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV ਤਾਰਾ ਪੱਥ ${date}: ${time}, ਲਗਾਤਾਰ ${days} ਦਿਨ\nਅੱਜ ਦਾ ਖੇਡੋ: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'ਤੁਸੀਂ ${names} ਨੂੰ ਛੂਹਿਆ… ਹਰ ਦਿਨ ਨਵਾਂ ਨਕਸ਼ੱਤਰ ਪਹਿਲਾਂ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਸਾਰੇ 27 ਨੂੰ ਮਿਲੋਗੇ।';
+  }
+
+  @override
+  String get taraPracticeAnother => 'ਇੱਕ ਹੋਰ ਅਭਿਆਸ';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'ਤਾਰਿਆਂ ਦਾ ਜਾਲ, ${size} ਗੁਣਾ ${size}';
+  }
 }

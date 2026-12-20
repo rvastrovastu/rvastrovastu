@@ -8827,4 +8827,87 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get adminNotReady =>
       'ఇంకా ఆమోదించలేరు: దరఖాస్తు సమర్పించి ఉండాలి, ఐడీ మరియు చిరునామా ధృవీకరించబడి ఉండాలి.';
+
+  @override
+  String get taraTitle => 'తారా పథం';
+
+  @override
+  String get taraCardTodo => 'నేటి నక్షత్ర పజిల్ · సుమారు ఒక నిమిషం';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time}లో పూర్తి · వరుసగా ${days} రోజులు';
+  }
+
+  @override
+  String get taraPlay => 'ఆడండి';
+
+  @override
+  String get taraSeeResult => 'నేటి ఫలితం చూడండి';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'వరుస ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'నక్షత్రాల గుండా ఒకే గీత గీయండి: 1 నుండి మొదలుపెట్టి, నక్షత్రాలను వరుసగా ${count} వరకు తాకి, ప్రతి గడినీ నింపండి. వెనక్కి లాగి రద్దు చేయండి.';
+  }
+
+  @override
+  String get taraPractice => 'అభ్యాస పజిల్, సరదాకి మాత్రమే: ఇది మీ వరుసను మార్చదు.';
+
+  @override
+  String get taraUndo => 'రద్దు';
+
+  @override
+  String get taraClear => 'తుడిచివేయి';
+
+  @override
+  String get taraHint => 'సూచన';
+
+  @override
+  String get taraHintNote => 'గీత దాని చివరి వరకు సరైనది. +10 సెకన్లు.';
+
+  @override
+  String get taraStartAtOne => 'నక్షత్రం 1 నుండి మొదలుపెట్టండి.';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'ముందు ${number} ${name} చేరండి.';
+  }
+
+  @override
+  String get taraFillFirst => 'చివరి నక్షత్రానికి ముందు ప్రతి గడినీ నింపండి.';
+
+  @override
+  String get taraSolved => 'పథం పూర్తి';
+
+  @override
+  String get taraTimeLabel => 'సమయం';
+
+  @override
+  String get taraStreakLabel => 'వరుస';
+
+  @override
+  String get taraShare => 'షేర్ చేయండి';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV తారా పథం ${date}: ${time}, వరుసగా ${days} రోజులు\nనేటిది ఆడండి: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'మీరు ${names} తాకారు… ప్రతిరోజూ కొత్త నక్షత్రంతో మొదలవుతుంది, కాబట్టి మొత్తం 27నీ కలుస్తారు.';
+  }
+
+  @override
+  String get taraPracticeAnother => 'మరో అభ్యాసం';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'నక్షత్ర గ్రిడ్, ${size} × ${size}';
+  }
 }

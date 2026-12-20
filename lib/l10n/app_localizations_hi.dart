@@ -8800,4 +8800,87 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get adminNotReady =>
       'अभी मंज़ूरी नहीं दे सकते: आवेदन जमा होना चाहिए और आईडी व पता सत्यापित होने चाहिए।';
+
+  @override
+  String get taraTitle => 'तारा पथ';
+
+  @override
+  String get taraCardTodo => 'आज की तारा पहेली · लगभग एक मिनट';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time} में हल · लगातार ${days} दिन';
+  }
+
+  @override
+  String get taraPlay => 'खेलें';
+
+  @override
+  String get taraSeeResult => 'आज का परिणाम देखें';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'लगातार ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'तारों में एक ही रेखा बनाएँ: 1 से शुरू करें, नक्षत्रों को क्रम से ${count} तक छुएँ, और हर खाना भरें। वापस खींचकर पूर्ववत करें।';
+  }
+
+  @override
+  String get taraPractice => 'अभ्यास पहेली, बस मज़े के लिए: इससे आपका सिलसिला नहीं बदलता।';
+
+  @override
+  String get taraUndo => 'पूर्ववत';
+
+  @override
+  String get taraClear => 'साफ़ करें';
+
+  @override
+  String get taraHint => 'संकेत';
+
+  @override
+  String get taraHintNote => 'रेखा अपने अंत तक सही है। +10 सेकंड।';
+
+  @override
+  String get taraStartAtOne => 'नक्षत्र 1 से शुरू करें।';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'पहले ${number} ${name} तक पहुँचें।';
+  }
+
+  @override
+  String get taraFillFirst => 'आख़िरी नक्षत्र से पहले हर खाना भरें।';
+
+  @override
+  String get taraSolved => 'पथ पूरा';
+
+  @override
+  String get taraTimeLabel => 'समय';
+
+  @override
+  String get taraStreakLabel => 'सिलसिला';
+
+  @override
+  String get taraShare => 'शेयर करें';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV तारा पथ ${date}: ${time}, लगातार ${days} दिन\nआज खेलें: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'आपने ${names} को छुआ… हर दिन नया नक्षत्र पहले आता है, तो आप सभी 27 से मिलेंगे।';
+  }
+
+  @override
+  String get taraPracticeAnother => 'एक और अभ्यास';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'तारों का ग्रिड, ${size} गुणा ${size}';
+  }
 }

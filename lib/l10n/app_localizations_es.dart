@@ -8927,4 +8927,87 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get adminNotReady =>
       'Aún no se puede aprobar: la solicitud debe estar enviada y la identificación y la dirección verificadas.';
+
+  @override
+  String get taraTitle => 'Tara Path';
+
+  @override
+  String get taraCardTodo => 'El reto de estrellas de hoy · un minuto';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return 'Resuelto en ${time} · racha de ${days}';
+  }
+
+  @override
+  String get taraPlay => 'Jugar';
+
+  @override
+  String get taraSeeResult => 'Ver el resultado de hoy';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'Racha ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'Traza una sola línea por las estrellas: empieza en 1, pasa por las nakshatras en orden hasta ${count} y llena cada casilla. Arrastra hacia atrás para deshacer.';
+  }
+
+  @override
+  String get taraPractice => 'Reto de práctica, solo por diversión: no cambia tu racha.';
+
+  @override
+  String get taraUndo => 'Deshacer';
+
+  @override
+  String get taraClear => 'Borrar';
+
+  @override
+  String get taraHint => 'Pista';
+
+  @override
+  String get taraHintNote => 'La línea es correcta hasta su final. +10 segundos.';
+
+  @override
+  String get taraStartAtOne => 'Empieza en la nakshatra 1.';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'Llega primero a ${number} ${name}.';
+  }
+
+  @override
+  String get taraFillFirst => 'Llena cada casilla antes de la última nakshatra.';
+
+  @override
+  String get taraSolved => 'Camino completo';
+
+  @override
+  String get taraTimeLabel => 'Tiempo';
+
+  @override
+  String get taraStreakLabel => 'Racha';
+
+  @override
+  String get taraShare => 'Compartir';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV Tara Path ${date}: ${time}, racha de ${days}\nJuega el de hoy: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'Trazaste ${names}… Cada día empieza en otra nakshatra, así conocerás las 27.';
+  }
+
+  @override
+  String get taraPracticeAnother => 'Otro de práctica';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'Cuadrícula de estrellas, ${size} por ${size}';
+  }
 }

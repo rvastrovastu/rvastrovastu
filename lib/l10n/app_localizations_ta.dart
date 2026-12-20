@@ -8925,4 +8925,87 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get adminNotReady =>
       'இப்போது ஒப்புதல் அளிக்க முடியாது: விண்ணப்பம் சமர்ப்பிக்கப்பட்டு, அடையாள அட்டையும் முகவரியும் சரிபார்க்கப்பட்டிருக்க வேண்டும்.';
+
+  @override
+  String get taraTitle => 'தாரா பாதை';
+
+  @override
+  String get taraCardTodo => 'இன்றைய நட்சத்திரப் புதிர் · சுமார் ஒரு நிமிடம்';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time} இல் தீர்த்தீர்கள் · தொடர்ந்து ${days} நாள்';
+  }
+
+  @override
+  String get taraPlay => 'விளையாடு';
+
+  @override
+  String get taraSeeResult => 'இன்றைய முடிவைப் பார்';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'தொடர் ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'நட்சத்திரங்கள் வழியே ஒரே கோடு வரையுங்கள்: 1 இல் தொடங்கி, நட்சத்திரங்களை வரிசைப்படி ${count} வரை தொட்டு, ஒவ்வொரு கட்டத்தையும் நிரப்புங்கள். பின்னோக்கி இழுத்து செயல்தவிர்க்கவும்.';
+  }
+
+  @override
+  String get taraPractice => 'பயிற்சிப் புதிர், வேடிக்கைக்காக மட்டும்: இது உங்கள் தொடரை மாற்றாது.';
+
+  @override
+  String get taraUndo => 'செயல்தவிர்';
+
+  @override
+  String get taraClear => 'அழி';
+
+  @override
+  String get taraHint => 'குறிப்பு';
+
+  @override
+  String get taraHintNote => 'கோடு அதன் முனை வரை சரியாக உள்ளது. +10 வினாடி.';
+
+  @override
+  String get taraStartAtOne => 'நட்சத்திரம் 1 இல் தொடங்குங்கள்.';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'முதலில் ${number} ${name} ஐ அடையுங்கள்.';
+  }
+
+  @override
+  String get taraFillFirst => 'கடைசி நட்சத்திரத்திற்கு முன் ஒவ்வொரு கட்டத்தையும் நிரப்புங்கள்.';
+
+  @override
+  String get taraSolved => 'பாதை முடிந்தது';
+
+  @override
+  String get taraTimeLabel => 'நேரம்';
+
+  @override
+  String get taraStreakLabel => 'தொடர்';
+
+  @override
+  String get taraShare => 'பகிர்';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV தாரா பாதை ${date}: ${time}, தொடர்ந்து ${days} நாள்\nஇன்றையதை விளையாடுங்கள்: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'நீங்கள் ${names} ஐத் தொட்டீர்கள்… ஒவ்வொரு நாளும் புதிய நட்சத்திரத்தில் தொடங்குவதால், 27 ஐயும் சந்திப்பீர்கள்.';
+  }
+
+  @override
+  String get taraPracticeAnother => 'இன்னொரு பயிற்சி';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'நட்சத்திரக் கட்டம், ${size} × ${size}';
+  }
 }

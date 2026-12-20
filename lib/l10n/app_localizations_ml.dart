@@ -8902,4 +8902,87 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get adminNotReady =>
       'ഇപ്പോൾ അംഗീകരിക്കാൻ കഴിയില്ല: അപേക്ഷ സമർപ്പിച്ചിരിക്കണം, ഐഡിയും വിലാസവും പരിശോധിച്ചിരിക്കണം.';
+
+  @override
+  String get taraTitle => 'താരാ പഥം';
+
+  @override
+  String get taraCardTodo => 'ഇന്നത്തെ നക്ഷത്ര പസിൽ · ഏകദേശം ഒരു മിനിറ്റ്';
+
+  @override
+  String taraCardDone(String time, int days) {
+    return '${time}-ൽ പരിഹരിച്ചു · തുടർച്ചയായി ${days} ദിവസം';
+  }
+
+  @override
+  String get taraPlay => 'കളിക്കുക';
+
+  @override
+  String get taraSeeResult => 'ഇന്നത്തെ ഫലം കാണുക';
+
+  @override
+  String taraStreakShort(int days) {
+    return 'തുടർച്ച ${days}';
+  }
+
+  @override
+  String taraRules(int count) {
+    return 'നക്ഷത്രങ്ങളിലൂടെ ഒരൊറ്റ വര വരയ്ക്കുക: 1-ൽ തുടങ്ങി, നക്ഷത്രങ്ങളെ ക്രമത്തിൽ ${count} വരെ തൊട്ട്, എല്ലാ കള്ളികളും നിറയ്ക്കുക. പിന്നിലേക്ക് വലിച്ച് പഴയപടിയാക്കുക.';
+  }
+
+  @override
+  String get taraPractice => 'പരിശീലന പസിൽ, രസത്തിന് മാത്രം: ഇത് നിങ്ങളുടെ തുടർച്ച മാറ്റില്ല.';
+
+  @override
+  String get taraUndo => 'പഴയപടിയാക്കുക';
+
+  @override
+  String get taraClear => 'മായ്ക്കുക';
+
+  @override
+  String get taraHint => 'സൂചന';
+
+  @override
+  String get taraHintNote => 'വര അതിന്റെ അറ്റം വരെ ശരിയാണ്. +10 സെക്കൻഡ്.';
+
+  @override
+  String get taraStartAtOne => 'നക്ഷത്രം 1-ൽ തുടങ്ങുക.';
+
+  @override
+  String taraReachFirst(int number, String name) {
+    return 'ആദ്യം ${number} ${name}-ൽ എത്തുക.';
+  }
+
+  @override
+  String get taraFillFirst => 'അവസാന നക്ഷത്രത്തിന് മുമ്പ് എല്ലാ കള്ളികളും നിറയ്ക്കുക.';
+
+  @override
+  String get taraSolved => 'പഥം പൂർത്തിയായി';
+
+  @override
+  String get taraTimeLabel => 'സമയം';
+
+  @override
+  String get taraStreakLabel => 'തുടർച്ച';
+
+  @override
+  String get taraShare => 'പങ്കിടുക';
+
+  @override
+  String taraShareText(String date, String time, int days, String link) {
+    return 'RV താരാ പഥം ${date}: ${time}, തുടർച്ചയായി ${days} ദിവസം\nഇന്നത്തേത് കളിക്കൂ: ${link}';
+  }
+
+  @override
+  String taraLearn(String names) {
+    return 'നിങ്ങൾ ${names} തൊട്ടു… ഓരോ ദിവസവും പുതിയ നക്ഷത്രത്തിൽ തുടങ്ങുന്നു, അതിനാൽ എല്ലാ 27-ഉം പരിചയപ്പെടും.';
+  }
+
+  @override
+  String get taraPracticeAnother => 'മറ്റൊരു പരിശീലനം';
+
+  @override
+  String taraBoardLabel(int size) {
+    return 'നക്ഷത്ര ഗ്രിഡ്, ${size} ഗുണം ${size}';
+  }
 }
