@@ -8765,7 +8765,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get joinWhereRequired => 'कम से कम एक चुनें: घर पर या ऑनलाइन';
 
   @override
-  String get joinSelfieNote => 'अब एक सेल्फ़ी लें, ताकि हम आपका चेहरा आपकी आईडी से मिला सकें। अच्छी रोशनी में कैमरे की ओर देखें, बिना चश्मे या टोपी के।';
+  String get joinSelfieNote =>
+      'अब एक सेल्फ़ी लें, ताकि हम आपका चेहरा आपकी आईडी से मिला सकें। अच्छी रोशनी में कैमरे की ओर देखें, बिना चश्मे या टोपी के।';
 
   @override
   String get joinSelfieTake => 'सेल्फ़ी लें';
@@ -8797,5 +8798,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get adminSendToReview => 'दोबारा जाँच के लिए भेजें';
 
   @override
-  String get adminNotReady => 'अभी मंज़ूरी नहीं दे सकते: आवेदन जमा होना चाहिए और आईडी व पता सत्यापित होने चाहिए।';
+  String get adminNotReady =>
+      'अभी मंज़ूरी नहीं दे सकते: आवेदन जमा होना चाहिए और आईडी व पता सत्यापित होने चाहिए।';
 }

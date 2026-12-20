@@ -8792,7 +8792,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get joinWhereRequired => 'కనీసం ఒకటి ఎంచుకోండి: ఇంట్లో లేదా ఆన్‌లైన్';
 
   @override
-  String get joinSelfieNote => 'ఇప్పుడు ఒక సెల్ఫీ తీయండి, మీ ముఖాన్ని మీ ఐడీతో సరిపోల్చడానికి. మంచి వెలుతురులో, కళ్లద్దాలు లేదా టోపీ లేకుండా కెమెరా వైపు చూడండి.';
+  String get joinSelfieNote =>
+      'ఇప్పుడు ఒక సెల్ఫీ తీయండి, మీ ముఖాన్ని మీ ఐడీతో సరిపోల్చడానికి. మంచి వెలుతురులో, కళ్లద్దాలు లేదా టోపీ లేకుండా కెమెరా వైపు చూడండి.';
 
   @override
   String get joinSelfieTake => 'సెల్ఫీ తీయండి';
@@ -8824,5 +8825,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get adminSendToReview => 'మళ్లీ పరిశీలనకు పంపండి';
 
   @override
-  String get adminNotReady => 'ఇంకా ఆమోదించలేరు: దరఖాస్తు సమర్పించి ఉండాలి, ఐడీ మరియు చిరునామా ధృవీకరించబడి ఉండాలి.';
+  String get adminNotReady =>
+      'ఇంకా ఆమోదించలేరు: దరఖాస్తు సమర్పించి ఉండాలి, ఐడీ మరియు చిరునామా ధృవీకరించబడి ఉండాలి.';
 }

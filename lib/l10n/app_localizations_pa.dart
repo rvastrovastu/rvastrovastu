@@ -8772,7 +8772,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get joinWhereRequired => 'ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚੁਣੋ: ਘਰ ਜਾਂ ਔਨਲਾਈਨ';
 
   @override
-  String get joinSelfieNote => 'ਹੁਣ ਇੱਕ ਸੈਲਫੀ ਲਓ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਡਾ ਚਿਹਰਾ ਤੁਹਾਡੀ ਆਈਡੀ ਨਾਲ ਮਿਲਾ ਸਕੀਏ। ਚੰਗੀ ਰੋਸ਼ਨੀ ਵਿੱਚ, ਐਨਕ ਜਾਂ ਟੋਪੀ ਤੋਂ ਬਿਨਾਂ ਕੈਮਰੇ ਵੱਲ ਦੇਖੋ।';
+  String get joinSelfieNote =>
+      'ਹੁਣ ਇੱਕ ਸੈਲਫੀ ਲਓ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਡਾ ਚਿਹਰਾ ਤੁਹਾਡੀ ਆਈਡੀ ਨਾਲ ਮਿਲਾ ਸਕੀਏ। ਚੰਗੀ ਰੋਸ਼ਨੀ ਵਿੱਚ, ਐਨਕ ਜਾਂ ਟੋਪੀ ਤੋਂ ਬਿਨਾਂ ਕੈਮਰੇ ਵੱਲ ਦੇਖੋ।';
 
   @override
   String get joinSelfieTake => 'ਸੈਲਫੀ ਲਓ';
@@ -8784,7 +8785,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get joinSelfieUploaded => 'ਸੈਲਫੀ ਜੋੜੀ ਗਈ';
 
   @override
-  String get joinSelfieRequired => 'ਕਿਰਪਾ ਕਰਕੇ ਆਈਡੀ ਫੋਟੋ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸੈਲਫੀ ਜੋੜੋ';
+  String get joinSelfieRequired =>
+      'ਕਿਰਪਾ ਕਰਕੇ ਆਈਡੀ ਫੋਟੋ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸੈਲਫੀ ਜੋੜੋ';
 
   @override
   String adminAltContact(String contact) {
@@ -8804,5 +8806,6 @@ class AppLocalizationsPa extends AppLocalizations {
   String get adminSendToReview => 'ਮੁੜ ਜਾਂਚ ਲਈ ਭੇਜੋ';
 
   @override
-  String get adminNotReady => 'ਅਜੇ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦੇ ਸਕਦੇ: ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਆਈਡੀ ਤੇ ਪਤਾ ਪ੍ਰਮਾਣਿਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';
+  String get adminNotReady =>
+      'ਅਜੇ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦੇ ਸਕਦੇ: ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਆਈਡੀ ਤੇ ਪਤਾ ਪ੍ਰਮਾਣਿਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।';
 }

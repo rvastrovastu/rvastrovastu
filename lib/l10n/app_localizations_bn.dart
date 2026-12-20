@@ -8746,7 +8746,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get joinWhereRequired => 'অন্তত একটি বেছে নিন: বাড়িতে বা অনলাইনে';
 
   @override
-  String get joinSelfieNote => 'এবার একটি সেলফি তুলুন, যাতে আমরা আপনার মুখ আপনার পরিচয়পত্রের সঙ্গে মেলাতে পারি। ভালো আলোয়, চশমা বা টুপি ছাড়া ক্যামেরার দিকে তাকান।';
+  String get joinSelfieNote =>
+      'এবার একটি সেলফি তুলুন, যাতে আমরা আপনার মুখ আপনার পরিচয়পত্রের সঙ্গে মেলাতে পারি। ভালো আলোয়, চশমা বা টুপি ছাড়া ক্যামেরার দিকে তাকান।';
 
   @override
   String get joinSelfieTake => 'সেলফি তুলুন';
@@ -8778,5 +8779,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminSendToReview => 'আবার যাচাইয়ের জন্য পাঠান';
 
   @override
-  String get adminNotReady => 'এখনও অনুমোদন দেওয়া যাবে না: আবেদন জমা দিতে হবে এবং পরিচয়পত্র ও ঠিকানা যাচাই হতে হবে।';
+  String get adminNotReady =>
+      'এখনও অনুমোদন দেওয়া যাবে না: আবেদন জমা দিতে হবে এবং পরিচয়পত্র ও ঠিকানা যাচাই হতে হবে।';
 }

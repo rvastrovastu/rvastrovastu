@@ -8747,7 +8747,8 @@ class AppLocalizationsGu extends AppLocalizations {
   String get joinWhereRequired => 'ઓછામાં ઓછું એક પસંદ કરો: ઘરે અથવા ઓનલાઇન';
 
   @override
-  String get joinSelfieNote => 'હવે એક સેલ્ફી લો, જેથી અમે તમારો ચહેરો તમારા ઓળખપત્ર સાથે મેળવી શકીએ. સારા પ્રકાશમાં, ચશ્મા કે ટોપી વગર કૅમેરા સામે જુઓ.';
+  String get joinSelfieNote =>
+      'હવે એક સેલ્ફી લો, જેથી અમે તમારો ચહેરો તમારા ઓળખપત્ર સાથે મેળવી શકીએ. સારા પ્રકાશમાં, ચશ્મા કે ટોપી વગર કૅમેરા સામે જુઓ.';
 
   @override
   String get joinSelfieTake => 'સેલ્ફી લો';
@@ -8759,7 +8760,8 @@ class AppLocalizationsGu extends AppLocalizations {
   String get joinSelfieUploaded => 'સેલ્ફી ઉમેરાઈ';
 
   @override
-  String get joinSelfieRequired => 'કૃપા કરીને ઓળખપત્રના ફોટા પછી એક સેલ્ફી ઉમેરો';
+  String get joinSelfieRequired =>
+      'કૃપા કરીને ઓળખપત્રના ફોટા પછી એક સેલ્ફી ઉમેરો';
 
   @override
   String adminAltContact(String contact) {
@@ -8779,5 +8781,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get adminSendToReview => 'ફરી તપાસ માટે મોકલો';
 
   @override
-  String get adminNotReady => 'હજી મંજૂરી આપી શકાય નહીં: અરજી સબમિટ થયેલી હોવી જોઈએ અને ઓળખપત્ર તથા સરનામું ચકાસાયેલાં હોવાં જોઈએ.';
+  String get adminNotReady =>
+      'હજી મંજૂરી આપી શકાય નહીં: અરજી સબમિટ થયેલી હોવી જોઈએ અને ઓળખપત્ર તથા સરનામું ચકાસાયેલાં હોવાં જોઈએ.';
 }

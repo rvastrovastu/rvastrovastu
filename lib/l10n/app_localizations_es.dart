@@ -8887,10 +8887,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get joinWhereOnline => 'En línea (videollamada)';
 
   @override
-  String get joinWhereRequired => 'Elige al menos una opción: en casa o en línea';
+  String get joinWhereRequired =>
+      'Elige al menos una opción: en casa o en línea';
 
   @override
-  String get joinSelfieNote => 'Ahora hazte una selfie para que podamos comparar tu cara con tu identificación. Mira a la cámara con buena luz, sin gafas ni gorra.';
+  String get joinSelfieNote =>
+      'Ahora hazte una selfie para que podamos comparar tu cara con tu identificación. Mira a la cámara con buena luz, sin gafas ni gorra.';
 
   @override
   String get joinSelfieTake => 'Hacerme una selfie';
@@ -8902,7 +8904,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get joinSelfieUploaded => 'Selfie añadida';
 
   @override
-  String get joinSelfieRequired => 'Añade una selfie después de la foto de tu identificación';
+  String get joinSelfieRequired =>
+      'Añade una selfie después de la foto de tu identificación';
 
   @override
   String adminAltContact(String contact) {
@@ -8922,5 +8925,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminSendToReview => 'Devolver a revisión';
 
   @override
-  String get adminNotReady => 'Aún no se puede aprobar: la solicitud debe estar enviada y la identificación y la dirección verificadas.';
+  String get adminNotReady =>
+      'Aún no se puede aprobar: la solicitud debe estar enviada y la identificación y la dirección verificadas.';
 }

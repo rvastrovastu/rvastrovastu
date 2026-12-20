@@ -8863,10 +8863,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get joinWhereOnline => 'ഓൺലൈനിൽ (വീഡിയോ കോൾ)';
 
   @override
-  String get joinWhereRequired => 'കുറഞ്ഞത് ഒന്ന് തിരഞ്ഞെടുക്കുക: വീട്ടിൽ അല്ലെങ്കിൽ ഓൺലൈനിൽ';
+  String get joinWhereRequired =>
+      'കുറഞ്ഞത് ഒന്ന് തിരഞ്ഞെടുക്കുക: വീട്ടിൽ അല്ലെങ്കിൽ ഓൺലൈനിൽ';
 
   @override
-  String get joinSelfieNote => 'ഇനി ഒരു സെൽഫി എടുക്കുക, നിങ്ങളുടെ മുഖം ഐഡിയുമായി ഒത്തുനോക്കാൻ. നല്ല വെളിച്ചത്തിൽ, കണ്ണടയോ തൊപ്പിയോ ഇല്ലാതെ ക്യാമറയിലേക്ക് നോക്കുക.';
+  String get joinSelfieNote =>
+      'ഇനി ഒരു സെൽഫി എടുക്കുക, നിങ്ങളുടെ മുഖം ഐഡിയുമായി ഒത്തുനോക്കാൻ. നല്ല വെളിച്ചത്തിൽ, കണ്ണടയോ തൊപ്പിയോ ഇല്ലാതെ ക്യാമറയിലേക്ക് നോക്കുക.';
 
   @override
   String get joinSelfieTake => 'സെൽഫി എടുക്കുക';
@@ -8898,5 +8900,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get adminSendToReview => 'വീണ്ടും പരിശോധനയ്ക്ക് അയയ്ക്കുക';
 
   @override
-  String get adminNotReady => 'ഇപ്പോൾ അംഗീകരിക്കാൻ കഴിയില്ല: അപേക്ഷ സമർപ്പിച്ചിരിക്കണം, ഐഡിയും വിലാസവും പരിശോധിച്ചിരിക്കണം.';
+  String get adminNotReady =>
+      'ഇപ്പോൾ അംഗീകരിക്കാൻ കഴിയില്ല: അപേക്ഷ സമർപ്പിച്ചിരിക്കണം, ഐഡിയും വിലാസവും പരിശോധിച്ചിരിക്കണം.';
 }

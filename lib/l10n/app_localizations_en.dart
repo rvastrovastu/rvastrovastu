@@ -8835,7 +8835,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinWhereRequired => 'Choose at least one: at home or online';
 
   @override
-  String get joinSelfieNote => 'Next, take a selfie so we can match your face with your ID. Face the camera in good light, without glasses or a cap.';
+  String get joinSelfieNote =>
+      'Next, take a selfie so we can match your face with your ID. Face the camera in good light, without glasses or a cap.';
 
   @override
   String get joinSelfieTake => 'Take a selfie';
@@ -8867,5 +8868,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSendToReview => 'Send back for review';
 
   @override
-  String get adminNotReady => 'Can\'t approve yet: the application must be submitted, and the ID and address verified.';
+  String get adminNotReady =>
+      'Can\'t approve yet: the application must be submitted, and the ID and address verified.';
 }

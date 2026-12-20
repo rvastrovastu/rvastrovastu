@@ -8885,10 +8885,12 @@ class AppLocalizationsTa extends AppLocalizations {
   String get joinWhereOnline => 'ஆன்லைனில் (வீடியோ அழைப்பு)';
 
   @override
-  String get joinWhereRequired => 'குறைந்தது ஒன்றைத் தேர்ந்தெடுக்கவும்: வீட்டில் அல்லது ஆன்லைனில்';
+  String get joinWhereRequired =>
+      'குறைந்தது ஒன்றைத் தேர்ந்தெடுக்கவும்: வீட்டில் அல்லது ஆன்லைனில்';
 
   @override
-  String get joinSelfieNote => 'இப்போது ஒரு செல்ஃபி எடுக்கவும், உங்கள் முகத்தை உங்கள் அடையாள அட்டையுடன் பொருத்த. நல்ல வெளிச்சத்தில், கண்ணாடி அல்லது தொப்பி இல்லாமல் கேமராவைப் பாருங்கள்.';
+  String get joinSelfieNote =>
+      'இப்போது ஒரு செல்ஃபி எடுக்கவும், உங்கள் முகத்தை உங்கள் அடையாள அட்டையுடன் பொருத்த. நல்ல வெளிச்சத்தில், கண்ணாடி அல்லது தொப்பி இல்லாமல் கேமராவைப் பாருங்கள்.';
 
   @override
   String get joinSelfieTake => 'செல்ஃபி எடுக்கவும்';
@@ -8900,7 +8902,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get joinSelfieUploaded => 'செல்ஃபி சேர்க்கப்பட்டது';
 
   @override
-  String get joinSelfieRequired => 'அடையாள அட்டைப் புகைப்படத்திற்குப் பிறகு ஒரு செல்ஃபி சேர்க்கவும்';
+  String get joinSelfieRequired =>
+      'அடையாள அட்டைப் புகைப்படத்திற்குப் பிறகு ஒரு செல்ஃபி சேர்க்கவும்';
 
   @override
   String adminAltContact(String contact) {
@@ -8920,5 +8923,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get adminSendToReview => 'மீண்டும் சரிபார்ப்புக்கு அனுப்பு';
 
   @override
-  String get adminNotReady => 'இப்போது ஒப்புதல் அளிக்க முடியாது: விண்ணப்பம் சமர்ப்பிக்கப்பட்டு, அடையாள அட்டையும் முகவரியும் சரிபார்க்கப்பட்டிருக்க வேண்டும்.';
+  String get adminNotReady =>
+      'இப்போது ஒப்புதல் அளிக்க முடியாது: விண்ணப்பம் சமர்ப்பிக்கப்பட்டு, அடையாள அட்டையும் முகவரியும் சரிபார்க்கப்பட்டிருக்க வேண்டும்.';
 }

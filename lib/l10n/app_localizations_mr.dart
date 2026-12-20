@@ -8784,7 +8784,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get joinWhereRequired => 'किमान एक निवडा: घरी किंवा ऑनलाइन';
 
   @override
-  String get joinSelfieNote => 'आता एक सेल्फी घ्या, म्हणजे आम्ही तुमचा चेहरा तुमच्या ओळखपत्राशी जुळवू शकू. चांगल्या प्रकाशात, चष्मा किंवा टोपी न घालता कॅमेऱ्याकडे पाहा.';
+  String get joinSelfieNote =>
+      'आता एक सेल्फी घ्या, म्हणजे आम्ही तुमचा चेहरा तुमच्या ओळखपत्राशी जुळवू शकू. चांगल्या प्रकाशात, चष्मा किंवा टोपी न घालता कॅमेऱ्याकडे पाहा.';
 
   @override
   String get joinSelfieTake => 'सेल्फी घ्या';
@@ -8816,5 +8817,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get adminSendToReview => 'पुन्हा तपासणीसाठी पाठवा';
 
   @override
-  String get adminNotReady => 'अजून मंजुरी देता येत नाही: अर्ज सादर झालेला असावा आणि ओळखपत्र व पत्ता पडताळलेले असावेत.';
+  String get adminNotReady =>
+      'अजून मंजुरी देता येत नाही: अर्ज सादर झालेला असावा आणि ओळखपत्र व पत्ता पडताळलेले असावेत.';
 }

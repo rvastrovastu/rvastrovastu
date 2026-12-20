@@ -8786,10 +8786,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get joinWhereOnline => 'ಆನ್‌ಲೈನ್ (ವೀಡಿಯೊ ಕರೆ)';
 
   @override
-  String get joinWhereRequired => 'ಕನಿಷ್ಠ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ: ಮನೆಯಲ್ಲಿ ಅಥವಾ ಆನ್‌ಲೈನ್';
+  String get joinWhereRequired =>
+      'ಕನಿಷ್ಠ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ: ಮನೆಯಲ್ಲಿ ಅಥವಾ ಆನ್‌ಲೈನ್';
 
   @override
-  String get joinSelfieNote => 'ಈಗ ಒಂದು ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ, ನಿಮ್ಮ ಮುಖವನ್ನು ನಿಮ್ಮ ಗುರುತಿನ ಚೀಟಿಯೊಂದಿಗೆ ಹೊಂದಿಸಲು. ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ, ಕನ್ನಡಕ ಅಥವಾ ಟೋಪಿ ಇಲ್ಲದೆ ಕ್ಯಾಮೆರಾ ನೋಡಿ.';
+  String get joinSelfieNote =>
+      'ಈಗ ಒಂದು ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ, ನಿಮ್ಮ ಮುಖವನ್ನು ನಿಮ್ಮ ಗುರುತಿನ ಚೀಟಿಯೊಂದಿಗೆ ಹೊಂದಿಸಲು. ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ, ಕನ್ನಡಕ ಅಥವಾ ಟೋಪಿ ಇಲ್ಲದೆ ಕ್ಯಾಮೆರಾ ನೋಡಿ.';
 
   @override
   String get joinSelfieTake => 'ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ';
@@ -8821,5 +8823,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get adminSendToReview => 'ಮತ್ತೆ ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿ';
 
   @override
-  String get adminNotReady => 'ಇನ್ನೂ ಅನುಮೋದಿಸಲಾಗದು: ಅರ್ಜಿ ಸಲ್ಲಿಸಿರಬೇಕು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ ಹಾಗೂ ವಿಳಾಸ ಪರಿಶೀಲನೆಯಾಗಿರಬೇಕು.';
+  String get adminNotReady =>
+      'ಇನ್ನೂ ಅನುಮೋದಿಸಲಾಗದು: ಅರ್ಜಿ ಸಲ್ಲಿಸಿರಬೇಕು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ ಹಾಗೂ ವಿಳಾಸ ಪರಿಶೀಲನೆಯಾಗಿರಬೇಕು.';
 }
