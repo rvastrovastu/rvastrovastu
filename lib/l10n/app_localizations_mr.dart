@@ -9546,7 +9546,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get anganAllDone => 'आजची तिन्ही कामे पूर्ण. उद्या भेटू!';
 
   @override
-  String get anganTagline => 'पाणी द्या. दिवा लावा. कोडे सोडवा. रोज एक सरप्राइज 🎁 फक्त 2 मिनिटे.';
+  String get anganTagline => '3 छोटी कामे. 1 मोठे सरप्राइज 🎁';
 
   @override
   String get anganPlayNow => 'आता खेळा';

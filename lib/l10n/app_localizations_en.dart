@@ -9598,7 +9598,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anganAllDone => 'All three done today. See you tomorrow!';
 
   @override
-  String get anganTagline => 'Water. Light. Solve. Unwrap a surprise 🎁 2 minutes a day.';
+  String get anganTagline => '3 small acts. 1 big surprise 🎁';
 
   @override
   String get anganPlayNow => 'Play now';

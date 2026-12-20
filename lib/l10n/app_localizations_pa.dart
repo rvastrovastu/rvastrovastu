@@ -9535,7 +9535,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get anganAllDone => 'ਅੱਜ ਦੇ ਤਿੰਨੇ ਕੰਮ ਪੂਰੇ। ਕੱਲ੍ਹ ਮਿਲਦੇ ਹਾਂ!';
 
   @override
-  String get anganTagline => 'ਪਾਣੀ ਦਿਓ। ਦੀਵਾ ਜਗਾਓ। ਬੁਝਾਰਤ ਸੁਲਝਾਓ। ਰੋਜ਼ ਇੱਕ ਸਰਪ੍ਰਾਈਜ਼ 🎁 ਸਿਰਫ਼ 2 ਮਿੰਟ।';
+  String get anganTagline => '3 ਛੋਟੇ ਕੰਮ। 1 ਵੱਡਾ ਸਰਪ੍ਰਾਈਜ਼ 🎁';
 
   @override
   String get anganPlayNow => 'ਹੁਣੇ ਖੇਡੋ';

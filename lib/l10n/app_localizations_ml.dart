@@ -9629,7 +9629,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get anganAllDone => 'ഇന്നത്തെ മൂന്നും കഴിഞ്ഞു. നാളെ കാണാം!';
 
   @override
-  String get anganTagline => 'വെള്ളം ഒഴിക്കൂ. വിളക്ക് കൊളുത്തൂ. പസിൽ പരിഹരിക്കൂ. ദിവസവും ഒരു സർപ്രൈസ് 🎁 വെറും 2 മിനിറ്റ്.';
+  String get anganTagline => '3 ചെറിയ കാര്യങ്ങൾ. 1 വലിയ സർപ്രൈസ് 🎁';
 
   @override
   String get anganPlayNow => 'ഇപ്പോൾ കളിക്കൂ';

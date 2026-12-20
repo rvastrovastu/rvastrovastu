@@ -9552,7 +9552,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get anganAllDone => 'ಇಂದಿನ ಮೂರೂ ಆಯಿತು. ನಾಳೆ ಸಿಗೋಣ!';
 
   @override
-  String get anganTagline => 'ನೀರು ಹಾಕಿ. ದೀಪ ಹಚ್ಚಿ. ಒಗಟು ಬಿಡಿಸಿ. ದಿನವೂ ಒಂದು ಅಚ್ಚರಿ 🎁 ಕೇವಲ 2 ನಿಮಿಷ.';
+  String get anganTagline => '3 ಸಣ್ಣ ಕೆಲಸಗಳು. 1 ದೊಡ್ಡ ಅಚ್ಚರಿ 🎁';
 
   @override
   String get anganPlayNow => 'ಈಗ ಆಡಿ';

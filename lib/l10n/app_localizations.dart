@@ -12543,7 +12543,7 @@ abstract class AppLocalizations {
   String get anganAllDone;
 
   /// In en, this message translates to:
-  /// **"Water. Light. Solve. Unwrap a surprise 🎁 2 minutes a day."**
+  /// **"3 small acts. 1 big surprise 🎁"**
   String get anganTagline;
 
   /// In en, this message translates to:

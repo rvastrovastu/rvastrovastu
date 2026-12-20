@@ -9510,7 +9510,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get anganAllDone => 'આજનાં ત્રણેય કામ પૂરાં. કાલે મળીએ!';
 
   @override
-  String get anganTagline => 'પાણી આપો. દીવો કરો. કોયડો ઉકેલો. રોજ એક સરપ્રાઈઝ 🎁 ફક્ત 2 મિનિટ.';
+  String get anganTagline => '3 નાનાં કામ. 1 મોટું સરપ્રાઈઝ 🎁';
 
   @override
   String get anganPlayNow => 'હમણાં રમો';

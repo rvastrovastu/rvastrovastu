@@ -9508,7 +9508,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get anganAllDone => 'আজকের তিনটিই হয়েছে। কাল দেখা হবে!';
 
   @override
-  String get anganTagline => 'জল দিন। প্রদীপ জ্বালান। ধাঁধা মেলান। রোজ এক চমক 🎁 মাত্র 2 মিনিট।';
+  String get anganTagline => '3টি ছোট কাজ। 1টি বড় চমক 🎁';
 
   @override
   String get anganPlayNow => 'এখনই খেলুন';

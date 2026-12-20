@@ -9652,7 +9652,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get anganAllDone => 'இன்றைய மூன்றும் முடிந்தது. நாளை சந்திப்போம்!';
 
   @override
-  String get anganTagline => 'நீர் ஊற்றுங்கள். விளக்கு ஏற்றுங்கள். புதிர் தீர்ப்பீர். தினமும் ஒரு ஆச்சரியம் 🎁 வெறும் 2 நிமிடம்.';
+  String get anganTagline => '3 சிறிய செயல்கள். 1 பெரிய ஆச்சரியம் 🎁';
 
   @override
   String get anganPlayNow => 'இப்போது விளையாடு';

@@ -9554,7 +9554,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get anganAllDone => 'ఈరోజు మూడూ పూర్తి. రేపు కలుద్దాం!';
 
   @override
-  String get anganTagline => 'నీళ్లు పోయండి. దీపం వెలిగించండి. పజిల్ విప్పండి. రోజూ ఒక సర్‌ప్రైజ్ 🎁 కేవలం 2 నిమిషాలు.';
+  String get anganTagline => '3 చిన్న పనులు. 1 పెద్ద సర్‌ప్రైజ్ 🎁';
 
   @override
   String get anganPlayNow => 'ఇప్పుడే ఆడండి';
