@@ -17,6 +17,8 @@ create table if not exists public.game_plays (
 alter table public.game_plays enable row level security;
 revoke all on public.game_plays from anon;
 grant select, insert on public.game_plays to authenticated;
+-- A saved time can't be changed or removed by the player.
+revoke update, delete, truncate on public.game_plays from authenticated;
 
 drop policy if exists "Players read their own plays" on public.game_plays;
 create policy "Players read their own plays"
