@@ -9508,4 +9508,82 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get anganAllDone => 'આજનાં ત્રણેય કામ પૂરાં. કાલે મળીએ!';
+
+  @override
+  String get anganTagline => 'પાણી આપો. દીવો કરો. કોયડો ઉકેલો. રોજ એક સરપ્રાઈઝ 🎁 ફક્ત 2 મિનિટ.';
+
+  @override
+  String get anganPlayNow => 'હમણાં રમો';
+
+  @override
+  String get anganHowToPlay => 'કેવી રીતે રમવું';
+
+  @override
+  String get anganHowIntro => 'તુલસી આંગણ તમારું પોતાનું નાનું આંગણું છે. રોજ ત્રણ નાનાં કામ, કુલ લગભગ 2 મિનિટ, તમારા છોડને ઉછેરે છે.';
+
+  @override
+  String get anganHow1Title => 'છોડને પાણી આપો';
+
+  @override
+  String get anganHow1Body => 'સવારે તારાઓની આજની પંક્તિ વાંચો અને પાણી આપો પર ટૅપ કરો. તમારો છોડ થોડો વધશે.';
+
+  @override
+  String get anganHow2Title => 'દીવો પ્રગટાવો';
+
+  @override
+  String get anganHow2Body => 'સંધ્યા સમયે દીવાનું બટન જ્યોત પ્રગટે ત્યાં સુધી દબાવી રાખો.';
+
+  @override
+  String get anganHow3Title => 'તારા પથ ઉકેલો';
+
+  @override
+  String get anganHow3Body => 'આજનો તારાનો કોયડો રમો. પૂરો કરવો જ પૂરતું છે.';
+
+  @override
+  String get anganHow4Title => 'પ્રસાદ ખોલો';
+
+  @override
+  String get anganHow4Body => 'ત્રણેય પૂરાં કરો, પૂર્ણ દિવસ અને ભેટનો ડબ્બો મેળવો: કાર્ડ, સોનું અથવા આંગણની સજાવટ.';
+
+  @override
+  String get anganFaqTitle => 'પ્રશ્નો';
+
+  @override
+  String get anganFaq1Q => 'એક દિવસ ચૂકી જાઉં તો?';
+
+  @override
+  String get anganFaq1A => 'કંઈ ગુમાવતા નથી. તમારો છોડ રાહ જુએ છે અને સાધનાના દિવસો ક્યારેય ઘટતા નથી.';
+
+  @override
+  String get anganFaq2Q => 'પડાવ શું છે?';
+
+  @override
+  String get anganFaq2A => 'સાધનાના 7મા, 21મા, 40મા અને 108મા દિવસે ખાસ ઇનામ.';
+
+  @override
+  String get anganFaq3Q => 'પ્રસાદના ડબ્બામાં શું છે?';
+
+  @override
+  String get anganFaq3A => 'તમારા આલ્બમ માટે નક્ષત્ર કાર્ડ, સોનું અથવા સજાવટ. કોઈ દિવસ મહેમાન પણ આવે છે.';
+
+  @override
+  String get anganFaq4Q => 'શું હું મારું ઘર બદલી શકું?';
+
+  @override
+  String get anganFaq4A => 'હા. આંગણમાં સૌથી નીચે ઘર બદલો પર ટૅપ કરો.';
+
+  @override
+  String get anganFaq5Q => 'યાદ કેવી રીતે અપાય છે?';
+
+  @override
+  String get anganFaq5A => 'એક સવારે અને એક સંધ્યાએ, ફક્ત કોઈ કામ બાકી હોય ત્યારે. રિમાઇન્ડર સેટિંગ્સમાં બંધ કરી શકો.';
+
+  @override
+  String get anganFaq6Q => 'શું મારું આંગણ સાચવાય છે?';
+
+  @override
+  String get anganFaq6A => 'હા, આ ડિવાઇસ પર, અને સાઇન ઇન હો તો તમારા ખાતામાં પણ, જેથી નવા ફોનમાં પણ મળે.';
+
+  @override
+  String get anganGotIt => 'સમજાઈ ગયું';
 }

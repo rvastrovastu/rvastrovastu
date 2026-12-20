@@ -9627,4 +9627,82 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get anganAllDone => 'ഇന്നത്തെ മൂന്നും കഴിഞ്ഞു. നാളെ കാണാം!';
+
+  @override
+  String get anganTagline => 'വെള്ളം ഒഴിക്കൂ. വിളക്ക് കൊളുത്തൂ. പസിൽ പരിഹരിക്കൂ. ദിവസവും ഒരു സർപ്രൈസ് 🎁 വെറും 2 മിനിറ്റ്.';
+
+  @override
+  String get anganPlayNow => 'ഇപ്പോൾ കളിക്കൂ';
+
+  @override
+  String get anganHowToPlay => 'എങ്ങനെ കളിക്കാം';
+
+  @override
+  String get anganHowIntro => 'തുളസി മുറ്റം നിങ്ങളുടെ സ്വന്തം കൊച്ചു മുറ്റമാണ്. ദിവസവും മൂന്ന് ചെറിയ കാര്യങ്ങൾ, ആകെ ഏകദേശം 2 മിനിറ്റ്, നിങ്ങളുടെ ചെടിയെ വളർത്തുന്നു.';
+
+  @override
+  String get anganHow1Title => 'ചെടിക്ക് വെള്ളം ഒഴിക്കൂ';
+
+  @override
+  String get anganHow1Body => 'രാവിലെ നക്ഷത്രങ്ങളിൽ നിന്നുള്ള ഇന്നത്തെ വരി വായിച്ച് വെള്ളം ഒഴിക്കൂ ടാപ്പ് ചെയ്യൂ. ചെടി അല്പം വളരും.';
+
+  @override
+  String get anganHow2Title => 'വിളക്ക് കൊളുത്തൂ';
+
+  @override
+  String get anganHow2Body => 'സന്ധ്യയ്ക്ക് തിരി തെളിയുന്നതുവരെ വിളക്കിന്റെ ബട്ടൺ അമർത്തിപ്പിടിക്കൂ.';
+
+  @override
+  String get anganHow3Title => 'താരാ പഥം പരിഹരിക്കൂ';
+
+  @override
+  String get anganHow3Body => 'ഇന്നത്തെ നക്ഷത്ര പസിൽ കളിക്കൂ. പൂർത്തിയാക്കിയാൽ മതി.';
+
+  @override
+  String get anganHow4Title => 'പ്രസാദം തുറക്കൂ';
+
+  @override
+  String get anganHow4Body => 'മൂന്നും പൂർത്തിയാക്കി പൂർണ ദിവസവും സമ്മാനപ്പെട്ടിയും നേടൂ: കാർഡ്, സ്വർണം അല്ലെങ്കിൽ മുറ്റത്തിനൊരു അലങ്കാരം.';
+
+  @override
+  String get anganFaqTitle => 'ചോദ്യങ്ങൾ';
+
+  @override
+  String get anganFaq1Q => 'ഒരു ദിവസം വിട്ടുപോയാൽ?';
+
+  @override
+  String get anganFaq1A => 'ഒന്നും നഷ്ടപ്പെടില്ല. ചെടി നിങ്ങളെ കാത്തിരിക്കും, സാധനാ ദിവസങ്ങൾ ഒരിക്കലും കുറയില്ല.';
+
+  @override
+  String get anganFaq2Q => 'നാഴികക്കല്ലുകൾ എന്തൊക്കെ?';
+
+  @override
+  String get anganFaq2A => 'സാധനയുടെ 7, 21, 40, 108 ദിവസങ്ങളിൽ പ്രത്യേക സമ്മാനം.';
+
+  @override
+  String get anganFaq3Q => 'പ്രസാദപ്പെട്ടിയിൽ എന്തുണ്ട്?';
+
+  @override
+  String get anganFaq3A => 'ആൽബത്തിനായി ഒരു നക്ഷത്ര കാർഡ്, സ്വർണം അല്ലെങ്കിൽ അലങ്കാരം. ചില ദിവസം ഒരു അതിഥിയും വരും.';
+
+  @override
+  String get anganFaq4Q => 'വീട് മാറ്റാമോ?';
+
+  @override
+  String get anganFaq4A => 'ഉവ്വ്. മുറ്റത്തിന്റെ താഴെ വീട് മാറ്റുക ടാപ്പ് ചെയ്യൂ.';
+
+  @override
+  String get anganFaq5Q => 'ഓർമപ്പെടുത്തൽ എങ്ങനെ?';
+
+  @override
+  String get anganFaq5A => 'ഒന്ന് രാവിലെ, ഒന്ന് സന്ധ്യയ്ക്ക്, എന്തെങ്കിലും ബാക്കിയുള്ളപ്പോൾ മാത്രം. റിമൈൻഡർ ക്രമീകരണങ്ങളിൽ ഓഫാക്കാം.';
+
+  @override
+  String get anganFaq6Q => 'എന്റെ മുറ്റം സേവ് ആകുമോ?';
+
+  @override
+  String get anganFaq6A => 'ഉവ്വ്, ഈ ഉപകരണത്തിൽ, സൈൻ ഇൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ അക്കൗണ്ടിലും, പുതിയ ഫോണിലും കിട്ടും.';
+
+  @override
+  String get anganGotIt => 'മനസ്സിലായി';
 }

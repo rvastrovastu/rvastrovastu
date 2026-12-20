@@ -9552,4 +9552,82 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get anganAllDone => 'ఈరోజు మూడూ పూర్తి. రేపు కలుద్దాం!';
+
+  @override
+  String get anganTagline => 'నీళ్లు పోయండి. దీపం వెలిగించండి. పజిల్ విప్పండి. రోజూ ఒక సర్‌ప్రైజ్ 🎁 కేవలం 2 నిమిషాలు.';
+
+  @override
+  String get anganPlayNow => 'ఇప్పుడే ఆడండి';
+
+  @override
+  String get anganHowToPlay => 'ఎలా ఆడాలి';
+
+  @override
+  String get anganHowIntro => 'తులసి ముంగిలి మీ సొంత చిన్న ముంగిలి. రోజుకు మూడు చిన్న పనులు, మొత్తం సుమారు 2 నిమిషాలు, మీ మొక్కను పెంచుతాయి.';
+
+  @override
+  String get anganHow1Title => 'మొక్కకు నీళ్లు పోయండి';
+
+  @override
+  String get anganHow1Body => 'ఉదయం నక్షత్రాల నుండి నేటి వాక్యం చదివి నీళ్లు పోయండి నొక్కండి. మీ మొక్క కొంచెం పెరుగుతుంది.';
+
+  @override
+  String get anganHow2Title => 'దీపం వెలిగించండి';
+
+  @override
+  String get anganHow2Body => 'సంధ్యా సమయంలో జ్వాల అంటుకునే వరకు దీపం బటన్‌ను నొక్కి పట్టుకోండి.';
+
+  @override
+  String get anganHow3Title => 'తారా పథం విప్పండి';
+
+  @override
+  String get anganHow3Body => 'నేటి నక్షత్ర పజిల్ ఆడండి. పూర్తి చేస్తే చాలు.';
+
+  @override
+  String get anganHow4Title => 'ప్రసాదం తెరవండి';
+
+  @override
+  String get anganHow4Body => 'మూడూ పూర్తి చేసి పూర్ణ దినం, బహుమతి పెట్టె పొందండి: కార్డు, బంగారం లేదా ముంగిలి అలంకరణ.';
+
+  @override
+  String get anganFaqTitle => 'ప్రశ్నలు';
+
+  @override
+  String get anganFaq1Q => 'ఒక రోజు తప్పిపోతే?';
+
+  @override
+  String get anganFaq1A => 'ఏమీ పోదు. మీ మొక్క మీ కోసం ఎదురుచూస్తుంది, సాధన రోజులు ఎప్పటికీ తగ్గవు.';
+
+  @override
+  String get anganFaq2Q => 'మైలురాళ్లు ఏమిటి?';
+
+  @override
+  String get anganFaq2A => 'సాధనలో 7, 21, 40, 108వ రోజున ప్రత్యేక బహుమతులు.';
+
+  @override
+  String get anganFaq3Q => 'ప్రసాదం పెట్టెలో ఏముంది?';
+
+  @override
+  String get anganFaq3A => 'మీ ఆల్బమ్ కోసం నక్షత్ర కార్డు, బంగారం లేదా అలంకరణ. కొన్ని రోజులు అతిథి కూడా వస్తారు.';
+
+  @override
+  String get anganFaq4Q => 'నా ఇల్లు మార్చవచ్చా?';
+
+  @override
+  String get anganFaq4A => 'అవును. ముంగిలి కింద ఇల్లు మార్చండి నొక్కండి.';
+
+  @override
+  String get anganFaq5Q => 'రిమైండర్లు ఎలా పనిచేస్తాయి?';
+
+  @override
+  String get anganFaq5A => 'ఒకటి ఉదయం, ఒకటి సంధ్యకు, ఏదైనా పని మిగిలి ఉంటేనే. రిమైండర్ సెట్టింగ్స్‌లో ఆఫ్ చేయవచ్చు.';
+
+  @override
+  String get anganFaq6Q => 'నా ముంగిలి సేవ్ అవుతుందా?';
+
+  @override
+  String get anganFaq6A => 'అవును, ఈ పరికరంలో, సైన్ ఇన్ అయితే మీ ఖాతాలో కూడా, కొత్త ఫోన్‌లో కూడా దొరుకుతుంది.';
+
+  @override
+  String get anganGotIt => 'అర్థమైంది';
 }

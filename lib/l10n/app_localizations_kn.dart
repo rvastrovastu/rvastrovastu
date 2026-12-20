@@ -9550,4 +9550,82 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get anganAllDone => 'ಇಂದಿನ ಮೂರೂ ಆಯಿತು. ನಾಳೆ ಸಿಗೋಣ!';
+
+  @override
+  String get anganTagline => 'ನೀರು ಹಾಕಿ. ದೀಪ ಹಚ್ಚಿ. ಒಗಟು ಬಿಡಿಸಿ. ದಿನವೂ ಒಂದು ಅಚ್ಚರಿ 🎁 ಕೇವಲ 2 ನಿಮಿಷ.';
+
+  @override
+  String get anganPlayNow => 'ಈಗ ಆಡಿ';
+
+  @override
+  String get anganHowToPlay => 'ಹೇಗೆ ಆಡುವುದು';
+
+  @override
+  String get anganHowIntro => 'ತುಳಸಿ ಅಂಗಳ ನಿಮ್ಮದೇ ಪುಟ್ಟ ಅಂಗಳ. ದಿನಕ್ಕೆ ಮೂರು ಸಣ್ಣ ಕೆಲಸಗಳು, ಒಟ್ಟು ಸುಮಾರು 2 ನಿಮಿಷ, ನಿಮ್ಮ ಗಿಡವನ್ನು ಬೆಳೆಸುತ್ತವೆ.';
+
+  @override
+  String get anganHow1Title => 'ಗಿಡಕ್ಕೆ ನೀರು ಹಾಕಿ';
+
+  @override
+  String get anganHow1Body => 'ಬೆಳಿಗ್ಗೆ ನಕ್ಷತ್ರಗಳ ಇಂದಿನ ಸಾಲು ಓದಿ, ನೀರು ಹಾಕಿ ಟ್ಯಾಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಗಿಡ ಸ್ವಲ್ಪ ಬೆಳೆಯುತ್ತದೆ.';
+
+  @override
+  String get anganHow2Title => 'ದೀಪ ಹಚ್ಚಿ';
+
+  @override
+  String get anganHow2Body => 'ಸಂಧ್ಯಾಕಾಲದಲ್ಲಿ ಜ್ವಾಲೆ ಹತ್ತುವವರೆಗೆ ದೀಪದ ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.';
+
+  @override
+  String get anganHow3Title => 'ತಾರಾ ಪಥ ಬಿಡಿಸಿ';
+
+  @override
+  String get anganHow3Body => 'ಇಂದಿನ ನಕ್ಷತ್ರ ಒಗಟು ಆಡಿ. ಮುಗಿಸಿದರೆ ಸಾಕು.';
+
+  @override
+  String get anganHow4Title => 'ಪ್ರಸಾದ ತೆರೆಯಿರಿ';
+
+  @override
+  String get anganHow4Body => 'ಮೂರನ್ನೂ ಮುಗಿಸಿ, ಪೂರ್ಣ ದಿನ ಮತ್ತು ಉಡುಗೊರೆ ಪೆಟ್ಟಿಗೆ ಪಡೆಯಿರಿ: ಕಾರ್ಡ್, ಚಿನ್ನ ಅಥವಾ ಅಂಗಳದ ಅಲಂಕಾರ.';
+
+  @override
+  String get anganFaqTitle => 'ಪ್ರಶ್ನೆಗಳು';
+
+  @override
+  String get anganFaq1Q => 'ಒಂದು ದಿನ ತಪ್ಪಿದರೆ?';
+
+  @override
+  String get anganFaq1A => 'ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಗಿಡ ಕಾಯುತ್ತದೆ, ಸಾಧನೆಯ ದಿನಗಳು ಎಂದಿಗೂ ಕಡಿಮೆಯಾಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get anganFaq2Q => 'ಮೈಲಿಗಲ್ಲುಗಳು ಯಾವುವು?';
+
+  @override
+  String get anganFaq2A => 'ಸಾಧನೆಯ 7, 21, 40 ಮತ್ತು 108ನೇ ದಿನ ವಿಶೇಷ ಬಹುಮಾನ.';
+
+  @override
+  String get anganFaq3Q => 'ಪ್ರಸಾದದ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಏನಿದೆ?';
+
+  @override
+  String get anganFaq3A => 'ನಿಮ್ಮ ಆಲ್ಬಮ್‌ಗೆ ನಕ್ಷತ್ರ ಕಾರ್ಡ್, ಚಿನ್ನ ಅಥವಾ ಅಲಂಕಾರ. ಕೆಲವು ದಿನ ಅತಿಥಿಯೂ ಬರುತ್ತಾರೆ.';
+
+  @override
+  String get anganFaq4Q => 'ನಾನು ಮನೆ ಬದಲಿಸಬಹುದೇ?';
+
+  @override
+  String get anganFaq4A => 'ಹೌದು. ಅಂಗಳದ ಕೆಳಭಾಗದಲ್ಲಿ ಮನೆ ಬದಲಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.';
+
+  @override
+  String get anganFaq5Q => 'ನೆನಪು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?';
+
+  @override
+  String get anganFaq5A => 'ಒಂದು ಬೆಳಿಗ್ಗೆ, ಒಂದು ಸಂಜೆ, ಕೆಲಸ ಬಾಕಿ ಇದ್ದಾಗ ಮಾತ್ರ. ರಿಮೈಂಡರ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು.';
+
+  @override
+  String get anganFaq6Q => 'ನನ್ನ ಅಂಗಳ ಉಳಿಯುತ್ತದೆಯೇ?';
+
+  @override
+  String get anganFaq6A => 'ಹೌದು, ಈ ಸಾಧನದಲ್ಲಿ, ಸೈನ್ ಇನ್ ಆಗಿದ್ದರೆ ನಿಮ್ಮ ಖಾತೆಯಲ್ಲೂ, ಹೊಸ ಫೋನ್‌ನಲ್ಲೂ ಸಿಗುತ್ತದೆ.';
+
+  @override
+  String get anganGotIt => 'ಅರ್ಥವಾಯಿತು';
 }

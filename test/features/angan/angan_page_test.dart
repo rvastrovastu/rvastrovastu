@@ -102,7 +102,22 @@ void main() {
     expect(s.focus, ['career']);
     expect(s.name, 'Shiv');
     expect(repo.saved.setup, isTrue);
+    // First time in: the guide opens, and closes with Got it.
+    expect(find.byKey(const ValueKey('anganHowSheet')), findsOneWidget);
+    expect(find.text('What if I miss a day?'), findsOneWidget);
+    await tester.tap(find.text('What if I miss a day?'));
+    await settle(tester);
+    expect(find.textContaining('Nothing is lost.'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('anganHowDone')));
+    await tester.tap(find.byKey(const ValueKey('anganHowDone')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('anganHowSheet')), findsNothing);
     expect(find.text("Today's three acts"), findsOneWidget);
+
+    // And it is always one tap away.
+    await tester.tap(find.byKey(const ValueKey('anganHelp')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('anganHowSheet')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

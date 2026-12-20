@@ -9596,4 +9596,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get anganAllDone => 'All three done today. See you tomorrow!';
+
+  @override
+  String get anganTagline => 'Water. Light. Solve. Unwrap a surprise 🎁 2 minutes a day.';
+
+  @override
+  String get anganPlayNow => 'Play now';
+
+  @override
+  String get anganHowToPlay => 'How to play';
+
+  @override
+  String get anganHowIntro => 'Tulsi Angan is your own little courtyard. Three short acts a day, about 2 minutes in all, help your plant grow.';
+
+  @override
+  String get anganHow1Title => 'Water your plant';
+
+  @override
+  String get anganHow1Body => 'In the morning, read today\'s line from the stars and tap Water. Your plant grows a little.';
+
+  @override
+  String get anganHow2Title => 'Light the diya';
+
+  @override
+  String get anganHow2Body => 'At sandhya, press and hold the diya button until the flame catches.';
+
+  @override
+  String get anganHow3Title => 'Solve Tara Path';
+
+  @override
+  String get anganHow3Body => 'Play today\'s star puzzle. Any finish counts.';
+
+  @override
+  String get anganHow4Title => 'Open your prasad';
+
+  @override
+  String get anganHow4Body => 'Finish all three for a Purna day and a gift box: a card, gold or a decoration for your angan.';
+
+  @override
+  String get anganFaqTitle => 'Questions';
+
+  @override
+  String get anganFaq1Q => 'What if I miss a day?';
+
+  @override
+  String get anganFaq1A => 'Nothing is lost. Your plant waits for you, and your days of practice never go down.';
+
+  @override
+  String get anganFaq2Q => 'What are the milestones?';
+
+  @override
+  String get anganFaq2A => 'Special rewards on your 7th, 21st, 40th and 108th day of practice.';
+
+  @override
+  String get anganFaq3Q => 'What\'s in the prasad box?';
+
+  @override
+  String get anganFaq3A => 'A nakshatra card for your album, gold, or a decoration. Some days a visitor comes too.';
+
+  @override
+  String get anganFaq4Q => 'Can I change my home?';
+
+  @override
+  String get anganFaq4A => 'Yes. Tap Change home at the bottom of the angan.';
+
+  @override
+  String get anganFaq5Q => 'How do reminders work?';
+
+  @override
+  String get anganFaq5A => 'One nudge in the morning and one at sandhya, only when an act is still left. Turn them off in Reminder settings.';
+
+  @override
+  String get anganFaq6Q => 'Is my angan saved?';
+
+  @override
+  String get anganFaq6A => 'Yes, on this device, and in your account when you\'re signed in, so it follows you to a new phone.';
+
+  @override
+  String get anganGotIt => 'Got it';
 }

@@ -9653,4 +9653,82 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get anganAllDone => '¡Los tres hechos hoy! Hasta mañana.';
+
+  @override
+  String get anganTagline => 'Riega. Enciende. Resuelve. Abre una sorpresa 🎁 2 minutos al día.';
+
+  @override
+  String get anganPlayNow => 'Jugar ahora';
+
+  @override
+  String get anganHowToPlay => 'Cómo jugar';
+
+  @override
+  String get anganHowIntro => 'Tulsi Angan es tu propio patio. Tres gestos breves al día, unos 2 minutos en total, hacen crecer tu planta.';
+
+  @override
+  String get anganHow1Title => 'Riega tu planta';
+
+  @override
+  String get anganHow1Body => 'Por la mañana, lee la frase de hoy de las estrellas y toca Regar. Tu planta crecerá un poco.';
+
+  @override
+  String get anganHow2Title => 'Enciende el diya';
+
+  @override
+  String get anganHow2Body => 'Al atardecer (sandhya), mantén pulsado el botón del diya hasta que prenda la llama.';
+
+  @override
+  String get anganHow3Title => 'Resuelve Tara Path';
+
+  @override
+  String get anganHow3Body => 'Juega el acertijo de estrellas de hoy. Basta con terminarlo.';
+
+  @override
+  String get anganHow4Title => 'Abre tu prasad';
+
+  @override
+  String get anganHow4Body => 'Completa los tres para un día purna y una caja regalo: una carta, oro o un adorno para tu patio.';
+
+  @override
+  String get anganFaqTitle => 'Preguntas';
+
+  @override
+  String get anganFaq1Q => '¿Y si me salto un día?';
+
+  @override
+  String get anganFaq1A => 'No pierdes nada. Tu planta te espera y tus días de práctica nunca bajan.';
+
+  @override
+  String get anganFaq2Q => '¿Qué son los hitos?';
+
+  @override
+  String get anganFaq2A => 'Premios especiales en tus días 7, 21, 40 y 108 de práctica.';
+
+  @override
+  String get anganFaq3Q => '¿Qué trae la caja de prasad?';
+
+  @override
+  String get anganFaq3A => 'Una carta de nakshatra para tu álbum, oro o un adorno. Algunos días llega también una visita.';
+
+  @override
+  String get anganFaq4Q => '¿Puedo cambiar mi casa?';
+
+  @override
+  String get anganFaq4A => 'Sí. Toca Cambiar casa al final del patio.';
+
+  @override
+  String get anganFaq5Q => '¿Cómo funcionan los recordatorios?';
+
+  @override
+  String get anganFaq5A => 'Un aviso por la mañana y otro al atardecer, solo si queda algo por hacer. Desactívalos en Recordatorios.';
+
+  @override
+  String get anganFaq6Q => '¿Se guarda mi patio?';
+
+  @override
+  String get anganFaq6A => 'Sí, en este dispositivo, y en tu cuenta si has iniciado sesión, así te acompaña a un teléfono nuevo.';
+
+  @override
+  String get anganGotIt => 'Entendido';
 }

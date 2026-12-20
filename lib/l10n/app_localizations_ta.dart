@@ -9650,4 +9650,82 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get anganAllDone => 'இன்றைய மூன்றும் முடிந்தது. நாளை சந்திப்போம்!';
+
+  @override
+  String get anganTagline => 'நீர் ஊற்றுங்கள். விளக்கு ஏற்றுங்கள். புதிர் தீர்ப்பீர். தினமும் ஒரு ஆச்சரியம் 🎁 வெறும் 2 நிமிடம்.';
+
+  @override
+  String get anganPlayNow => 'இப்போது விளையாடு';
+
+  @override
+  String get anganHowToPlay => 'எப்படி விளையாடுவது';
+
+  @override
+  String get anganHowIntro => 'துளசி முற்றம் உங்கள் சொந்த சிறிய முற்றம். தினமும் மூன்று சிறிய செயல்கள், மொத்தம் சுமார் 2 நிமிடம், உங்கள் செடியை வளர்க்கின்றன.';
+
+  @override
+  String get anganHow1Title => 'செடிக்கு நீர் ஊற்றுங்கள்';
+
+  @override
+  String get anganHow1Body => 'காலையில் நட்சத்திரங்களின் இன்றைய வரியைப் படித்து நீர் ஊற்று என்பதைத் தட்டுங்கள். செடி சற்று வளரும்.';
+
+  @override
+  String get anganHow2Title => 'விளக்கு ஏற்றுங்கள்';
+
+  @override
+  String get anganHow2Body => 'சந்தியா வேளையில் சுடர் பற்றும் வரை விளக்கு பொத்தானை அழுத்திப் பிடியுங்கள்.';
+
+  @override
+  String get anganHow3Title => 'தாரா பாதை தீர்ப்பீர்';
+
+  @override
+  String get anganHow3Body => 'இன்றைய நட்சத்திரப் புதிரை விளையாடுங்கள். முடித்தாலே போதும்.';
+
+  @override
+  String get anganHow4Title => 'பிரசாதம் திறங்கள்';
+
+  @override
+  String get anganHow4Body => 'மூன்றையும் முடித்து பூர்ண நாளும் பரிசுப் பெட்டியும் பெறுங்கள்: அட்டை, தங்கம் அல்லது முற்ற அலங்காரம்.';
+
+  @override
+  String get anganFaqTitle => 'கேள்விகள்';
+
+  @override
+  String get anganFaq1Q => 'ஒரு நாள் தவறினால்?';
+
+  @override
+  String get anganFaq1A => 'எதுவும் இழக்கப்படாது. உங்கள் செடி காத்திருக்கும், சாதனை நாட்கள் ஒருபோதும் குறையாது.';
+
+  @override
+  String get anganFaq2Q => 'மைல்கற்கள் என்ன?';
+
+  @override
+  String get anganFaq2A => 'சாதனையின் 7, 21, 40, 108வது நாளில் சிறப்புப் பரிசுகள்.';
+
+  @override
+  String get anganFaq3Q => 'பிரசாதப் பெட்டியில் என்ன?';
+
+  @override
+  String get anganFaq3A => 'உங்கள் ஆல்பத்துக்கு ஒரு நட்சத்திர அட்டை, தங்கம் அல்லது அலங்காரம். சில நாள் ஒரு விருந்தினரும் வருவார்.';
+
+  @override
+  String get anganFaq4Q => 'என் வீட்டை மாற்றலாமா?';
+
+  @override
+  String get anganFaq4A => 'ஆம். முற்றத்தின் கீழே வீட்டை மாற்று என்பதைத் தட்டுங்கள்.';
+
+  @override
+  String get anganFaq5Q => 'நினைவூட்டல் எப்படி?';
+
+  @override
+  String get anganFaq5A => 'ஒன்று காலையில், ஒன்று சந்தியாவில், ஏதாவது மீதமிருந்தால் மட்டும். நினைவூட்டல் அமைப்புகளில் அணைக்கலாம்.';
+
+  @override
+  String get anganFaq6Q => 'என் முற்றம் சேமிக்கப்படுமா?';
+
+  @override
+  String get anganFaq6A => 'ஆம், இந்தச் சாதனத்தில், உள்நுழைந்திருந்தால் உங்கள் கணக்கிலும், புதிய போனிலும் கிடைக்கும்.';
+
+  @override
+  String get anganGotIt => 'புரிந்தது';
 }

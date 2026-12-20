@@ -21,6 +21,7 @@ import '../../reminders/domain/entities/reminder_settings.dart';
 import '../../reminders/presentation/providers/reminder_providers.dart';
 import '../data/angan_widget_sync.dart';
 import '../domain/angan.dart';
+import 'angan_help.dart';
 import 'angan_labels.dart';
 import 'angan_providers.dart';
 import 'angan_setup.dart';
@@ -129,7 +130,17 @@ class _AnganPageState extends ConsumerState<AnganPage> {
     final angan = async.value;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.anganTitle)),
+      appBar: AppBar(
+        title: Text(l10n.anganTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('anganHelp'),
+            tooltip: l10n.anganHowToPlay,
+            icon: const Icon(Icons.help_outline_rounded),
+            onPressed: () => showAnganHowToPlay(context),
+          ),
+        ],
+      ),
       body: angan == null
           ? const Center(child: CircularProgressIndicator())
           : !angan.setup
@@ -138,6 +149,8 @@ class _AnganPageState extends ConsumerState<AnganPage> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text(l10n.anganPlanted(name))),
                 );
+                // First time in: show how a day works.
+                showAnganHowToPlay(context);
               },
             )
           : _AnganBody(

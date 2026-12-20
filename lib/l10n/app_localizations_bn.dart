@@ -9506,4 +9506,82 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get anganAllDone => 'আজকের তিনটিই হয়েছে। কাল দেখা হবে!';
+
+  @override
+  String get anganTagline => 'জল দিন। প্রদীপ জ্বালান। ধাঁধা মেলান। রোজ এক চমক 🎁 মাত্র 2 মিনিট।';
+
+  @override
+  String get anganPlayNow => 'এখনই খেলুন';
+
+  @override
+  String get anganHowToPlay => 'কীভাবে খেলবেন';
+
+  @override
+  String get anganHowIntro => 'তুলসী উঠোন আপনার নিজের ছোট্ট উঠোন। রোজ তিনটি ছোট কাজ, সব মিলিয়ে প্রায় 2 মিনিট, আপনার গাছকে বাড়ায়।';
+
+  @override
+  String get anganHow1Title => 'গাছে জল দিন';
+
+  @override
+  String get anganHow1Body => 'সকালে তারাদের আজকের লাইন পড়ুন আর জল দিন-এ ট্যাপ করুন। আপনার গাছ একটু বাড়বে।';
+
+  @override
+  String get anganHow2Title => 'প্রদীপ জ্বালান';
+
+  @override
+  String get anganHow2Body => 'সন্ধ্যায় শিখা জ্বলে ওঠা পর্যন্ত প্রদীপের বোতাম চেপে ধরে রাখুন।';
+
+  @override
+  String get anganHow3Title => 'তারা পথ মেলান';
+
+  @override
+  String get anganHow3Body => 'আজকের তারার ধাঁধা খেলুন। শেষ করলেই হবে।';
+
+  @override
+  String get anganHow4Title => 'প্রসাদ খুলুন';
+
+  @override
+  String get anganHow4Body => 'তিনটিই শেষ করুন, পূর্ণ দিন আর উপহারের বাক্স পান: কার্ড, সোনা বা উঠোনের সাজ।';
+
+  @override
+  String get anganFaqTitle => 'প্রশ্ন';
+
+  @override
+  String get anganFaq1Q => 'একদিন বাদ পড়লে?';
+
+  @override
+  String get anganFaq1A => 'কিছুই হারায় না। আপনার গাছ অপেক্ষা করে, আর সাধনার দিন কখনো কমে না।';
+
+  @override
+  String get anganFaq2Q => 'মাইলফলক কী?';
+
+  @override
+  String get anganFaq2A => 'সাধনার 7, 21, 40 আর 108তম দিনে বিশেষ পুরস্কার।';
+
+  @override
+  String get anganFaq3Q => 'প্রসাদের বাক্সে কী থাকে?';
+
+  @override
+  String get anganFaq3A => 'আপনার অ্যালবামের জন্য নক্ষত্র কার্ড, সোনা বা সাজ। কোনো দিন অতিথিও আসে।';
+
+  @override
+  String get anganFaq4Q => 'আমি কি বাড়ি বদলাতে পারি?';
+
+  @override
+  String get anganFaq4A => 'হ্যাঁ। উঠোনের একদম নিচে বাড়ি বদলান-এ ট্যাপ করুন।';
+
+  @override
+  String get anganFaq5Q => 'মনে করানো কীভাবে কাজ করে?';
+
+  @override
+  String get anganFaq5A => 'একবার সকালে আর একবার সন্ধ্যায়, শুধু কোনো কাজ বাকি থাকলে। রিমাইন্ডার সেটিংসে বন্ধ করা যায়।';
+
+  @override
+  String get anganFaq6Q => 'আমার উঠোন কি সেভ থাকে?';
+
+  @override
+  String get anganFaq6A => 'হ্যাঁ, এই ডিভাইসে, আর সাইন ইন থাকলে আপনার অ্যাকাউন্টেও, তাই নতুন ফোনেও পাবেন।';
+
+  @override
+  String get anganGotIt => 'বুঝেছি';
 }

@@ -9525,4 +9525,82 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get anganAllDone => 'आज के तीनों काम पूरे। कल मिलते हैं!';
+
+  @override
+  String get anganTagline => 'पानी दें। दीया जलाएं। पहेली सुलझाएं। रोज़ एक सरप्राइज़ 🎁 बस 2 मिनट।';
+
+  @override
+  String get anganPlayNow => 'अभी खेलें';
+
+  @override
+  String get anganHowToPlay => 'कैसे खेलें';
+
+  @override
+  String get anganHowIntro => 'तुलसी आंगन आपका अपना छोटा सा आंगन है। रोज़ तीन छोटे काम, कुल लगभग 2 मिनट, आपके पौधे को बढ़ाते हैं।';
+
+  @override
+  String get anganHow1Title => 'पौधे को पानी दें';
+
+  @override
+  String get anganHow1Body => 'सुबह सितारों से आज की पंक्ति पढ़ें और पानी दें पर टैप करें। आपका पौधा थोड़ा बढ़ेगा।';
+
+  @override
+  String get anganHow2Title => 'दीया जलाएं';
+
+  @override
+  String get anganHow2Body => 'संध्या के समय दीये का बटन दबाकर रखें, जब तक लौ न जल जाए।';
+
+  @override
+  String get anganHow3Title => 'तारा पथ सुलझाएं';
+
+  @override
+  String get anganHow3Body => 'आज की तारों वाली पहेली खेलें। पूरा करना ही काफ़ी है।';
+
+  @override
+  String get anganHow4Title => 'प्रसाद खोलें';
+
+  @override
+  String get anganHow4Body => 'तीनों पूरे करें, पूर्ण दिन और एक उपहार का डिब्बा पाएं: कार्ड, सोना या आंगन की सजावट।';
+
+  @override
+  String get anganFaqTitle => 'सवाल-जवाब';
+
+  @override
+  String get anganFaq1Q => 'अगर एक दिन छूट जाए तो?';
+
+  @override
+  String get anganFaq1A => 'कुछ नहीं खोता। आपका पौधा आपका इंतज़ार करता है और आपकी साधना के दिन कभी कम नहीं होते।';
+
+  @override
+  String get anganFaq2Q => 'पड़ाव क्या हैं?';
+
+  @override
+  String get anganFaq2A => 'साधना के 7वें, 21वें, 40वें और 108वें दिन खास इनाम।';
+
+  @override
+  String get anganFaq3Q => 'प्रसाद के डिब्बे में क्या है?';
+
+  @override
+  String get anganFaq3A => 'आपके एल्बम के लिए नक्षत्र कार्ड, सोना या सजावट। किसी दिन कोई मेहमान भी आता है।';
+
+  @override
+  String get anganFaq4Q => 'क्या मैं अपना घर बदल सकता हूं?';
+
+  @override
+  String get anganFaq4A => 'हां। आंगन में सबसे नीचे घर बदलें पर टैप करें।';
+
+  @override
+  String get anganFaq5Q => 'याद कैसे दिलाई जाती है?';
+
+  @override
+  String get anganFaq5A => 'एक सुबह और एक संध्या को, सिर्फ़ तब जब कोई काम बाकी हो। रिमाइंडर सेटिंग्स में बंद कर सकते हैं।';
+
+  @override
+  String get anganFaq6Q => 'क्या मेरा आंगन सेव रहता है?';
+
+  @override
+  String get anganFaq6A => 'हां, इस डिवाइस पर, और साइन इन होने पर आपके खाते में भी, ताकि नए फ़ोन पर भी मिले।';
+
+  @override
+  String get anganGotIt => 'समझ गए';
 }

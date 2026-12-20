@@ -9544,4 +9544,82 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get anganAllDone => 'आजची तिन्ही कामे पूर्ण. उद्या भेटू!';
+
+  @override
+  String get anganTagline => 'पाणी द्या. दिवा लावा. कोडे सोडवा. रोज एक सरप्राइज 🎁 फक्त 2 मिनिटे.';
+
+  @override
+  String get anganPlayNow => 'आता खेळा';
+
+  @override
+  String get anganHowToPlay => 'कसे खेळायचे';
+
+  @override
+  String get anganHowIntro => 'तुळस अंगण हे तुमचे स्वतःचे छोटे अंगण आहे. रोज तीन छोटी कामे, एकूण सुमारे 2 मिनिटे, तुमचे रोप वाढवतात.';
+
+  @override
+  String get anganHow1Title => 'रोपाला पाणी द्या';
+
+  @override
+  String get anganHow1Body => 'सकाळी ताऱ्यांची आजची ओळ वाचा आणि पाणी द्या वर टॅप करा. तुमचे रोप थोडे वाढेल.';
+
+  @override
+  String get anganHow2Title => 'दिवा लावा';
+
+  @override
+  String get anganHow2Body => 'संध्याकाळी ज्योत लागेपर्यंत दिव्याचे बटण दाबून ठेवा.';
+
+  @override
+  String get anganHow3Title => 'तारा पथ सोडवा';
+
+  @override
+  String get anganHow3Body => 'आजचे ताऱ्यांचे कोडे खेळा. पूर्ण करणे पुरेसे आहे.';
+
+  @override
+  String get anganHow4Title => 'प्रसाद उघडा';
+
+  @override
+  String get anganHow4Body => 'तिन्ही पूर्ण करा, पूर्ण दिवस आणि भेटीचा डबा मिळवा: कार्ड, सोने किंवा अंगणाची सजावट.';
+
+  @override
+  String get anganFaqTitle => 'प्रश्न';
+
+  @override
+  String get anganFaq1Q => 'एखादा दिवस चुकला तर?';
+
+  @override
+  String get anganFaq1A => 'काहीच जात नाही. तुमचे रोप तुमची वाट पाहते आणि साधनेचे दिवस कधीच कमी होत नाहीत.';
+
+  @override
+  String get anganFaq2Q => 'टप्पे कोणते?';
+
+  @override
+  String get anganFaq2A => 'साधनेच्या 7व्या, 21व्या, 40व्या आणि 108व्या दिवशी खास बक्षीस.';
+
+  @override
+  String get anganFaq3Q => 'प्रसादाच्या डब्यात काय असते?';
+
+  @override
+  String get anganFaq3A => 'तुमच्या अल्बमसाठी नक्षत्र कार्ड, सोने किंवा सजावट. कधी कधी पाहुणाही येतो.';
+
+  @override
+  String get anganFaq4Q => 'मी माझे घर बदलू शकतो का?';
+
+  @override
+  String get anganFaq4A => 'हो. अंगणात सर्वात खाली घर बदला वर टॅप करा.';
+
+  @override
+  String get anganFaq5Q => 'आठवण कशी केली जाते?';
+
+  @override
+  String get anganFaq5A => 'एक सकाळी आणि एक संध्याकाळी, फक्त एखादे काम बाकी असेल तेव्हा. रिमाइंडर सेटिंग्जमध्ये बंद करता येते.';
+
+  @override
+  String get anganFaq6Q => 'माझे अंगण जतन होते का?';
+
+  @override
+  String get anganFaq6A => 'हो, या डिव्हाइसवर, आणि साइन इन असल्यास तुमच्या खात्यातही, म्हणजे नव्या फोनवरही मिळेल.';
+
+  @override
+  String get anganGotIt => 'समजले';
 }

@@ -12541,6 +12541,110 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **"All three done today. See you tomorrow!"**
   String get anganAllDone;
+
+  /// In en, this message translates to:
+  /// **"Water. Light. Solve. Unwrap a surprise 🎁 2 minutes a day."**
+  String get anganTagline;
+
+  /// In en, this message translates to:
+  /// **"Play now"**
+  String get anganPlayNow;
+
+  /// In en, this message translates to:
+  /// **"How to play"**
+  String get anganHowToPlay;
+
+  /// In en, this message translates to:
+  /// **"Tulsi Angan is your own little courtyard. Three short acts a day, about 2 minutes in all, help your plant grow."**
+  String get anganHowIntro;
+
+  /// In en, this message translates to:
+  /// **"Water your plant"**
+  String get anganHow1Title;
+
+  /// In en, this message translates to:
+  /// **"In the morning, read today's line from the stars and tap Water. Your plant grows a little."**
+  String get anganHow1Body;
+
+  /// In en, this message translates to:
+  /// **"Light the diya"**
+  String get anganHow2Title;
+
+  /// In en, this message translates to:
+  /// **"At sandhya, press and hold the diya button until the flame catches."**
+  String get anganHow2Body;
+
+  /// In en, this message translates to:
+  /// **"Solve Tara Path"**
+  String get anganHow3Title;
+
+  /// In en, this message translates to:
+  /// **"Play today's star puzzle. Any finish counts."**
+  String get anganHow3Body;
+
+  /// In en, this message translates to:
+  /// **"Open your prasad"**
+  String get anganHow4Title;
+
+  /// In en, this message translates to:
+  /// **"Finish all three for a Purna day and a gift box: a card, gold or a decoration for your angan."**
+  String get anganHow4Body;
+
+  /// In en, this message translates to:
+  /// **"Questions"**
+  String get anganFaqTitle;
+
+  /// In en, this message translates to:
+  /// **"What if I miss a day?"**
+  String get anganFaq1Q;
+
+  /// In en, this message translates to:
+  /// **"Nothing is lost. Your plant waits for you, and your days of practice never go down."**
+  String get anganFaq1A;
+
+  /// In en, this message translates to:
+  /// **"What are the milestones?"**
+  String get anganFaq2Q;
+
+  /// In en, this message translates to:
+  /// **"Special rewards on your 7th, 21st, 40th and 108th day of practice."**
+  String get anganFaq2A;
+
+  /// In en, this message translates to:
+  /// **"What's in the prasad box?"**
+  String get anganFaq3Q;
+
+  /// In en, this message translates to:
+  /// **"A nakshatra card for your album, gold, or a decoration. Some days a visitor comes too."**
+  String get anganFaq3A;
+
+  /// In en, this message translates to:
+  /// **"Can I change my home?"**
+  String get anganFaq4Q;
+
+  /// In en, this message translates to:
+  /// **"Yes. Tap Change home at the bottom of the angan."**
+  String get anganFaq4A;
+
+  /// In en, this message translates to:
+  /// **"How do reminders work?"**
+  String get anganFaq5Q;
+
+  /// In en, this message translates to:
+  /// **"One nudge in the morning and one at sandhya, only when an act is still left. Turn them off in Reminder settings."**
+  String get anganFaq5A;
+
+  /// In en, this message translates to:
+  /// **"Is my angan saved?"**
+  String get anganFaq6Q;
+
+  /// In en, this message translates to:
+  /// **"Yes, on this device, and in your account when you're signed in, so it follows you to a new phone."**
+  String get anganFaq6A;
+
+  /// In en, this message translates to:
+  /// **"Got it"**
+  String get anganGotIt;
 }
 
 class _AppLocalizationsDelegate

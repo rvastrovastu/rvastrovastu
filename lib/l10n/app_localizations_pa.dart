@@ -9533,4 +9533,82 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get anganAllDone => 'ਅੱਜ ਦੇ ਤਿੰਨੇ ਕੰਮ ਪੂਰੇ। ਕੱਲ੍ਹ ਮਿਲਦੇ ਹਾਂ!';
+
+  @override
+  String get anganTagline => 'ਪਾਣੀ ਦਿਓ। ਦੀਵਾ ਜਗਾਓ। ਬੁਝਾਰਤ ਸੁਲਝਾਓ। ਰੋਜ਼ ਇੱਕ ਸਰਪ੍ਰਾਈਜ਼ 🎁 ਸਿਰਫ਼ 2 ਮਿੰਟ।';
+
+  @override
+  String get anganPlayNow => 'ਹੁਣੇ ਖੇਡੋ';
+
+  @override
+  String get anganHowToPlay => 'ਕਿਵੇਂ ਖੇਡਣਾ ਹੈ';
+
+  @override
+  String get anganHowIntro => 'ਤੁਲਸੀ ਵਿਹੜਾ ਤੁਹਾਡਾ ਆਪਣਾ ਛੋਟਾ ਜਿਹਾ ਵਿਹੜਾ ਹੈ। ਰੋਜ਼ ਤਿੰਨ ਛੋਟੇ ਕੰਮ, ਕੁੱਲ ਲਗਭਗ 2 ਮਿੰਟ, ਤੁਹਾਡੇ ਪੌਦੇ ਨੂੰ ਵਧਾਉਂਦੇ ਹਨ।';
+
+  @override
+  String get anganHow1Title => 'ਪੌਦੇ ਨੂੰ ਪਾਣੀ ਦਿਓ';
+
+  @override
+  String get anganHow1Body => 'ਸਵੇਰੇ ਤਾਰਿਆਂ ਦੀ ਅੱਜ ਦੀ ਪੰਕਤੀ ਪੜ੍ਹੋ ਅਤੇ ਪਾਣੀ ਦਿਓ ਤੇ ਟੈਪ ਕਰੋ। ਤੁਹਾਡਾ ਪੌਦਾ ਥੋੜ੍ਹਾ ਵਧੇਗਾ।';
+
+  @override
+  String get anganHow2Title => 'ਦੀਵਾ ਜਗਾਓ';
+
+  @override
+  String get anganHow2Body => 'ਸੰਧਿਆ ਵੇਲੇ ਲਾਟ ਜਗਣ ਤੱਕ ਦੀਵੇ ਦਾ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖੋ।';
+
+  @override
+  String get anganHow3Title => 'ਤਾਰਾ ਪੱਥ ਸੁਲਝਾਓ';
+
+  @override
+  String get anganHow3Body => 'ਅੱਜ ਦੀ ਤਾਰਿਆਂ ਵਾਲੀ ਬੁਝਾਰਤ ਖੇਡੋ। ਪੂਰੀ ਕਰਨਾ ਹੀ ਕਾਫ਼ੀ ਹੈ।';
+
+  @override
+  String get anganHow4Title => 'ਪ੍ਰਸਾਦ ਖੋਲ੍ਹੋ';
+
+  @override
+  String get anganHow4Body => 'ਤਿੰਨੇ ਪੂਰੇ ਕਰੋ, ਪੂਰਨ ਦਿਨ ਅਤੇ ਤੋਹਫ਼ੇ ਦਾ ਡੱਬਾ ਪਾਓ: ਕਾਰਡ, ਸੋਨਾ ਜਾਂ ਵਿਹੜੇ ਦੀ ਸਜਾਵਟ।';
+
+  @override
+  String get anganFaqTitle => 'ਸਵਾਲ';
+
+  @override
+  String get anganFaq1Q => 'ਜੇ ਇੱਕ ਦਿਨ ਖੁੰਝ ਜਾਵੇ?';
+
+  @override
+  String get anganFaq1A => 'ਕੁਝ ਨਹੀਂ ਗੁਆਚਦਾ। ਤੁਹਾਡਾ ਪੌਦਾ ਉਡੀਕ ਕਰਦਾ ਹੈ ਅਤੇ ਸਾਧਨਾ ਦੇ ਦਿਨ ਕਦੇ ਘੱਟ ਨਹੀਂ ਹੁੰਦੇ।';
+
+  @override
+  String get anganFaq2Q => 'ਪੜਾਅ ਕੀ ਹਨ?';
+
+  @override
+  String get anganFaq2A => 'ਸਾਧਨਾ ਦੇ 7ਵੇਂ, 21ਵੇਂ, 40ਵੇਂ ਅਤੇ 108ਵੇਂ ਦਿਨ ਖ਼ਾਸ ਇਨਾਮ।';
+
+  @override
+  String get anganFaq3Q => 'ਪ੍ਰਸਾਦ ਦੇ ਡੱਬੇ ਵਿੱਚ ਕੀ ਹੈ?';
+
+  @override
+  String get anganFaq3A => 'ਤੁਹਾਡੀ ਐਲਬਮ ਲਈ ਨਛੱਤਰ ਕਾਰਡ, ਸੋਨਾ ਜਾਂ ਸਜਾਵਟ। ਕਿਸੇ ਦਿਨ ਕੋਈ ਮਹਿਮਾਨ ਵੀ ਆਉਂਦਾ ਹੈ।';
+
+  @override
+  String get anganFaq4Q => 'ਕੀ ਮੈਂ ਆਪਣਾ ਘਰ ਬਦਲ ਸਕਦਾ ਹਾਂ?';
+
+  @override
+  String get anganFaq4A => 'ਹਾਂ। ਵਿਹੜੇ ਵਿੱਚ ਸਭ ਤੋਂ ਹੇਠਾਂ ਘਰ ਬਦਲੋ ਤੇ ਟੈਪ ਕਰੋ।';
+
+  @override
+  String get anganFaq5Q => 'ਯਾਦ ਕਿਵੇਂ ਕਰਾਈ ਜਾਂਦੀ ਹੈ?';
+
+  @override
+  String get anganFaq5A => 'ਇੱਕ ਸਵੇਰੇ ਅਤੇ ਇੱਕ ਸੰਧਿਆ ਨੂੰ, ਸਿਰਫ਼ ਜਦੋਂ ਕੋਈ ਕੰਮ ਬਾਕੀ ਹੋਵੇ। ਰਿਮਾਈਂਡਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get anganFaq6Q => 'ਕੀ ਮੇਰਾ ਵਿਹੜਾ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ?';
+
+  @override
+  String get anganFaq6A => 'ਹਾਂ, ਇਸ ਡਿਵਾਈਸ ਤੇ, ਅਤੇ ਸਾਈਨ ਇਨ ਹੋਣ ਤੇ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਵੀ, ਤਾਂ ਜੋ ਨਵੇਂ ਫ਼ੋਨ ਤੇ ਵੀ ਮਿਲੇ।';
+
+  @override
+  String get anganGotIt => 'ਸਮਝ ਗਏ';
 }

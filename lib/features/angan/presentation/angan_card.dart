@@ -9,6 +9,7 @@ import '../../daily_loop/presentation/daily_loop_providers.dart';
 import '../../daily_loop/presentation/widgets/loop_card.dart';
 import '../data/angan_widget_sync.dart';
 import '../domain/angan.dart';
+import 'angan_help.dart';
 import 'angan_providers.dart';
 import 'scene/angan_scene.dart';
 import 'scene/angan_scene_input.dart';
@@ -76,6 +77,17 @@ class AnganCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              l10n.anganTagline,
+              key: const ValueKey('anganTagline'),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
           Row(
         children: [
           ClipRRect(
@@ -95,12 +107,31 @@ class AnganCard extends ConsumerWidget {
                       : Icons.spa_rounded,
                   size: 20,
                 ),
-                label: Text(angan.setup ? l10n.anganOpen : l10n.anganStart),
+                label: Text(
+                  !angan.setup
+                      ? l10n.anganStart
+                      : angan.purnaOn(today)
+                      ? l10n.anganOpen
+                      : l10n.anganPlayNow,
+                ),
               ),
             ),
           ),
         ],
       ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('anganCardHow'),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                visualDensity: VisualDensity.compact,
+              ),
+              onPressed: () => showAnganHowToPlay(context),
+              icon: const Icon(Icons.help_outline_rounded, size: 18),
+              label: Text(l10n.anganHowToPlay),
+            ),
+          ),
           if (left.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(
