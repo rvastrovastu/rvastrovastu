@@ -84,4 +84,37 @@ void main() {
     );
     expect(find.textContaining('0:10'), findsOneWidget);
   });
+
+  testWidgets('drawing on a phone-sized screen never scrolls the page', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390 * 3, 700 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await pump(tester);
+    final p = TaraPuzzle.forDay(day);
+    final scroll = tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position;
+    expect(scroll.pixels, 0);
+
+    // One continuous drag through the whole path, in small steps.
+    final gesture = await tester.startGesture(
+      cellCenter(tester, p, p.solution.first),
+    );
+    for (var i = 1; i < p.solution.length; i++) {
+      final from = cellCenter(tester, p, p.solution[i - 1]);
+      final to = cellCenter(tester, p, p.solution[i]);
+      for (var k = 1; k <= 4; k++) {
+        await gesture.moveTo(Offset.lerp(from, to, k / 4)!);
+        await tester.pump();
+        expect(scroll.pixels, 0, reason: 'page scrolled at step $i');
+      }
+    }
+    await gesture.up();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(scroll.pixels, 0);
+    expect(find.byKey(const ValueKey('taraResult')), findsOneWidget);
+  });
 }

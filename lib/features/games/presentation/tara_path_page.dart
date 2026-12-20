@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show EagerGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -423,15 +424,29 @@ class _Board extends StatelessWidget {
 
         return Semantics(
           label: l10n.taraBoardLabel(puzzle.size),
-          child: GestureDetector(
+          // A finger on the board belongs to the board: the eager
+          // recogniser wins the gesture at once, so the page never starts
+          // scrolling under a drawn line (on touch screens and the web
+          // the scroll used to win and the screen jumped up and down).
+          // The Listener reads every point of the drag directly.
+          child: RawGestureDetector(
             key: const ValueKey('taraBoard'),
             behavior: HitTestBehavior.opaque,
-            onTapDown: (d) => hit(d.localPosition),
-            onPanStart: (d) => hit(d.localPosition),
-            onPanUpdate: (d) => hit(d.localPosition),
-            child: CustomPaint(
-              size: Size.square(side),
-              painter: _BoardPainter(puzzle, cells, reached),
+            gestures: {
+              EagerGestureRecognizer:
+                  GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                    EagerGestureRecognizer.new,
+                    (_) {},
+                  ),
+            },
+            child: Listener(
+              behavior: HitTestBehavior.opaque,
+              onPointerDown: (e) => hit(e.localPosition),
+              onPointerMove: (e) => hit(e.localPosition),
+              child: CustomPaint(
+                size: Size.square(side),
+                painter: _BoardPainter(puzzle, cells, reached),
+              ),
             ),
           ),
         );
