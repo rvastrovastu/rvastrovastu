@@ -284,18 +284,36 @@ class _PanditsTab extends ConsumerWidget {
                       Wrap(
                         spacing: 8,
                         children: [
+                          // Approve a new pandit, or reinstate a suspended
+                          // one. Says what's missing instead of greying out.
                           if (p.status != PanditStatus.approved)
                             FilledButton(
                               key: ValueKey('approve_${p.id}'),
-                              onPressed: p.isSubmitted && p.isVerified
-                                  ? () => _set(
+                              onPressed: () => p.isSubmitted && p.isVerified
+                                  ? _set(
                                       context,
                                       ref,
                                       p,
                                       PanditStatus.approved,
                                     )
-                                  : null,
-                              child: Text(l10n.adminApprove),
+                                  : ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(l10n.adminNotReady),
+                                      ),
+                                    ),
+                              child: Text(
+                                p.status == PanditStatus.suspended
+                                    ? l10n.adminReinstate
+                                    : l10n.adminApprove,
+                              ),
+                            ),
+                          // A suspended pandit can also go back to review.
+                          if (p.status == PanditStatus.suspended)
+                            OutlinedButton(
+                              key: ValueKey('review_${p.id}'),
+                              onPressed: () =>
+                                  _set(context, ref, p, PanditStatus.pending),
+                              child: Text(l10n.adminSendToReview),
                             ),
                           if (p.status != PanditStatus.suspended)
                             OutlinedButton(

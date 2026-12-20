@@ -8808,4 +8808,13 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'वरील सर्व';
+
+  @override
+  String get adminReinstate => 'पुन्हा सुरू करा';
+
+  @override
+  String get adminSendToReview => 'पुन्हा तपासणीसाठी पाठवा';
+
+  @override
+  String get adminNotReady => 'अजून मंजुरी देता येत नाही: अर्ज सादर झालेला असावा आणि ओळखपत्र व पत्ता पडताळलेले असावेत.';
 }

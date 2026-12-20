@@ -1649,5 +1649,8 @@
   "joinSelfieRequired": "ಗುರುತಿನ ಚೀಟಿಯ ಫೋಟೋ ನಂತರ ಒಂದು ಸೆಲ್ಫಿ ಸೇರಿಸಿ",
   "adminAltContact": "ಇನ್ನೊಂದು ಸಂಪರ್ಕ: {contact}",
   "adminViewSelfie": "ಸೆಲ್ಫಿ ನೋಡಿ",
-  "joinWhereAll": "ಮೇಲಿನ ಎಲ್ಲವೂ"
+  "joinWhereAll": "ಮೇಲಿನ ಎಲ್ಲವೂ",
+  "adminReinstate": "ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ",
+  "adminSendToReview": "ಮತ್ತೆ ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿ",
+  "adminNotReady": "ಇನ್ನೂ ಅನುಮೋದಿಸಲಾಗದು: ಅರ್ಜಿ ಸಲ್ಲಿಸಿರಬೇಕು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ ಹಾಗೂ ವಿಳಾಸ ಪರಿಶೀಲನೆಯಾಗಿರಬೇಕು."
 }

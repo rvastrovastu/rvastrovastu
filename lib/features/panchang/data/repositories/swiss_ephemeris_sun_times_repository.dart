@@ -2,6 +2,8 @@
 import 'package:swisseph/swisseph.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:rv_astro_vastu/core/location/device_time_zone.dart';
+
 import '../../domain/entities/day_divisions.dart';
 import 'package:rv_astro_vastu/core/astro/swiss_eph_loader.dart';
 
@@ -20,7 +22,7 @@ class SwissEphemerisSunTimesRepository {
   }) async {
     final swe = await _loadSwissEph();
     try {
-      final location = tz.getLocation(timezone);
+      final location = tzLocation(timezone);
       final midnight = tz.TZDateTime(
         location,
         date.year,

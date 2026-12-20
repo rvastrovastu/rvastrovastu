@@ -1973,5 +1973,8 @@
   "joinSelfieRequired": "कृपया आईडी फ़ोटो के बाद एक सेल्फ़ी जोड़ें",
   "adminAltContact": "दूसरा संपर्क: {contact}",
   "adminViewSelfie": "सेल्फ़ी देखें",
-  "joinWhereAll": "ऊपर दिए सभी"
+  "joinWhereAll": "ऊपर दिए सभी",
+  "adminReinstate": "फिर से चालू करें",
+  "adminSendToReview": "दोबारा जाँच के लिए भेजें",
+  "adminNotReady": "अभी मंज़ूरी नहीं दे सकते: आवेदन जमा होना चाहिए और आईडी व पता सत्यापित होने चाहिए।"
 }

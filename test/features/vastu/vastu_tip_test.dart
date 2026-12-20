@@ -30,9 +30,26 @@ void main() {
   });
 
   test('repository assigns the expected category to September 4 2026', () {
+    // Day 246 of the cycle of four tips.
     final tip = repository.getTipForDate(DateTime(2026, 9, 4));
 
-    expect(tip.category, equals(VastuCategory.northeast));
-    expect(tip.direction, equals('Northeast'));
+    expect(tip.category, equals(VastuCategory.centre));
+    expect(tip.direction, equals('Centre'));
+  });
+
+  test('a daylight-saving change does not repeat or skip a tip', () {
+    // US clocks went forward on March 8 2026 and back on November 1 2026.
+    for (final (before, after) in [
+      (DateTime(2026, 3, 7), DateTime(2026, 3, 8)),
+      (DateTime(2026, 3, 8), DateTime(2026, 3, 9)),
+      (DateTime(2026, 10, 31), DateTime(2026, 11, 1)),
+      (DateTime(2026, 11, 1), DateTime(2026, 11, 2)),
+    ]) {
+      expect(
+        repository.getTipForDate(after).category,
+        isNot(repository.getTipForDate(before).category),
+        reason: '$before → $after',
+      );
+    }
   });
 }

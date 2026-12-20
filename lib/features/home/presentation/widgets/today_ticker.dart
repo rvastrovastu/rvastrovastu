@@ -26,14 +26,16 @@ typedef TickerItem = ({String label, String value, Color color});
 /// screen: tithi and nakshatra, Rahu Kaal, Abhijit, sunrise and sunset,
 /// the user's best window, lucky numbers and the next festival. A finger on it stops it; it stands still
 /// when the system asks for less motion (it can still be swiped). Renders
-/// nothing until there is something to show.
+/// nothing until there are at least two things to show.
 class TodayTicker extends ConsumerWidget {
   const TodayTicker({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = _items(context, ref);
-    if (items.isEmpty) return const SizedBox.shrink();
+    // One item alone would just repeat itself across the strip (and the
+    // chips below already show it), so the strip waits for at least two.
+    if (items.length < 2) return const SizedBox.shrink();
     return TickerStrip(items: items);
   }
 
@@ -122,7 +124,8 @@ class TodayTicker extends ConsumerWidget {
       final day = NumerologyForecast.personalDay(month, now.day);
       items.add((
         label: NumStr.of(context, 'luckyNumbers'),
-        value: ({day, report.mulank}.toList()..sort()).join(' · '),
+        // The same lucky number as the chip on Today (the personal day).
+        value: '$day',
         color: const Color(0xFF8EC9FF),
       ));
     }

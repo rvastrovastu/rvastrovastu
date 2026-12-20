@@ -11693,6 +11693,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All of the above'**
   String get joinWhereAll;
+
+  /// No description provided for @adminReinstate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate'**
+  String get adminReinstate;
+
+  /// No description provided for @adminSendToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Send back for review'**
+  String get adminSendToReview;
+
+  /// No description provided for @adminNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t approve yet: the application must be submitted, and the ID and address verified.'**
+  String get adminNotReady;
 }
 
 class _AppLocalizationsDelegate

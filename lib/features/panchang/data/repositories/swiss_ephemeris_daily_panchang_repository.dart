@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:swisseph/swisseph.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:rv_astro_vastu/core/location/device_time_zone.dart';
+
 import '../../domain/entities/daily_panchang.dart';
 import '../../domain/repositories/daily_panchang_repository.dart';
 import 'package:rv_astro_vastu/core/astro/swiss_eph_loader.dart';
@@ -33,7 +35,7 @@ class SwissEphemerisDailyPanchangRepository implements DailyPanchangRepository {
        * using the timezone database. TZDateTime automatically applies
        * the correct historical/DST offset for this calendar date.
        */
-      final location = tz.getLocation(timezone);
+      final location = tzLocation(timezone);
 
       final localMidday = tz.TZDateTime(
         location,
@@ -75,46 +77,15 @@ class SwissEphemerisDailyPanchangRepository implements DailyPanchangRepository {
 
       final sunrise = sunriseEvent.formatted;
 
-      if (sunriseEvent.transitTime == 0) {
-        final sunset = _riseSet(
-          swe: swe,
-          jdUt: jdUt - 0.5,
-          body: seSun,
-          latitude: latitude,
-          longitude: longitude,
-          calcFlag: seCalcSet,
-          location: location,
-        );
-
-        final moonrise = _riseSet(
-          swe: swe,
-          jdUt: jdUt - 0.5,
-          body: seMoon,
-          latitude: latitude,
-          longitude: longitude,
-          calcFlag: seCalcRise,
-          location: location,
-        );
-
-        return DailyPanchang(
-          date: date,
-          tithi: '—',
-          nakshatra: '—',
-          yoga: '—',
-          sunrise: sunrise,
-          sunset: sunset,
-          moonrise: moonrise,
-          rahuKaal: '—',
-          muhurat: '—',
-        );
-      }
-
       /*
-       * Use the exact sunrise Julian Day for Sun/Moon longitude.
-       *
-       * This replaces the previous local-noon calculation.
+       * Where the Sun doesn't rise that day (polar night or midnight
+       * sun) the day is still read at 06:00 local time, so tithi,
+       * nakshatra and yoga still show; sunrise-based times show "—".
        */
-      final sunriseJdUt = sunriseEvent.transitTime;
+      final hasSunrise = sunriseEvent.transitTime != 0;
+      final sunriseJdUt = hasSunrise
+          ? sunriseEvent.transitTime
+          : jdUt - 0.25;
 
       final sun = swe.calcUt(sunriseJdUt, seSun, _siderealFlags);
 
@@ -177,9 +148,14 @@ class SwissEphemerisDailyPanchangRepository implements DailyPanchangRepository {
         'moonrise=$moonrise',
       );
 
-      final rahuKaal = _calculateRahuKaal(date.weekday, sunrise, sunset);
+      final hasDay = hasSunrise && sunset != '—';
+      final rahuKaal = hasDay
+          ? _calculateRahuKaal(date.weekday, sunrise, sunset)
+          : '—';
 
-      final muhurat = _calculateAbhijit(date.weekday, sunrise, sunset);
+      final muhurat = hasDay
+          ? _calculateAbhijit(date.weekday, sunrise, sunset)
+          : '—';
 
       return DailyPanchang(
         date: date,
@@ -213,13 +189,23 @@ class SwissEphemerisDailyPanchangRepository implements DailyPanchangRepository {
     required int calcFlag,
     required tz.Location location,
   }) {
-    final result = swe.riseTrans(
-      jdUt,
-      body,
-      rsmi: calcFlag,
-      geolon: longitude,
-      geolat: latitude,
-    );
+    final result = () {
+      try {
+        return swe.riseTrans(
+          jdUt,
+          body,
+          rsmi: calcFlag,
+          geolon: longitude,
+          geolat: latitude,
+        );
+      } catch (_) {
+        // The binding throws when the body is circumpolar that day.
+        return null;
+      }
+    }();
+    if (result == null) {
+      return const _RiseSetEvent(transitTime: 0, formatted: '—');
+    }
 
     // A failed or circumpolar rise/set comes back as an error, 0 or a
     // non-finite time: show "—" rather than failing the whole day.

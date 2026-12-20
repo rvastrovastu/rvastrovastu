@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tz;
 
 import 'package:rv_astro_vastu/features/panchang/data/repositories/swiss_ephemeris_daily_panchang_repository.dart';
 
@@ -58,6 +58,23 @@ void main() {
       expect(result.sunset, '06:46 PM');
       expect(result.rahuKaal, '09:09 AM – 10:45 AM');
       expect(result.muhurat, '11:56 AM – 12:47 PM');
+    });
+
+    test('polar night (Longyearbyen in December) still gives the day', () async {
+      final result = await SwissEphemerisDailyPanchangRepository().calculate(
+        date: DateTime(2026, 12, 19),
+        latitude: 78.22,
+        longitude: 15.65,
+        timezone: 'Arctic/Longyearbyen',
+      );
+      // No sunrise, so no sunrise-based times.
+      expect(result.sunrise, '—');
+      expect(result.rahuKaal, '—');
+      expect(result.muhurat, '—');
+      // Tithi, nakshatra and yoga are read at 06:00 instead.
+      expect(result.tithi, isNot('—'));
+      expect(result.nakshatra, isNot('—'));
+      expect(result.yoga, isNot('—'));
     });
   });
 }

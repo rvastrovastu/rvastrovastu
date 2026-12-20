@@ -94,15 +94,16 @@ void main() {
   });
 
   test('converts a half-balance Ketu Mahadasha to the expected date', () {
+    // In UTC, so daylight saving where the tests run can't move the hour.
     final birthData = DashaBirthData(
-      birthDate: DateTime(2000, 1, 1, 6),
+      birthDate: DateTime.utc(2000, 1, 1, 6),
       moonLongitude: CalculateVimshottariStart.nakshatraSpan / 2,
     );
 
     final timeline = CalculateVimshottariDasha().call(birthData: birthData);
 
     expect(timeline.periods.first.planet, DashaPlanet.ketu);
-    expect(timeline.periods.first.endDate, DateTime(2003, 7, 3, 7));
+    expect(timeline.periods.first.endDate.toUtc(), DateTime.utc(2003, 7, 3, 6));
   });
 
   test('Antardasha produces 9 nested periods inside a Mahadasha', () {

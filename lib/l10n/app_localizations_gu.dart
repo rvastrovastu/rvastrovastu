@@ -8771,4 +8771,13 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get joinWhereAll => 'ઉપરના બધા';
+
+  @override
+  String get adminReinstate => 'ફરી ચાલુ કરો';
+
+  @override
+  String get adminSendToReview => 'ફરી તપાસ માટે મોકલો';
+
+  @override
+  String get adminNotReady => 'હજી મંજૂરી આપી શકાય નહીં: અરજી સબમિટ થયેલી હોવી જોઈએ અને ઓળખપત્ર તથા સરનામું ચકાસાયેલાં હોવાં જોઈએ.';
 }

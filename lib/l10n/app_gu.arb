@@ -1649,5 +1649,8 @@
   "joinSelfieRequired": "કૃપા કરીને ઓળખપત્રના ફોટા પછી એક સેલ્ફી ઉમેરો",
   "adminAltContact": "બીજો સંપર્ક: {contact}",
   "adminViewSelfie": "સેલ્ફી જુઓ",
-  "joinWhereAll": "ઉપરના બધા"
+  "joinWhereAll": "ઉપરના બધા",
+  "adminReinstate": "ફરી ચાલુ કરો",
+  "adminSendToReview": "ફરી તપાસ માટે મોકલો",
+  "adminNotReady": "હજી મંજૂરી આપી શકાય નહીં: અરજી સબમિટ થયેલી હોવી જોઈએ અને ઓળખપત્ર તથા સરનામું ચકાસાયેલાં હોવાં જોઈએ."
 }
