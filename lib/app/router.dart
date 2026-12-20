@@ -10,6 +10,7 @@ import '../features/dosha/presentation/pages/dosha_page.dart';
 import '../features/festivals/domain/entities/calendar_observance.dart';
 import '../features/festivals/guide/presentation/pages/puja_guide_page.dart';
 import '../features/festivals/presentation/pages/festival_calendar_page.dart';
+import '../features/angan/presentation/angan_page.dart';
 import '../features/games/presentation/tara_path_page.dart';
 import '../features/gochar/presentation/pages/gochar_page.dart';
 import '../features/muhurat/presentation/pages/muhurat_page.dart';
@@ -332,6 +333,10 @@ class AppRouter {
       GoRoute(
         path: '/tara-path',
         builder: (context, state) => const TaraPathPage(),
+      ),
+      GoRoute(
+        path: '/angan',
+        builder: (context, state) => const AnganPage(),
       ),
       GoRoute(
         path: '/muhurat-finder',

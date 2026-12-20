@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">తులసి ముంగిలి</string>
+    <string name="angan_widget_description">మీ మొక్క, దీపం, ఈరోజు స్థితి</string>
+    <string name="angan_widget_empty">మీ మొక్కను చూడడానికి RV Astro Vastu తెరవండి.</string>
+</resources>

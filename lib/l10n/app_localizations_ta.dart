@@ -9008,4 +9008,596 @@ class AppLocalizationsTa extends AppLocalizations {
   String taraBoardLabel(int size) {
     return 'நட்சத்திரக் கட்டம், ${size} × ${size}';
   }
+
+  @override
+  String get anganTitle => 'துளசி முற்றம்';
+
+  @override
+  String get anganCardSetup => 'உங்கள் சொந்த துளசியை நடுங்கள்; தினசரி சாதனையுடன் அது வளர்வதைப் பாருங்கள்.';
+
+  @override
+  String anganCardTodo(int done, int days) {
+    return 'இன்று 3-இல் ${done} முடிந்தது · சாதனையின் ${days}-ஆம் நாள்';
+  }
+
+  @override
+  String anganCardPurna(int days) {
+    return 'பூரண நாள்! சாதனையின் ${days}-ஆம் நாள்';
+  }
+
+  @override
+  String anganCardAway(String name) {
+    return 'நீங்கள் இல்லாதபோது ${name} ஓய்வெடுத்தது. ஒரு பரிசு காத்திருக்கிறது.';
+  }
+
+  @override
+  String get anganOpen => 'முற்றத்தைத் திறக்கவும்';
+
+  @override
+  String get anganStart => 'இப்போதே நடவும்';
+
+  @override
+  String get anganHeaderMine => 'என் முற்றம்';
+
+  @override
+  String anganHeaderName(String name) {
+    return '${name} அவர்களின் முற்றம்';
+  }
+
+  @override
+  String anganDayOf(int days) {
+    return 'சாதனையின் ${days}-ஆம் நாள்';
+  }
+
+  @override
+  String get anganMorning => 'காலை';
+
+  @override
+  String get anganEvening => 'மாலை';
+
+  @override
+  String anganLucky(String colour) {
+    return 'அதிர்ஷ்ட நிறம்: ${colour}';
+  }
+
+  @override
+  String get anganActsTitle => 'இன்றைய மூன்று செயல்கள்';
+
+  @override
+  String get anganActRead => 'இன்றைய வரியைப் படிக்கவும்';
+
+  @override
+  String anganActReadSub(String name) {
+    return '${name}க்கு நீர் கிடைக்கும்';
+  }
+
+  @override
+  String anganActReadDone(String name) {
+    return '${name}க்கு நீர் கிடைத்தது';
+  }
+
+  @override
+  String get anganActDiya => 'விளக்கு ஏற்றவும்';
+
+  @override
+  String get anganActDiyaSub => 'ஏற்ற அழுத்திப் பிடிக்கவும்';
+
+  @override
+  String get anganActDiyaDone => 'உங்கள் முற்றம் ஒளிர்கிறது';
+
+  @override
+  String get anganActPuzzle => 'தாரா பாதையைத் தீர்க்கவும்';
+
+  @override
+  String get anganActPuzzleSub => 'ஒரு புதிய பூ மலரும்';
+
+  @override
+  String get anganActPuzzleDone => 'ஒரு புதிய பூ மலர்ந்தது';
+
+  @override
+  String get anganRead => 'படிக்க';
+
+  @override
+  String get anganHold => 'அழுத்து';
+
+  @override
+  String get anganPlay => 'விளையாடு';
+
+  @override
+  String get anganDone => 'முடிந்தது';
+
+  @override
+  String get anganPurnaTodo => 'மூன்றையும் செய்து பூரண நாளும் பிரசாதப் பெட்டியும் பெறுங்கள்';
+
+  @override
+  String get anganPurnaReady => 'பூரண நாள்! உங்கள் பிரசாதப் பெட்டி தயார்.';
+
+  @override
+  String get anganPurnaOpened => 'பூரண நாள்! பிரசாதம் திறக்கப்பட்டது.';
+
+  @override
+  String get anganOpenBox => 'திற';
+
+  @override
+  String get anganTomorrow => 'நாளைய அறிகுறி';
+
+  @override
+  String get anganSignEkadashi => 'ஏகாதசி. உங்கள் முற்றத்தில் சிறப்பு விளக்குகளின் வரிசை ஒளிரும்.';
+
+  @override
+  String get anganSignPurnima => 'பௌர்ணமி. உங்கள் செடியின் மேல் முழு நிலவு உதிக்கும்.';
+
+  @override
+  String get anganSignAmavasya => 'அமாவாசை. இருண்ட வானம்; முன்னோர்களுக்காக ஒரு விளக்கு ஏற்றுங்கள்.';
+
+  @override
+  String get anganSignChaturthi => 'சதுர்த்தி. விநாயகரின் நாள்; பிரசாதப் பெட்டியில் இனிப்பு ஏதாவது இருக்கலாம்.';
+
+  @override
+  String anganSignMoon(String nakshatra, String quality) {
+    return 'சந்திரன் ${nakshatra}-இல்: ${quality}.';
+  }
+
+  @override
+  String get anganJourney => 'சாதனைப் பயணம்';
+
+  @override
+  String anganJourneyStats(int purna, int run) {
+    return '${purna} பூரண நாட்கள் · தொடர்ந்து ${run}';
+  }
+
+  @override
+  String anganNextMilestone(int days, String milestone, int left) {
+    return 'அடுத்தது: ${days} நாட்கள், ${milestone}. இன்னும் ${left}.';
+  }
+
+  @override
+  String get anganMalaDone => 'மாலை நிறைவு. உங்கள் முற்றம் தங்கமயம்.';
+
+  @override
+  String anganMilestoneTitle(int days, String milestone) {
+    return '${days} நாட்கள் · ${milestone}';
+  }
+
+  @override
+  String get anganSeePlant => 'உங்கள் செடியைப் பாருங்கள்';
+
+  @override
+  String get anganShareFamily => 'குடும்பத்துக்கு அனுப்பவும்';
+
+  @override
+  String get anganWidgetTitle => 'முகப்புத் திரையில்';
+
+  @override
+  String get anganWidgetText => 'உங்கள் செடியை முகப்புத் திரையில் வையுங்கள். அதில் விளக்கு, பூக்கள், இன்றைய நிலை தெரியும்.';
+
+  @override
+  String get anganWidgetHow => 'முகப்புத் திரையை நீண்ட நேரம் அழுத்தி, + அல்லது விட்ஜெட்டைத் தேர்ந்து, RV Astro Vastu-வைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get anganAddWidget => 'முகப்புத் திரையில் சேர்க்கவும்';
+
+  @override
+  String get anganCollection => 'சேகரிப்பு';
+
+  @override
+  String anganCardsCount(int count) {
+    return '${count}/27 அட்டைகள்';
+  }
+
+  @override
+  String get anganShare => 'என் முற்றத்தை அனுப்பவும்';
+
+  @override
+  String anganShareText(String name, int days, String tithi, String nakshatra, int cards, String link) {
+    return '🌿 ${name} · சாதனையின் ${days}-ஆம் நாள்\n${tithi} · ${nakshatra}\n${cards}/27 நட்சத்திர அட்டைகள்\nஉங்களுடையதையும் வளர்க்கவும்: ${link}';
+  }
+
+  @override
+  String get anganChangeHome => 'வீட்டை மாற்றவும்';
+
+  @override
+  String get anganChangeHomeSub => 'உங்கள் செடி, முன்னேற்றம், சேகரிப்பு அப்படியே இருக்கும்.';
+
+  @override
+  String get anganSetupPlant => 'உங்கள் செடியைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get anganSetupPlantSub => 'நீங்கள் வரும் ஒவ்வொரு நாளும் அது சற்று வளரும்.';
+
+  @override
+  String get anganSetupHome => 'உங்கள் வீடு எப்படிப்பட்டது?';
+
+  @override
+  String get anganSetupHomeSub => 'உங்களுடையதாகத் தோன்றுவதைத் தேர்ந்தெடுங்கள்.';
+
+  @override
+  String get anganSetupFocus => 'இப்போது உங்களுக்கு எது முக்கியம்?';
+
+  @override
+  String get anganSetupFocusSub => '3 வரை தேர்ந்தெடுங்கள். காலை வரி இவற்றைப் பற்றியதாக இருக்கும்.';
+
+  @override
+  String get anganSetupName => 'உங்கள் செடிக்குப் பெயரிடுங்கள்';
+
+  @override
+  String get anganSetupNameSub => 'பெயர் அதை உங்களுடையதாக்கும். பரிந்துரைத்த பெயரையும் வைக்கலாம்.';
+
+  @override
+  String get anganNext => 'அடுத்து';
+
+  @override
+  String get anganBack => 'பின்செல்';
+
+  @override
+  String anganPlantIt(String plant) {
+    return '${plant} நடவும்';
+  }
+
+  @override
+  String anganPlanted(String name) {
+    return '${name} நடப்பட்டது. முதல் நாள் இப்போது தொடங்குகிறது.';
+  }
+
+  @override
+  String anganWelcomeBanner(String name) {
+    return 'நீங்கள் இல்லாதபோது ${name} ஓய்வெடுத்தது. மீண்டும் வருக!';
+  }
+
+  @override
+  String get anganOpenGift => 'பரிசைத் திறக்கவும்';
+
+  @override
+  String get anganPrasadTitle => 'பூரண நாள்!';
+
+  @override
+  String get anganWelcomeTitle => 'மீண்டும் வருக';
+
+  @override
+  String get anganTapBox => 'பிரசாதப் பெட்டியைத் தட்டவும்';
+
+  @override
+  String anganWelcomeSub(String name) {
+    return '${name} உங்களுக்காக ஒரு பரிசு வைத்திருக்கிறது.';
+  }
+
+  @override
+  String anganCardLabel(int number) {
+    return '27-இல் நட்சத்திரம் ${number}';
+  }
+
+  @override
+  String get anganGold => 'தங்கம்';
+
+  @override
+  String anganNewCard(int count) {
+    return 'புதிய அட்டை! ${count}/27 சேகரிக்கப்பட்டது.';
+  }
+
+  @override
+  String get anganDupCard => 'இது ஏற்கனவே உங்கள் ஆல்பத்தில் உள்ளது; இனி இன்னும் ஒளிரும்.';
+
+  @override
+  String get anganDecorAdded => 'உங்கள் முற்றத்தில் சேர்க்கப்பட்டது.';
+
+  @override
+  String get anganVisitorTitle => 'ஒரு அரிய விருந்தினர்!';
+
+  @override
+  String get anganVisitorSub => 'இன்று முழுவதும் இருக்கும். போகும் முன் எல்லோருக்கும் காட்டுங்கள்.';
+
+  @override
+  String get anganBlessingTitle => 'இன்றைய ஆசீர்வாதம்';
+
+  @override
+  String get anganLovely => 'மிக அழகு';
+
+  @override
+  String get anganLineTitle => 'இன்றைய வரி';
+
+  @override
+  String anganLineFor(String focus) {
+    return 'உங்களுக்காக · ${focus}';
+  }
+
+  @override
+  String anganWater(String name) {
+    return '${name}க்கு நீர் ஊற்றவும்';
+  }
+
+  @override
+  String anganSignMilestone(int days, String milestone) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'இன்னும் ${days} நாட்களில்',
+    );
+    return '${_temp0} ${milestone}. புதியது ஒன்று காத்திருக்கிறது.';
+  }
+
+  @override
+  String anganColour(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'orange': 'ஆரஞ்சு',
+      'white': 'வெள்ளை',
+      'red': 'சிவப்பு',
+      'green': 'பச்சை',
+      'yellow': 'மஞ்சள்',
+      'pink': 'இளஞ்சிவப்பு',
+      'blue': 'நீலம்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganFestival(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'ekadashi': 'ஏகாதசி',
+      'purnima': 'பௌர்ணமி',
+      'amavasya': 'அமாவாசை',
+      'sankashti': 'சங்கடஹர சதுர்த்தி',
+      'vinayaka': 'விநாயக சதுர்த்தி',
+      'pradosh': 'பிரதோஷம்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganSignWeekday(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'sunday': 'ஞாயிறு. சூரியனுக்கு அர்க்கியம் அளியுங்கள்; கூடுதல் ஆசி கிடைக்கும்.',
+      'monday': 'திங்கள். சிவனின் நாள்; வில்வ இலை சிறப்பு மங்களம்.',
+      'tuesday': 'செவ்வாய். அனுமனின் நாள்; விளக்கைக் கவனமாக ஏற்றுங்கள்.',
+      'thursday': 'வியாழன். குருவின் நாள்; மஞ்சள் நிறத்தில் ஏதாவது அணியுங்கள்.',
+      'saturday': 'சனி. நிலையான உழைப்பின் நாள்; குறிப்பு இல்லாமல் தாரா பாதையை முயலுங்கள்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganMilestoneName(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'm7': 'முதல் இலைகள்',
+      'm21': 'பித்தளை மாடம்',
+      'm40': 'முதல் பூக்கள்',
+      'm108': 'தங்க முற்றம்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganVisitorName(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'peacock': 'மயில்',
+      'parrot': 'கிளி',
+      'cow': 'பசு',
+      'butterfly': 'வண்ணத்துப்பூச்சி',
+      'squirrel': 'அணில்',
+      'koel': 'குயில்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganVisitorMsg(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'peacock': 'உங்கள் முற்றத்தில் மயில் ஆடியது',
+      'parrot': 'ஒரு பச்சைக் கிளி சுவரில் வந்து அமர்ந்தது',
+      'cow': 'ஒரு சாந்தமான பசு ஆசி வழங்க நின்றது',
+      'butterfly': 'ஒரு வண்ணத்துப்பூச்சி உங்கள் செடியில் அமர்ந்தது',
+      'squirrel': 'ராமரின் சிறிய அணில் உதவ வந்தது',
+      'koel': 'உங்கள் முற்றத்தில் குயில் பாடியது',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganDecorName(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'toran': 'சாமந்தி தோரணம்',
+      'bell': 'பித்தளை மணி',
+      'kalash': 'கலசம்',
+      'mango': 'மாவிலைத் தோரணம்',
+      'lotusRangoli': 'தாமரைக் கோலம்',
+      'diyas': 'விளக்கு வரிசை',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganHomeName(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'house': 'தனி வீடு',
+      'balcony': 'அடுக்குமாடி பால்கனி',
+      'village': 'கிராம முற்றம்',
+      'porch': 'வெளிநாட்டு வீடு',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganHomeSub(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'house': 'வீட்டு முற்றம்',
+      'balcony': 'நகர அடுக்குமாடி',
+      'village': 'மண் வீடு',
+      'porch': 'முன்புற வராந்தா',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganPlantName(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'tulsi': 'துளசி',
+      'bilva': 'வில்வம்',
+      'shami': 'வன்னி',
+      'peepal': 'அரசமரம்',
+      'lotus': 'தாமரை',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganPlantMeaning(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'tulsi': 'குடும்பமும் பக்தியும்',
+      'bilva': 'சிவனும் ஒழுக்கமும்',
+      'shami': 'தொழிலும் நிலையான உழைப்பும்',
+      'peepal': 'முன்னோரும் ஞானமும்',
+      'lotus': 'அமைதி, படிப்பு, படைப்பாற்றல்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganFocusName(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'family': 'குடும்பம்',
+      'career': 'தொழிலும் பணமும்',
+      'love': 'அன்பு',
+      'studies': 'படிப்பும் தேர்வும்',
+      'devotion': 'பக்தி',
+      'health': 'ஆரோக்கியமும் அமைதியும்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganBlessing(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'b0': 'உங்கள் வீடு ஒளியாலும் சிரிப்பாலும் நிறைந்திருக்கட்டும்.',
+      'b1': 'இன்றைய ஒவ்வொரு முயற்சியும் பலன் தரட்டும்.',
+      'b2': 'நீங்கள் நேசிப்பவர்கள் இன்று உங்கள் அக்கறையை உணரட்டும்.',
+      'b3': 'சுபமாகட்டும். இன்றைய நாள் உங்கள் பக்கம்.',
+      'b4': 'உங்கள் மனம் அசையாத நீர் போல அமைதியாக இருக்கட்டும்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganLineFamily(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'n0': 'காலை உணவின்போது ஒரு மென்மையான சொல் இன்று முழு வீட்டின் சூழலையும் அமைக்கும்.',
+      'n1': 'வீட்டில் ஒருவருக்கு அறிவுரையை விட கேட்கப்படுவதே தேவை. முதலில் கேளுங்கள்.',
+      'n2': 'ஒரு பெரியவரை அழைத்து அவர்களின் இளமைக் கதை ஒன்றைக் கேளுங்கள்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganLineCareer(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'n0': 'கடினமான உரையாடலுக்கு நல்ல நேரம்: மதிய உணவுக்கு முன்.',
+      'n1': 'புதிதாக எதையும் தொடங்கும் முன் ஒரு நிலுவை வேலையை முடியுங்கள்.',
+      'n2': 'கூட்டத்துக்கு முன் திட்டத்தை எழுதி வையுங்கள். இன்று தெளிவே வெல்லும்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganLineLove(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'n0': 'இன்று ஒரு சிறிய ஆச்சரியம் பெரிய ஆடம்பரத்தை விட அர்த்தமுள்ளது.',
+      'n1': 'இன்றிரவு பழைய விஷயங்களை விடுங்கள்; நாளையைப் பற்றிப் பேசுங்கள்.',
+      'n2': 'அவர்கள் தினமும் செய்யும் சாதாரண வேலைக்கு நன்றி சொல்லுங்கள்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganLineStudies(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'n0': 'மாலை 4 மணிக்குப் பிறகு நல்ல கவனம் கிடைக்கும். மீள்பார்வை செய்யுங்கள்; புதிய பாடம் தொடங்க வேண்டாம்.',
+      'n1': 'நண்பருக்கு ஒரு பாடத்தைக் கற்றுக்கொடுங்கள்; அது மனதில் நிற்கும்.',
+      'n2': 'ஒரு மணி நேரம் கைபேசியை வேறு அறையில் வைத்து வித்தியாசத்தைப் பாருங்கள்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganLineDevotion(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'n0': 'மூன்று மெதுவான மூச்சுடன் உதிக்கும் சூரியனுக்கு அர்க்கியம் அளியுங்கள்.',
+      'n1': 'சூரிய உதயத்துக்குப் பின் ஐந்து அமைதியான நிமிடங்கள் நாள் முழுதும் துணையாக இருக்கும்.',
+      'n2': 'ஒரு ஸ்லோகத்தைப் படித்து அதன் பொருளை மனதில் வையுங்கள்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganLineHealth(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'n0': 'வெதுவெதுப்பான நீருடன் தொடங்குங்கள்; இன்று கனமான உணவைக் குறையுங்கள்.',
+      'n1': 'இரவு உணவுக்குப் பின் பத்து நிமிட நடை இதமாக இருக்கும்.',
+      'n2': 'வேலை அதிகமாகும்போது பதில் சொல்லும் முன் மூச்சை மெதுவாக்குங்கள்.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganNakQuality(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'Ashwini': 'விரைவான தொடக்கமும் குணமும்',
+      'Bharani': 'முக்கியமானதை கவனமாகச் சுமப்பது',
+      'Krittika': 'குழப்பத்தை வெட்டும் தெளிவு',
+      'Rohini': 'வளர்ச்சி, அழகு, செழிப்பு',
+      'Mrigashira': 'ஆர்வமும் மென்மையான தேடலும்',
+      'Ardra': 'காற்றைத் தூய்மையாக்கும் புயல்',
+      'Punarvasu': 'ஒளியின் மீள்வருகை, புதிய தொடக்கம்',
+      'Pushya': 'பிறரை வளர்த்தலும் பராமரிப்பும்',
+      'Ashlesha': 'ஆழ்ந்த உள்நோக்கு; சொற்களில் கவனம்',
+      'Magha': 'முன்னோரும் அமைதியான கண்ணியமும்',
+      'Purva_Phalguni': 'ஓய்வு, மகிழ்ச்சி, கொண்டாட்டம்',
+      'Uttara_Phalguni': 'வாக்குறுதியும் விசுவாசமான நட்பும்',
+      'Hasta': 'கைகளின் திறமை',
+      'Chitra': 'பொருட்களை அழகாக்குதல்',
+      'Swati': 'காற்றில் புல் போல் வளைவது, ஒருபோதும் உடையாதது',
+      'Vishakha': 'ஒரே இலக்கு, முழு கவனம்',
+      'Anuradha': 'பக்தியும் உண்மையான நட்பும்',
+      'Jyeshtha': 'அன்பானவர்களைக் காப்பது',
+      'Mula': 'விஷயத்தின் வேர் வரை செல்வது',
+      'Purva_Ashadha': 'வெல்ல முடியாத உற்சாகம்',
+      'Uttara_Ashadha': 'நிலைக்கும் வெற்றி',
+      'Shravana': 'கேட்பதும் கற்பதும்',
+      'Dhanishtha': 'தாளம், இசை, செழிப்பு',
+      'Shatabhisha': 'குணமளித்தல்; நூறு மருந்துகள்',
+      'Purva_Bhadrapada': 'உள் நெருப்பும் நேர்மையும்',
+      'Uttara_Bhadrapada': 'ஆழமும் அமைதியான நீரும்',
+      'Revati': 'பாதுகாப்பான பயணமும் மென்மையான நிறைவும்',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String anganMilestoneText(String milestone, String name) {
+    String _temp0 = intl.Intl.selectLogic(milestone, {
+      'm7': '${name}க்கு முதல் உண்மையான இலைகள் வந்துவிட்டன.',
+      'm21': '21 நாட்கள்: முழு சாதனை. உங்கள் செடிக்கு பித்தளை மாடம் கிடைத்தது.',
+      'm40': '40 நாள் மண்டலம். ${name} பூக்கிறது!',
+      'm108': '108 நாட்கள். மாலை நிறைவடைந்தது; உங்கள் முற்றம் தங்கமானது.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

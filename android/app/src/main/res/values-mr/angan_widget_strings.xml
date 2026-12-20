@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">तुळस अंगण</string>
+    <string name="angan_widget_description">तुमचे रोप, दिवा आणि आजचा दिवस</string>
+    <string name="angan_widget_empty">तुमचे रोप पाहण्यासाठी RV Astro Vastu उघडा.</string>
+</resources>

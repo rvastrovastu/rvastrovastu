@@ -11,7 +11,9 @@ an app extension that has to be added once in Xcode.
 3. Replace the contents of the generated `TodayWidget/TodayWidget.swift`
    with `ios/widget_source/TodayWidget.swift`, and
    `TodayWidget/TodayWidgetBundle.swift` with
-   `ios/widget_source/TodayWidgetBundle.swift`. Delete any generated
+   `ios/widget_source/TodayWidgetBundle.swift`. Drag
+   `ios/widget_source/AnganWidget.swift` into the TodayWidget group too
+   (tick only the TodayWidget target), for the Tulsi Angan widget. Delete any generated
    `TodayWidgetLiveActivity.swift` or `TodayWidgetControl.swift`.
 4. App Group (needs the paid developer account):
    - Select the **Runner** target > Signing & Capabilities > + Capability >
@@ -23,7 +25,7 @@ an app extension that has to be added once in Xcode.
    Binary": Runner target > Build Phases, drag **Embed Foundation
    Extensions** above **Thin Binary**.
 7. Run the app once, then long-press the home screen > + > RV Astro Vastu >
-   Today's Panchang.
+   Today's Panchang (or Tulsi Angan).
 
 The app refreshes the widget every time it opens or comes back to the
 foreground, writing a week ahead.

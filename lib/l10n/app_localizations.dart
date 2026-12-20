@@ -11849,6 +11849,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star grid, {size} by {size}'**
   String taraBoardLabel(int size);
+
+  /// No description provided for @anganTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"Tulsi Angan"**
+  String get anganTitle;
+
+  /// No description provided for @anganCardSetup.
+  ///
+  /// In en, this message translates to:
+  /// **"Plant your own Tulsi and watch it grow with your daily practice."**
+  String get anganCardSetup;
+
+  /// No description provided for @anganCardTodo.
+  ///
+  /// In en, this message translates to:
+  /// **"{done} of 3 done today · day {days} of sadhana"**
+  String anganCardTodo(int done, int days);
+
+  /// No description provided for @anganCardPurna.
+  ///
+  /// In en, this message translates to:
+  /// **"Purna day! Day {days} of sadhana"**
+  String anganCardPurna(int days);
+
+  /// No description provided for @anganCardAway.
+  ///
+  /// In en, this message translates to:
+  /// **"{name} rested while you were away. A gift is waiting."**
+  String anganCardAway(String name);
+
+  /// No description provided for @anganOpen.
+  ///
+  /// In en, this message translates to:
+  /// **"Open angan"**
+  String get anganOpen;
+
+  /// No description provided for @anganStart.
+  ///
+  /// In en, this message translates to:
+  /// **"Plant now"**
+  String get anganStart;
+
+  /// No description provided for @anganHeaderMine.
+  ///
+  /// In en, this message translates to:
+  /// **"My Angan"**
+  String get anganHeaderMine;
+
+  /// No description provided for @anganHeaderName.
+  ///
+  /// In en, this message translates to:
+  /// **"{name}'s Angan"**
+  String anganHeaderName(String name);
+
+  /// No description provided for @anganDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **"day {days} of sadhana"**
+  String anganDayOf(int days);
+
+  /// No description provided for @anganMorning.
+  ///
+  /// In en, this message translates to:
+  /// **"Morning"**
+  String get anganMorning;
+
+  /// No description provided for @anganEvening.
+  ///
+  /// In en, this message translates to:
+  /// **"Evening"**
+  String get anganEvening;
+
+  /// No description provided for @anganLucky.
+  ///
+  /// In en, this message translates to:
+  /// **"Lucky: {colour}"**
+  String anganLucky(String colour);
+
+  /// No description provided for @anganActsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"Today's three acts"**
+  String get anganActsTitle;
+
+  /// No description provided for @anganActRead.
+  ///
+  /// In en, this message translates to:
+  /// **"Read today's line"**
+  String get anganActRead;
+
+  /// No description provided for @anganActReadSub.
+  ///
+  /// In en, this message translates to:
+  /// **"Waters {name}"**
+  String anganActReadSub(String name);
+
+  /// No description provided for @anganActReadDone.
+  ///
+  /// In en, this message translates to:
+  /// **"{name} is watered"**
+  String anganActReadDone(String name);
+
+  /// No description provided for @anganActDiya.
+  ///
+  /// In en, this message translates to:
+  /// **"Light the diya"**
+  String get anganActDiya;
+
+  /// No description provided for @anganActDiyaSub.
+  ///
+  /// In en, this message translates to:
+  /// **"Press and hold to light"**
+  String get anganActDiyaSub;
+
+  /// No description provided for @anganActDiyaDone.
+  ///
+  /// In en, this message translates to:
+  /// **"Your angan is lit"**
+  String get anganActDiyaDone;
+
+  /// No description provided for @anganActPuzzle.
+  ///
+  /// In en, this message translates to:
+  /// **"Solve Tara Path"**
+  String get anganActPuzzle;
+
+  /// No description provided for @anganActPuzzleSub.
+  ///
+  /// In en, this message translates to:
+  /// **"Adds a blossom"**
+  String get anganActPuzzleSub;
+
+  /// No description provided for @anganActPuzzleDone.
+  ///
+  /// In en, this message translates to:
+  /// **"A new blossom opened"**
+  String get anganActPuzzleDone;
+
+  /// No description provided for @anganRead.
+  ///
+  /// In en, this message translates to:
+  /// **"Read"**
+  String get anganRead;
+
+  /// No description provided for @anganHold.
+  ///
+  /// In en, this message translates to:
+  /// **"Hold"**
+  String get anganHold;
+
+  /// No description provided for @anganPlay.
+  ///
+  /// In en, this message translates to:
+  /// **"Play"**
+  String get anganPlay;
+
+  /// No description provided for @anganDone.
+  ///
+  /// In en, this message translates to:
+  /// **"Done"**
+  String get anganDone;
+
+  /// No description provided for @anganPurnaTodo.
+  ///
+  /// In en, this message translates to:
+  /// **"Do all three for a Purna day and a prasad box"**
+  String get anganPurnaTodo;
+
+  /// No description provided for @anganPurnaReady.
+  ///
+  /// In en, this message translates to:
+  /// **"Purna day! Your prasad box is ready."**
+  String get anganPurnaReady;
+
+  /// No description provided for @anganPurnaOpened.
+  ///
+  /// In en, this message translates to:
+  /// **"Purna day! Prasad opened."**
+  String get anganPurnaOpened;
+
+  /// No description provided for @anganOpenBox.
+  ///
+  /// In en, this message translates to:
+  /// **"Open"**
+  String get anganOpenBox;
+
+  /// No description provided for @anganTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **"Tomorrow's sign"**
+  String get anganTomorrow;
+
+  /// No description provided for @anganSignEkadashi.
+  ///
+  /// In en, this message translates to:
+  /// **"Ekadashi. A row of special lamps lights up your angan."**
+  String get anganSignEkadashi;
+
+  /// No description provided for @anganSignPurnima.
+  ///
+  /// In en, this message translates to:
+  /// **"Purnima. The full moon rises over your plant."**
+  String get anganSignPurnima;
+
+  /// No description provided for @anganSignAmavasya.
+  ///
+  /// In en, this message translates to:
+  /// **"Amavasya. A dark sky; light a diya for the ancestors."**
+  String get anganSignAmavasya;
+
+  /// No description provided for @anganSignChaturthi.
+  ///
+  /// In en, this message translates to:
+  /// **"Chaturthi. Ganesha's day; something sweet may wait in the prasad box."**
+  String get anganSignChaturthi;
+
+  /// No description provided for @anganSignMoon.
+  ///
+  /// In en, this message translates to:
+  /// **"Moon in {nakshatra}: {quality}."**
+  String anganSignMoon(String nakshatra, String quality);
+
+  /// No description provided for @anganJourney.
+  ///
+  /// In en, this message translates to:
+  /// **"Sadhana journey"**
+  String get anganJourney;
+
+  /// No description provided for @anganJourneyStats.
+  ///
+  /// In en, this message translates to:
+  /// **"{purna} Purna days · {run} in a row"**
+  String anganJourneyStats(int purna, int run);
+
+  /// No description provided for @anganNextMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **"Next: {days} days, {milestone}. {left} to go."**
+  String anganNextMilestone(int days, String milestone, int left);
+
+  /// No description provided for @anganMalaDone.
+  ///
+  /// In en, this message translates to:
+  /// **"Mala complete. Your angan is golden."**
+  String get anganMalaDone;
+
+  /// No description provided for @anganMilestoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"{days} days · {milestone}"**
+  String anganMilestoneTitle(int days, String milestone);
+
+  /// No description provided for @anganSeePlant.
+  ///
+  /// In en, this message translates to:
+  /// **"See your plant"**
+  String get anganSeePlant;
+
+  /// No description provided for @anganShareFamily.
+  ///
+  /// In en, this message translates to:
+  /// **"Share with family"**
+  String get anganShareFamily;
+
+  /// No description provided for @anganWidgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"On your home screen"**
+  String get anganWidgetTitle;
+
+  /// No description provided for @anganWidgetText.
+  ///
+  /// In en, this message translates to:
+  /// **"Keep your plant on your home screen. It shows the diya, the blossoms and how today is going."**
+  String get anganWidgetText;
+
+  /// No description provided for @anganWidgetHow.
+  ///
+  /// In en, this message translates to:
+  /// **"Long-press your home screen, tap + or Widgets, and choose RV Astro Vastu."**
+  String get anganWidgetHow;
+
+  /// No description provided for @anganAddWidget.
+  ///
+  /// In en, this message translates to:
+  /// **"Add to home screen"**
+  String get anganAddWidget;
+
+  /// No description provided for @anganCollection.
+  ///
+  /// In en, this message translates to:
+  /// **"Collection"**
+  String get anganCollection;
+
+  /// No description provided for @anganCardsCount.
+  ///
+  /// In en, this message translates to:
+  /// **"{count}/27 cards"**
+  String anganCardsCount(int count);
+
+  /// No description provided for @anganShare.
+  ///
+  /// In en, this message translates to:
+  /// **"Share my angan"**
+  String get anganShare;
+
+  /// No description provided for @anganShareText.
+  ///
+  /// In en, this message translates to:
+  /// **"🌿 {name} · day {days} of sadhana\n{tithi} · {nakshatra}\n{cards}/27 nakshatra cards\nGrow yours: {link}"**
+  String anganShareText(String name, int days, String tithi, String nakshatra, int cards, String link);
+
+  /// No description provided for @anganChangeHome.
+  ///
+  /// In en, this message translates to:
+  /// **"Change home"**
+  String get anganChangeHome;
+
+  /// No description provided for @anganChangeHomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **"Your plant, progress and collection stay the same."**
+  String get anganChangeHomeSub;
+
+  /// No description provided for @anganSetupPlant.
+  ///
+  /// In en, this message translates to:
+  /// **"Choose your plant"**
+  String get anganSetupPlant;
+
+  /// No description provided for @anganSetupPlantSub.
+  ///
+  /// In en, this message translates to:
+  /// **"It grows a little every day you show up."**
+  String get anganSetupPlantSub;
+
+  /// No description provided for @anganSetupHome.
+  ///
+  /// In en, this message translates to:
+  /// **"Where is your home?"**
+  String get anganSetupHome;
+
+  /// No description provided for @anganSetupHomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **"Pick the one that feels like yours."**
+  String get anganSetupHomeSub;
+
+  /// No description provided for @anganSetupFocus.
+  ///
+  /// In en, this message translates to:
+  /// **"What matters to you right now?"**
+  String get anganSetupFocus;
+
+  /// No description provided for @anganSetupFocusSub.
+  ///
+  /// In en, this message translates to:
+  /// **"Pick up to 3. Your morning line will be about these."**
+  String get anganSetupFocusSub;
+
+  /// No description provided for @anganSetupName.
+  ///
+  /// In en, this message translates to:
+  /// **"Name your plant"**
+  String get anganSetupName;
+
+  /// No description provided for @anganSetupNameSub.
+  ///
+  /// In en, this message translates to:
+  /// **"A name makes it yours. You can keep the suggested one."**
+  String get anganSetupNameSub;
+
+  /// No description provided for @anganNext.
+  ///
+  /// In en, this message translates to:
+  /// **"Next"**
+  String get anganNext;
+
+  /// No description provided for @anganBack.
+  ///
+  /// In en, this message translates to:
+  /// **"Back"**
+  String get anganBack;
+
+  /// No description provided for @anganPlantIt.
+  ///
+  /// In en, this message translates to:
+  /// **"Plant my {plant}"**
+  String anganPlantIt(String plant);
+
+  /// No description provided for @anganPlanted.
+  ///
+  /// In en, this message translates to:
+  /// **"{name} is planted. Day 1 starts now."**
+  String anganPlanted(String name);
+
+  /// No description provided for @anganWelcomeBanner.
+  ///
+  /// In en, this message translates to:
+  /// **"{name} rested while you were away. Welcome back!"**
+  String anganWelcomeBanner(String name);
+
+  /// No description provided for @anganOpenGift.
+  ///
+  /// In en, this message translates to:
+  /// **"Open gift"**
+  String get anganOpenGift;
+
+  /// No description provided for @anganPrasadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"Purna day!"**
+  String get anganPrasadTitle;
+
+  /// No description provided for @anganWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"Welcome back"**
+  String get anganWelcomeTitle;
+
+  /// No description provided for @anganTapBox.
+  ///
+  /// In en, this message translates to:
+  /// **"Tap the prasad box"**
+  String get anganTapBox;
+
+  /// No description provided for @anganWelcomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **"{name} kept a gift for you."**
+  String anganWelcomeSub(String name);
+
+  /// No description provided for @anganCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **"Nakshatra {number} of 27"**
+  String anganCardLabel(int number);
+
+  /// No description provided for @anganGold.
+  ///
+  /// In en, this message translates to:
+  /// **"Gold"**
+  String get anganGold;
+
+  /// No description provided for @anganNewCard.
+  ///
+  /// In en, this message translates to:
+  /// **"New card! {count}/27 collected."**
+  String anganNewCard(int count);
+
+  /// No description provided for @anganDupCard.
+  ///
+  /// In en, this message translates to:
+  /// **"Already in your album; it shines brighter now."**
+  String get anganDupCard;
+
+  /// No description provided for @anganDecorAdded.
+  ///
+  /// In en, this message translates to:
+  /// **"Added to your angan."**
+  String get anganDecorAdded;
+
+  /// No description provided for @anganVisitorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"A rare visitor!"**
+  String get anganVisitorTitle;
+
+  /// No description provided for @anganVisitorSub.
+  ///
+  /// In en, this message translates to:
+  /// **"It stays for today. Share it before it leaves."**
+  String get anganVisitorSub;
+
+  /// No description provided for @anganBlessingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"A blessing for today"**
+  String get anganBlessingTitle;
+
+  /// No description provided for @anganLovely.
+  ///
+  /// In en, this message translates to:
+  /// **"Lovely"**
+  String get anganLovely;
+
+  /// No description provided for @anganLineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **"Today's line"**
+  String get anganLineTitle;
+
+  /// No description provided for @anganLineFor.
+  ///
+  /// In en, this message translates to:
+  /// **"For you · {focus}"**
+  String anganLineFor(String focus);
+
+  /// No description provided for @anganWater.
+  ///
+  /// In en, this message translates to:
+  /// **"Water {name}"**
+  String anganWater(String name);
+
+  /// No description provided for @anganSignMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **"{days, plural, =1{1 day} other{{days} days}} to {milestone}. Something new is waiting."**
+  String anganSignMilestone(int days, String milestone);
+
+  /// No description provided for @anganColour.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, orange{Orange} white{White} red{Red} green{Green} yellow{Yellow} pink{Pink} blue{Blue} other{}}"**
+  String anganColour(String value);
+
+  /// No description provided for @anganFestival.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, ekadashi{Ekadashi} purnima{Purnima} amavasya{Amavasya} sankashti{Sankashti Chaturthi} vinayaka{Vinayaka Chaturthi} pradosh{Pradosh} other{}}"**
+  String anganFestival(String value);
+
+  /// No description provided for @anganSignWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, sunday{Ravivar. Offer water to the sun for a bonus blessing.} monday{Somvar. Shiva's day; Bilva leaves are extra lucky.} tuesday{Mangalvar. Hanuman's day; light the diya with extra care.} thursday{Guruvar. Guru's day; wear something yellow.} saturday{Shanivar. A day for steady effort; try Tara Path without hints.} other{}}"**
+  String anganSignWeekday(String value);
+
+  /// No description provided for @anganMilestoneName.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, m7{First leaves} m21{Brass kot} m40{First flowers} m108{Golden angan} other{}}"**
+  String anganMilestoneName(String value);
+
+  /// No description provided for @anganVisitorName.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, peacock{Peacock} parrot{Parrot} cow{Cow} butterfly{Butterfly} squirrel{Squirrel} koel{Koel} other{}}"**
+  String anganVisitorName(String value);
+
+  /// No description provided for @anganVisitorMsg.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, peacock{A peacock danced in your angan} parrot{A green parrot came to sit on the wall} cow{A gentle cow stopped by for a blessing} butterfly{A butterfly rested on your plant} squirrel{Ram's little squirrel came to help} koel{A koel sang in your angan} other{}}"**
+  String anganVisitorMsg(String value);
+
+  /// No description provided for @anganDecorName.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, toran{Marigold toran} bell{Brass bell} kalash{Kalash} mango{Mango-leaf garland} lotusRangoli{Lotus rangoli} diyas{Row of diyas} other{}}"**
+  String anganDecorName(String value);
+
+  /// No description provided for @anganHomeName.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, house{Independent house} balcony{Apartment balcony} village{Village aangan} porch{Front porch} other{}}"**
+  String anganHomeName(String value);
+
+  /// No description provided for @anganHomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, house{Ghar ka aangan} balcony{City flat} village{Mitti ka ghar} porch{Home abroad} other{}}"**
+  String anganHomeSub(String value);
+
+  /// No description provided for @anganPlantName.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, tulsi{Tulsi} bilva{Bilva} shami{Shami} peepal{Peepal} lotus{Lotus} other{}}"**
+  String anganPlantName(String value);
+
+  /// No description provided for @anganPlantMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, tulsi{Family and devotion} bilva{Shiva and discipline} shami{Career and steady effort} peepal{Ancestors and wisdom} lotus{Calm, study and creativity} other{}}"**
+  String anganPlantMeaning(String value);
+
+  /// No description provided for @anganFocusName.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, family{Family} career{Career and money} love{Love} studies{Studies and exams} devotion{Devotion} health{Health and calm} other{}}"**
+  String anganFocusName(String value);
+
+  /// No description provided for @anganBlessing.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, b0{May your home stay full of light and laughter.} b1{May every effort you make today bear fruit.} b2{May the people you love feel your care today.} b3{Shubh ho. The day is on your side.} b4{May your mind be calm like still water.} other{}}"**
+  String anganBlessing(String value);
+
+  /// No description provided for @anganLineFamily.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, n0{A soft word at breakfast sets the tone for the whole home today.} n1{Someone at home needs to be heard more than advised. Listen first.} n2{Good day to call an elder and ask for one story from their youth.} other{}}"**
+  String anganLineFamily(String value);
+
+  /// No description provided for @anganLineCareer.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, n0{A good window for a hard conversation: late morning, before lunch.} n1{Finish one pending task before you start anything new.} n2{Write the plan down before the meeting. Clarity wins today.} other{}}"**
+  String anganLineCareer(String value);
+
+  /// No description provided for @anganLineLove.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, n0{A small surprise means more than a big gesture today.} n1{Leave old topics alone tonight; talk about tomorrow instead.} n2{Say thank you for something ordinary they do every day.} other{}}"**
+  String anganLineLove(String value);
+
+  /// No description provided for @anganLineStudies.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, n0{Strong focus after 4 pm. Revise; don't start new chapters.} n1{Teach one topic to a friend; it will stay with you.} n2{Put your phone in another room for one hour and see the difference.} other{}}"**
+  String anganLineStudies(String value);
+
+  /// No description provided for @anganLineDevotion.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, n0{Offer water to the rising sun with three slow breaths.} n1{Five quiet minutes after sunrise will carry you through the day.} n2{Read one shloka and carry its meaning with you.} other{}}"**
+  String anganLineDevotion(String value);
+
+  /// No description provided for @anganLineHealth.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, n0{Begin with warm water and go easy on heavy food today.} n1{Ten minutes of walking after dinner will feel good tonight.} n2{When things get busy, slow your breath before you answer.} other{}}"**
+  String anganLineHealth(String value);
+
+  /// No description provided for @anganNakQuality.
+  ///
+  /// In en, this message translates to:
+  /// **"{value, select, Ashwini{quick new starts and healing} Bharani{carrying what matters with care} Krittika{clarity that cuts through confusion} Rohini{growth, beauty and plenty} Mrigashira{curiosity and gentle searching} Ardra{storms that clear the air} Punarvasu{light returning, fresh starts} Pushya{nourishing and caring for others} Ashlesha{deep insight; keep your words close} Magha{ancestors and quiet dignity} Purva_Phalguni{rest, joy and celebration} Uttara_Phalguni{promises and loyal friendship} Hasta{skill of the hands} Chitra{making things beautiful} Swati{bending like grass in the wind, never breaking} Vishakha{one goal, full focus} Anuradha{devotion and true friendship} Jyeshtha{protecting the people you love} Mula{getting to the root of things} Purva_Ashadha{enthusiasm that cannot be beaten} Uttara_Ashadha{victories that last} Shravana{listening and learning} Dhanishtha{rhythm, music and prosperity} Shatabhisha{healing; a hundred remedies} Purva_Bhadrapada{inner fire and sincerity} Uttara_Bhadrapada{depth and calm waters} Revati{safe journeys and gentle endings} other{}}"**
+  String anganNakQuality(String value);
+
+  /// No description provided for @anganMilestoneText.
+  ///
+  /// In en, this message translates to:
+  /// **"{milestone, select, m7{{name} has grown its first true leaves.} m21{21 days: a full sadhana. Your plant gets a brass kot.} m40{A 40-day mandala. {name} is flowering!} m108{108 days. The mala is complete and your angan turns golden.} other{}}"**
+  String anganMilestoneText(String milestone, String name);
 }
 
 class _AppLocalizationsDelegate

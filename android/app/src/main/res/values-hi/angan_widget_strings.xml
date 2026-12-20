@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">तुलसी आंगन</string>
+    <string name="angan_widget_description">आपका पौधा, दीया और आज का हाल</string>
+    <string name="angan_widget_empty">अपना पौधा देखने के लिए RV Astro Vastu खोलें।</string>
+</resources>

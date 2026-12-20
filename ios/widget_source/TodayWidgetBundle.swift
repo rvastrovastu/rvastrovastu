@@ -1,5 +1,6 @@
 // Replace the TodayWidgetBundle.swift that Xcode creates with this, so the
-// extension ships only the Panchang widget (no Live Activity or Control).
+// extension ships the Panchang and Tulsi Angan widgets (no Live Activity
+// or Control).
 
 import SwiftUI
 import WidgetKit
@@ -8,5 +9,6 @@ import WidgetKit
 struct TodayWidgetBundle: WidgetBundle {
     var body: some Widget {
         TodayWidget()
+        AnganWidget()
     }
 }

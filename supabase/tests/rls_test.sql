@@ -208,6 +208,52 @@ do $$ begin
 end $$;
 reset role;
 
+-- ---------- Tulsi Angan ----------
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+insert into public.angan_state (state) values ('{"setup": true, "plant": "tulsi"}');
+update public.angan_state set state = '{"setup": true, "plant": "lotus"}';
+do $$ begin
+    if (select state->>'plant' from public.angan_state) <> 'lotus' then
+        raise exception 'angan not updated';
+    end if;
+    -- Not a JSON object.
+    begin
+        update public.angan_state set state = '[1, 2]';
+        raise exception 'saved a non-object angan';
+    exception when check_violation then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+    if exists (select 1 from public.angan_state) then
+        raise exception 'angan visible to another account';
+    end if;
+    -- Can't write someone else's row.
+    update public.angan_state set state = '{"setup": false}';
+    begin
+        insert into public.angan_state (user_id, state)
+            values ('11111111-1111-1111-1111-111111111111', '{"setup": false}');
+        raise exception 'wrote another account''s angan';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333';
+do $$ begin
+    begin
+        insert into public.angan_state (state) values ('{"setup": true}');
+        raise exception 'guest saved an angan';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+do $$ begin
+    if (select state->>'plant' from public.angan_state
+        where user_id = '11111111-1111-1111-1111-111111111111') <> 'lotus' then
+        raise exception 'another account changed the angan';
+    end if;
+end $$;
+
 -- ============ Book a Pandit ============
 -- 4444 = a pandit, 5555 = a family, 6666 = the admin; 3333 is a guest.
 insert into auth.users values

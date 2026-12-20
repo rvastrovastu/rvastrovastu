@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">துளசி முற்றம்</string>
+    <string name="angan_widget_description">உங்கள் செடி, விளக்கு, இன்றைய நிலை</string>
+    <string name="angan_widget_empty">உங்கள் செடியைப் பார்க்க RV Astro Vastu-வைத் திறக்கவும்.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">Tulsi Angan</string>
+    <string name="angan_widget_description">Your plant, the diya and how today is going</string>
+    <string name="angan_widget_empty">Open RV Astro Vastu to see your plant.</string>
+</resources>

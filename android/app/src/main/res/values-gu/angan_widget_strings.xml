@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">તુલસી આંગણ</string>
+    <string name="angan_widget_description">તમારો છોડ, દીવો અને આજનો હાલ</string>
+    <string name="angan_widget_empty">તમારો છોડ જોવા RV Astro Vastu ખોલો.</string>
+</resources>

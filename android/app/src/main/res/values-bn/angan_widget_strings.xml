@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="angan_widget_name">তুলসী উঠোন</string>
+    <string name="angan_widget_description">আপনার গাছ, প্রদীপ আর আজকের অবস্থা</string>
+    <string name="angan_widget_empty">আপনার গাছ দেখতে RV Astro Vastu খুলুন।</string>
+</resources>
