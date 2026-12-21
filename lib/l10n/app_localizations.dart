@@ -12645,6 +12645,142 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **"Got it"**
   String get anganGotIt;
+
+  /// In en, this message translates to:
+  /// **"Your guides"**
+  String get aiGuidesTitle;
+
+  /// In en, this message translates to:
+  /// **"Who would you like to ask?"**
+  String get aiGuidesHeading;
+
+  /// In en, this message translates to:
+  /// **"Each guide reads your birth chart before answering. Your first question every day is free."**
+  String get aiGuidesIntro;
+
+  /// In en, this message translates to:
+  /// **"Ask {name}"**
+  String aiAskGuide(String name);
+
+  /// In en, this message translates to:
+  /// **"Ask your guide"**
+  String get aiAskYourGuide;
+
+  /// In en, this message translates to:
+  /// **"All guides"**
+  String get aiAllGuides;
+
+  /// In en, this message translates to:
+  /// **"Change guide"**
+  String get aiChangeGuide;
+
+  /// In en, this message translates to:
+  /// **"Reads your chart · never per minute"**
+  String get aiNoMeter;
+
+  /// In en, this message translates to:
+  /// **"1 free question today"**
+  String get aiFreeToday;
+
+  /// In en, this message translates to:
+  /// **"Today's free question is used"**
+  String get aiFreeUsed;
+
+  /// In en, this message translates to:
+  /// **"Free follow-ups on this answer: {count}"**
+  String aiFollowUpsLeft(String count);
+
+  /// In en, this message translates to:
+  /// **"New question"**
+  String get aiNewQuestion;
+
+  /// In en, this message translates to:
+  /// **"This one wasn't counted. Try asking about your chart, Vastu or timing."**
+  String get aiNotCounted;
+
+  /// In en, this message translates to:
+  /// **"That's a new question"**
+  String get aiOutOfFreeTitle;
+
+  /// In en, this message translates to:
+  /// **"Today's free question is used. Your next free one comes tomorrow, or keep asking now at a fixed price, never per minute."**
+  String get aiOutOfFreeBody;
+
+  /// In en, this message translates to:
+  /// **"{name} is reading your chart…"**
+  String aiGuideThinking(String name);
+
+  /// In en, this message translates to:
+  /// **"Disha"**
+  String get aiDisha;
+
+  /// In en, this message translates to:
+  /// **"Career, kundli & dasha"**
+  String get aiDishaFocus;
+
+  /// In en, this message translates to:
+  /// **"Disha means direction. Clear, practical guidance on work, studies, money and timing, from your dasha."**
+  String get aiDishaAbout;
+
+  /// In en, this message translates to:
+  /// **"When is a good time to change my job?"**
+  String get aiDishaQ1;
+
+  /// In en, this message translates to:
+  /// **"What does my current dasha mean for my career?"**
+  String get aiDishaQ2;
+
+  /// In en, this message translates to:
+  /// **"How is this year for money and savings?"**
+  String get aiDishaQ3;
+
+  /// In en, this message translates to:
+  /// **"Shagun"**
+  String get aiShagun;
+
+  /// In en, this message translates to:
+  /// **"Marriage, love & family"**
+  String get aiShagunFocus;
+
+  /// In en, this message translates to:
+  /// **"Shagun means a blessed sign. Warm guidance on marriage timing, love, matching and family harmony."**
+  String get aiShagunAbout;
+
+  /// In en, this message translates to:
+  /// **"When is a good period for my marriage?"**
+  String get aiShagunQ1;
+
+  /// In en, this message translates to:
+  /// **"What kind of partner suits my chart?"**
+  String get aiShagunQ2;
+
+  /// In en, this message translates to:
+  /// **"How can I bring more peace to my family?"**
+  String get aiShagunQ3;
+
+  /// In en, this message translates to:
+  /// **"Aashiyana"**
+  String get aiAashiyana;
+
+  /// In en, this message translates to:
+  /// **"Vastu & home"**
+  String get aiAashiyanaFocus;
+
+  /// In en, this message translates to:
+  /// **"Aashiyana means a loving home. Practical Vastu for your home and work, starting with the free fixes."**
+  String get aiAashiyanaAbout;
+
+  /// In en, this message translates to:
+  /// **"Which direction is best for my bedroom?"**
+  String get aiAashiyanaQ1;
+
+  /// In en, this message translates to:
+  /// **"My main door faces south. What should I do?"**
+  String get aiAashiyanaQ2;
+
+  /// In en, this message translates to:
+  /// **"Which colours bring peace to my home?"**
+  String get aiAashiyanaQ3;
 }
 
 class _AppLocalizationsDelegate

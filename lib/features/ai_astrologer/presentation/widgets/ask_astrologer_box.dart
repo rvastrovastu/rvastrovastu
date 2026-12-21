@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../domain/ai_guide.dart';
+import '../ai_chat_provider.dart';
+import 'ai_guide_widgets.dart';
 
-/// "Ask the AI astrologer" right on Today: a question box with a send
-/// button, and a row of suggested questions. Sending, or tapping a
-/// suggestion, opens the chat with that question already asked.
-class AskAstrologerBox extends StatefulWidget {
+/// "Ask your guide" on Today: the three guides, today's free question, a
+/// question box and one starter question per guide. Sending, or tapping a
+/// starter, opens that guide's chat with the question already asked.
+class AskAstrologerBox extends ConsumerStatefulWidget {
   const AskAstrologerBox({super.key});
 
   @override
-  State<AskAstrologerBox> createState() => _AskAstrologerBoxState();
+  ConsumerState<AskAstrologerBox> createState() => _AskAstrologerBoxState();
 }
 
-class _AskAstrologerBoxState extends State<AskAstrologerBox> {
+class _AskAstrologerBoxState extends ConsumerState<AskAstrologerBox> {
   final _input = TextEditingController();
 
   @override
@@ -23,16 +27,19 @@ class _AskAstrologerBoxState extends State<AskAstrologerBox> {
     super.dispose();
   }
 
-  void _ask([String? text]) {
+  void _ask([String? text, AiGuide? guide]) {
     final question = (text ?? _input.text).trim();
     FocusScope.of(context).unfocus();
     if (question.isEmpty) {
-      context.push('/ask');
+      context.push('/guides');
       return;
     }
     _input.clear();
     context.push(
-      Uri(path: '/ask', queryParameters: {'q': question}).toString(),
+      Uri(
+        path: '/ask',
+        queryParameters: {'q': question, 'guide': ?guide?.id},
+      ).toString(),
     );
   }
 
@@ -40,6 +47,17 @@ class _AskAstrologerBoxState extends State<AskAstrologerBox> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final allowance = ref.watch(aiChatProvider.select((c) => c.allowance));
+    final free = allowance == null || allowance.premium
+        ? null
+        : allowance.freeRemaining > 0
+        ? l10n.aiFreeToday
+        : l10n.aiFreeUsed;
+    // One starter question from each guide.
+    final starters = [
+      for (final guide in AiGuide.values)
+        (guide: guide, text: guide.suggestions(l10n).first),
+    ];
 
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -53,18 +71,45 @@ class _AskAstrologerBoxState extends State<AskAstrologerBox> {
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.auto_awesome_rounded,
-                size: 16,
-                color: AppColors.primary,
+              // The three guides, overlapping.
+              SizedBox(
+                width: 36 + 2 * 26,
+                height: 36,
+                child: Stack(
+                  children: [
+                    for (final (i, guide) in AiGuide.values.indexed)
+                      Positioned(
+                        left: i * 26.0,
+                        child: AiGuideAvatar(
+                          guide: guide,
+                          size: 36,
+                          ring: const Color(0xFF161A44),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  l10n.aiTitle,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.aiAskYourGuide,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    if (free != null)
+                      Text(
+                        free,
+                        key: const ValueKey('askFreeToday'),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
@@ -86,7 +131,7 @@ class _AskAstrologerBoxState extends State<AskAstrologerBox> {
                     onSubmitted: (_) => _ask(),
                     style: theme.textTheme.bodyLarge,
                     decoration: InputDecoration(
-                      hintText: l10n.aiInputHint,
+                      hintText: l10n.aiAskGuide(AiGuide.disha.label(l10n)),
                       hintStyle: theme.textTheme.bodyMedium?.copyWith(
                         color: AppColors.textMuted,
                       ),
@@ -117,32 +162,44 @@ class _AskAstrologerBoxState extends State<AskAstrologerBox> {
             ),
           ),
           const SizedBox(height: 10),
-          // Suggested questions, one tap to ask.
+          // One starter per guide, one tap to ask that guide.
           SizedBox(
-            height: 34,
+            height: 36,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              itemCount: _suggestions.length,
+              itemCount: starters.length,
               separatorBuilder: (_, _) => const SizedBox(width: 6),
               itemBuilder: (context, index) {
-                final text = l10n.aiSuggestion(_suggestions[index]);
+                final starter = starters[index];
                 return Material(
                   color: const Color(0xFF1C2150),
-                  shape: const StadiumBorder(
-                    side: BorderSide(color: Color(0xFF2E356F)),
+                  shape: StadiumBorder(
+                    side: BorderSide(
+                      color: starter.guide.color.withValues(alpha: 0.6),
+                    ),
                   ),
                   child: InkWell(
+                    key: ValueKey('askStarter-${starter.guide.id}'),
                     customBorder: const StadiumBorder(),
-                    onTap: () => _ask(text),
+                    onTap: () => _ask(starter.text, starter.guide),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Center(
-                        child: Text(
-                          text,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: const Color(0xFFEEF0FA),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            starter.guide.icon,
+                            size: 14,
+                            color: starter.guide.color,
                           ),
-                        ),
+                          const SizedBox(width: 6),
+                          Text(
+                            starter.text,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: const Color(0xFFEEF0FA),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -150,10 +207,32 @@ class _AskAstrologerBoxState extends State<AskAstrologerBox> {
               },
             ),
           ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              const Icon(
+                Icons.verified_user_outlined,
+                size: 14,
+                color: AppColors.success,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.aiNoMeter,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              TextButton(
+                key: const ValueKey('askAllGuides'),
+                onPressed: () => context.push('/guides'),
+                child: Text(l10n.aiAllGuides),
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
-
-  static const _suggestions = ['s2', 's1', 's3', 's5', 's4'];
 }

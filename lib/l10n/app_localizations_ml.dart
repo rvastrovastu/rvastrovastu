@@ -9705,4 +9705,112 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get anganGotIt => 'മനസ്സിലായി';
+
+  @override
+  String get aiGuidesTitle => 'നിങ്ങളുടെ വഴികാട്ടികൾ';
+
+  @override
+  String get aiGuidesHeading => 'ആരോടാണ് ചോദിക്കേണ്ടത്?';
+
+  @override
+  String get aiGuidesIntro => 'ഓരോ വഴികാട്ടിയും മറുപടി നൽകുന്നതിന് മുമ്പ് നിങ്ങളുടെ ജാതകം വായിക്കുന്നു. ദിവസവും ആദ്യ ചോദ്യം സൗജന്യം.';
+
+  @override
+  String aiAskGuide(String name) {
+    return '${name}-യോട് ചോദിക്കൂ';
+  }
+
+  @override
+  String get aiAskYourGuide => 'നിങ്ങളുടെ വഴികാട്ടിയോട് ചോദിക്കൂ';
+
+  @override
+  String get aiAllGuides => 'എല്ലാ വഴികാട്ടികളും';
+
+  @override
+  String get aiChangeGuide => 'വഴികാട്ടിയെ മാറ്റുക';
+
+  @override
+  String get aiNoMeter => 'നിങ്ങളുടെ ജാതകം വായിച്ച് · ഒരിക്കലും മിനിറ്റ് കണക്കിലല്ല';
+
+  @override
+  String get aiFreeToday => 'ഇന്ന് 1 ചോദ്യം സൗജന്യം';
+
+  @override
+  String get aiFreeUsed => 'ഇന്നത്തെ സൗജന്യ ചോദ്യം ഉപയോഗിച്ചു';
+
+  @override
+  String aiFollowUpsLeft(String count) {
+    return 'ഈ മറുപടിയിൽ സൗജന്യ തുടർചോദ്യങ്ങൾ: ${count}';
+  }
+
+  @override
+  String get aiNewQuestion => 'പുതിയ ചോദ്യം';
+
+  @override
+  String get aiNotCounted => 'ഇത് എണ്ണിയിട്ടില്ല. നിങ്ങളുടെ ജാതകം, വാസ്തു അല്ലെങ്കിൽ സമയത്തെക്കുറിച്ച് ചോദിച്ചുനോക്കൂ.';
+
+  @override
+  String get aiOutOfFreeTitle => 'ഇതൊരു പുതിയ ചോദ്യമാണ്';
+
+  @override
+  String get aiOutOfFreeBody => 'ഇന്നത്തെ സൗജന്യ ചോദ്യം ഉപയോഗിച്ചു. അടുത്തത് നാളെ ലഭിക്കും, അല്ലെങ്കിൽ ഇപ്പോൾ നിശ്ചിത വിലയിൽ ചോദിക്കാം, ഒരിക്കലും മിനിറ്റ് കണക്കിലല്ല.';
+
+  @override
+  String aiGuideThinking(String name) {
+    return '${name} നിങ്ങളുടെ ജാതകം വായിക്കുന്നു…';
+  }
+
+  @override
+  String get aiDisha => 'ദിശ';
+
+  @override
+  String get aiDishaFocus => 'കരിയർ, ജാതകം, ദശ';
+
+  @override
+  String get aiDishaAbout => 'ദിശ എന്നാൽ വഴി. നിങ്ങളുടെ ദശയിൽ നിന്ന് ജോലി, പഠനം, പണം, ശരിയായ സമയം എന്നിവയെക്കുറിച്ച് വ്യക്തവും പ്രായോഗികവുമായ ഉപദേശം.';
+
+  @override
+  String get aiDishaQ1 => 'ജോലി മാറാൻ നല്ല സമയം എപ്പോഴാണ്?';
+
+  @override
+  String get aiDishaQ2 => 'എന്റെ ഇപ്പോഴത്തെ ദശ എന്റെ കരിയറിന് എന്താണ് പറയുന്നത്?';
+
+  @override
+  String get aiDishaQ3 => 'ഈ വർഷം പണത്തിനും സമ്പാദ്യത്തിനും എങ്ങനെയാണ്?';
+
+  @override
+  String get aiShagun => 'ശഗുൻ';
+
+  @override
+  String get aiShagunFocus => 'വിവാഹം, പ്രണയം, കുടുംബം';
+
+  @override
+  String get aiShagunAbout => 'ശഗുൻ എന്നാൽ ശുഭസൂചന. വിവാഹ സമയം, പ്രണയം, പൊരുത്തം, കുടുംബ സമാധാനം എന്നിവയെക്കുറിച്ച് സ്നേഹമുള്ള ഉപദേശം.';
+
+  @override
+  String get aiShagunQ1 => 'എന്റെ വിവാഹത്തിന് നല്ല കാലം എപ്പോഴാണ്?';
+
+  @override
+  String get aiShagunQ2 => 'എന്റെ ജാതകത്തിന് ഏതുതരം പങ്കാളിയാണ് ചേരുക?';
+
+  @override
+  String get aiShagunQ3 => 'എന്റെ കുടുംബത്തിൽ കൂടുതൽ സമാധാനം എങ്ങനെ കൊണ്ടുവരാം?';
+
+  @override
+  String get aiAashiyana => 'ആശിയാന';
+
+  @override
+  String get aiAashiyanaFocus => 'വാസ്തുവും വീടും';
+
+  @override
+  String get aiAashiyanaAbout => 'ആശിയാന എന്നാൽ സ്നേഹമുള്ള വീട്. വീടിനും ജോലിസ്ഥലത്തിനും പ്രായോഗിക വാസ്തു, ആദ്യം സൗജന്യ പരിഹാരങ്ങളിൽ നിന്ന്.';
+
+  @override
+  String get aiAashiyanaQ1 => 'എന്റെ കിടപ്പുമുറിക്ക് ഏത് ദിശയാണ് ഉത്തമം?';
+
+  @override
+  String get aiAashiyanaQ2 => 'എന്റെ പ്രധാന വാതിൽ തെക്കോട്ടാണ്. എന്തുചെയ്യണം?';
+
+  @override
+  String get aiAashiyanaQ3 => 'ഏത് നിറങ്ങളാണ് വീട്ടിൽ സമാധാനം കൊണ്ടുവരുന്നത്?';
 }

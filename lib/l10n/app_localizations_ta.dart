@@ -9728,4 +9728,112 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get anganGotIt => 'புரிந்தது';
+
+  @override
+  String get aiGuidesTitle => 'உங்கள் வழிகாட்டிகள்';
+
+  @override
+  String get aiGuidesHeading => 'யாரிடம் கேட்க விரும்புகிறீர்கள்?';
+
+  @override
+  String get aiGuidesIntro => 'ஒவ்வொரு வழிகாட்டியும் பதில் சொல்லும் முன் உங்கள் ஜாதகத்தைப் படிக்கிறார். தினமும் உங்கள் முதல் கேள்வி இலவசம்.';
+
+  @override
+  String aiAskGuide(String name) {
+    return '${name}-இடம் கேளுங்கள்';
+  }
+
+  @override
+  String get aiAskYourGuide => 'உங்கள் வழிகாட்டியிடம் கேளுங்கள்';
+
+  @override
+  String get aiAllGuides => 'எல்லா வழிகாட்டிகளும்';
+
+  @override
+  String get aiChangeGuide => 'வழிகாட்டியை மாற்று';
+
+  @override
+  String get aiNoMeter => 'உங்கள் ஜாதகத்தைப் படித்து · நிமிடக் கணக்கில் ஒருபோதும் இல்லை';
+
+  @override
+  String get aiFreeToday => 'இன்று 1 கேள்வி இலவசம்';
+
+  @override
+  String get aiFreeUsed => 'இன்றைய இலவசக் கேள்வி கேட்கப்பட்டுவிட்டது';
+
+  @override
+  String aiFollowUpsLeft(String count) {
+    return 'இந்தப் பதிலில் இலவச தொடர் கேள்விகள்: ${count}';
+  }
+
+  @override
+  String get aiNewQuestion => 'புதிய கேள்வி';
+
+  @override
+  String get aiNotCounted => 'இது கணக்கில் எடுக்கப்படவில்லை. உங்கள் ஜாதகம், வாஸ்து அல்லது நேரம் பற்றிக் கேட்டுப் பாருங்கள்.';
+
+  @override
+  String get aiOutOfFreeTitle => 'இது ஒரு புதிய கேள்வி';
+
+  @override
+  String get aiOutOfFreeBody => 'இன்றைய இலவசக் கேள்வி கேட்கப்பட்டுவிட்டது. அடுத்தது நாளை கிடைக்கும், அல்லது இப்போதே நிலையான விலையில் கேட்கலாம், நிமிடக் கணக்கில் ஒருபோதும் இல்லை.';
+
+  @override
+  String aiGuideThinking(String name) {
+    return '${name} உங்கள் ஜாதகத்தைப் படிக்கிறார்…';
+  }
+
+  @override
+  String get aiDisha => 'திஷா';
+
+  @override
+  String get aiDishaFocus => 'தொழில், ஜாதகம், தசை';
+
+  @override
+  String get aiDishaAbout => 'திஷா என்றால் திசை. உங்கள் தசையிலிருந்து வேலை, படிப்பு, பணம், சரியான நேரம் பற்றித் தெளிவான, நடைமுறை ஆலோசனை.';
+
+  @override
+  String get aiDishaQ1 => 'வேலை மாற நல்ல நேரம் எப்போது?';
+
+  @override
+  String get aiDishaQ2 => 'என் தற்போதைய தசை என் தொழிலுக்கு என்ன சொல்கிறது?';
+
+  @override
+  String get aiDishaQ3 => 'இந்த ஆண்டு பணம் மற்றும் சேமிப்புக்கு எப்படி?';
+
+  @override
+  String get aiShagun => 'ஷகுன்';
+
+  @override
+  String get aiShagunFocus => 'திருமணம், காதல், குடும்பம்';
+
+  @override
+  String get aiShagunAbout => 'ஷகுன் என்றால் சுப சகுனம். திருமண நேரம், காதல், பொருத்தம், குடும்ப அமைதி பற்றி அன்பான ஆலோசனை.';
+
+  @override
+  String get aiShagunQ1 => 'என் திருமணத்துக்கு நல்ல காலம் எப்போது?';
+
+  @override
+  String get aiShagunQ2 => 'என் ஜாதகத்துக்கு எப்படிப்பட்ட துணை பொருந்தும்?';
+
+  @override
+  String get aiShagunQ3 => 'என் குடும்பத்தில் இன்னும் அமைதியை எப்படிக் கொண்டுவருவது?';
+
+  @override
+  String get aiAashiyana => 'ஆஷியானா';
+
+  @override
+  String get aiAashiyanaFocus => 'வாஸ்து மற்றும் வீடு';
+
+  @override
+  String get aiAashiyanaAbout => 'ஆஷியானா என்றால் அன்பான வீடு. வீடு மற்றும் பணியிடத்துக்கு நடைமுறை வாஸ்து, முதலில் இலவசத் தீர்வுகளிலிருந்து.';
+
+  @override
+  String get aiAashiyanaQ1 => 'என் படுக்கையறைக்கு எந்தத் திசை சிறந்தது?';
+
+  @override
+  String get aiAashiyanaQ2 => 'என் முன்வாசல் தெற்கு நோக்கி உள்ளது. என்ன செய்வது?';
+
+  @override
+  String get aiAashiyanaQ3 => 'எந்த நிறங்கள் வீட்டில் அமைதி தரும்?';
 }

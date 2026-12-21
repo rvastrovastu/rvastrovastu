@@ -10,6 +10,8 @@ import '../../membership/presentation/providers/membership_provider.dart';
 import '../../membership/presentation/widgets/premium_gate.dart';
 import 'ai_chat_provider.dart';
 import 'ai_consent_strings.dart';
+import '../domain/ai_guide.dart';
+import 'widgets/ai_guide_widgets.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
 
 /// Chat with the AI astrologer about the active profile's chart.
@@ -17,7 +19,10 @@ class AiChatPage extends ConsumerStatefulWidget {
   /// A question typed on Today, sent as soon as the page opens.
   final String? question;
 
-  const AiChatPage({super.key, this.question});
+  /// The guide to talk to (an [AiGuide] id); Disha when absent.
+  final String? guide;
+
+  const AiChatPage({super.key, this.question, this.guide});
 
   @override
   ConsumerState<AiChatPage> createState() => _AiChatPageState();
@@ -31,11 +36,21 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
   void initState() {
     super.initState();
     final question = widget.question?.trim() ?? '';
-    if (question.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _send(question);
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (widget.guide != null) {
+        ref
+            .read(aiChatProvider.notifier)
+            .openGuide(AiGuide.fromId(widget.guide));
+      }
+      if (question.isNotEmpty) _send(question);
+    });
+  }
+
+  Future<void> _changeGuide() async {
+    final current = ref.read(aiChatProvider).guide;
+    final picked = await showAiGuidePicker(context, current);
+    if (picked != null) ref.read(aiChatProvider.notifier).openGuide(picked);
   }
 
   @override
@@ -134,10 +149,50 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
 
     final hasChart = chart.value != null;
     final allowance = chat.allowance;
-    final locked = chat.limitReached && !(allowance?.premium ?? false);
+    final locked = chat.locked;
+    final guide = chat.guide;
+    final name = guide.label(l10n);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.aiTitle)),
+      appBar: AppBar(
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            AiGuideAvatar(guide: guide, size: 36),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    name,
+                    key: const ValueKey('aiGuideName'),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    guide.focus(l10n),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            key: const ValueKey('aiChangeGuide'),
+            tooltip: l10n.aiChangeGuide,
+            onPressed: chat.sending ? null : _changeGuide,
+            icon: const Icon(Icons.swap_horiz_rounded),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           if (allowance != null)
@@ -149,10 +204,9 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                 [
                   allowance.premium
                       ? l10n.aiPremiumUnlimited
-                      : l10n.aiRemaining(
-                          allowance.freeRemaining,
-                          allowance.limit,
-                        ),
+                      : allowance.freeRemaining > 0
+                      ? l10n.aiFreeToday
+                      : l10n.aiFreeUsed,
                   if (!allowance.premium && allowance.packRemaining > 0)
                     l10n.aiPackRemaining(allowance.packRemaining),
                 ].join(' · '),
@@ -170,24 +224,21 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                     children: [
                       if (chat.messages.isEmpty) ...[
-                        Text(l10n.aiIntro, style: theme.textTheme.bodyMedium),
+                        Text(
+                          guide.about(l10n),
+                          style: theme.textTheme.bodyMedium,
+                        ),
                         const SizedBox(height: 16),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            for (final key in const [
-                              's1',
-                              's2',
-                              's3',
-                              's4',
-                              's5',
-                            ])
+                            for (final suggestion in guide.suggestions(l10n))
                               ActionChip(
-                                label: Text(l10n.aiSuggestion(key)),
+                                label: Text(suggestion),
                                 onPressed: locked || chat.sending
                                     ? null
-                                    : () => _send(l10n.aiSuggestion(key)),
+                                    : () => _send(suggestion),
                               ),
                           ],
                         ),
@@ -207,10 +258,21 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                               ),
                               const SizedBox(width: 10),
                               Text(
-                                l10n.aiThinking,
+                                l10n.aiGuideThinking(name),
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
+                          ),
+                        ),
+                      if (chat.lastNotCounted)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            l10n.aiNotCounted,
+                            key: const ValueKey('aiNotCounted'),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                       if (chat.problem == AiProblem.unavailable)
@@ -229,6 +291,20 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                           child: Text(l10n.aiDailyLimit),
                         ),
                       if (locked) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          l10n.aiOutOfFreeTitle,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.aiOutOfFreeBody,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                         const SizedBox(height: 12),
                         if (ref.watch(aiPackOfferProvider).value
                             case final offer?)
@@ -279,6 +355,34 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                     ],
                   ),
           ),
+          if (hasChart && chat.messages.isNotEmpty && !chat.sending)
+            // Follow-ups on the last answer are free; or start afresh.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 8, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: chat.canFollowUp
+                        ? Text(
+                            l10n.aiFollowUpsLeft('${chat.followUpsLeft}'),
+                            key: const ValueKey('aiFollowUps'),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: AppColors.success,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('aiNewQuestion'),
+                    onPressed: () =>
+                        ref.read(aiChatProvider.notifier).newQuestion(),
+                    icon: const Icon(Icons.add_rounded, size: 18),
+                    label: Text(l10n.aiNewQuestion),
+                  ),
+                ],
+              ),
+            ),
           if (hasChart)
             SafeArea(
               top: false,
@@ -297,7 +401,7 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                         textInputAction: TextInputAction.send,
                         onSubmitted: (_) => _send(),
                         decoration: InputDecoration(
-                          hintText: l10n.aiInputHint,
+                          hintText: l10n.aiAskGuide(name),
                           counterText: '',
                           isDense: true,
                         ),

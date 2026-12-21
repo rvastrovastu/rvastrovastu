@@ -18,6 +18,7 @@ import '../features/muhurat/presentation/pages/muhurat_wizard_page.dart';
 import '../features/numerology/presentation/numerology_page.dart';
 import '../features/reminders/presentation/pages/reminder_settings_page.dart';
 import '../features/ai_astrologer/presentation/ai_chat_page.dart';
+import '../features/ai_astrologer/presentation/ai_guides_page.dart';
 import '../features/baby_names/baby_names_page.dart';
 import '../features/strength/strength_page.dart';
 import '../features/varshphal/varshphal_page.dart';
@@ -317,8 +318,14 @@ class AppRouter {
       ),
       GoRoute(
         path: '/ask',
-        builder: (context, state) =>
-            AiChatPage(question: state.uri.queryParameters['q']),
+        builder: (context, state) => AiChatPage(
+          question: state.uri.queryParameters['q'],
+          guide: state.uri.queryParameters['guide'],
+        ),
+      ),
+      GoRoute(
+        path: '/guides',
+        builder: (context, state) => const AiGuidesPage(),
       ),
       GoRoute(
         path: '/week-ahead',

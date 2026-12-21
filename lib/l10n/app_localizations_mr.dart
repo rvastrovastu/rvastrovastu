@@ -9622,4 +9622,112 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get anganGotIt => 'समजले';
+
+  @override
+  String get aiGuidesTitle => 'तुमचे मार्गदर्शक';
+
+  @override
+  String get aiGuidesHeading => 'तुम्हाला कोणाला विचारायचे आहे?';
+
+  @override
+  String get aiGuidesIntro => 'प्रत्येक मार्गदर्शक उत्तर देण्याआधी तुमची कुंडली वाचतो. रोज तुमचा पहिला प्रश्न मोफत आहे.';
+
+  @override
+  String aiAskGuide(String name) {
+    return '${name} ला विचारा';
+  }
+
+  @override
+  String get aiAskYourGuide => 'तुमच्या मार्गदर्शकाला विचारा';
+
+  @override
+  String get aiAllGuides => 'सर्व मार्गदर्शक';
+
+  @override
+  String get aiChangeGuide => 'मार्गदर्शक बदला';
+
+  @override
+  String get aiNoMeter => 'तुमची कुंडली वाचून · मिनिटाच्या हिशोबाने कधीच नाही';
+
+  @override
+  String get aiFreeToday => 'आज 1 प्रश्न मोफत';
+
+  @override
+  String get aiFreeUsed => 'आजचा मोफत प्रश्न विचारून झाला आहे';
+
+  @override
+  String aiFollowUpsLeft(String count) {
+    return 'या उत्तरावर मोफत पुढचे प्रश्न: ${count}';
+  }
+
+  @override
+  String get aiNewQuestion => 'नवा प्रश्न';
+
+  @override
+  String get aiNotCounted => 'हा प्रश्न मोजला गेला नाही. तुमची कुंडली, वास्तू किंवा वेळ याबद्दल विचारून पाहा.';
+
+  @override
+  String get aiOutOfFreeTitle => 'हा नवा प्रश्न आहे';
+
+  @override
+  String get aiOutOfFreeBody => 'आजचा मोफत प्रश्न विचारून झाला आहे. पुढचा मोफत प्रश्न उद्या मिळेल, किंवा आत्ता ठरलेल्या किमतीत विचारत राहा, मिनिटाच्या हिशोबाने कधीच नाही.';
+
+  @override
+  String aiGuideThinking(String name) {
+    return '${name} तुमची कुंडली वाचत आहे…';
+  }
+
+  @override
+  String get aiDisha => 'दिशा';
+
+  @override
+  String get aiDishaFocus => 'करिअर, कुंडली आणि दशा';
+
+  @override
+  String get aiDishaAbout => 'दिशा म्हणजे वाट. तुमच्या दशेवरून काम, शिक्षण, पैसा आणि योग्य वेळ याबद्दल स्पष्ट, व्यावहारिक सल्ला.';
+
+  @override
+  String get aiDishaQ1 => 'नोकरी बदलण्याची चांगली वेळ कधी आहे?';
+
+  @override
+  String get aiDishaQ2 => 'माझी सध्याची दशा माझ्या करिअरसाठी काय सांगते?';
+
+  @override
+  String get aiDishaQ3 => 'हे वर्ष पैसा आणि बचतीसाठी कसे आहे?';
+
+  @override
+  String get aiShagun => 'शगुन';
+
+  @override
+  String get aiShagunFocus => 'विवाह, प्रेम आणि कुटुंब';
+
+  @override
+  String get aiShagunAbout => 'शगुन म्हणजे शुभ संकेत. विवाहाची वेळ, प्रेम, गुणमिलन आणि कुटुंबातील सुख-शांती याबद्दल आपुलकीचा सल्ला.';
+
+  @override
+  String get aiShagunQ1 => 'माझ्या विवाहासाठी चांगला काळ कधी आहे?';
+
+  @override
+  String get aiShagunQ2 => 'माझ्या कुंडलीनुसार कसा जोडीदार योग्य ठरेल?';
+
+  @override
+  String get aiShagunQ3 => 'मी माझ्या कुटुंबात अधिक शांती कशी आणू?';
+
+  @override
+  String get aiAashiyana => 'आशियाना';
+
+  @override
+  String get aiAashiyanaFocus => 'वास्तू आणि घर';
+
+  @override
+  String get aiAashiyanaAbout => 'आशियाना म्हणजे लाडके घर. घर आणि कामाच्या जागेसाठी व्यावहारिक वास्तू, आधी मोफत उपायांपासून.';
+
+  @override
+  String get aiAashiyanaQ1 => 'माझ्या शयनकक्षासाठी कोणती दिशा सर्वोत्तम आहे?';
+
+  @override
+  String get aiAashiyanaQ2 => 'माझा मुख्य दरवाजा दक्षिणेकडे आहे. काय करू?';
+
+  @override
+  String get aiAashiyanaQ3 => 'कोणते रंग घरात शांती आणतात?';
 }

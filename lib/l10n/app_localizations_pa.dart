@@ -9611,4 +9611,112 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get anganGotIt => 'ਸਮਝ ਗਏ';
+
+  @override
+  String get aiGuidesTitle => 'ਤੁਹਾਡੇ ਗਾਈਡ';
+
+  @override
+  String get aiGuidesHeading => 'ਤੁਸੀਂ ਕਿਸ ਨੂੰ ਪੁੱਛਣਾ ਚਾਹੋਗੇ?';
+
+  @override
+  String get aiGuidesIntro => 'ਹਰ ਗਾਈਡ ਜਵਾਬ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਡੀ ਕੁੰਡਲੀ ਪੜ੍ਹਦਾ ਹੈ। ਹਰ ਦਿਨ ਤੁਹਾਡਾ ਪਹਿਲਾ ਸਵਾਲ ਮੁਫ਼ਤ ਹੈ।';
+
+  @override
+  String aiAskGuide(String name) {
+    return '${name} ਨੂੰ ਪੁੱਛੋ';
+  }
+
+  @override
+  String get aiAskYourGuide => 'ਆਪਣੇ ਗਾਈਡ ਨੂੰ ਪੁੱਛੋ';
+
+  @override
+  String get aiAllGuides => 'ਸਾਰੇ ਗਾਈਡ';
+
+  @override
+  String get aiChangeGuide => 'ਗਾਈਡ ਬਦਲੋ';
+
+  @override
+  String get aiNoMeter => 'ਤੁਹਾਡੀ ਕੁੰਡਲੀ ਪੜ੍ਹ ਕੇ · ਮਿੰਟਾਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਕਦੇ ਨਹੀਂ';
+
+  @override
+  String get aiFreeToday => 'ਅੱਜ 1 ਸਵਾਲ ਮੁਫ਼ਤ';
+
+  @override
+  String get aiFreeUsed => 'ਅੱਜ ਦਾ ਮੁਫ਼ਤ ਸਵਾਲ ਪੁੱਛਿਆ ਜਾ ਚੁੱਕਾ ਹੈ';
+
+  @override
+  String aiFollowUpsLeft(String count) {
+    return 'ਇਸ ਜਵਾਬ ਉੱਤੇ ਮੁਫ਼ਤ ਅਗਲੇ ਸਵਾਲ: ${count}';
+  }
+
+  @override
+  String get aiNewQuestion => 'ਨਵਾਂ ਸਵਾਲ';
+
+  @override
+  String get aiNotCounted => 'ਇਹ ਗਿਣਿਆ ਨਹੀਂ ਗਿਆ। ਆਪਣੀ ਕੁੰਡਲੀ, ਵਾਸਤੂ ਜਾਂ ਸਮੇਂ ਬਾਰੇ ਪੁੱਛ ਕੇ ਦੇਖੋ।';
+
+  @override
+  String get aiOutOfFreeTitle => 'ਇਹ ਇੱਕ ਨਵਾਂ ਸਵਾਲ ਹੈ';
+
+  @override
+  String get aiOutOfFreeBody => 'ਅੱਜ ਦਾ ਮੁਫ਼ਤ ਸਵਾਲ ਪੁੱਛਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। ਅਗਲਾ ਮੁਫ਼ਤ ਸਵਾਲ ਕੱਲ੍ਹ ਮਿਲੇਗਾ, ਜਾਂ ਹੁਣੇ ਤੈਅ ਕੀਮਤ ਉੱਤੇ ਪੁੱਛਦੇ ਰਹੋ, ਮਿੰਟਾਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਕਦੇ ਨਹੀਂ।';
+
+  @override
+  String aiGuideThinking(String name) {
+    return '${name} ਤੁਹਾਡੀ ਕੁੰਡਲੀ ਪੜ੍ਹ ਰਹੀ ਹੈ…';
+  }
+
+  @override
+  String get aiDisha => 'ਦਿਸ਼ਾ';
+
+  @override
+  String get aiDishaFocus => 'ਕਰੀਅਰ, ਕੁੰਡਲੀ ਅਤੇ ਦਸ਼ਾ';
+
+  @override
+  String get aiDishaAbout => 'ਦਿਸ਼ਾ ਦਾ ਅਰਥ ਹੈ ਰਾਹ। ਤੁਹਾਡੀ ਦਸ਼ਾ ਤੋਂ ਕੰਮ, ਪੜ੍ਹਾਈ, ਪੈਸੇ ਅਤੇ ਸਹੀ ਸਮੇਂ ਬਾਰੇ ਸਾਫ਼, ਕੰਮ ਦੀ ਸਲਾਹ।';
+
+  @override
+  String get aiDishaQ1 => 'ਨੌਕਰੀ ਬਦਲਣ ਦਾ ਚੰਗਾ ਸਮਾਂ ਕਦੋਂ ਹੈ?';
+
+  @override
+  String get aiDishaQ2 => 'ਮੇਰੀ ਹੁਣ ਦੀ ਦਸ਼ਾ ਮੇਰੇ ਕਰੀਅਰ ਲਈ ਕੀ ਕਹਿੰਦੀ ਹੈ?';
+
+  @override
+  String get aiDishaQ3 => 'ਇਹ ਸਾਲ ਪੈਸੇ ਅਤੇ ਬੱਚਤ ਲਈ ਕਿਹੋ ਜਿਹਾ ਹੈ?';
+
+  @override
+  String get aiShagun => 'ਸ਼ਗਨ';
+
+  @override
+  String get aiShagunFocus => 'ਵਿਆਹ, ਪਿਆਰ ਅਤੇ ਪਰਿਵਾਰ';
+
+  @override
+  String get aiShagunAbout => 'ਸ਼ਗਨ ਦਾ ਅਰਥ ਹੈ ਸ਼ੁਭ ਨਿਸ਼ਾਨੀ। ਵਿਆਹ ਦੇ ਸਮੇਂ, ਪਿਆਰ, ਮਿਲਾਨ ਅਤੇ ਪਰਿਵਾਰ ਦੀ ਸੁਖ-ਸ਼ਾਂਤੀ ਬਾਰੇ ਪਿਆਰ ਭਰੀ ਸਲਾਹ।';
+
+  @override
+  String get aiShagunQ1 => 'ਮੇਰੇ ਵਿਆਹ ਲਈ ਚੰਗਾ ਸਮਾਂ ਕਦੋਂ ਹੈ?';
+
+  @override
+  String get aiShagunQ2 => 'ਮੇਰੀ ਕੁੰਡਲੀ ਅਨੁਸਾਰ ਕਿਹੋ ਜਿਹਾ ਜੀਵਨ ਸਾਥੀ ਠੀਕ ਰਹੇਗਾ?';
+
+  @override
+  String get aiShagunQ3 => 'ਮੈਂ ਆਪਣੇ ਪਰਿਵਾਰ ਵਿੱਚ ਹੋਰ ਸ਼ਾਂਤੀ ਕਿਵੇਂ ਲਿਆਵਾਂ?';
+
+  @override
+  String get aiAashiyana => 'ਆਸ਼ਿਆਨਾ';
+
+  @override
+  String get aiAashiyanaFocus => 'ਵਾਸਤੂ ਅਤੇ ਘਰ';
+
+  @override
+  String get aiAashiyanaAbout => 'ਆਸ਼ਿਆਨਾ ਦਾ ਅਰਥ ਹੈ ਪਿਆਰਾ ਘਰ। ਘਰ ਅਤੇ ਕੰਮ ਦੀ ਥਾਂ ਲਈ ਕੰਮ ਦਾ ਵਾਸਤੂ, ਪਹਿਲਾਂ ਮੁਫ਼ਤ ਉਪਾਵਾਂ ਨਾਲ।';
+
+  @override
+  String get aiAashiyanaQ1 => 'ਮੇਰੇ ਸੌਣ ਵਾਲੇ ਕਮਰੇ ਲਈ ਕਿਹੜੀ ਦਿਸ਼ਾ ਸਭ ਤੋਂ ਚੰਗੀ ਹੈ?';
+
+  @override
+  String get aiAashiyanaQ2 => 'ਮੇਰਾ ਮੁੱਖ ਦਰਵਾਜ਼ਾ ਦੱਖਣ ਵੱਲ ਹੈ। ਕੀ ਕਰਾਂ?';
+
+  @override
+  String get aiAashiyanaQ3 => 'ਕਿਹੜੇ ਰੰਗ ਘਰ ਵਿੱਚ ਸ਼ਾਂਤੀ ਲਿਆਉਂਦੇ ਹਨ?';
 }

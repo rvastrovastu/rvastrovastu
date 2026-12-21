@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rv_astro_vastu/features/ai_astrologer/data/ai_astrologer_service.dart';
+import 'package:rv_astro_vastu/features/ai_astrologer/domain/ai_guide.dart';
 import 'package:rv_astro_vastu/features/ai_astrologer/domain/chart_context.dart';
 import 'package:rv_astro_vastu/features/ai_astrologer/presentation/ai_chat_page.dart';
 import 'package:rv_astro_vastu/features/ai_astrologer/presentation/ai_chat_provider.dart';
+import 'package:rv_astro_vastu/features/ai_astrologer/presentation/ai_guides_page.dart';
 import 'package:rv_astro_vastu/features/astrology/domain/entities/kundali.dart';
 import 'package:rv_astro_vastu/features/astrology/domain/entities/planet_position.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/entities/dasha_period.dart';
@@ -16,14 +18,24 @@ import 'package:rv_astro_vastu/l10n/app_localizations.dart';
 import '../membership/fake_purchases_service.dart';
 import '../membership/premium_test_helper.dart';
 
+/// Works like the server: [remaining] free questions; two free follow-ups
+/// on each counted answer, in its thread.
 class _FakeService implements AiAstrologerService {
   int remaining;
   final asked = <String>[];
+  final guides = <String?>[];
+  final followUps = <bool>[];
+  String? _thread;
+  int _followUpsLeft = 0;
 
   _FakeService(this.remaining);
 
-  AiAllowance get _allowance =>
-      AiAllowance(premium: false, limit: 3, used: 3 - remaining, remaining: remaining);
+  AiAllowance get _allowance => AiAllowance(
+    premium: false,
+    limit: 1,
+    used: remaining > 0 ? 0 : 1,
+    remaining: remaining,
+  );
 
   @override
   Future<AiAllowance?> status() async => _allowance;
@@ -34,11 +46,29 @@ class _FakeService implements AiAstrologerService {
     required Map<String, Object?> chart,
     required List<({bool fromUser, String text})> history,
     required String language,
+    String? guide,
+    String? threadId,
+    bool followUp = false,
   }) async {
-    if (remaining <= 0) throw AiLimitReached(_allowance);
+    final free = followUp && threadId == _thread && _followUpsLeft > 0;
+    if (!free && remaining <= 0) throw AiLimitReached(_allowance);
     asked.add(question);
-    remaining--;
-    return AiAnswer('Jupiter favours your 10th house this year.', _allowance);
+    guides.add(guide);
+    followUps.add(free);
+    if (free) {
+      _followUpsLeft--;
+    } else {
+      remaining--;
+      _thread = threadId;
+      _followUpsLeft = 2;
+    }
+    return AiAnswer(
+      'Jupiter favours your 10th house this year.',
+      _allowance,
+      counted: !free,
+      followUp: free,
+      followUpsLeft: _followUpsLeft,
+    );
   }
 }
 
@@ -107,6 +137,7 @@ void main() {
     WidgetTester tester,
     _FakeService service, {
     FakePurchasesService? store,
+    Widget page = const AiChatPage(),
   }) async {
     tester.view.physicalSize = const Size(430, 1600);
     tester.view.devicePixelRatio = 1.0;
@@ -124,7 +155,7 @@ void main() {
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: const [Locale('en')],
-          home: const AiChatPage(),
+          home: page,
         ),
       ),
     );
@@ -132,19 +163,78 @@ void main() {
     return AppLocalizations.delegate.load(const Locale('en'));
   }
 
-  testWidgets('a suggestion is asked and answered; the allowance updates', (
+  testWidgets("Disha answers today's free question; the allowance updates", (
     tester,
   ) async {
-    final service = _FakeService(3);
+    final service = _FakeService(1);
     final l10n = await pump(tester, service);
 
-    expect(find.text(l10n.aiRemaining(3, 3)), findsOneWidget);
-    await tester.tap(find.text(l10n.aiSuggestion('s1')));
+    expect(find.text(l10n.aiDisha), findsOneWidget);
+    expect(find.text(l10n.aiFreeToday), findsOneWidget);
+    await tester.tap(find.text(l10n.aiDishaQ1));
     await tester.pumpAndSettle();
 
-    expect(service.asked, [l10n.aiSuggestion('s1')]);
+    expect(service.asked, [l10n.aiDishaQ1]);
+    expect(service.guides, ['disha']);
     expect(find.text('Jupiter favours your 10th house this year.'), findsOneWidget);
-    expect(find.text(l10n.aiRemaining(2, 3)), findsOneWidget);
+    expect(find.text(l10n.aiFreeUsed), findsOneWidget);
+  });
+
+  testWidgets('follow-ups on the answer are free, then a new question waits', (
+    tester,
+  ) async {
+    final service = _FakeService(1);
+    final l10n = await pump(tester, service);
+    await tester.tap(find.text(l10n.aiDishaQ1));
+    await tester.pumpAndSettle();
+
+    // Out of free questions, but a follow-up can still be asked.
+    expect(find.text(l10n.aiFollowUpsLeft('2')), findsOneWidget);
+    var send = tester.widget<IconButton>(find.byKey(const ValueKey('aiSend')));
+    expect(send.onPressed, isNotNull);
+
+    await tester.enterText(find.byKey(const ValueKey('aiInput')), 'Why?');
+    await tester.tap(find.byKey(const ValueKey('aiSend')));
+    await tester.pumpAndSettle();
+    expect(service.followUps, [false, true]);
+    expect(service.remaining, 0);
+    expect(find.text(l10n.aiFollowUpsLeft('1')), findsOneWidget);
+
+    // A new question needs a free question, a pack or Premium.
+    await tester.tap(find.byKey(const ValueKey('aiNewQuestion')));
+    await tester.pumpAndSettle();
+    send = tester.widget<IconButton>(find.byKey(const ValueKey('aiSend')));
+    expect(send.onPressed, isNull);
+    expect(find.text(l10n.aiOutOfFreeTitle), findsOneWidget);
+  });
+
+  testWidgets('a guide opened by link answers in its own area', (
+    tester,
+  ) async {
+    final service = _FakeService(1);
+    final l10n = await pump(
+      tester,
+      service,
+      page: AiChatPage(guide: AiGuide.shagun.id),
+    );
+
+    expect(find.byKey(const ValueKey('aiGuideName')), findsOneWidget);
+    expect(find.text(l10n.aiShagun), findsOneWidget);
+    expect(find.text(l10n.aiShagunAbout), findsOneWidget);
+    await tester.tap(find.text(l10n.aiShagunQ1));
+    await tester.pumpAndSettle();
+    expect(service.guides, ['shagun']);
+  });
+
+  test('thread ids are version-4 UUIDs', () {
+    final id = newThreadId();
+    expect(
+      RegExp(
+        r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+      ).hasMatch(id),
+      isTrue,
+    );
+    expect(newThreadId(), isNot(id));
   });
 
   testWidgets('with no questions left, the Premium card shows', (tester) async {
@@ -173,5 +263,24 @@ void main() {
     expect(find.text(l10n.aiPackAdded), findsOneWidget);
     final send = tester.widget<IconButton>(find.byKey(const ValueKey('aiSend')));
     expect(send.onPressed, isNotNull);
+  });
+
+  testWidgets('the guides page offers all three guides', (tester) async {
+    tester.view.physicalSize = const Size(430, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: [Locale('en')],
+        home: AiGuidesPage(),
+      ),
+    );
+    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+    for (final guide in AiGuide.values) {
+      expect(find.byKey(ValueKey('aiAsk-${guide.id}')), findsOneWidget);
+    }
+    expect(find.text(l10n.aiAskGuide(l10n.aiAashiyana)), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

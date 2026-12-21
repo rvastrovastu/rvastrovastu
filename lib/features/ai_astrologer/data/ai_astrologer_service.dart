@@ -46,7 +46,28 @@ class AiAnswer {
   final String text;
   final AiAllowance allowance;
 
-  const AiAnswer(this.text, this.allowance);
+  /// False when this answer used none of the allowance: a free follow-up,
+  /// or an answer the guide couldn't give.
+  final bool counted;
+
+  /// This was a free follow-up on an earlier answer.
+  final bool followUp;
+
+  /// Free follow-ups still open on this answer's thread.
+  final int followUpsLeft;
+
+  const AiAnswer(
+    this.text,
+    this.allowance, {
+    this.counted = true,
+    this.followUp = false,
+    this.followUpsLeft = 0,
+  });
+}
+
+/// The thread's free follow-ups were used meanwhile; ask as a new question.
+class AiFollowUpUsed implements Exception {
+  const AiFollowUpUsed();
 }
 
 /// The free allowance (or Premium's daily fair-use cap) is used up.
@@ -66,11 +87,16 @@ class AiUnavailable implements Exception {
 abstract class AiAstrologerService {
   Future<AiAllowance?> status();
 
+  /// [guide] is the guide's id; [threadId] ties a follow-up ([followUp]
+  /// true) to the answer it follows, so the server can let it be free.
   Future<AiAnswer> ask({
     required String question,
     required Map<String, Object?> chart,
     required List<({bool fromUser, String text})> history,
     required String language,
+    String? guide,
+    String? threadId,
+    bool followUp = false,
   });
 }
 
@@ -109,6 +135,9 @@ class SupabaseAiAstrologerService implements AiAstrologerService {
     required Map<String, Object?> chart,
     required List<({bool fromUser, String text})> history,
     required String language,
+    String? guide,
+    String? threadId,
+    bool followUp = false,
   }) async {
     final client = await _client();
     try {
@@ -118,6 +147,9 @@ class SupabaseAiAstrologerService implements AiAstrologerService {
           'question': question,
           'chart': chart,
           'language': language,
+          'guide': ?guide,
+          'threadId': ?threadId,
+          'followUp': followUp,
           'history': [
             for (final m in history)
               {'role': m.fromUser ? 'user' : 'assistant', 'content': m.text},
@@ -125,11 +157,18 @@ class SupabaseAiAstrologerService implements AiAstrologerService {
         },
       );
       final data = Map<String, dynamic>.from(res.data as Map);
-      return AiAnswer(data['answer'] as String, AiAllowance.fromJson(data));
+      return AiAnswer(
+        data['answer'] as String,
+        AiAllowance.fromJson(data),
+        counted: data['counted'] != false,
+        followUp: data['followUp'] == true,
+        followUpsLeft: (data['followUpsLeft'] as num?)?.toInt() ?? 0,
+      );
     } on FunctionException catch (error) {
       final details = error.details;
       // The server's own reason, such as providers_failed or database.
       debugPrint('[AI] ask failed: ${error.status} $details');
+      if (error.status == 409) throw const AiFollowUpUsed();
       if (error.status == 402 && details is Map) {
         throw AiLimitReached(
           AiAllowance.fromJson(Map<String, dynamic>.from(details)),
@@ -137,7 +176,11 @@ class SupabaseAiAstrologerService implements AiAstrologerService {
       }
       throw AiUnavailable(error);
     } catch (error) {
-      if (error is AiLimitReached || error is AiUnavailable) rethrow;
+      if (error is AiLimitReached ||
+          error is AiUnavailable ||
+          error is AiFollowUpUsed) {
+        rethrow;
+      }
       debugPrint('[AI] ask failed: $error');
       throw AiUnavailable(error);
     }

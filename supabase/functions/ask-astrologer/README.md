@@ -32,7 +32,9 @@ Optional settings (also with `supabase secrets set`):
 
 | Secret | Default | Meaning |
 | --- | --- | --- |
-| `AI_FREE_PER_MONTH` | 3 | Free questions per calendar month |
+| `AI_FREE_PER_DAY` | 1 | Free questions per day (UTC) |
+| `AI_FREE_FOLLOW_UPS` | 2 | Free follow-ups on each answer |
+| `AI_FOLLOW_UP_MINUTES` | 60 | How long follow-ups stay free |
 | `AI_PREMIUM_PER_DAY` | 30 | Fair-use cap for Premium per day |
 | `AI_PACK_PRODUCT` | rv_ai_questions_10 | RevenueCat consumable for question packs |
 | `AI_PACK_SIZE` | 10 | Questions in one pack |
@@ -43,11 +45,18 @@ Optional settings (also with `supabase secrets set`):
 
 Question packs: create a consumable in App Store Connect and Google Play
 with the id `rv_ai_questions_10` and add it to RevenueCat (no entitlement
-needed). Free users see a "Get 10 questions" button once their monthly
-questions run out. The function counts packs from RevenueCat's purchase
+needed). Free users see a "Get 10 questions" button once today's free
+question is used.
+
+Guides: the app sends `guide` (`disha`, `shagun` or `aashiyana`); each
+gets its own focus and manner in the instructions. Follow-ups carry the
+`threadId` of the answer they follow and are free (up to
+`AI_FREE_FOLLOW_UPS`, within `AI_FOLLOW_UP_MINUTES`). An answer the guide
+can't give (off-topic, missing data) isn't counted, up to 3 a day. The function counts packs from RevenueCat's purchase
 history, so the app needs nothing else; refunded packs are not counted.
 
 What is sent to the AI: the chart summary the app computes (Lagna,
 planets, dasha, current transits) and the question, never the user's
 name, birthplace or birth time. The usage table stores only the time,
-the model and the question's length.
+the model, the question's length and a random thread id that links a
+follow-up to its question.

@@ -9628,4 +9628,112 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get anganGotIt => 'ಅರ್ಥವಾಯಿತು';
+
+  @override
+  String get aiGuidesTitle => 'ನಿಮ್ಮ ಮಾರ್ಗದರ್ಶಕರು';
+
+  @override
+  String get aiGuidesHeading => 'ನೀವು ಯಾರನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೀರಿ?';
+
+  @override
+  String get aiGuidesIntro => 'ಪ್ರತಿ ಮಾರ್ಗದರ್ಶಕರು ಉತ್ತರಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಜಾತಕ ಓದುತ್ತಾರೆ. ಪ್ರತಿದಿನ ನಿಮ್ಮ ಮೊದಲ ಪ್ರಶ್ನೆ ಉಚಿತ.';
+
+  @override
+  String aiAskGuide(String name) {
+    return '${name} ಅವರನ್ನು ಕೇಳಿ';
+  }
+
+  @override
+  String get aiAskYourGuide => 'ನಿಮ್ಮ ಮಾರ್ಗದರ್ಶಕರನ್ನು ಕೇಳಿ';
+
+  @override
+  String get aiAllGuides => 'ಎಲ್ಲ ಮಾರ್ಗದರ್ಶಕರು';
+
+  @override
+  String get aiChangeGuide => 'ಮಾರ್ಗದರ್ಶಕರನ್ನು ಬದಲಿಸಿ';
+
+  @override
+  String get aiNoMeter => 'ನಿಮ್ಮ ಜಾತಕ ಓದಿ · ನಿಮಿಷದ ಲೆಕ್ಕದಲ್ಲಿ ಎಂದಿಗೂ ಅಲ್ಲ';
+
+  @override
+  String get aiFreeToday => 'ಇಂದು 1 ಪ್ರಶ್ನೆ ಉಚಿತ';
+
+  @override
+  String get aiFreeUsed => 'ಇಂದಿನ ಉಚಿತ ಪ್ರಶ್ನೆ ಮುಗಿದಿದೆ';
+
+  @override
+  String aiFollowUpsLeft(String count) {
+    return 'ಈ ಉತ್ತರದ ಮೇಲೆ ಉಚಿತ ಮುಂದಿನ ಪ್ರಶ್ನೆಗಳು: ${count}';
+  }
+
+  @override
+  String get aiNewQuestion => 'ಹೊಸ ಪ್ರಶ್ನೆ';
+
+  @override
+  String get aiNotCounted => 'ಇದನ್ನು ಎಣಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಜಾತಕ, ವಾಸ್ತು ಅಥವಾ ಸಮಯದ ಬಗ್ಗೆ ಕೇಳಿ ನೋಡಿ.';
+
+  @override
+  String get aiOutOfFreeTitle => 'ಇದು ಹೊಸ ಪ್ರಶ್ನೆ';
+
+  @override
+  String get aiOutOfFreeBody => 'ಇಂದಿನ ಉಚಿತ ಪ್ರಶ್ನೆ ಮುಗಿದಿದೆ. ಮುಂದಿನ ಉಚಿತ ಪ್ರಶ್ನೆ ನಾಳೆ ಸಿಗುತ್ತದೆ, ಅಥವಾ ಈಗಲೇ ನಿಗದಿತ ಬೆಲೆಗೆ ಕೇಳುತ್ತಿರಿ, ನಿಮಿಷದ ಲೆಕ್ಕದಲ್ಲಿ ಎಂದಿಗೂ ಅಲ್ಲ.';
+
+  @override
+  String aiGuideThinking(String name) {
+    return '${name} ನಿಮ್ಮ ಜಾತಕ ಓದುತ್ತಿದ್ದಾರೆ…';
+  }
+
+  @override
+  String get aiDisha => 'ದಿಶಾ';
+
+  @override
+  String get aiDishaFocus => 'ವೃತ್ತಿ, ಜಾತಕ ಮತ್ತು ದಶಾ';
+
+  @override
+  String get aiDishaAbout => 'ದಿಶಾ ಎಂದರೆ ದಾರಿ. ನಿಮ್ಮ ದಶೆಯಿಂದ ಕೆಲಸ, ಓದು, ಹಣ ಮತ್ತು ಸರಿಯಾದ ಸಮಯದ ಬಗ್ಗೆ ಸ್ಪಷ್ಟ, ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ.';
+
+  @override
+  String get aiDishaQ1 => 'ಕೆಲಸ ಬದಲಿಸಲು ಒಳ್ಳೆಯ ಸಮಯ ಯಾವಾಗ?';
+
+  @override
+  String get aiDishaQ2 => 'ನನ್ನ ಈಗಿನ ದಶೆ ನನ್ನ ವೃತ್ತಿಗೆ ಏನು ಹೇಳುತ್ತದೆ?';
+
+  @override
+  String get aiDishaQ3 => 'ಈ ವರ್ಷ ಹಣ ಮತ್ತು ಉಳಿತಾಯಕ್ಕೆ ಹೇಗಿದೆ?';
+
+  @override
+  String get aiShagun => 'ಶಗುನ್';
+
+  @override
+  String get aiShagunFocus => 'ಮದುವೆ, ಪ್ರೀತಿ ಮತ್ತು ಕುಟುಂಬ';
+
+  @override
+  String get aiShagunAbout => 'ಶಗುನ್ ಎಂದರೆ ಶುಭ ಸೂಚನೆ. ಮದುವೆಯ ಸಮಯ, ಪ್ರೀತಿ, ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಕುಟುಂಬದ ಶಾಂತಿಯ ಬಗ್ಗೆ ಆತ್ಮೀಯ ಸಲಹೆ.';
+
+  @override
+  String get aiShagunQ1 => 'ನನ್ನ ಮದುವೆಗೆ ಒಳ್ಳೆಯ ಸಮಯ ಯಾವಾಗ?';
+
+  @override
+  String get aiShagunQ2 => 'ನನ್ನ ಜಾತಕಕ್ಕೆ ಯಾವ ರೀತಿಯ ಸಂಗಾತಿ ಹೊಂದುತ್ತಾರೆ?';
+
+  @override
+  String get aiShagunQ3 => 'ನನ್ನ ಕುಟುಂಬದಲ್ಲಿ ಹೆಚ್ಚು ಶಾಂತಿ ಹೇಗೆ ತರಲಿ?';
+
+  @override
+  String get aiAashiyana => 'ಆಶಿಯಾನಾ';
+
+  @override
+  String get aiAashiyanaFocus => 'ವಾಸ್ತು ಮತ್ತು ಮನೆ';
+
+  @override
+  String get aiAashiyanaAbout => 'ಆಶಿಯಾನಾ ಎಂದರೆ ಪ್ರೀತಿಯ ಮನೆ. ಮನೆ ಮತ್ತು ಕೆಲಸದ ಸ್ಥಳಕ್ಕೆ ಪ್ರಾಯೋಗಿಕ ವಾಸ್ತು, ಮೊದಲು ಉಚಿತ ಪರಿಹಾರಗಳಿಂದ.';
+
+  @override
+  String get aiAashiyanaQ1 => 'ನನ್ನ ಮಲಗುವ ಕೋಣೆಗೆ ಯಾವ ದಿಕ್ಕು ಉತ್ತಮ?';
+
+  @override
+  String get aiAashiyanaQ2 => 'ನನ್ನ ಮುಖ್ಯ ಬಾಗಿಲು ದಕ್ಷಿಣಕ್ಕೆ ಮುಖ ಮಾಡಿದೆ. ಏನು ಮಾಡಲಿ?';
+
+  @override
+  String get aiAashiyanaQ3 => 'ಯಾವ ಬಣ್ಣಗಳು ಮನೆಗೆ ಶಾಂತಿ ತರುತ್ತವೆ?';
 }

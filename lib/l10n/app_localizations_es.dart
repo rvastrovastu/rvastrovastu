@@ -9731,4 +9731,112 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get anganGotIt => 'Entendido';
+
+  @override
+  String get aiGuidesTitle => 'Tus guías';
+
+  @override
+  String get aiGuidesHeading => '¿A quién quieres preguntar?';
+
+  @override
+  String get aiGuidesIntro => 'Cada guía lee tu carta natal antes de responder. Tu primera pregunta de cada día es gratis.';
+
+  @override
+  String aiAskGuide(String name) {
+    return 'Preguntar a ${name}';
+  }
+
+  @override
+  String get aiAskYourGuide => 'Pregunta a tu guía';
+
+  @override
+  String get aiAllGuides => 'Todas las guías';
+
+  @override
+  String get aiChangeGuide => 'Cambiar de guía';
+
+  @override
+  String get aiNoMeter => 'Lee tu carta · nunca por minuto';
+
+  @override
+  String get aiFreeToday => '1 pregunta gratis hoy';
+
+  @override
+  String get aiFreeUsed => 'Ya usaste la pregunta gratis de hoy';
+
+  @override
+  String aiFollowUpsLeft(String count) {
+    return 'Preguntas de seguimiento gratis: ${count}';
+  }
+
+  @override
+  String get aiNewQuestion => 'Nueva pregunta';
+
+  @override
+  String get aiNotCounted => 'Esta no se contó. Pregunta sobre tu carta, Vastu o el momento oportuno.';
+
+  @override
+  String get aiOutOfFreeTitle => 'Esa es una nueva pregunta';
+
+  @override
+  String get aiOutOfFreeBody => 'Ya usaste la pregunta gratis de hoy. La próxima llega mañana, o sigue preguntando ahora a un precio fijo, nunca por minuto.';
+
+  @override
+  String aiGuideThinking(String name) {
+    return '${name} está leyendo tu carta…';
+  }
+
+  @override
+  String get aiDisha => 'Disha';
+
+  @override
+  String get aiDishaFocus => 'Carrera, kundli y dasha';
+
+  @override
+  String get aiDishaAbout => 'Disha significa dirección. Consejos claros y prácticos sobre trabajo, estudios, dinero y el momento oportuno, según tu dasha.';
+
+  @override
+  String get aiDishaQ1 => '¿Cuándo es buen momento para cambiar de trabajo?';
+
+  @override
+  String get aiDishaQ2 => '¿Qué significa mi dasha actual para mi carrera?';
+
+  @override
+  String get aiDishaQ3 => '¿Cómo es este año para el dinero y el ahorro?';
+
+  @override
+  String get aiShagun => 'Shagun';
+
+  @override
+  String get aiShagunFocus => 'Matrimonio, amor y familia';
+
+  @override
+  String get aiShagunAbout => 'Shagun significa una señal bendita. Consejos cálidos sobre el momento del matrimonio, el amor, la compatibilidad y la armonía familiar.';
+
+  @override
+  String get aiShagunQ1 => '¿Cuándo es un buen periodo para mi matrimonio?';
+
+  @override
+  String get aiShagunQ2 => '¿Qué tipo de pareja le va a mi carta?';
+
+  @override
+  String get aiShagunQ3 => '¿Cómo puedo traer más paz a mi familia?';
+
+  @override
+  String get aiAashiyana => 'Aashiyana';
+
+  @override
+  String get aiAashiyanaFocus => 'Vastu y hogar';
+
+  @override
+  String get aiAashiyanaAbout => 'Aashiyana significa un hogar querido. Vastu práctico para tu casa y tu trabajo, empezando por los arreglos gratis.';
+
+  @override
+  String get aiAashiyanaQ1 => '¿Qué dirección es mejor para mi dormitorio?';
+
+  @override
+  String get aiAashiyanaQ2 => 'Mi puerta principal mira al sur. ¿Qué hago?';
+
+  @override
+  String get aiAashiyanaQ3 => '¿Qué colores traen paz a mi hogar?';
 }

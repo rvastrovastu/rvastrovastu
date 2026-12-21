@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/localization/language_provider.dart';
@@ -8,6 +10,7 @@ import '../../gochar/presentation/providers/gochar_provider.dart';
 import '../../membership/domain/membership.dart';
 import '../../membership/presentation/providers/membership_provider.dart';
 import '../data/ai_astrologer_service.dart';
+import '../domain/ai_guide.dart';
 import '../domain/chart_context.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/dasha_birth_instant.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
@@ -48,33 +51,75 @@ class AiMessage {
 enum AiProblem { none, limit, unavailable }
 
 class AiChatState {
+  final AiGuide guide;
   final List<AiMessage> messages;
   final bool sending;
   final AiAllowance? allowance;
   final AiProblem problem;
 
+  /// The current question's thread; follow-ups in it can be free.
+  final String? threadId;
+
+  /// Free follow-ups still open on the last answer.
+  final int followUpsLeft;
+
+  /// The last answer used none of the allowance (the guide couldn't
+  /// answer it).
+  final bool lastNotCounted;
+
   const AiChatState({
+    this.guide = AiGuide.disha,
     this.messages = const [],
     this.sending = false,
     this.allowance,
     this.problem = AiProblem.none,
+    this.threadId,
+    this.followUpsLeft = 0,
+    this.lastNotCounted = false,
   });
 
+  /// Out of questions. A free follow-up can still be asked.
   bool get limitReached =>
       problem == AiProblem.limit ||
       (allowance != null && allowance!.remaining <= 0);
 
+  /// The next question would be a free follow-up.
+  bool get canFollowUp => threadId != null && followUpsLeft > 0;
+
+  /// Nothing can be asked until more questions are bought or tomorrow.
+  bool get locked =>
+      limitReached && !canFollowUp && !(allowance?.premium ?? false);
+
   AiChatState copyWith({
+    AiGuide? guide,
     List<AiMessage>? messages,
     bool? sending,
     AiAllowance? allowance,
     AiProblem? problem,
+    String? Function()? threadId,
+    int? followUpsLeft,
+    bool? lastNotCounted,
   }) => AiChatState(
+    guide: guide ?? this.guide,
     messages: messages ?? this.messages,
     sending: sending ?? this.sending,
     allowance: allowance ?? this.allowance,
     problem: problem ?? this.problem,
+    threadId: threadId != null ? threadId() : this.threadId,
+    followUpsLeft: followUpsLeft ?? this.followUpsLeft,
+    lastNotCounted: lastNotCounted ?? this.lastNotCounted,
   );
+}
+
+/// A random version-4 UUID for a question's thread.
+String newThreadId([Random? random]) {
+  final r = random ?? Random.secure();
+  final b = List<int>.generate(16, (_) => r.nextInt(256));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  final h = b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+  return '${h.substring(0, 8)}-${h.substring(8, 12)}-${h.substring(12, 16)}-'
+      '${h.substring(16, 20)}-${h.substring(20)}';
 }
 
 /// The AI question pack with its store price, or null when unavailable.
@@ -122,6 +167,17 @@ class AiChatNotifier extends Notifier<AiChatState> {
     return false;
   }
 
+  /// Opens [guide]'s conversation. Switching guide starts afresh.
+  void openGuide(AiGuide guide) {
+    if (guide == state.guide) return;
+    state = AiChatState(guide: guide, allowance: state.allowance);
+  }
+
+  /// Starts a new question: the next one is counted, with fresh follow-ups.
+  void newQuestion() {
+    state = AiChatState(guide: state.guide, allowance: state.allowance);
+  }
+
   Future<void> ask(String question) async {
     final text = question.trim();
     if (text.isEmpty || state.sending) return;
@@ -129,24 +185,50 @@ class AiChatNotifier extends Notifier<AiChatState> {
     final chart = await ref.read(aiChartContextProvider.future);
     if (chart == null) return;
 
+    final followUp = state.canFollowUp && state.messages.isNotEmpty;
+    final threadId = followUp ? state.threadId! : newThreadId();
+    // A new question doesn't carry the earlier conversation along.
+    final earlier = followUp ? state.messages : const <AiMessage>[];
     final history = [
-      for (final m in state.messages) (fromUser: m.fromUser, text: m.text),
+      for (final m in earlier) (fromUser: m.fromUser, text: m.text),
     ];
     state = state.copyWith(
       messages: [...state.messages, AiMessage(fromUser: true, text: text)],
       sending: true,
       problem: AiProblem.none,
+      lastNotCounted: false,
     );
 
     try {
-      final answer = await ref
-          .read(aiAstrologerServiceProvider)
-          .ask(
-            question: text,
-            chart: chart,
-            history: history,
-            language: ref.read(languageProvider).code,
-          );
+      AiAnswer answer;
+      String thread = threadId;
+      try {
+        answer = await ref
+            .read(aiAstrologerServiceProvider)
+            .ask(
+              question: text,
+              chart: chart,
+              history: history,
+              language: ref.read(languageProvider).code,
+              guide: state.guide.id,
+              threadId: thread,
+              followUp: followUp,
+            );
+      } on AiFollowUpUsed {
+        // The free follow-ups ran out meanwhile: ask it as a new question.
+        thread = newThreadId();
+        answer = await ref
+            .read(aiAstrologerServiceProvider)
+            .ask(
+              question: text,
+              chart: chart,
+              history: history,
+              language: ref.read(languageProvider).code,
+              guide: state.guide.id,
+              threadId: thread,
+            );
+      }
+      final opensThread = answer.counted || answer.followUp;
       state = state.copyWith(
         messages: [
           ...state.messages,
@@ -154,8 +236,11 @@ class AiChatNotifier extends Notifier<AiChatState> {
         ],
         sending: false,
         allowance: answer.allowance,
+        threadId: () => opensThread ? thread : null,
+        followUpsLeft: opensThread ? answer.followUpsLeft : 0,
+        lastNotCounted: !answer.counted && !answer.followUp,
       );
-      Telemetry.event('ai_answered');
+      Telemetry.event(answer.followUp ? 'ai_follow_up' : 'ai_answered');
     } on AiLimitReached catch (e) {
       Telemetry.event('ai_limit_reached');
       state = state.copyWith(
