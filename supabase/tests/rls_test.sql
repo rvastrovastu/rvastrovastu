@@ -1367,3 +1367,115 @@ do $$ begin
         raise exception 'house reply not saved';
     end if;
 end $$;
+
+-- ---------- Circles ----------
+reset role;
+insert into auth.users values ('44444444-4444-4444-4444-444444444444', false)
+    on conflict do nothing;
+delete from public.game_plays;
+delete from public.angan_state;
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+create temp table circle_ids (id uuid, code text);
+grant all on circle_ids to authenticated;
+insert into circle_ids select id, invite_code
+    from public.create_circle('Ghar Wale', 'parivaar', 'Aarav');
+insert into public.game_plays (game, day, seconds, hints)
+    values ('tara_path', current_date, 90, 1);
+insert into public.angan_state (state)
+    values (jsonb_build_object('setup', true, 'focus', jsonb_build_array('health'),
+        'days', jsonb_build_object(to_char(current_date, 'YYYY-MM-DD'), 7)));
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+    -- Not a member yet: nothing visible.
+    if exists (select 1 from public.circles) or exists (select 1 from public.circle_members) then
+        raise exception 'circle visible before joining';
+    end if;
+    if exists (select 1 from public.circle_day_board((select id from circle_ids), current_date)) then
+        raise exception 'board visible before joining';
+    end if;
+    if public.friend_angan('11111111-1111-1111-1111-111111111111') is not null then
+        raise exception 'angan visible to a stranger';
+    end if;
+end $$;
+select public.join_circle(lower((select code from circle_ids)), 'Neha');
+insert into public.game_plays (game, day, seconds, hints)
+    values ('tara_path', current_date, 80, 0);
+do $$
+declare
+    b record;
+begin
+    if (select count(*) from public.circle_members) <> 2 then
+        raise exception 'members not visible after joining';
+    end if;
+    -- Neha 80s beats Aarav 90s + 1 hint (100).
+    select * into b from public.circle_day_board((select id from circle_ids), current_date) limit 1;
+    if b.display_name <> 'Neha' or b.score <> 80 then
+        raise exception 'day board order wrong: %', b.display_name;
+    end if;
+    -- Aarav: played (10) + Purna (5) = 15; only 2 played, so no podium.
+    select * into b from public.circle_week_board((select id from circle_ids),
+        current_date - extract(isodow from current_date)::int + 1)
+        where display_name = 'Aarav';
+    if b.points <> 15 or b.purna_days <> 1 then
+        raise exception 'week points wrong: % %', b.points, b.purna_days;
+    end if;
+    -- Friend's angan, without the areas of life.
+    if public.friend_angan('11111111-1111-1111-1111-111111111111') ? 'focus' then
+        raise exception 'focus shared';
+    end if;
+    -- One blessing a day.
+    if not public.bless_friend('11111111-1111-1111-1111-111111111111', current_date) then
+        raise exception 'blessing not sent';
+    end if;
+    if public.bless_friend('11111111-1111-1111-1111-111111111111', current_date) then
+        raise exception 'second blessing sent';
+    end if;
+    -- No nudge for someone who has played.
+    if public.nudge_friend('11111111-1111-1111-1111-111111111111', current_date) then
+        raise exception 'nudged a player';
+    end if;
+    -- Direct writes are closed; everything goes through the functions.
+    begin
+        insert into public.circle_members (circle_id, user_id, display_name)
+            values ((select id from circle_ids), '44444444-4444-4444-4444-444444444444', 'X');
+        raise exception 'added someone else';
+    exception when insufficient_privilege then null;
+    end;
+    perform public.share_chart('11111111-1111-1111-1111-111111111111', 1, 3);
+end $$;
+set request.jwt.claim.sub = '44444444-4444-4444-4444-444444444444';
+do $$ begin
+    begin
+        perform public.bless_friend('11111111-1111-1111-1111-111111111111', current_date);
+        raise exception 'stranger sent a blessing';
+    exception when insufficient_privilege then null;
+    end;
+    begin
+        perform public.share_chart('11111111-1111-1111-1111-111111111111', 1, 3);
+        raise exception 'stranger shared a chart';
+    exception when insufficient_privilege then null;
+    end;
+    if exists (select 1 from public.chart_shares) then
+        raise exception 'chart share visible to a stranger';
+    end if;
+end $$;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+do $$ begin
+    if (select moon_rashi from public.chart_shares
+        where owner = '22222222-2222-2222-2222-222222222222') <> 1 then
+        raise exception 'chart share not visible to its viewer';
+    end if;
+    if (select from_name from public.circle_blessings) <> 'Neha' then
+        raise exception 'blessing not received';
+    end if;
+end $$;
+set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333';
+do $$ begin
+    begin
+        perform public.create_circle('Guests', 'circle', 'G');
+        raise exception 'guest made a circle';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;

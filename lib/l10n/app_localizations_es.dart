@@ -9839,4 +9839,398 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiAashiyanaQ3 => '¿Qué colores traen paz a mi hogar?';
+
+  @override
+  String get circYourCircles => 'Tus círculos';
+
+  @override
+  String get circKindParivaar => 'Parivaar';
+
+  @override
+  String get circKindMandali => 'Mandali';
+
+  @override
+  String get circKindCircle => 'Círculo';
+
+  @override
+  String get circKindParivaarHint => 'Para la familia';
+
+  @override
+  String get circKindMandaliHint => 'Para amigos, satsang o comunidad';
+
+  @override
+  String get circKindCircleHint => 'Para la oficina o cualquier otro grupo';
+
+  @override
+  String get circCardEmpty => 'Haz crecer tu Tulsi junto a familia y amigos, y mira quién resuelve Tara Path más rápido.';
+
+  @override
+  String get circCardStart => 'Crear un círculo';
+
+  @override
+  String get circCardSee => 'Ver tablas';
+
+  @override
+  String circCardLeader(String name, String points) {
+    return '${name} va primero esta semana con ${points} puntos';
+  }
+
+  @override
+  String circCardQuiet(String name) {
+    return 'Nueva semana en ${name}. ¿Quién irá primero?';
+  }
+
+  @override
+  String get circInvite => 'Invitar';
+
+  @override
+  String get circNewCircle => 'Nuevo círculo';
+
+  @override
+  String get circJoinWithCode => 'Unirme con un código';
+
+  @override
+  String get circToday => 'Tara Path de hoy';
+
+  @override
+  String get circWeek => 'Esta semana';
+
+  @override
+  String get circTodayRule => 'Hoy gana el más rápido. Cada pista suma 10 segundos.';
+
+  @override
+  String get circWeekRule => 'De lunes a domingo. Lo que más cuenta es venir cada día.';
+
+  @override
+  String circYou(String name) {
+    return '${name} (tú)';
+  }
+
+  @override
+  String circTimeDetail(String time) {
+    return '${time} · sin pistas';
+  }
+
+  @override
+  String circTimeHints(String time, String hints) {
+    return '${time} + ${hints} pistas';
+  }
+
+  @override
+  String get circTimeUnit => 'tiempo';
+
+  @override
+  String circWeekDetail(String played, String purna) {
+    return 'Jugó ${played} de 7 · ${purna} días Purna';
+  }
+
+  @override
+  String get circPointsUnit => 'puntos';
+
+  @override
+  String get circYetToPlay => 'Aún no han jugado hoy';
+
+  @override
+  String get circNudge => 'Recordar';
+
+  @override
+  String get circNudged => 'Recordado';
+
+  @override
+  String get circNobodyYet => 'Nadie ha jugado aún el Tara Path de hoy.';
+
+  @override
+  String get circPlayNow => 'Jugar el acertijo de hoy';
+
+  @override
+  String get circHowDecided => 'Cómo se decide la tabla';
+
+  @override
+  String get circRulesTodayTitle => 'TARA PATH DE HOY';
+
+  @override
+  String get circRulesTodayBody => 'Gana el más rápido. Cada pista suma 10 segundos. En empate, gana quien terminó primero.';
+
+  @override
+  String get circRulesTodayNote => 'Solo cuenta el acertijo de hoy, y un tiempo guardado no se puede cambiar.';
+
+  @override
+  String get circRulesWeekTitle => 'ESTA SEMANA · DE LUNES A DOMINGO';
+
+  @override
+  String get circRulesWeekBody => 'Puntos por venir, para que gane cualquier edad.';
+
+  @override
+  String get circRuleFinish => 'Terminar el Tara Path del día';
+
+  @override
+  String get circRulePurna => 'Día Purna en Tulsi Angan (los 3 gestos)';
+
+  @override
+  String get circRulePodium => 'El más rápido del círculo ese día (1.º / 2.º / 3.º, si juegan 3 o más)';
+
+  @override
+  String get circRuleAllWeek => 'Jugó los 7 días';
+
+  @override
+  String get circRulesTie => 'Mejor día posible: 20 puntos. En empate, más días Purna y luego menos tiempo total.';
+
+  @override
+  String get circRulesSpeedTitle => 'POR QUÉ LA VELOCIDAD VALE TAN POCO';
+
+  @override
+  String get circRulesSpeedBody => 'Quien viene cada día supera al jugador más rápido que juega de vez en cuando. Cualquier edad puede ganar.';
+
+  @override
+  String get circSeesTitle => 'LO QUE VE TU CÍRCULO';
+
+  @override
+  String get circSeesBody => 'Tu nombre, tu planta y tu racha, tus tiempos y puntos. Nunca tu hora, lugar de nacimiento ni tu carta, salvo que elijas comparar cartas con una persona.';
+
+  @override
+  String get circHideMe => 'Ocultarme de las tablas';
+
+  @override
+  String get circWhatCalled => '¿Cómo se llamará?';
+
+  @override
+  String get circNameLabel => 'Nombre del círculo';
+
+  @override
+  String get circMyNameLabel => 'Tu nombre en este círculo';
+
+  @override
+  String get circCreate => 'Crear e invitar';
+
+  @override
+  String circInviteMessage(String kind, String name, String code, String link) {
+    return 'Únete a nuestro ${kind} "${name}" en RV Astro Vastu. ¡Hagamos crecer nuestro Tulsi juntos y veamos quién resuelve Tara Path más rápido! Código: ${code}\n${link}';
+  }
+
+  @override
+  String get circInviteNote => 'Hasta 50 personas. Puedes quitar a cualquiera cuando quieras.';
+
+  @override
+  String circCodeIs(String code) {
+    return 'Código de invitación: ${code}';
+  }
+
+  @override
+  String get circCopyCode => 'Copiar código';
+
+  @override
+  String get circCodeCopied => 'Código copiado';
+
+  @override
+  String get circJoinTitle => 'Unirme a un círculo';
+
+  @override
+  String get circCodeLabel => 'Código de invitación';
+
+  @override
+  String get circJoin => 'Unirme';
+
+  @override
+  String get circJoinShared => 'Se comparte: tu nombre, planta, racha, tiempos y puntos. No se comparte: tus datos de nacimiento ni tu carta.';
+
+  @override
+  String get circNoSuchCircle => 'Ningún círculo tiene ese código. Revísalo e inténtalo de nuevo.';
+
+  @override
+  String get circFull => 'Este círculo está lleno (50 personas).';
+
+  @override
+  String get circTooMany => 'Ya estás en 20 círculos. Sal de uno para unirte a otro.';
+
+  @override
+  String get circFailed => 'No funcionó. Inténtalo de nuevo.';
+
+  @override
+  String get circRetry => 'Reintentar';
+
+  @override
+  String circJoined(String name) {
+    return 'Te uniste a ${name}';
+  }
+
+  @override
+  String get circNeedAccount => 'Los círculos necesitan una cuenta gratis, para que tu familia te encuentre en cualquier teléfono.';
+
+  @override
+  String get circSignIn => 'Iniciar sesión o crear cuenta';
+
+  @override
+  String get circMembers => 'Miembros';
+
+  @override
+  String get circRemove => 'Quitar';
+
+  @override
+  String get circLeave => 'Salir del círculo';
+
+  @override
+  String get circClose => 'Cerrar círculo';
+
+  @override
+  String circLeaveConfirm(String name) {
+    return '¿Salir de ${name}?';
+  }
+
+  @override
+  String circCloseConfirm(String name) {
+    return '¿Cerrar ${name} para todos?';
+  }
+
+  @override
+  String get circCancel => 'Cancelar';
+
+  @override
+  String circVisitAngan(String name) {
+    return 'El Tulsi Angan de ${name}';
+  }
+
+  @override
+  String get circDaysSadhana => 'días de sadhana';
+
+  @override
+  String get circActsToday => 'gestos hoy';
+
+  @override
+  String get circYourBlessings => 'tus bendiciones';
+
+  @override
+  String circBless(String name) {
+    return 'Enviar una bendición a ${name}';
+  }
+
+  @override
+  String get circBlessed => 'Bendición enviada hoy';
+
+  @override
+  String get circBlessNote => 'Una bendición por amigo al día. No puedes hacer sus gestos por ellos.';
+
+  @override
+  String circBlessSent(String name) {
+    return 'Bendición enviada. ${name} la verá en su Tulsi Angan.';
+  }
+
+  @override
+  String circNoAngan(String name) {
+    return '${name} aún no ha plantado un Tulsi.';
+  }
+
+  @override
+  String circBlessedYou(String names) {
+    return '${names} te envió una bendición hoy';
+  }
+
+  @override
+  String circNudgedYou(String names) {
+    return '${names} te recordó: el Tara Path de hoy te espera';
+  }
+
+  @override
+  String get circCompare => 'Comparar cartas';
+
+  @override
+  String circCompareAsk(String name) {
+    return 'Pedir a ${name} comparar cartas';
+  }
+
+  @override
+  String get circCompareNote => 'Solo se comparten tus signos lunares y nakshatras, nunca la hora ni el lugar de nacimiento.';
+
+  @override
+  String circCompareWaiting(String name) {
+    return 'Esperando el sí de ${name}.';
+  }
+
+  @override
+  String circCompareAsked(String name) {
+    return '${name} quiere comparar cartas contigo.';
+  }
+
+  @override
+  String get circCompareYes => 'Comparar';
+
+  @override
+  String get circMatchTitle => 'AFINIDAD DE AMISTAD';
+
+  @override
+  String circMatchScore(String score) {
+    return '${score} / 10';
+  }
+
+  @override
+  String get circMatchHigh => 'Amigos naturales';
+
+  @override
+  String get circMatchGood => 'Estables y atentos';
+
+  @override
+  String get circMatchMixed => 'Distintos, y eso ayuda';
+
+  @override
+  String get circMatchLow => 'Pide paciencia';
+
+  @override
+  String get circMe => 'Tú';
+
+  @override
+  String circMoonSign(String sign) {
+    return 'Luna en ${sign}';
+  }
+
+  @override
+  String get circSigns1 => 'Mismo signo lunar: sienten las cosas igual y se entienden rápido.';
+
+  @override
+  String get circSigns2 => 'Signos lunares vecinos: ven la vida un poco distinto, y eso mantiene el interés.';
+
+  @override
+  String get circSigns3 => 'Signos lunares a 3 y 11 de distancia: se animan los planes el uno al otro.';
+
+  @override
+  String get circSigns4 => 'Signos lunares a 4 y 10: uno aporta calma, el otro empuje. Respeten ambos.';
+
+  @override
+  String get circSigns5 => 'Signos lunares a 5 y 9: un lazo cálido y fácil que saca lo mejor de ustedes.';
+
+  @override
+  String get circSigns6 => 'Signos lunares a 6 y 8: la pareja más difícil. La paciencia y hablar claro ayudan mucho.';
+
+  @override
+  String get circSigns7 => 'Signos lunares opuestos: se completan cuando se encuentran a mitad de camino.';
+
+  @override
+  String get circTaraGood => 'Sus nakshatras se apoyan (Tara Bala).';
+
+  @override
+  String get circTaraMixed => 'Sus nakshatras son neutros entre sí (Tara Bala).';
+
+  @override
+  String get circTaraTesting => 'Sus nakshatras a veces se ponen a prueba (Tara Bala): dense espacio.';
+
+  @override
+  String get circMatchBasis => 'Según sus signos lunares y el Tara Bala entre sus nakshatras.';
+
+  @override
+  String get circAskShagun => 'Preguntar a Shagun Ji sobre nosotros';
+
+  @override
+  String circShagunQuestion(String mine, String theirs) {
+    return 'Mi Luna está en ${mine} y la de mi amigo en ${theirs}. ¿Cómo nos llevamos y cómo podemos apoyarnos?';
+  }
+
+  @override
+  String get circMarriageHint => '¿Piensan en casarse? Usa el Kundli Milan completo.';
+
+  @override
+  String get circStopSharing => 'Dejar de compartir mi carta';
+
+  @override
+  String get circNeedChart => 'Añade tus datos de nacimiento para comparar cartas.';
+
+  @override
+  String get circSeeCircle => 'Ver los tiempos de tu círculo';
 }

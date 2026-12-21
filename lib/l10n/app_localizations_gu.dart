@@ -9694,4 +9694,398 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get aiAashiyanaQ3 => 'કયા રંગો ઘરમાં શાંતિ લાવે છે?';
+
+  @override
+  String get circYourCircles => 'તમારાં મંડળો';
+
+  @override
+  String get circKindParivaar => 'પરિવાર';
+
+  @override
+  String get circKindMandali => 'મંડળી';
+
+  @override
+  String get circKindCircle => 'સર્કલ';
+
+  @override
+  String get circKindParivaarHint => 'પરિવાર માટે';
+
+  @override
+  String get circKindMandaliHint => 'મિત્રો, સત્સંગ કે સમાજ માટે';
+
+  @override
+  String get circKindCircleHint => 'ઓફિસ કે બીજા કશા માટે';
+
+  @override
+  String get circCardEmpty => 'પરિવાર અને મિત્રો સાથે તુલસી ઉછેરો, અને જુઓ તારા પથ સૌથી ઝડપી કોણ ઉકેલે છે.';
+
+  @override
+  String get circCardStart => 'મંડળી શરૂ કરો';
+
+  @override
+  String get circCardSee => 'બોર્ડ જુઓ';
+
+  @override
+  String circCardLeader(String name, String points) {
+    return 'આ અઠવાડિયે ${name} ${points} પોઇન્ટ સાથે આગળ';
+  }
+
+  @override
+  String circCardQuiet(String name) {
+    return '${name}માં નવું અઠવાડિયું. કોણ આગળ રહેશે?';
+  }
+
+  @override
+  String get circInvite => 'આમંત્રણ આપો';
+
+  @override
+  String get circNewCircle => 'નવી મંડળી';
+
+  @override
+  String get circJoinWithCode => 'કોડથી જોડાઓ';
+
+  @override
+  String get circToday => 'આજનો તારા પથ';
+
+  @override
+  String get circWeek => 'આ અઠવાડિયું';
+
+  @override
+  String get circTodayRule => 'આજે સૌથી ઝડપી જીતે. દરેક સંકેતે 10 સેકંડ ઉમેરાય.';
+
+  @override
+  String get circWeekRule => 'સોમવારથી રવિવાર. રોજ આવવું સૌથી વધુ ગણાય.';
+
+  @override
+  String circYou(String name) {
+    return '${name} (તમે)';
+  }
+
+  @override
+  String circTimeDetail(String time) {
+    return '${time} · કોઈ સંકેત નહીં';
+  }
+
+  @override
+  String circTimeHints(String time, String hints) {
+    return '${time} + ${hints} સંકેત';
+  }
+
+  @override
+  String get circTimeUnit => 'સમય';
+
+  @override
+  String circWeekDetail(String played, String purna) {
+    return '7માંથી ${played} દિવસ રમ્યા · ${purna} પૂર્ણ દિવસ';
+  }
+
+  @override
+  String get circPointsUnit => 'પોઇન્ટ';
+
+  @override
+  String get circYetToPlay => 'આજે રમવાનું બાકી';
+
+  @override
+  String get circNudge => 'યાદ અપાવો';
+
+  @override
+  String get circNudged => 'યાદ અપાવ્યું';
+
+  @override
+  String get circNobodyYet => 'આજનો તારા પથ હજી કોઈએ રમ્યો નથી.';
+
+  @override
+  String get circPlayNow => 'આજનો કોયડો રમો';
+
+  @override
+  String get circHowDecided => 'બોર્ડ કેવી રીતે નક્કી થાય';
+
+  @override
+  String get circRulesTodayTitle => 'આજનો તારા પથ';
+
+  @override
+  String get circRulesTodayBody => 'સૌથી ઝડપી જીતે. દરેક સંકેતે 10 સેકંડ ઉમેરાય. ટાઈ થાય તો પહેલાં પૂરું કરનાર આગળ.';
+
+  @override
+  String get circRulesTodayNote => 'ફક્ત આજનો કોયડો ગણાય, અને સાચવેલો સમય બદલી શકાતો નથી.';
+
+  @override
+  String get circRulesWeekTitle => 'આ અઠવાડિયું · સોમવારથી રવિવાર';
+
+  @override
+  String get circRulesWeekBody => 'રોજ આવવાના પોઇન્ટ, જેથી દરેક ઉંમર જીતી શકે.';
+
+  @override
+  String get circRuleFinish => 'દિવસનો તારા પથ પૂરો કરો';
+
+  @override
+  String get circRulePurna => 'તુલસી આંગણમાં પૂર્ણ દિવસ (ત્રણેય કામ)';
+
+  @override
+  String get circRulePodium => 'તે દિવસે મંડળીમાં સૌથી ઝડપી (પહેલો / બીજો / ત્રીજો, 3 કે વધુ રમે ત્યારે)';
+
+  @override
+  String get circRuleAllWeek => 'સાતેય દિવસ રમ્યા';
+
+  @override
+  String get circRulesTie => 'શ્રેષ્ઠ દિવસ: 20 પોઇન્ટ. ટાઈ થાય તો વધુ પૂર્ણ દિવસ, પછી ઓછો કુલ સમય.';
+
+  @override
+  String get circRulesSpeedTitle => 'ઝડપના પોઇન્ટ આટલા ઓછા કેમ';
+
+  @override
+  String get circRulesSpeedBody => 'જે રોજ આવે છે તે ક્યારેક રમતા સૌથી ઝડપી ખેલાડીથી આગળ રહે છે. દરેક ઉંમર જીતી શકે.';
+
+  @override
+  String get circSeesTitle => 'તમારી મંડળી શું જુએ છે';
+
+  @override
+  String get circSeesBody => 'તમારું નામ, તમારો છોડ અને સળંગ દિવસો, તમારો સમય અને પોઇન્ટ. તમારો જન્મ સમય, સ્થળ કે કુંડળી ક્યારેય નહીં, સિવાય કે તમે કોઈ એક સાથે કુંડળી મેળવવાનું પસંદ કરો.';
+
+  @override
+  String get circHideMe => 'મને લીડરબોર્ડથી છુપાવો';
+
+  @override
+  String get circWhatCalled => 'આને શું કહેવું?';
+
+  @override
+  String get circNameLabel => 'મંડળીનું નામ';
+
+  @override
+  String get circMyNameLabel => 'આ મંડળીમાં તમારું નામ';
+
+  @override
+  String get circCreate => 'બનાવો અને આમંત્રણ આપો';
+
+  @override
+  String circInviteMessage(String kind, String name, String code, String link) {
+    return 'RV Astro Vastu પર અમારા ${kind} "${name}"માં જોડાઓ. સાથે મળીને તુલસી ઉછેરીએ અને જોઈએ તારા પથ સૌથી ઝડપી કોણ ઉકેલે છે! કોડ: ${code}\n${link}';
+  }
+
+  @override
+  String get circInviteNote => '50 લોકો સુધી. તમે ગમે ત્યારે કોઈને પણ દૂર કરી શકો.';
+
+  @override
+  String circCodeIs(String code) {
+    return 'આમંત્રણ કોડ: ${code}';
+  }
+
+  @override
+  String get circCopyCode => 'કોડ કૉપિ કરો';
+
+  @override
+  String get circCodeCopied => 'કોડ કૉપિ થયો';
+
+  @override
+  String get circJoinTitle => 'મંડળીમાં જોડાઓ';
+
+  @override
+  String get circCodeLabel => 'આમંત્રણ કોડ';
+
+  @override
+  String get circJoin => 'જોડાઓ';
+
+  @override
+  String get circJoinShared => 'શેર થાય: તમારું નામ, છોડ, સળંગ દિવસો, સમય અને પોઇન્ટ. શેર ન થાય: તમારી જન્મ વિગતો અને કુંડળી.';
+
+  @override
+  String get circNoSuchCircle => 'આ કોડની કોઈ મંડળી નથી. તપાસીને ફરી પ્રયાસ કરો.';
+
+  @override
+  String get circFull => 'આ મંડળી ભરાઈ ગઈ છે (50 લોકો).';
+
+  @override
+  String get circTooMany => 'તમે પહેલેથી 20 મંડળીઓમાં છો. બીજીમાં જોડાવા એક છોડો.';
+
+  @override
+  String get circFailed => 'એ થયું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.';
+
+  @override
+  String get circRetry => 'ફરી પ્રયાસ કરો';
+
+  @override
+  String circJoined(String name) {
+    return 'તમે ${name}માં જોડાયા';
+  }
+
+  @override
+  String get circNeedAccount => 'મંડળીઓ માટે મફત ખાતું જોઈએ, જેથી પરિવાર તમને કોઈ પણ ફોન પર શોધી શકે.';
+
+  @override
+  String get circSignIn => 'સાઇન ઇન કરો કે ખાતું બનાવો';
+
+  @override
+  String get circMembers => 'સભ્યો';
+
+  @override
+  String get circRemove => 'દૂર કરો';
+
+  @override
+  String get circLeave => 'મંડળી છોડો';
+
+  @override
+  String get circClose => 'મંડળી બંધ કરો';
+
+  @override
+  String circLeaveConfirm(String name) {
+    return '${name} છોડવી છે?';
+  }
+
+  @override
+  String circCloseConfirm(String name) {
+    return '${name} બધા માટે બંધ કરવી છે?';
+  }
+
+  @override
+  String get circCancel => 'રદ કરો';
+
+  @override
+  String circVisitAngan(String name) {
+    return '${name}નું તુલસી આંગણ';
+  }
+
+  @override
+  String get circDaysSadhana => 'સાધનાના દિવસ';
+
+  @override
+  String get circActsToday => 'આજનાં કામ';
+
+  @override
+  String get circYourBlessings => 'તમારા આશીર્વાદ';
+
+  @override
+  String circBless(String name) {
+    return '${name}ને આશીર્વાદ મોકલો';
+  }
+
+  @override
+  String get circBlessed => 'આજે આશીર્વાદ આપ્યા';
+
+  @override
+  String get circBlessNote => 'દરેક મિત્રને દિવસે એક આશીર્વાદ. તમે તેમનાં કામ તેમની જગ્યાએ કરી શકતા નથી.';
+
+  @override
+  String circBlessSent(String name) {
+    return 'આશીર્વાદ મોકલ્યા. ${name} તેને તેમના તુલસી આંગણમાં જોશે.';
+  }
+
+  @override
+  String circNoAngan(String name) {
+    return '${name}એ હજી તુલસી વાવી નથી.';
+  }
+
+  @override
+  String circBlessedYou(String names) {
+    return '${names}એ આજે તમને આશીર્વાદ મોકલ્યા';
+  }
+
+  @override
+  String circNudgedYou(String names) {
+    return '${names}એ યાદ અપાવ્યું: આજનો તારા પથ રાહ જુએ છે';
+  }
+
+  @override
+  String get circCompare => 'કુંડળી મેળવો';
+
+  @override
+  String circCompareAsk(String name) {
+    return '${name}ને કુંડળી મેળવવા કહો';
+  }
+
+  @override
+  String get circCompareNote => 'ફક્ત તમારી ચંદ્ર રાશિ અને નક્ષત્ર શેર થાય છે, જન્મ સમય કે સ્થળ ક્યારેય નહીં.';
+
+  @override
+  String circCompareWaiting(String name) {
+    return '${name}ની હા ની રાહ છે.';
+  }
+
+  @override
+  String circCompareAsked(String name) {
+    return '${name} તમારી સાથે કુંડળી મેળવવા માંગે છે.';
+  }
+
+  @override
+  String get circCompareYes => 'મેળવો';
+
+  @override
+  String get circMatchTitle => 'મિત્રતાનો મેળ';
+
+  @override
+  String circMatchScore(String score) {
+    return '${score} / 10';
+  }
+
+  @override
+  String get circMatchHigh => 'સ્વાભાવિક મિત્રો';
+
+  @override
+  String get circMatchGood => 'સ્થિર અને કાળજી રાખનારા';
+
+  @override
+  String get circMatchMixed => 'અલગ, અને એ જ મદદ કરે છે';
+
+  @override
+  String get circMatchLow => 'ધીરજ માંગે છે';
+
+  @override
+  String get circMe => 'તમે';
+
+  @override
+  String circMoonSign(String sign) {
+    return '${sign} ચંદ્ર';
+  }
+
+  @override
+  String get circSigns1 => 'એક જ ચંદ્ર રાશિ: તમે વાતો એકસરખી અનુભવો છો અને એકબીજાને ઝડપથી સમજો છો.';
+
+  @override
+  String get circSigns2 => 'પાસપાસેની ચંદ્ર રાશિઓ: તમે જીવનને થોડું અલગ જુઓ છો, જેથી સંબંધ રસપ્રદ રહે છે.';
+
+  @override
+  String get circSigns3 => 'ચંદ્ર રાશિઓ ત્રીજા અને અગિયારમા: તમે એકબીજાની યોજનાઓને પ્રોત્સાહન આપો છો.';
+
+  @override
+  String get circSigns4 => 'ચંદ્ર રાશિઓ ચોથા અને દસમા: એક આરામ આપે છે, બીજો જોશ. બંનેનો આદર કરો.';
+
+  @override
+  String get circSigns5 => 'ચંદ્ર રાશિઓ પાંચમા અને નવમા: હૂંફાળો, સહજ સંબંધ જે તમારું શ્રેષ્ઠ બહાર લાવે છે.';
+
+  @override
+  String get circSigns6 => 'ચંદ્ર રાશિઓ છઠ્ઠા અને આઠમા: સૌથી અઘરી જોડી. ધીરજ અને સ્પષ્ટ વાત ઘણી મદદ કરે છે.';
+
+  @override
+  String get circSigns7 => 'સામસામેની ચંદ્ર રાશિઓ: વચ્ચે મળો ત્યારે તમે એકબીજાને પૂરા કરો છો.';
+
+  @override
+  String get circTaraGood => 'તમારાં નક્ષત્રો એકબીજાને સાથ આપે છે (તારા બળ).';
+
+  @override
+  String get circTaraMixed => 'તમારાં નક્ષત્રો એકબીજા માટે તટસ્થ છે (તારા બળ).';
+
+  @override
+  String get circTaraTesting => 'તમારાં નક્ષત્રો ક્યારેક એકબીજાની કસોટી કરે છે (તારા બળ): એકબીજાને જગ્યા આપો.';
+
+  @override
+  String get circMatchBasis => 'તમારી ચંદ્ર રાશિઓ અને નક્ષત્રો વચ્ચેના તારા બળ પરથી.';
+
+  @override
+  String get circAskShagun => 'શગુન જીને અમારા વિશે પૂછો';
+
+  @override
+  String circShagunQuestion(String mine, String theirs) {
+    return 'મારો ચંદ્ર ${mine}માં છે અને મારા મિત્રનો ચંદ્ર ${theirs}માં છે. અમારું કેવું બને છે, અને અમે એકબીજાને કેવી રીતે સાથ આપીએ?';
+  }
+
+  @override
+  String get circMarriageHint => 'લગ્નનું વિચારો છો? પૂરું કુંડળી મિલન વાપરો.';
+
+  @override
+  String get circStopSharing => 'મારી કુંડળી શેર કરવાનું બંધ કરો';
+
+  @override
+  String get circNeedChart => 'કુંડળી મેળવવા તમારી જન્મ વિગતો ઉમેરો.';
+
+  @override
+  String get circSeeCircle => 'તમારી મંડળીના સમય જુઓ';
 }

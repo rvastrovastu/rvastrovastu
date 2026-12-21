@@ -21,6 +21,7 @@ import '../../reminders/domain/entities/reminder_settings.dart';
 import '../../reminders/presentation/providers/reminder_providers.dart';
 import '../data/angan_widget_sync.dart';
 import '../domain/angan.dart';
+import '../../circles/presentation/circles_providers.dart';
 import 'angan_help.dart';
 import 'angan_labels.dart';
 import 'angan_providers.dart';
@@ -324,6 +325,7 @@ class _AnganBody extends ConsumerWidget {
               ),
           ],
         ),
+        const _BlessingsNote(),
         _NudgeCard(
           angan: angan,
           today: today,
@@ -1327,6 +1329,40 @@ class _NudgeCard extends ConsumerWidget {
               ],
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Blessings circle friends sent today, as golden words over the angan.
+class _BlessingsNote extends ConsumerWidget {
+  const _BlessingsNote();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final names = {
+      for (final n in ref.watch(circleNotesProvider).value ?? const [])
+        if (n.blessing) n.fromName,
+    };
+    if (names.isEmpty) return const SizedBox.shrink();
+    return Container(
+      key: const ValueKey('anganBlessings'),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.volunteer_activism_rounded,
+            color: AppColors.primaryLight,
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Text(l10n.circBlessedYou(names.join(', ')))),
         ],
       ),
     );

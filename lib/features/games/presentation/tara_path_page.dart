@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart' show EagerGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/theme/app_colors.dart';
@@ -333,6 +334,13 @@ class _Result extends StatelessWidget {
               ),
               icon: const Icon(Icons.share_rounded, size: 18),
               label: Text(l10n.taraShare),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('taraCircle'),
+              onPressed: () => context.push('/circles'),
+              icon: const Icon(Icons.leaderboard_rounded, size: 18),
+              label: Text(l10n.circSeeCircle),
             ),
             const SizedBox(height: 12),
             Text(

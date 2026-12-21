@@ -11,6 +11,7 @@ import '../../../daily_loop/presentation/widgets/family_avatar_row.dart';
 import '../../../daily_loop/presentation/widgets/night_check_in_card.dart';
 import '../../../daily_loop/presentation/widgets/ritual_tiles.dart';
 import '../../../angan/presentation/angan_card.dart';
+import '../../../circles/presentation/circles_card.dart';
 import '../../../horoscope/presentation/widgets/life_area_tiles.dart';
 import '../../../pandit/presentation/widgets/pandit_links.dart';
 import '../../../reminders/presentation/widgets/reminder_prompt_card.dart';
@@ -90,6 +91,8 @@ class HomePage extends ConsumerWidget {
                     ),
                     // Tulsi Angan: the plant and today's three acts (Tara Path is one).
                     const AnganCard(),
+                    // Family and friends: who leads this week.
+                    const CirclesCard(),
                     // A pooja booked for this week, when there is one.
                     const PanditTodayCard(),
                     // What is coming: festival, dasha, year, week, Vastu.

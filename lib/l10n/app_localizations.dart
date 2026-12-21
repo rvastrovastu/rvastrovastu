@@ -12781,6 +12781,470 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **"Which colours bring peace to my home?"**
   String get aiAashiyanaQ3;
+
+  /// In en, this message translates to:
+  /// **"Your circles"**
+  String get circYourCircles;
+
+  /// In en, this message translates to:
+  /// **"Parivaar"**
+  String get circKindParivaar;
+
+  /// In en, this message translates to:
+  /// **"Mandali"**
+  String get circKindMandali;
+
+  /// In en, this message translates to:
+  /// **"Circle"**
+  String get circKindCircle;
+
+  /// In en, this message translates to:
+  /// **"For family"**
+  String get circKindParivaarHint;
+
+  /// In en, this message translates to:
+  /// **"For friends, satsang or community"**
+  String get circKindMandaliHint;
+
+  /// In en, this message translates to:
+  /// **"For office or anything else"**
+  String get circKindCircleHint;
+
+  /// In en, this message translates to:
+  /// **"Grow your Tulsi together with family and friends, and see who solves Tara Path fastest."**
+  String get circCardEmpty;
+
+  /// In en, this message translates to:
+  /// **"Start a circle"**
+  String get circCardStart;
+
+  /// In en, this message translates to:
+  /// **"See boards"**
+  String get circCardSee;
+
+  /// In en, this message translates to:
+  /// **"{name} leads this week with {points} points"**
+  String circCardLeader(String name, String points);
+
+  /// In en, this message translates to:
+  /// **"A new week in {name}. Who will lead?"**
+  String circCardQuiet(String name);
+
+  /// In en, this message translates to:
+  /// **"Invite"**
+  String get circInvite;
+
+  /// In en, this message translates to:
+  /// **"New circle"**
+  String get circNewCircle;
+
+  /// In en, this message translates to:
+  /// **"Join with a code"**
+  String get circJoinWithCode;
+
+  /// In en, this message translates to:
+  /// **"Today's Tara Path"**
+  String get circToday;
+
+  /// In en, this message translates to:
+  /// **"This week"**
+  String get circWeek;
+
+  /// In en, this message translates to:
+  /// **"Fastest finish wins today. Each hint adds 10 seconds."**
+  String get circTodayRule;
+
+  /// In en, this message translates to:
+  /// **"Monday to Sunday. Showing up every day counts most."**
+  String get circWeekRule;
+
+  /// In en, this message translates to:
+  /// **"{name} (you)"**
+  String circYou(String name);
+
+  /// In en, this message translates to:
+  /// **"{time} · no hints"**
+  String circTimeDetail(String time);
+
+  /// In en, this message translates to:
+  /// **"{time} + {hints} hints"**
+  String circTimeHints(String time, String hints);
+
+  /// In en, this message translates to:
+  /// **"time"**
+  String get circTimeUnit;
+
+  /// In en, this message translates to:
+  /// **"Played {played} of 7 · {purna} Purna days"**
+  String circWeekDetail(String played, String purna);
+
+  /// In en, this message translates to:
+  /// **"points"**
+  String get circPointsUnit;
+
+  /// In en, this message translates to:
+  /// **"Yet to play today"**
+  String get circYetToPlay;
+
+  /// In en, this message translates to:
+  /// **"Nudge"**
+  String get circNudge;
+
+  /// In en, this message translates to:
+  /// **"Nudged"**
+  String get circNudged;
+
+  /// In en, this message translates to:
+  /// **"No one has played today's Tara Path yet."**
+  String get circNobodyYet;
+
+  /// In en, this message translates to:
+  /// **"Play today's puzzle"**
+  String get circPlayNow;
+
+  /// In en, this message translates to:
+  /// **"How the board is decided"**
+  String get circHowDecided;
+
+  /// In en, this message translates to:
+  /// **"TODAY'S TARA PATH"**
+  String get circRulesTodayTitle;
+
+  /// In en, this message translates to:
+  /// **"Fastest finish wins. Each hint adds 10 seconds. A tie goes to whoever finished first."**
+  String get circRulesTodayBody;
+
+  /// In en, this message translates to:
+  /// **"Only today's puzzle counts, and a saved time can't be changed."**
+  String get circRulesTodayNote;
+
+  /// In en, this message translates to:
+  /// **"THIS WEEK · MONDAY TO SUNDAY"**
+  String get circRulesWeekTitle;
+
+  /// In en, this message translates to:
+  /// **"Points for showing up, so every age can win."**
+  String get circRulesWeekBody;
+
+  /// In en, this message translates to:
+  /// **"Finish the day's Tara Path"**
+  String get circRuleFinish;
+
+  /// In en, this message translates to:
+  /// **"Purna day in Tulsi Angan (all 3 acts)"**
+  String get circRulePurna;
+
+  /// In en, this message translates to:
+  /// **"Fastest in your circle that day (1st / 2nd / 3rd, when 3 or more play)"**
+  String get circRulePodium;
+
+  /// In en, this message translates to:
+  /// **"Played all 7 days"**
+  String get circRuleAllWeek;
+
+  /// In en, this message translates to:
+  /// **"Best possible day: 20 points. A tie goes to more Purna days, then the lower total time."**
+  String get circRulesTie;
+
+  /// In en, this message translates to:
+  /// **"WHY SPEED IS WORTH SO LITTLE"**
+  String get circRulesSpeedTitle;
+
+  /// In en, this message translates to:
+  /// **"Someone who shows up every day beats the fastest player who plays now and then. Every age can win."**
+  String get circRulesSpeedBody;
+
+  /// In en, this message translates to:
+  /// **"WHAT YOUR CIRCLE SEES"**
+  String get circSeesTitle;
+
+  /// In en, this message translates to:
+  /// **"Your name, your plant and streak, your times and points. Never your birth time, place or chart, unless you choose to compare charts with one person."**
+  String get circSeesBody;
+
+  /// In en, this message translates to:
+  /// **"Hide me from leaderboards"**
+  String get circHideMe;
+
+  /// In en, this message translates to:
+  /// **"What should it be called?"**
+  String get circWhatCalled;
+
+  /// In en, this message translates to:
+  /// **"Circle name"**
+  String get circNameLabel;
+
+  /// In en, this message translates to:
+  /// **"Your name in this circle"**
+  String get circMyNameLabel;
+
+  /// In en, this message translates to:
+  /// **"Create and invite"**
+  String get circCreate;
+
+  /// In en, this message translates to:
+  /// **"Join our {kind} \"{name}\" on RV Astro Vastu. Let's grow our Tulsi together and see who solves Tara Path fastest! Code: {code}\n{link}"**
+  String circInviteMessage(String kind, String name, String code, String link);
+
+  /// In en, this message translates to:
+  /// **"Up to 50 people. You can remove anyone, any time."**
+  String get circInviteNote;
+
+  /// In en, this message translates to:
+  /// **"Invite code: {code}"**
+  String circCodeIs(String code);
+
+  /// In en, this message translates to:
+  /// **"Copy code"**
+  String get circCopyCode;
+
+  /// In en, this message translates to:
+  /// **"Code copied"**
+  String get circCodeCopied;
+
+  /// In en, this message translates to:
+  /// **"Join a circle"**
+  String get circJoinTitle;
+
+  /// In en, this message translates to:
+  /// **"Invite code"**
+  String get circCodeLabel;
+
+  /// In en, this message translates to:
+  /// **"Join"**
+  String get circJoin;
+
+  /// In en, this message translates to:
+  /// **"Shared: your name, plant, streak, times and points. Not shared: your birth details and chart."**
+  String get circJoinShared;
+
+  /// In en, this message translates to:
+  /// **"No circle has that code. Check it and try again."**
+  String get circNoSuchCircle;
+
+  /// In en, this message translates to:
+  /// **"This circle is full (50 people)."**
+  String get circFull;
+
+  /// In en, this message translates to:
+  /// **"You're in 20 circles already. Leave one to join another."**
+  String get circTooMany;
+
+  /// In en, this message translates to:
+  /// **"That didn't work. Please try again."**
+  String get circFailed;
+
+  /// In en, this message translates to:
+  /// **"Try again"**
+  String get circRetry;
+
+  /// In en, this message translates to:
+  /// **"You've joined {name}"**
+  String circJoined(String name);
+
+  /// In en, this message translates to:
+  /// **"Circles need a free account, so your family can find you on any phone."**
+  String get circNeedAccount;
+
+  /// In en, this message translates to:
+  /// **"Sign in or create account"**
+  String get circSignIn;
+
+  /// In en, this message translates to:
+  /// **"Members"**
+  String get circMembers;
+
+  /// In en, this message translates to:
+  /// **"Remove"**
+  String get circRemove;
+
+  /// In en, this message translates to:
+  /// **"Leave circle"**
+  String get circLeave;
+
+  /// In en, this message translates to:
+  /// **"Close circle"**
+  String get circClose;
+
+  /// In en, this message translates to:
+  /// **"Leave {name}?"**
+  String circLeaveConfirm(String name);
+
+  /// In en, this message translates to:
+  /// **"Close {name} for everyone?"**
+  String circCloseConfirm(String name);
+
+  /// In en, this message translates to:
+  /// **"Cancel"**
+  String get circCancel;
+
+  /// In en, this message translates to:
+  /// **"{name}'s Tulsi Angan"**
+  String circVisitAngan(String name);
+
+  /// In en, this message translates to:
+  /// **"days of sadhana"**
+  String get circDaysSadhana;
+
+  /// In en, this message translates to:
+  /// **"acts today"**
+  String get circActsToday;
+
+  /// In en, this message translates to:
+  /// **"your blessings"**
+  String get circYourBlessings;
+
+  /// In en, this message translates to:
+  /// **"Send {name} a blessing"**
+  String circBless(String name);
+
+  /// In en, this message translates to:
+  /// **"Blessed today"**
+  String get circBlessed;
+
+  /// In en, this message translates to:
+  /// **"One blessing per friend per day. You can't do their acts for them."**
+  String get circBlessNote;
+
+  /// In en, this message translates to:
+  /// **"Blessing sent. {name} will see it in their Tulsi Angan."**
+  String circBlessSent(String name);
+
+  /// In en, this message translates to:
+  /// **"{name} hasn't planted a Tulsi yet."**
+  String circNoAngan(String name);
+
+  /// In en, this message translates to:
+  /// **"{names} sent you a blessing today"**
+  String circBlessedYou(String names);
+
+  /// In en, this message translates to:
+  /// **"{names} nudged you: today's Tara Path is waiting"**
+  String circNudgedYou(String names);
+
+  /// In en, this message translates to:
+  /// **"Compare charts"**
+  String get circCompare;
+
+  /// In en, this message translates to:
+  /// **"Ask {name} to compare charts"**
+  String circCompareAsk(String name);
+
+  /// In en, this message translates to:
+  /// **"Only your Moon signs and nakshatras are shared, never birth time or place."**
+  String get circCompareNote;
+
+  /// In en, this message translates to:
+  /// **"Waiting for {name} to say yes."**
+  String circCompareWaiting(String name);
+
+  /// In en, this message translates to:
+  /// **"{name} wants to compare charts with you."**
+  String circCompareAsked(String name);
+
+  /// In en, this message translates to:
+  /// **"Compare"**
+  String get circCompareYes;
+
+  /// In en, this message translates to:
+  /// **"FRIENDSHIP MATCH"**
+  String get circMatchTitle;
+
+  /// In en, this message translates to:
+  /// **"{score} / 10"**
+  String circMatchScore(String score);
+
+  /// In en, this message translates to:
+  /// **"Natural friends"**
+  String get circMatchHigh;
+
+  /// In en, this message translates to:
+  /// **"Steady and caring"**
+  String get circMatchGood;
+
+  /// In en, this message translates to:
+  /// **"Different, and that helps"**
+  String get circMatchMixed;
+
+  /// In en, this message translates to:
+  /// **"Takes patience"**
+  String get circMatchLow;
+
+  /// In en, this message translates to:
+  /// **"You"**
+  String get circMe;
+
+  /// In en, this message translates to:
+  /// **"{sign} Moon"**
+  String circMoonSign(String sign);
+
+  /// In en, this message translates to:
+  /// **"Same Moon sign: you feel things the same way and understand each other quickly."**
+  String get circSigns1;
+
+  /// In en, this message translates to:
+  /// **"Neighbouring Moon signs: you see life a little differently, which keeps things interesting."**
+  String get circSigns2;
+
+  /// In en, this message translates to:
+  /// **"Moon signs 3rd and 11th apart: you encourage each other's plans."**
+  String get circSigns3;
+
+  /// In en, this message translates to:
+  /// **"Moon signs 4th and 10th apart: one brings comfort, the other drive. Respect both."**
+  String get circSigns4;
+
+  /// In en, this message translates to:
+  /// **"Moon signs 5th and 9th apart: a warm, easy bond that brings out your best."**
+  String get circSigns5;
+
+  /// In en, this message translates to:
+  /// **"Moon signs 6th and 8th apart: the hardest pairing. Patience and clear words help a lot."**
+  String get circSigns6;
+
+  /// In en, this message translates to:
+  /// **"Opposite Moon signs: you complete each other, when you meet in the middle."**
+  String get circSigns7;
+
+  /// In en, this message translates to:
+  /// **"Your nakshatras support each other (Tara Bala)."**
+  String get circTaraGood;
+
+  /// In en, this message translates to:
+  /// **"Your nakshatras are neutral to each other (Tara Bala)."**
+  String get circTaraMixed;
+
+  /// In en, this message translates to:
+  /// **"Your nakshatras test each other at times (Tara Bala): give each other space."**
+  String get circTaraTesting;
+
+  /// In en, this message translates to:
+  /// **"From your Moon signs and Tara Bala between your nakshatras."**
+  String get circMatchBasis;
+
+  /// In en, this message translates to:
+  /// **"Ask Shagun Ji about us"**
+  String get circAskShagun;
+
+  /// In en, this message translates to:
+  /// **"My Moon is in {mine} and my friend's Moon is in {theirs}. How do we get along, and how can we support each other?"**
+  String circShagunQuestion(String mine, String theirs);
+
+  /// In en, this message translates to:
+  /// **"Thinking of marriage? Use full Kundli Milan."**
+  String get circMarriageHint;
+
+  /// In en, this message translates to:
+  /// **"Stop sharing my chart"**
+  String get circStopSharing;
+
+  /// In en, this message translates to:
+  /// **"Add your birth details to compare charts."**
+  String get circNeedChart;
+
+  /// In en, this message translates to:
+  /// **"See your circle's times"**
+  String get circSeeCircle;
 }
 
 class _AppLocalizationsDelegate

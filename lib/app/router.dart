@@ -19,6 +19,9 @@ import '../features/numerology/presentation/numerology_page.dart';
 import '../features/reminders/presentation/pages/reminder_settings_page.dart';
 import '../features/ai_astrologer/presentation/ai_chat_page.dart';
 import '../features/ai_astrologer/presentation/ai_guides_page.dart';
+import '../features/circles/presentation/circle_sheets.dart';
+import '../features/circles/presentation/circles_page.dart';
+import '../features/circles/presentation/friend_page.dart';
 import '../features/baby_names/baby_names_page.dart';
 import '../features/strength/strength_page.dart';
 import '../features/varshphal/varshphal_page.dart';
@@ -326,6 +329,31 @@ class AppRouter {
       GoRoute(
         path: '/guides',
         builder: (context, state) => const AiGuidesPage(),
+      ),
+      GoRoute(
+        path: '/circles',
+        builder: (context, state) => const CirclesPage(),
+      ),
+      GoRoute(
+        path: '/circles/rules',
+        builder: (context, state) => const CircleRulesPage(),
+      ),
+      GoRoute(
+        path: '/circles/friend/:id',
+        builder: (context, state) => FriendPage(
+          userId: state.pathParameters['id']!,
+          name: state.uri.queryParameters['name'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/join',
+        builder: (context, state) => const JoinCirclePage(),
+      ),
+      GoRoute(
+        // The invite link: rvastrovastu.com/app/#/join/CODE
+        path: '/join/:code',
+        builder: (context, state) =>
+            JoinCirclePage(code: state.pathParameters['code']),
       ),
       GoRoute(
         path: '/week-ahead',
