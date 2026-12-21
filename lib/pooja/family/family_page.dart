@@ -36,7 +36,8 @@ class FamilyPage extends ConsumerWidget {
         children: [
           if (showMembers) ..._members(context, t, theme, members),
           _Header(
-            title: t.dates,
+            // The app bar already says "Family dates" without members.
+            title: showMembers ? t.dates : t.familyDatesHint,
             action: t.addDate,
             onAction: () => context.push('/family/date'),
           ),
