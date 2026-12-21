@@ -9640,7 +9640,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get aiDisha => 'দিশা';
+  String get aiDisha => 'দিশা জি';
 
   @override
   String get aiDishaFocus => 'কেরিয়ার, কুষ্ঠি ও দশা';
@@ -9658,7 +9658,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get aiDishaQ3 => 'এই বছর টাকা আর সঞ্চয়ের জন্য কেমন?';
 
   @override
-  String get aiShagun => 'শগুন';
+  String get aiShagun => 'শগুন জি';
 
   @override
   String get aiShagunFocus => 'বিয়ে, প্রেম ও পরিবার';
@@ -9676,7 +9676,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get aiShagunQ3 => 'আমি পরিবারে আরও শান্তি কীভাবে আনব?';
 
   @override
-  String get aiAashiyana => 'আশিয়ানা';
+  String get aiAashiyana => 'আশিয়ানা জি';
 
   @override
   String get aiAashiyanaFocus => 'বাস্তু ও বাড়ি';

@@ -9730,7 +9730,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiDisha => 'Disha';
+  String get aiDisha => 'Disha Ji';
 
   @override
   String get aiDishaFocus => 'Career, kundli & dasha';
@@ -9748,7 +9748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiDishaQ3 => 'How is this year for money and savings?';
 
   @override
-  String get aiShagun => 'Shagun';
+  String get aiShagun => 'Shagun Ji';
 
   @override
   String get aiShagunFocus => 'Marriage, love & family';
@@ -9766,7 +9766,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiShagunQ3 => 'How can I bring more peace to my family?';
 
   @override
-  String get aiAashiyana => 'Aashiyana';
+  String get aiAashiyana => 'Aashiyana Ji';
 
   @override
   String get aiAashiyanaFocus => 'Vastu & home';

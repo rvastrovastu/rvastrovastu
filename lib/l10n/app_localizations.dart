@@ -12711,7 +12711,7 @@ abstract class AppLocalizations {
   String aiGuideThinking(String name);
 
   /// In en, this message translates to:
-  /// **"Disha"**
+  /// **"Disha Ji"**
   String get aiDisha;
 
   /// In en, this message translates to:
@@ -12735,7 +12735,7 @@ abstract class AppLocalizations {
   String get aiDishaQ3;
 
   /// In en, this message translates to:
-  /// **"Shagun"**
+  /// **"Shagun Ji"**
   String get aiShagun;
 
   /// In en, this message translates to:
@@ -12759,7 +12759,7 @@ abstract class AppLocalizations {
   String get aiShagunQ3;
 
   /// In en, this message translates to:
-  /// **"Aashiyana"**
+  /// **"Aashiyana Ji"**
   String get aiAashiyana;
 
   /// In en, this message translates to:

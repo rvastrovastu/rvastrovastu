@@ -9674,11 +9674,11 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String aiGuideThinking(String name) {
-    return '${name} तुमची कुंडली वाचत आहे…';
+    return '${name} तुमची कुंडली वाचत आहेत…';
   }
 
   @override
-  String get aiDisha => 'दिशा';
+  String get aiDisha => 'दिशा जी';
 
   @override
   String get aiDishaFocus => 'करिअर, कुंडली आणि दशा';
@@ -9696,7 +9696,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get aiDishaQ3 => 'हे वर्ष पैसा आणि बचतीसाठी कसे आहे?';
 
   @override
-  String get aiShagun => 'शगुन';
+  String get aiShagun => 'शगुन जी';
 
   @override
   String get aiShagunFocus => 'विवाह, प्रेम आणि कुटुंब';
@@ -9714,7 +9714,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get aiShagunQ3 => 'मी माझ्या कुटुंबात अधिक शांती कशी आणू?';
 
   @override
-  String get aiAashiyana => 'आशियाना';
+  String get aiAashiyana => 'आशियाना जी';
 
   @override
   String get aiAashiyanaFocus => 'वास्तू आणि घर';

@@ -9784,7 +9784,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get aiDisha => 'திஷா';
+  String get aiDisha => 'திஷா ஜி';
 
   @override
   String get aiDishaFocus => 'தொழில், ஜாதகம், தசை';
@@ -9802,7 +9802,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get aiDishaQ3 => 'இந்த ஆண்டு பணம் மற்றும் சேமிப்புக்கு எப்படி?';
 
   @override
-  String get aiShagun => 'ஷகுன்';
+  String get aiShagun => 'ஷகுன் ஜி';
 
   @override
   String get aiShagunFocus => 'திருமணம், காதல், குடும்பம்';
@@ -9820,7 +9820,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get aiShagunQ3 => 'என் குடும்பத்தில் இன்னும் அமைதியை எப்படிக் கொண்டுவருவது?';
 
   @override
-  String get aiAashiyana => 'ஆஷியானா';
+  String get aiAashiyana => 'ஆஷியானா ஜி';
 
   @override
   String get aiAashiyanaFocus => 'வாஸ்து மற்றும் வீடு';

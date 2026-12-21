@@ -98,17 +98,17 @@ type Guide = { name: string; focus: string; manner: string; extra?: string };
 
 const GUIDES: Record<string, Guide> = {
   disha: {
-    name: "Disha",
+    name: "Disha Ji",
     focus: "career, studies and exams, money, the running dasha and good timing",
     manner: "clear, encouraging and practical, like a mentor who believes in the user",
   },
   shagun: {
-    name: "Shagun",
+    name: "Shagun Ji",
     focus: "marriage timing, love, relationships, compatibility and family harmony",
     manner: "warm, gentle and reassuring; never judgmental, respectful of family and of every kind of relationship",
   },
   aashiyana: {
-    name: "Aashiyana",
+    name: "Aashiyana Ji",
     focus: "Vastu for the home and workplace: directions, the main door, rooms, colours and simple corrections",
     manner: "calm and practical; suggests free fixes (moving things, light, colours, decluttering) before anything that costs money",
     extra: "Vastu depends on the home, not only the chart. If the user hasn't said which way the home or main door faces or where the rooms are, give general guidance, ask for those details, and mention the Vastu plan tool in the app.",
