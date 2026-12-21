@@ -392,14 +392,33 @@ const _gold = _Mat(
   true,
 );
 
-String _diya(double x, double y, bool lit, [double sc = 1]) {
+/// A clay diya. The [main] one, on the rangoli, sits on a dark brass plate
+/// so it stands apart from the bright powder, and lit it throws a bigger,
+/// warmer glow and a taller flame: lighting it must read at a glance.
+String _diya(
+  double x,
+  double y,
+  bool lit, [
+  double sc = 1,
+  bool main = false,
+]) {
   final s = StringBuffer('<g transform="translate($x $y) scale($sc)">');
-  s.write(
-    '<ellipse cx="0" cy="11" rx="22" ry="4" fill="#000" opacity=".45" filter="url(#b2)"/>',
-  );
+  if (main) {
+    s.write(
+      '<ellipse cx="2" cy="9" rx="33" ry="8.5" fill="#000" opacity=".5" filter="url(#b2)"/>'
+      '<ellipse cx="2" cy="7" rx="31" ry="7.5" fill="#6b4a1c"/>'
+      '<ellipse cx="2" cy="6.2" rx="27" ry="5.8" fill="#2b1a0b"/>',
+    );
+  } else {
+    s.write(
+      '<ellipse cx="0" cy="11" rx="22" ry="4" fill="#000" opacity=".45" filter="url(#b2)"/>',
+    );
+  }
   if (lit) {
     s.write(
-      '<circle cx="22" cy="-16" r="52" fill="url(#glow)"/><circle cx="22" cy="-16" r="10" fill="#ffd98a" opacity=".7" filter="url(#b4)"/>',
+      main
+          ? '<circle cx="22" cy="-18" r="84" fill="url(#glow)"/><circle cx="22" cy="-18" r="40" fill="url(#glow)"/><circle cx="22" cy="-18" r="13" fill="#ffd98a" opacity=".85" filter="url(#b4)"/>'
+          : '<circle cx="22" cy="-16" r="52" fill="url(#glow)"/><circle cx="22" cy="-16" r="10" fill="#ffd98a" opacity=".7" filter="url(#b4)"/>',
     );
   }
   s.write('<path d="M14 -4 Q 26 -9 28 -5 Q 24 0 15 0Z" fill="url(#clay)"/>');
@@ -420,7 +439,7 @@ String _diya(double x, double y, bool lit, [double sc = 1]) {
   );
   if (lit) {
     s.write(
-      '<g transform="translate(22.5 -10)"><ellipse cx="0" cy="0" rx="2.4" ry="1.6" fill="#6aa0ff" opacity=".6"/><path class="flame" d="M0 1 C 6 -4 4.5 -14 0 -23 C -4.5 -14 -6 -4 0 1Z" fill="url(#flame)"/><path class="flame" d="M0 0 C 2.6 -3 2 -8 0 -12 C -2 -8 -2.6 -3 0 0Z" fill="#fffbe8"/></g>',
+      '<g transform="translate(22.5 -10)${main ? ' scale(1.45)' : ''}"><ellipse cx="0" cy="0" rx="2.4" ry="1.6" fill="#6aa0ff" opacity=".6"/><path class="flame" d="M0 1 C 6 -4 4.5 -14 0 -23 C -4.5 -14 -6 -4 0 1Z" fill="url(#flame)"/><path class="flame" d="M0 0 C 2.6 -3 2 -8 0 -12 C -2 -8 -2.6 -3 0 0Z" fill="#fffbe8"/></g>',
     );
   }
   s.write('</g>');
@@ -666,7 +685,13 @@ String anganSceneSvg(AnganSceneInput i) {
 
   // Rangoli
   final lr = dec.contains('lotusRangoli');
-  s.write('<g transform="translate(180 410) scale(1 .4)">');
+  // At night the rangoli rests in shadow until the diya lights it, so the
+  // diya's light is what you notice; by day it shows a little softer than
+  // full so the diya still stands out.
+  final rangoliOpacity = lit ? 1.0 : (morning ? .8 : .45);
+  s.write(
+    '<g opacity="$rangoliOpacity"><g transform="translate(180 410) scale(1 .4)">',
+  );
   for (var k = 0; k < 40; k++) {
     final a = k / 40 * math.pi * 2;
     s.write(
@@ -693,7 +718,13 @@ String anganSceneSvg(AnganSceneInput i) {
       '<path d="M0 -9 C 6 -15 5 -24 0 -30 C -5 -24 -6 -15 0 -9Z" transform="rotate(${k * 45})" fill="#fff8ea"/>',
     );
   }
-  s.write('<circle r="8" fill="#f7c52a"/><circle r="3.5" fill="$col"/></g>');
+  s.write('<circle r="8" fill="#f7c52a"/><circle r="3.5" fill="$col"/></g></g>');
+  if (lit) {
+    // The diya's light spilling over the floor and rangoli.
+    s.write(
+      '<ellipse cx="186" cy="402" rx="128" ry="42" fill="url(#glow)" opacity=".85"/>',
+    );
+  }
 
   // Purna and golden halos (behind the plant)
   final done = i.purnaToday;
@@ -827,7 +858,7 @@ String anganSceneSvg(AnganSceneInput i) {
       s.write(_diya(x, 424, lit || !morning, .62));
     }
   }
-  s.write(_diya(168, 398, lit));
+  s.write(_diya(168, 398, lit, 1, true));
   // Visitor
   final v = i.visitor;
   if (v != null) {
