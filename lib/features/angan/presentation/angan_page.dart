@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
@@ -41,11 +42,42 @@ class AnganPage extends ConsumerStatefulWidget {
 class _AnganPageState extends ConsumerState<AnganPage> {
   bool _drops = false;
   Timer? _dropsTimer;
+  final _scroll = ScrollController();
+  String? _caption;
+  Timer? _captionTimer;
+  final _hold = ValueNotifier<double>(0);
 
   @override
   void dispose() {
     _dropsTimer?.cancel();
+    _captionTimer?.cancel();
+    _scroll.dispose();
+    _hold.dispose();
     super.dispose();
+  }
+
+  /// Every act plays on the scene, so bring the whole scene back in view.
+  void _toTop() {
+    if (!_scroll.hasClients || _scroll.offset <= 0) return;
+    final calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (calm) {
+      _scroll.jumpTo(0);
+    } else {
+      _scroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  /// A short line on the scene itself, where the act just happened.
+  void _say(String text) {
+    _captionTimer?.cancel();
+    setState(() => _caption = text);
+    _captionTimer = Timer(const Duration(milliseconds: 3800), () {
+      if (mounted) setState(() => _caption = null);
+    });
   }
 
   void _showDrops() {
@@ -77,25 +109,30 @@ class _AnganPageState extends ConsumerState<AnganPage> {
     final today = ref.read(loopTodayProvider);
     final sky =
         ref.read(anganSkyProvider(today)).value ?? approximateSky(today);
+    _toTop();
     final watered = await showAnganLine(context, ref, sky);
     if (watered != true || !mounted) return;
+    _toTop();
     final result = await ref.read(anganProvider.notifier).act(AnganAct.read);
     if (!mounted) return;
     _showDrops();
     final name = _plantName(context, ref.read(anganProvider).value);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).anganActReadDone(name))),
-    );
+    _say(AppLocalizations.of(context).anganActReadDone(name));
+    // Let the pour play before any milestone or prasad covers the scene.
+    await Future<void>.delayed(const Duration(milliseconds: 1800));
+    if (!mounted) return;
     await _afterAct(result);
   }
 
   Future<void> _diya() async {
     HapticFeedback.mediumImpact();
+    _toTop();
     final result = await ref.read(anganProvider.notifier).act(AnganAct.diya);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).anganActDiyaDone)),
-    );
+    _hold.value = 0;
+    _say(AppLocalizations.of(context).anganActDiyaDone);
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    if (!mounted) return;
     await _afterAct(result);
   }
 
@@ -110,6 +147,10 @@ class _AnganPageState extends ConsumerState<AnganPage> {
     final today = ref.read(loopTodayProvider);
     if (after == null || before.did(today, AnganAct.puzzle)) return;
     if (!after.did(today, AnganAct.puzzle)) return;
+    _toTop();
+    _say(AppLocalizations.of(context).anganActPuzzleDone);
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    if (!mounted) return;
     final milestone =
         !before.anyActOn(today) && anganMilestones.contains(after.sadhana)
         ? after.sadhana
@@ -157,6 +198,9 @@ class _AnganPageState extends ConsumerState<AnganPage> {
           : _AnganBody(
               angan: angan,
               drops: _drops,
+              scroll: _scroll,
+              caption: _caption,
+              hold: _hold,
               onRead: _read,
               onDiya: _diya,
               onPuzzle: _puzzle,
@@ -176,6 +220,9 @@ String _plantName(BuildContext context, AnganState? s) {
 class _AnganBody extends ConsumerWidget {
   final AnganState angan;
   final bool drops;
+  final ScrollController scroll;
+  final String? caption;
+  final ValueNotifier<double> hold;
   final VoidCallback onRead;
   final VoidCallback onDiya;
   final VoidCallback onPuzzle;
@@ -184,6 +231,9 @@ class _AnganBody extends ConsumerWidget {
   const _AnganBody({
     required this.angan,
     required this.drops,
+    required this.scroll,
+    required this.caption,
+    required this.hold,
     required this.onRead,
     required this.onDiya,
     required this.onPuzzle,
@@ -227,182 +277,202 @@ class _AnganBody extends ConsumerWidget {
     final purnaReady = prasadReady(angan, today, PrasadKind.purna);
     final festival = sky.festival;
 
-    return ListView(
-      padding: EdgeInsets.fromLTRB(
-        12,
-        4,
-        12,
-        28 + MediaQuery.paddingOf(context).bottom,
-      ),
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(6, 4, 6, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
+    final scene = _SceneView(
+      svg: svg,
+      plantName: plantName,
+      title: title,
+      countLabel: '$done/3',
+      morning: morning,
+      caption: caption,
+      hold: hold,
+      banner: away
+          ? _WelcomeBanner(
+              text: l10n.anganWelcomeBanner(plantName),
+              action: l10n.anganOpenGift,
+              onTap: () => onOpenPrasad(PrasadKind.welcome),
+            )
+          : null,
+    );
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        // The scene keeps its own shape (360 by 440) and stays pinned: it
+        // shrinks to a band as the page scrolls, cropped from the top, so
+        // the plant's base and the diya are always in view.
+        final width = box.maxWidth - 24;
+        final full = width * 440 / 360;
+        final maxH = math.min(full, box.maxHeight * 0.52);
+        final minH = math.min(maxH, 170.0);
+        return CustomScrollView(
+          controller: scroll,
+          slivers: [
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: _SceneHeader(
+                minH: minH + 8,
+                maxH: maxH + 8,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: DecoratedBox(
+                      position: DecorationPosition.foreground,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.outline),
+                        borderRadius: BorderRadius.circular(22),
                       ),
+                      child: scene,
                     ),
-                    Text(
-                      '$date · ${l10n.anganPlantName(angan.plant)} · ${l10n.anganDayOf(angan.sadhana)}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _Pill(
-                icon: morning ? Icons.wb_twilight_rounded : Icons.nightlight_round,
-                label: morning ? l10n.anganMorning : l10n.anganEvening,
-              ),
-            ],
-          ),
-        ),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.outline),
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: AspectRatio(
-              aspectRatio: 360 / 440,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  SvgLiteView(
-                    key: const ValueKey('anganScene'),
-                    svg: svg,
-                    semanticLabel: plantName,
                   ),
-                  if (away)
-                    Positioned(
-                      left: 10,
-                      right: 10,
-                      top: 10,
-                      child: _WelcomeBanner(
-                        text: l10n.anganWelcomeBanner(plantName),
-                        action: l10n.anganOpenGift,
-                        onTap: () => onOpenPrasad(PrasadKind.welcome),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            _Chip(
-              text: localizedTithi(l10n, tithiNames[sky.tithiIndex]),
-              icon: Icons.brightness_3_rounded,
-            ),
-            _Chip(
-              text: l10n.nakshatraName(nakshatraKey(sky.nakshatra)),
-              icon: Icons.star_rounded,
-            ),
-            _Chip(
-              text: l10n.anganLucky(
-                l10n.anganColour(luckyColourOf(today).name),
-              ),
-              icon: Icons.palette_rounded,
-            ),
-            if (festival != null)
-              _Chip(
-                text: l10n.anganFestival(festival.name),
-                icon: Icons.auto_awesome_rounded,
-                highlight: true,
-              ),
-          ],
-        ),
-        const _BlessingsNote(),
-        _NudgeCard(
-          angan: angan,
-          today: today,
-          morning: morning,
-          name: plantName,
-          prasadWaiting: purnaReady,
-        ),
-        _Section(
-          title: l10n.anganActsTitle,
-          trailing: '$done/3',
-          child: Column(
-            children: [
-              _ActRow(
-                key: const ValueKey('anganActRead'),
-                icon: Icons.menu_book_rounded,
-                title: l10n.anganActRead,
-                subtitle: l10n.anganActReadSub(plantName),
-                doneText: l10n.anganActReadDone(plantName),
-                done: angan.did(today, AnganAct.read),
-                button: l10n.anganRead,
-                onTap: onRead,
-              ),
-              _ActRow(
-                key: const ValueKey('anganActDiya'),
-                icon: Icons.local_fire_department_rounded,
-                title: l10n.anganActDiya,
-                subtitle: l10n.anganActDiyaSub,
-                doneText: l10n.anganActDiyaDone,
-                done: angan.did(today, AnganAct.diya),
-                button: l10n.anganHold,
-                hold: true,
-                onTap: onDiya,
-              ),
-              _ActRow(
-                key: const ValueKey('anganActPuzzle'),
-                icon: Icons.auto_awesome_rounded,
-                title: l10n.anganActPuzzle,
-                subtitle: l10n.anganActPuzzleSub,
-                doneText: l10n.anganActPuzzleDone,
-                done: angan.did(today, AnganAct.puzzle),
-                button: l10n.anganPlay,
-                onTap: onPuzzle,
-              ),
-              const SizedBox(height: 6),
-              Container(
-                padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
-                decoration: BoxDecoration(
-                  color: AppColors.background.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Row(
-                  children: [
-                    for (final f in [AnganAct.read, AnganAct.diya, AnganAct.puzzle])
-                      _Dot(on: angan.did(today, f)),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        !angan.purnaOn(today)
-                            ? l10n.anganPurnaTodo
-                            : purnaReady
-                            ? l10n.anganPurnaReady
-                            : l10n.anganPurnaOpened,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                    if (purnaReady)
-                      FilledButton.tonal(
-                        key: const ValueKey('anganOpenPrasad'),
-                        onPressed: () => onOpenPrasad(PrasadKind.purna),
-                        child: Text(l10n.anganOpenBox),
-                      ),
-                  ],
                 ),
               ),
-            ],
-          ),
-        ),
+            ),
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                12,
+                6,
+                12,
+                28 + MediaQuery.paddingOf(context).bottom,
+              ),
+              sliver: SliverList.list(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.anganActsTitle,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '$done/3',
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _ActTile(
+                            key: const ValueKey('anganActRead'),
+                            icon: Icons.menu_book_rounded,
+                            title: l10n.anganActRead,
+                            action: l10n.anganRead,
+                            done: angan.did(today, AnganAct.read),
+                            onTap: onRead,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _ActTile(
+                            key: const ValueKey('anganActDiya'),
+                            icon: Icons.local_fire_department_rounded,
+                            title: l10n.anganActDiya,
+                            action: l10n.anganHold,
+                            done: angan.did(today, AnganAct.diya),
+                            hold: hold,
+                            onTap: onDiya,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _ActTile(
+                            key: const ValueKey('anganActPuzzle'),
+                            icon: Icons.auto_awesome_rounded,
+                            title: l10n.anganActPuzzle,
+                            action: l10n.anganPlay,
+                            done: angan.did(today, AnganAct.puzzle),
+                            onTap: onPuzzle,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: AppColors.outline),
+                    ),
+                    child: Row(
+                      children: [
+                        for (final f in [
+                          AnganAct.read,
+                          AnganAct.diya,
+                          AnganAct.puzzle,
+                        ])
+                          _Dot(on: angan.did(today, f)),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            !angan.purnaOn(today)
+                                ? l10n.anganPurnaTodo
+                                : purnaReady
+                                ? l10n.anganPurnaReady
+                                : l10n.anganPurnaOpened,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                        if (purnaReady)
+                          FilledButton.tonal(
+                            key: const ValueKey('anganOpenPrasad'),
+                            onPressed: () => onOpenPrasad(PrasadKind.purna),
+                            child: Text(l10n.anganOpenBox),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      _Chip(
+                        text:
+                            '$date · ${l10n.anganPlantName(angan.plant)} · ${l10n.anganDayOf(angan.sadhana)}',
+                        icon: Icons.event_rounded,
+                      ),
+                      _Chip(
+                        text: localizedTithi(l10n, tithiNames[sky.tithiIndex]),
+                        icon: Icons.brightness_3_rounded,
+                      ),
+                      _Chip(
+                        text: l10n.nakshatraName(nakshatraKey(sky.nakshatra)),
+                        icon: Icons.star_rounded,
+                      ),
+                      _Chip(
+                        text: l10n.anganLucky(
+                          l10n.anganColour(luckyColourOf(today).name),
+                        ),
+                        icon: Icons.palette_rounded,
+                      ),
+                      if (festival != null)
+                        _Chip(
+                          text: l10n.anganFestival(festival.name),
+                          icon: Icons.auto_awesome_rounded,
+                          highlight: true,
+                        ),
+                    ],
+                  ),
+                  const _BlessingsNote(),
+                  _NudgeCard(
+                    angan: angan,
+                    today: today,
+                    morning: morning,
+                    name: plantName,
+                    prasadWaiting: purnaReady,
+                  ),
         _TomorrowCard(
           sign: tomorrowSign(
             sadhana: angan.sadhana,
@@ -420,31 +490,206 @@ class _AnganBody extends ConsumerWidget {
           icon: const Icon(Icons.home_rounded, size: 18),
           label: Text(l10n.anganChangeHome),
         ),
-      ],
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
-class _Pill extends StatelessWidget {
+/// Keeps the scene pinned at the top, between [minH] and [maxH] tall.
+class _SceneHeader extends SliverPersistentHeaderDelegate {
+  final double minH;
+  final double maxH;
+  final Widget child;
+
+  _SceneHeader({required this.minH, required this.maxH, required this.child});
+
+  @override
+  double get minExtent => minH;
+
+  @override
+  double get maxExtent => maxH;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlaps) =>
+      ColoredBox(color: AppColors.background, child: child);
+
+  @override
+  bool shouldRebuild(_SceneHeader old) => true;
+}
+
+/// The angan picture, cropped from the top to fit its box, with the day's
+/// count, the diya's glow while it is held, and a line about the act just
+/// done, all on the picture.
+class _SceneView extends StatelessWidget {
+  final String svg;
+  final String plantName;
+  final String title;
+  final String countLabel;
+  final bool morning;
+  final String? caption;
+  final ValueNotifier<double> hold;
+  final Widget? banner;
+
+  const _SceneView({
+    required this.svg,
+    required this.plantName,
+    required this.title,
+    required this.countLabel,
+    required this.morning,
+    required this.caption,
+    required this.hold,
+    this.banner,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final full = w * 440 / 360;
+        final cut = full - box.maxHeight; // cropped off the top
+        // The main diya's flame, in scene units (see angan_scene.dart).
+        final diya = Offset(190 / 360 * w, 380 / 440 * full - cut);
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            OverflowBox(
+              alignment: Alignment.bottomCenter,
+              minHeight: full,
+              maxHeight: full,
+              child: SizedBox(
+                width: w,
+                height: full,
+                child: SvgLiteView(
+                  key: const ValueKey('anganScene'),
+                  svg: svg,
+                  semanticLabel: plantName,
+                ),
+              ),
+            ),
+            // While the diya is held, its light grows on the picture.
+            ValueListenableBuilder<double>(
+              valueListenable: hold,
+              builder: (context, v, _) => v <= 0
+                  ? const SizedBox.shrink()
+                  : Positioned(
+                      left: diya.dx - 70,
+                      top: diya.dy - 70,
+                      width: 140,
+                      height: 140,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(
+                              colors: [
+                                const Color(0xFFFFC760).withValues(alpha: .85 * v),
+                                const Color(0xFFFF9A3A).withValues(alpha: .25 * v),
+                                const Color(0x00FF9A3A),
+                              ],
+                              stops: const [0, .45, 1],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
+            Positioned(
+              left: 10,
+              right: 10,
+              top: 10,
+              child:
+                  banner ??
+                  Row(
+                    children: [
+                      Flexible(
+                        child: _ScenePill(
+                          icon: morning
+                              ? Icons.wb_twilight_rounded
+                              : Icons.nightlight_round,
+                          text: title,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      _ScenePill(
+                        icon: Icons.check_circle_rounded,
+                        text: countLabel,
+                        strong: true,
+                      ),
+                    ],
+                  ),
+            ),
+            if (caption != null)
+              Positioned(
+                left: 12,
+                right: 12,
+                bottom: 12,
+                child: Semantics(
+                  liveRegion: true,
+                  child: Container(
+                    key: const ValueKey('anganSceneCaption'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.background.withValues(alpha: .86),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: AppColors.primary),
+                    ),
+                    child: Text(
+                      caption!,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ScenePill extends StatelessWidget {
   final IconData icon;
-  final String label;
-  const _Pill({required this.icon, required this.label});
+  final String text;
+  final bool strong;
+  const _ScenePill({required this.icon, required this.text, this.strong = false});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.background.withValues(alpha: .72),
         borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: AppColors.outline),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 15, color: AppColors.primary),
-          const SizedBox(width: 6),
-          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          Icon(icon, size: 14, color: AppColors.primary),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                fontWeight: strong ? FontWeight.w800 : FontWeight.w600,
+                color: strong ? AppColors.primaryLight : null,
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -573,81 +818,110 @@ class _Section extends StatelessWidget {
   }
 }
 
-class _ActRow extends StatelessWidget {
+/// One of the day's three acts, as a tile under the scene. The diya's tile
+/// is pressed and held; its progress also lights the scene ([hold]).
+class _ActTile extends StatelessWidget {
   final IconData icon;
   final String title;
-  final String subtitle;
-  final String doneText;
+  final String action;
   final bool done;
-  final String button;
-  final bool hold;
+  final ValueNotifier<double>? hold;
   final VoidCallback onTap;
 
-  const _ActRow({
+  const _ActTile({
     super.key,
     required this.icon,
     required this.title,
-    required this.subtitle,
-    required this.doneText,
+    required this.action,
     required this.done,
-    required this.button,
     required this.onTap,
-    this.hold = false,
+    this.hold,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
+    Widget face(double progress) => Container(
+      constraints: const BoxConstraints(minHeight: 108),
+      padding: const EdgeInsets.fromLTRB(8, 12, 8, 12),
+      decoration: BoxDecoration(
+        color: done
+            ? AppColors.success.withValues(alpha: 0.14)
+            : AppColors.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: done
+              ? AppColors.success.withValues(alpha: 0.6)
+              : AppColors.outline,
+        ),
+      ),
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: done
-                  ? AppColors.success.withValues(alpha: 0.18)
-                  : AppColors.background.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              done ? Icons.check_rounded : icon,
-              color: done ? AppColors.success : AppColors.primary,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Icon(
+                done ? Icons.check_circle_rounded : icon,
+                size: 26,
+                color: done ? AppColors.success : AppColors.primary,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  height: 1.2,
                 ),
-                Text(
-                  done ? doneText : subtitle,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                done ? l10n.anganDone : action,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: done ? AppColors.success : AppColors.primaryLight,
+                  fontWeight: FontWeight.w700,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          if (done)
-            OutlinedButton(
-              onPressed: null,
-              child: Text(l10n.anganDone),
-            )
-          else if (hold)
-            HoldToLightButton(label: button, onDone: onTap)
-          else
-            FilledButton(onPressed: onTap, child: Text(button)),
+          if (progress > 0)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: -12,
+              child: FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: progress.clamp(0.0, 1.0),
+                child: Container(height: 4, color: AppColors.primary),
+              ),
+            ),
         ],
+      ),
+    );
+
+    if (done) {
+      return Semantics(label: '$title, ${l10n.anganDone}', child: face(0));
+    }
+    if (hold != null) {
+      return HoldToLightButton(
+        label: title,
+        onDone: onTap,
+        progress: hold,
+        builder: (context, p) => face(p),
+      );
+    }
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Semantics(button: true, label: title, child: face(0)),
       ),
     );
   }
@@ -658,10 +932,18 @@ class HoldToLightButton extends StatefulWidget {
   final String label;
   final VoidCallback onDone;
 
+  /// Reports how far the hold has got (0 to 1), e.g. to light the scene.
+  final ValueNotifier<double>? progress;
+
+  /// Draws the button from the hold's progress; a pill by default.
+  final Widget Function(BuildContext context, double progress)? builder;
+
   const HoldToLightButton({
     super.key,
     required this.label,
     required this.onDone,
+    this.progress,
+    this.builder,
   });
 
   @override
@@ -673,8 +955,15 @@ class _HoldToLightButtonState extends State<HoldToLightButton>
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
-  )..addStatusListener(_status);
+  )
+    ..addStatusListener(_status)
+    ..addListener(_report);
   bool _fired = false;
+
+  void _report() {
+    final p = widget.progress;
+    if (p != null && !_fired) p.value = _c.value;
+  }
 
   void _status(AnimationStatus s) {
     if (s == AnimationStatus.completed && !_fired) {
@@ -711,7 +1000,12 @@ class _HoldToLightButtonState extends State<HoldToLightButton>
         },
         child: AnimatedBuilder(
           animation: _c,
-          builder: (context, _) => ClipRRect(
+          builder: (context, _) => widget.builder != null
+              ? KeyedSubtree(
+                  key: const ValueKey('anganHoldDiya'),
+                  child: widget.builder!(context, _c.value),
+                )
+              : ClipRRect(
             borderRadius: BorderRadius.circular(99),
             child: Container(
               key: const ValueKey('anganHoldDiya'),

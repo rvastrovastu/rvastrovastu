@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rv_astro_vastu/core/svg_lite/svg_lite.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rv_astro_vastu/features/angan/data/angan_repository.dart';
@@ -132,18 +133,17 @@ void main() {
     AnganState state() => container.read(anganProvider).value!;
 
     // 1. Read today's line and water the plant.
-    await tester.tap(
-      find.descendant(
-        of: find.byKey(const ValueKey('anganActRead')),
-        matching: find.byType(FilledButton),
-      ),
-    );
+    await tester.tap(find.byKey(const ValueKey('anganActRead')));
     await settle(tester);
     expect(find.byKey(const ValueKey('anganLineText')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('anganWater')));
     await settle(tester);
     expect(state().did(day, AnganAct.read), isTrue);
     expect(state().sadhana, 1);
+    // The act shows on the scene itself, which stays in view.
+    expect(find.byKey(const ValueKey('anganSceneCaption')), findsOneWidget);
+    expect(find.byKey(const ValueKey('anganScene')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
 
     // 2. Press and hold to light the diya; the ritual tile's diya is lit too.
     ScaffoldMessenger.of(
@@ -189,6 +189,25 @@ void main() {
     expect(find.byKey(const ValueKey('anganOpenPrasad')), findsNothing);
     expect(find.text('All three done today. See you tomorrow!'), findsOneWidget);
     expect(find.byKey(const ValueKey('anganBackHome')), findsOneWidget);
+    // Let the watering and the scene's message finish.
+    await tester.pump(const Duration(seconds: 6));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the scene stays pinned while the page scrolls', (tester) async {
+    await pump(
+      tester,
+      const AnganState(setup: true, plant: 'tulsi', focus: ['family']),
+    );
+    final scene = find.byKey(const ValueKey('anganScene'));
+    final before = tester.getRect(find.byType(SvgLiteView).first);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await settle(tester);
+    expect(scene, findsOneWidget);
+    final after = tester.getRect(find.byType(SvgLiteView).first);
+    // Still on screen (cropped from the top), never scrolled away.
+    expect(after.bottom, greaterThan(150));
+    expect(after.bottom, lessThanOrEqualTo(before.bottom));
     expect(tester.takeException(), isNull);
   });
 
