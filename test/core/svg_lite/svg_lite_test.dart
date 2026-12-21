@@ -110,6 +110,18 @@ void main() {
       }
     });
 
+    test('watering pours from a lota: stream, drops, ripples, glints', () {
+      final svg = anganSceneSvg(_input());
+      for (final kind in ['lota', 'stream', 'drop', 'ripple', 'glint']) {
+        expect(svg, contains('class="$kind"'), reason: kind);
+      }
+      // A plant that has grown tall still keeps the lota inside the picture.
+      expect(anganSceneSvg(_input(growth: 120)), contains('class="lota"'));
+      final scene = SvgScene.compile(svg);
+      expect(scene.hasDrops, isTrue);
+      scene.dispose();
+    });
+
     test('growth and milestones change the picture', () {
       final small = anganSceneSvg(_input(growth: 1));
       final big = anganSceneSvg(_input(growth: 60));

@@ -5,7 +5,9 @@
 /// object-bounding-box units; clip paths; blur and drop-shadow filters.
 /// A few classes animate gently: `sway` (the plant, kept in its place
 /// between the layers), and `flame`, `twinkle`, `twinkle2`, `ff`, `bird`,
-/// `visitor` and `drop`, which are drawn on top of the scene.
+/// `visitor` and `drop`, which are drawn on top of the scene. Watering is a
+/// one-shot set (`lota`, `stream`, `drop`, `ripple`, `glint`), timed from
+/// the moment the scene that holds them first shows.
 ///
 /// The scene is compiled once into pictures, rasterized once per size, and
 /// each animation frame only moves small pieces, so it stays cheap.
@@ -396,7 +398,17 @@ const _overlayKinds = {
   'bird',
   'visitor',
   'drop',
+  'lota',
+  'stream',
+  'ripple',
+  'glint',
 };
+
+/// The watering pieces: drawn only while their one-shot runs.
+const _wateringKinds = {'drop', 'lota', 'stream', 'ripple', 'glint'};
+
+/// How long the watering runs, in seconds.
+const wateringSeconds = 3.2;
 
 String? _animKind(SvgNode n) {
   final cls = n['class'];
@@ -444,7 +456,7 @@ class SvgScene {
   bool get isAnimated => sways.isNotEmpty || overlays.isNotEmpty;
 
   /// Whether a one-shot animation (watering drops) is part of the scene.
-  bool get hasDrops => overlays.any((o) => o.kind == 'drop');
+  bool get hasDrops => overlays.any((o) => _wateringKinds.contains(o.kind));
 
   factory SvgScene.compile(String source) => _Compiler(parseSvg(source)).run();
 
@@ -1128,12 +1140,47 @@ void _paintScene(
       }
       case 'visitor':
         dy = -4 * _wave(t, 2.4);
+      // Watering: the lota tips in, pours a stream onto the plant, drops
+      // and ripples follow, and the leaves glisten after.
+      case 'lota': {
+        final age = dropsAge ?? 99;
+        if (age < 0 || age > wateringSeconds) continue;
+        alpha = math.min(1.0, age / .25) *
+            math.min(1.0, (wateringSeconds - age) / .4);
+        final tilt = math.min(1.0, math.max(0.0, (age - .15) / .45)) *
+            math.min(1.0, math.max(0.0, (2.75 - age) / .35));
+        rot = -42 * tilt * math.pi / 180;
+        dy = -6 * (1 - tilt);
+      }
+      case 'stream': {
+        final age = dropsAge ?? 99;
+        if (age < .55 || age > 2.5) continue;
+        alpha = math.min(1.0, (age - .55) / .15) *
+            math.min(1.0, (2.5 - age) / .25);
+        pivot = Offset(b.center.dx, b.top);
+        sx = 1 + 0.12 * math.sin(age * 22);
+      }
       case 'drop': {
-        final age = (dropsAge ?? 99) - o.delay;
-        if (age < 0 || age > 1.1) continue;
-        final p = age / 1.1;
-        dy = -120 * (1 - p * p);
-        alpha = p < .3 ? p / .3 : (1 - p) / .7;
+        final age = (dropsAge ?? 99) - .6 - o.delay;
+        if (age < 0 || age > 1.9) continue;
+        final p = (age % .7) / .7;
+        dy = -34 * (1 - p) + 6 * p;
+        dx = (o.delay * 37 % 1 - .5) * 10 * p;
+        alpha = (p < .2 ? p / .2 : (1 - p) / .8) *
+            math.min(1.0, (1.9 - age) / .3);
+      }
+      case 'ripple': {
+        final age = (dropsAge ?? 99) - .8 - o.delay;
+        if (age < 0 || age > 2.0) continue;
+        final p = (age % 1.0) / 1.0;
+        sx = sy = .35 + 1.1 * p;
+        alpha = (1 - p) * math.min(1.0, (2.0 - age) / .3);
+      }
+      case 'glint': {
+        final age = (dropsAge ?? 99) - 1.4 - o.delay;
+        if (age < 0 || age > wateringSeconds + 1.6) continue;
+        alpha = _wave(age, 1.2) * math.min(1.0, (wateringSeconds + 1.6 - age) / .6);
+        sx = sy = .6 + .6 * alpha;
       }
     }
     if (alpha <= 0.01) continue;

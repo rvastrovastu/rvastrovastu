@@ -895,14 +895,63 @@ String anganSceneSvg(AnganSceneInput i) {
       );
     }
   }
-  if (i.drops) {
-    for (var k = 0; k < 9; k++) {
-      s.write(
-        '<circle class="drop" style="animation-delay:${(k * .07).toStringAsFixed(2)}s" cx="${160 + k * 5}" cy="${f1(baseY - plant.h * .6 + (k % 3) * 8)}" r="2.4" fill="#cdeeff"/>',
-      );
-    }
-  }
+  if (i.drops) s.write(_watering(baseY, plant.h));
   s.write('<rect width="360" height="440" fill="url(#vig)"/></svg>');
+  return s.toString();
+}
+
+/// Offering today's line as water: a brass lota above the plant tips and
+/// pours a stream onto it; drops splash down the leaves, ripples spread on
+/// the soil and the leaves glisten after. Big and bright enough to read on
+/// a phone at a glance. Timed by the scene view (see svg_lite.dart).
+String _watering(double baseY, double plantH) {
+  final top = baseY - plantH;
+  final lx = 214.0, ly = math.max(70.0, top - 26);
+  // Where the lip ends up once tipped (42 degrees about the lota's middle).
+  final sx = lx - 21, sy = ly + 6;
+  final ex = 184.0, ey = baseY - 4;
+  final s = StringBuffer();
+  // Stream: a soft outer band with a bright core, tapering as it falls.
+  s.write(
+    '<g class="stream">'
+    '<path d="M${f1(sx - 3)} ${f1(sy)} Q ${f1(sx - 10)} ${f1((sy + ey) / 2)} ${f1(ex - 3)} ${f1(ey)} L${f1(ex + 3)} ${f1(ey)} Q ${f1(sx - 2)} ${f1((sy + ey) / 2)} ${f1(sx + 3)} ${f1(sy)}Z" fill="#8fd3ff" opacity=".75"/>'
+    '<path d="M${f1(sx - .8)} ${f1(sy)} Q ${f1(sx - 7)} ${f1((sy + ey) / 2)} ${f1(ex - .8)} ${f1(ey)} L${f1(ex + .8)} ${f1(ey)} Q ${f1(sx - 4)} ${f1((sy + ey) / 2)} ${f1(sx + .8)} ${f1(sy)}Z" fill="#f2fbff"/>'
+    '</g>',
+  );
+  // The lota, upright; the view tips it.
+  s.write(
+    '<g class="lota">'
+    '<ellipse cx="$lx" cy="${f1(ly + 15)}" rx="17" ry="15" fill="#c98f2c"/>'
+    '<ellipse cx="${f1(lx - 5)}" cy="${f1(ly + 10)}" rx="6" ry="8" fill="#ffe39a" opacity=".55"/>'
+    '<rect x="${f1(lx - 8)}" y="${f1(ly - 6)}" width="16" height="9" fill="#a8741f"/>'
+    '<ellipse cx="$lx" cy="${f1(ly - 7)}" rx="14" ry="4" fill="#f2c66a"/>'
+    '<ellipse cx="$lx" cy="${f1(ly - 7)}" rx="10.5" ry="2.6" fill="#5fb6ea"/>'
+    '<path d="M${f1(lx - 14)} ${f1(ly - 8)} q -4 -1 -5 2 q 3 1 6 0z" fill="#f2c66a"/>'
+    '<path d="M${f1(lx - 14)} ${f1(ly + 22)} q 14 6 28 0" stroke="#7a5410" stroke-width="1.4" fill="none" opacity=".6"/>'
+    '</g>',
+  );
+  // Drops running off the leaves.
+  for (var k = 0; k < 10; k++) {
+    final x = 164 + (k * 37 % 34);
+    final y = top + plantH * (.25 + (k * 13 % 50) / 100);
+    s.write(
+      '<path class="drop" style="animation-delay:${(k * .09).toStringAsFixed(2)}s" d="M$x ${f1(y - 6)} c 2.6 3.6 4 5.6 4 7 a 4 4 0 0 1 -8 0 c 0 -1.4 1.4 -3.4 4 -7z" fill="#bfe9ff" stroke="#ffffff" stroke-width=".6"/>',
+    );
+  }
+  // Ripples where the water lands.
+  for (var k = 0; k < 3; k++) {
+    s.write(
+      '<ellipse class="ripple" style="animation-delay:${(k * .33).toStringAsFixed(2)}s" cx="$ex" cy="${f1(ey + 1)}" rx="18" ry="4" fill="none" stroke="#cdeeff" stroke-width="1.6"/>',
+    );
+  }
+  // Leaves glisten after.
+  for (var k = 0; k < 6; k++) {
+    final x = 162 + (k * 29 % 38);
+    final y = top + plantH * (.15 + (k * 17 % 60) / 100);
+    s.write(
+      '<path class="glint" style="animation-delay:${(k * .2).toStringAsFixed(1)}s" d="M$x ${f1(y - 5)} L${f1(x + 1.2)} ${f1(y - 1.2)} L${f1(x + 5)} ${f1(y)} L${f1(x + 1.2)} ${f1(y + 1.2)} L$x ${f1(y + 5)} L${f1(x - 1.2)} ${f1(y + 1.2)} L${f1(x - 5)} ${f1(y)} L${f1(x - 1.2)} ${f1(y - 1.2)}Z" fill="#ffffff"/>',
+    );
+  }
   return s.toString();
 }
 

@@ -51,7 +51,7 @@ class _AnganPageState extends ConsumerState<AnganPage> {
   void _showDrops() {
     _dropsTimer?.cancel();
     setState(() => _drops = true);
-    _dropsTimer = Timer(const Duration(milliseconds: 2400), () {
+    _dropsTimer = Timer(Duration(milliseconds: (wateringSeconds * 1000 + 1800).round()), () {
       if (mounted) setState(() => _drops = false);
     });
   }
