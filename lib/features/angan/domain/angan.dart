@@ -192,6 +192,10 @@ class AnganState {
   final int pastSadhana;
   final int pastPurna;
 
+  /// The first kept day ('yyyy-mm-dd') once older days were dropped: days
+  /// before it are already in the past counts.
+  final String? since;
+
   const AnganState({
     this.setup = false,
     this.plant = 'tulsi',
@@ -209,6 +213,7 @@ class AnganState {
     this.updatedAt = 0,
     this.pastSadhana = 0,
     this.pastPurna = 0,
+    this.since,
   });
 
   int flagsOn(DateTime day) => days[anganDayKey(day)] ?? 0;
@@ -293,6 +298,7 @@ class AnganState {
     int? updatedAt,
     int? pastSadhana,
     int? pastPurna,
+    String? since,
   }) {
     return AnganState(
       setup: setup ?? this.setup,
@@ -311,6 +317,7 @@ class AnganState {
       updatedAt: updatedAt ?? this.updatedAt,
       pastSadhana: pastSadhana ?? this.pastSadhana,
       pastPurna: pastPurna ?? this.pastPurna,
+      since: since ?? this.since,
     );
   }
 
@@ -332,6 +339,7 @@ class AnganState {
     'u': updatedAt,
     if (pastSadhana > 0) 'ps': pastSadhana,
     if (pastPurna > 0) 'pp': pastPurna,
+    if (since != null) 'sn': since,
   };
 
   static AnganState fromJson(Map<String, dynamic> j) {
@@ -388,26 +396,38 @@ class AnganState {
       updatedAt: j['u'] is num ? (j['u'] as num).toInt() : 0,
       pastSadhana: j['ps'] is num ? math.max(0, (j['ps'] as num).toInt()) : 0,
       pastPurna: j['pp'] is num ? math.max(0, (j['pp'] as num).toInt()) : 0,
+      since: j['sn'] is String && parseAnganDay(j['sn'] as String) != null
+          ? j['sn'] as String
+          : null,
     );
   }
 }
 
 /// [s] with [days], keeping the latest [anganKeepDays]; the days dropped
-/// are added to the past counts, so growth never goes backwards.
+/// are added to the past counts, so growth never goes backwards. Days
+/// before [AnganState.since] are already counted and never added again.
 AnganState _withDays(AnganState s, Map<String, int> days) {
-  if (days.length <= anganKeepDays) return s.copyWith(days: days);
-  final keys = days.keys.toList()..sort();
+  final since = s.since;
+  final fresh = since == null
+      ? days
+      : {
+          for (final e in days.entries)
+            if (e.key.compareTo(since) >= 0) e.key: e.value,
+        };
+  if (fresh.length <= anganKeepDays) return s.copyWith(days: fresh);
+  final keys = fresh.keys.toList()..sort();
   final cut = keys.length - anganKeepDays;
   var sadhana = 0, purna = 0;
   for (final k in keys.take(cut)) {
-    final f = days[k]! & AnganAct.allThree;
+    final f = fresh[k]! & AnganAct.allThree;
     if (f != 0) sadhana++;
     if (f == AnganAct.allThree) purna++;
   }
   return s.copyWith(
-    days: {for (final k in keys.skip(cut)) k: days[k]!},
+    days: {for (final k in keys.skip(cut)) k: fresh[k]!},
     pastSadhana: s.pastSadhana + sadhana,
     pastPurna: s.pastPurna + purna,
+    since: keys[cut],
   );
 }
 
@@ -652,6 +672,11 @@ AnganState mergeAngan(AnganState a, AnganState b) {
     return x.compareTo(y) >= 0 ? x : y;
   }
 
+  final past = (a.since ?? '').compareTo(b.since ?? '') > 0
+      ? a
+      : (b.since ?? '').compareTo(a.since ?? '') > 0
+      ? b
+      : (a.pastSadhana >= b.pastSadhana ? a : b);
   final visitorFrom =
       later(newer.visitorDay, older.visitorDay) == newer.visitorDay
       ? newer
@@ -670,8 +695,10 @@ AnganState mergeAngan(AnganState a, AnganState b) {
     visitor: visitorFrom.visitor,
     welcomeDay: later(newer.welcomeDay, older.welcomeDay),
     updatedAt: math.max(a.updatedAt, b.updatedAt),
-    pastSadhana: math.max(a.pastSadhana, b.pastSadhana),
-    pastPurna: math.max(a.pastPurna, b.pastPurna),
+    // The copy that dropped the most days holds the fullest past counts.
+    pastSadhana: past.pastSadhana,
+    pastPurna: past.pastPurna,
+    since: past.since,
   ), days);
 }
 
