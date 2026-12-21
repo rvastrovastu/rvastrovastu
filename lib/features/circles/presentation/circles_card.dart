@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/circle.dart';
 import 'circles_providers.dart';
 
 /// Circles on Today: who leads this week, or an invitation to start one.
