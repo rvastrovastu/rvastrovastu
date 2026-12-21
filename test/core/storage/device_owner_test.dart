@@ -59,13 +59,13 @@ void main() {
   });
 
   test('remedy days and check-ins merge, nothing lost', () {
-    const phone = DailyLoopRecord(
+    final phone = DailyLoopRecord(
       remedyDays: {'2026-12-21'},
-      checkIns: {'2026-12-21': CheckIn.values.first},
+      checkIns: {'2026-12-21': CheckIn.yes},
     );
     final cloud = DailyLoopRecord.fromJson({
       'remedy': ['2026-12-19', '2026-12-20'],
-      'checkIns': {'2026-12-20': CheckIn.values.last.name},
+      'checkIns': {'2026-12-20': CheckIn.no.name},
     });
     final merged = DailyLoopRecord.merge(phone, cloud);
     expect(merged.remedyDays, {'2026-12-19', '2026-12-20', '2026-12-21'});
