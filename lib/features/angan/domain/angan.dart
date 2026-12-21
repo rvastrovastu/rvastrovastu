@@ -187,6 +187,11 @@ class AnganState {
   /// When this was last changed (ms since epoch), for merging phones.
   final int updatedAt;
 
+  /// Days of sadhana and Purna days older than the kept [days], so the
+  /// counts keep adding up however long the plant has been grown.
+  final int pastSadhana;
+  final int pastPurna;
+
   const AnganState({
     this.setup = false,
     this.plant = 'tulsi',
@@ -202,6 +207,8 @@ class AnganState {
     this.visitor,
     this.welcomeDay,
     this.updatedAt = 0,
+    this.pastSadhana = 0,
+    this.pastPurna = 0,
   });
 
   int flagsOn(DateTime day) => days[anganDayKey(day)] ?? 0;
@@ -222,12 +229,14 @@ class AnganState {
 
   /// Days with at least one act: how much the plant has grown.
   int get sadhana =>
-      days.values.where((f) => f & AnganAct.allThree != 0).length;
+      pastSadhana + days.values.where((f) => f & AnganAct.allThree != 0).length;
 
   /// Days with all three acts.
-  int get purna => days.values
-      .where((f) => f & AnganAct.allThree == AnganAct.allThree)
-      .length;
+  int get purna =>
+      pastPurna +
+      days.values
+          .where((f) => f & AnganAct.allThree == AnganAct.allThree)
+          .length;
 
   /// Days in a row up to today (or yesterday, while today is still open).
   int run(DateTime today) {
@@ -282,6 +291,8 @@ class AnganState {
     String? visitor,
     String? welcomeDay,
     int? updatedAt,
+    int? pastSadhana,
+    int? pastPurna,
   }) {
     return AnganState(
       setup: setup ?? this.setup,
@@ -298,6 +309,8 @@ class AnganState {
       visitor: visitor ?? this.visitor,
       welcomeDay: welcomeDay ?? this.welcomeDay,
       updatedAt: updatedAt ?? this.updatedAt,
+      pastSadhana: pastSadhana ?? this.pastSadhana,
+      pastPurna: pastPurna ?? this.pastPurna,
     );
   }
 
@@ -317,6 +330,8 @@ class AnganState {
     'vi': visitor,
     'wd': welcomeDay,
     'u': updatedAt,
+    if (pastSadhana > 0) 'ps': pastSadhana,
+    if (pastPurna > 0) 'pp': pastPurna,
   };
 
   static AnganState fromJson(Map<String, dynamic> j) {
@@ -371,15 +386,29 @@ class AnganState {
       visitor: anganVisitors.contains(visitor) ? visitor as String : null,
       welcomeDay: j['wd'] is String ? j['wd'] as String : null,
       updatedAt: j['u'] is num ? (j['u'] as num).toInt() : 0,
+      pastSadhana: j['ps'] is num ? math.max(0, (j['ps'] as num).toInt()) : 0,
+      pastPurna: j['pp'] is num ? math.max(0, (j['pp'] as num).toInt()) : 0,
     );
   }
 }
 
-Map<String, int> _pruned(Map<String, int> days) {
-  if (days.length <= anganKeepDays) return days;
+/// [s] with [days], keeping the latest [anganKeepDays]; the days dropped
+/// are added to the past counts, so growth never goes backwards.
+AnganState _withDays(AnganState s, Map<String, int> days) {
+  if (days.length <= anganKeepDays) return s.copyWith(days: days);
   final keys = days.keys.toList()..sort();
-  final kept = keys.sublist(keys.length - anganKeepDays);
-  return {for (final k in kept) k: days[k]!};
+  final cut = keys.length - anganKeepDays;
+  var sadhana = 0, purna = 0;
+  for (final k in keys.take(cut)) {
+    final f = days[k]! & AnganAct.allThree;
+    if (f != 0) sadhana++;
+    if (f == AnganAct.allThree) purna++;
+  }
+  return s.copyWith(
+    days: {for (final k in keys.skip(cut)) k: days[k]!},
+    pastSadhana: s.pastSadhana + sadhana,
+    pastPurna: s.pastPurna + purna,
+  );
 }
 
 class AnganActResult {
@@ -405,10 +434,7 @@ AnganActResult applyAct(
   final before = s.days[key] ?? 0;
   if (before & act != 0) return AnganActResult(s);
   final after = before | act;
-  final next = s.copyWith(
-    days: _pruned({...s.days, key: after}),
-    updatedAt: nowMs,
-  );
+  final next = _withDays(s.copyWith(updatedAt: nowMs), {...s.days, key: after});
   final firstToday =
       before & AnganAct.allThree == 0 && after & AnganAct.allThree != 0;
   final milestone = firstToday && anganMilestones.contains(next.sadhana)
@@ -630,13 +656,12 @@ AnganState mergeAngan(AnganState a, AnganState b) {
       later(newer.visitorDay, older.visitorDay) == newer.visitorDay
       ? newer
       : older;
-  return AnganState(
+  return _withDays(AnganState(
     setup: a.setup || b.setup,
     plant: profile.plant,
     home: profile.home,
     name: profile.name,
     focus: profile.focus,
-    days: _pruned(days),
     cards: cards,
     gold: {...older.gold, ...newer.gold},
     decor: {...older.decor, ...newer.decor}.toList(),
@@ -645,5 +670,37 @@ AnganState mergeAngan(AnganState a, AnganState b) {
     visitor: visitorFrom.visitor,
     welcomeDay: later(newer.welcomeDay, older.welcomeDay),
     updatedAt: math.max(a.updatedAt, b.updatedAt),
-  );
+    pastSadhana: math.max(a.pastSadhana, b.pastSadhana),
+    pastPurna: math.max(a.pastPurna, b.pastPurna),
+  ), days);
+}
+
+/// What to show once signed in to account [uid], from this phone's copy
+/// ([local], last saved for [localOwner]; null for a guest) and the
+/// account's copy ([cloud]; null if it has none).
+///
+/// - The phone's copy is someone else's: keep it out of this account.
+/// - A guest's progress joins the account, but a plant the account
+///   already has keeps its kind, home and name.
+/// - The same account: both copies merge, day by day, nothing lost.
+AnganState anganOnSignIn({
+  required String uid,
+  required AnganState local,
+  required String? localOwner,
+  required AnganState? cloud,
+}) {
+  if (localOwner != null && localOwner != uid) {
+    return cloud ?? const AnganState();
+  }
+  if (cloud == null) return local;
+  final merged = mergeAngan(local, cloud);
+  if (localOwner == null && cloud.setup) {
+    return merged.copyWith(
+      plant: cloud.plant,
+      home: cloud.home,
+      name: cloud.name,
+      focus: cloud.focus,
+    );
+  }
+  return merged;
 }

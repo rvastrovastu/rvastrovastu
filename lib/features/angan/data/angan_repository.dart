@@ -15,6 +15,11 @@ class AnganRepository {
   const AnganRepository();
 
   static const prefsKey = 'tulsi_angan_v1';
+
+  /// Whose account this phone's copy was last saved for (none: a guest's).
+  /// Logging out keeps the plant on the phone; this stops it from being
+  /// merged into a different account that signs in later.
+  static const ownerKey = 'tulsi_angan_owner';
   static const table = 'angan_state';
 
   SupabaseClient? get _client =>
@@ -28,6 +33,7 @@ class AnganRepository {
 
   Future<AnganState> load() async {
     final local = await _loadLocal();
+    final owner = await _owner();
     final client = _client;
     final uid = _userId;
     if (client == null || uid == null) return local;
@@ -38,25 +44,37 @@ class AnganRepository {
           .eq('user_id', uid)
           .maybeSingle();
       final raw = row?['state'];
-      if (raw is! Map) {
-        if (local.setup) await _push(local);
-        return local;
+      final cloud = raw is Map
+          ? AnganState.fromJson(Map<String, dynamic>.from(raw))
+          : null;
+      final next = anganOnSignIn(
+        uid: uid,
+        local: local,
+        localOwner: owner,
+        cloud: cloud,
+      );
+      final nextJson = jsonEncode(next.toJson());
+      if (nextJson != jsonEncode(local.toJson()) || owner != uid) {
+        await _saveLocal(next, owner: uid);
       }
-      final cloud = AnganState.fromJson(Map<String, dynamic>.from(raw));
-      final merged = mergeAngan(local, cloud);
-      final mergedJson = jsonEncode(merged.toJson());
-      if (mergedJson != jsonEncode(local.toJson())) await _saveLocal(merged);
-      if (mergedJson != jsonEncode(cloud.toJson())) await _push(merged);
-      return merged;
+      if (next.setup &&
+          (cloud == null || nextJson != jsonEncode(cloud.toJson()))) {
+        await _push(next);
+      }
+      return next;
     } catch (error, stack) {
       debugPrint('Angan download skipped: $error');
       Telemetry.recordError(error, stack, reason: 'angan_pull');
-      return local;
+      // Offline: show this phone's copy only if it is this account's or a
+      // guest's; it merges with the account's copy next time.
+      return owner == null || owner == uid ? local : const AnganState();
     }
   }
 
   Future<void> save(AnganState state) async {
-    await _saveLocal(state);
+    // Signed in, the copy is the account's; as a guest it stays with
+    // whoever it was (a guest's own, or the last account's plant).
+    await _saveLocal(state, owner: _userId);
     await _push(state);
   }
 
@@ -87,10 +105,20 @@ class AnganRepository {
     }
   }
 
-  Future<void> _saveLocal(AnganState state) async {
+  Future<String?> _owner() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(ownerKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _saveLocal(AnganState state, {String? owner}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(prefsKey, jsonEncode(state.toJson()));
+      if (owner != null) await prefs.setString(ownerKey, owner);
     } catch (error) {
       debugPrint('Angan save failed: $error');
     }

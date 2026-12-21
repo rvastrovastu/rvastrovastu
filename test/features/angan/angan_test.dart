@@ -244,4 +244,105 @@ void main() {
       expect(m.updatedAt, 20);
     });
   });
+
+  group('progress is never lost', () {
+    AnganState daysFrom(DateTime start, int n, {int flags = AnganAct.allThree}) {
+      var st = const AnganState(setup: true);
+      for (var i = 0; i < n; i++) {
+        final d = DateTime(start.year, start.month, start.day + i);
+        for (final a in [AnganAct.read, AnganAct.diya, AnganAct.puzzle]) {
+          if (flags & a != 0) st = applyAct(st, d, a, nowMs: i).state;
+        }
+      }
+      return st;
+    }
+
+    test('counts keep adding past the days kept on the phone', () {
+      final st = daysFrom(DateTime(2025, 1, 1), anganKeepDays + 50);
+      expect(st.days.length, anganKeepDays);
+      expect(st.sadhana, anganKeepDays + 50);
+      expect(st.purna, anganKeepDays + 50);
+      final back = AnganState.fromJson(
+        jsonDecode(jsonEncode(st.toJson())) as Map<String, dynamic>,
+      );
+      expect(back.sadhana, anganKeepDays + 50);
+      expect(back.purna, anganKeepDays + 50);
+      // A merge with an older copy of the same plant loses nothing.
+      final older = daysFrom(DateTime(2025, 1, 1), 30);
+      expect(mergeAngan(older, st).sadhana, anganKeepDays + 50);
+    });
+
+    final day = DateTime(2026, 12, 21);
+    final mine = applyAct(
+      const AnganState(setup: true, plant: 'tulsi', name: 'Vrinda', updatedAt: 5),
+      day,
+      AnganAct.read,
+      nowMs: 10,
+    ).state;
+    final yesterday = applyAct(
+      const AnganState(setup: true, plant: 'tulsi', name: 'Vrinda', updatedAt: 5),
+      DateTime(2026, 12, 20),
+      AnganAct.diya,
+      nowMs: 8,
+    ).state;
+
+    test('logging out and back in keeps every day', () {
+      final next = anganOnSignIn(
+        uid: 'me',
+        local: mine,
+        localOwner: 'me',
+        cloud: yesterday,
+      );
+      expect(next.sadhana, 2);
+      expect(next.name, 'Vrinda');
+    });
+
+    test('a new phone gets the account plant back', () {
+      final next = anganOnSignIn(
+        uid: 'me',
+        local: const AnganState(),
+        localOwner: null,
+        cloud: mine,
+      );
+      expect(next.setup, isTrue);
+      expect(next.sadhana, 1);
+    });
+
+    test("another account's plant on this phone stays out", () {
+      final next = anganOnSignIn(
+        uid: 'me',
+        local: mine,
+        localOwner: 'someone-else',
+        cloud: null,
+      );
+      expect(next.setup, isFalse);
+      expect(next.sadhana, 0);
+      final withMine = anganOnSignIn(
+        uid: 'me',
+        local: mine,
+        localOwner: 'someone-else',
+        cloud: yesterday,
+      );
+      expect(withMine.sadhana, 1);
+      expect(withMine.did(DateTime(2026, 12, 20), AnganAct.diya), isTrue);
+    });
+
+    test("a guest's days join the account, the account's plant stays", () {
+      final guest = applyAct(
+        const AnganState(setup: true, plant: 'lotus', name: 'New', updatedAt: 99),
+        day,
+        AnganAct.puzzle,
+        nowMs: 100,
+      ).state;
+      final next = anganOnSignIn(
+        uid: 'me',
+        local: guest,
+        localOwner: null,
+        cloud: yesterday,
+      );
+      expect(next.plant, 'tulsi');
+      expect(next.name, 'Vrinda');
+      expect(next.sadhana, 2);
+    });
+  });
 }
