@@ -96,10 +96,8 @@ class PoojaTodayPage extends ConsumerWidget {
 
 class _Heading extends StatelessWidget {
   final String title;
-  final String? action;
-  final VoidCallback? onAction;
 
-  const _Heading(this.title, {this.action, this.onAction});
+  const _Heading(this.title);
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -123,12 +121,6 @@ class _Heading extends StatelessWidget {
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
         ),
-        if (action != null)
-          TextButton(
-            onPressed: onAction,
-            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-            child: Text(action!),
-          ),
       ],
     ),
   );
