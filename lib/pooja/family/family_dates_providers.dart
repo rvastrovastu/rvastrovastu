@@ -10,6 +10,7 @@ import '../../core/telemetry/telemetry.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/festivals/month/hindu_month.dart';
 import '../../features/festivals/presentation/providers/festival_calendar_provider.dart';
+import '../../core/storage/device_owner.dart';
 import 'family_date.dart';
 
 /// Family dates are kept on the phone first. With an email account they
@@ -105,9 +106,13 @@ class FamilyDatesNotifier extends AsyncNotifier<List<FamilyDate>> {
   Future<List<FamilyDate>> build() async {
     // Sign-in or sign-out: merge again.
     ref.watch(authUserIdProvider);
+    final uid = DeviceDataOwner.signedInId;
+    if (uid != null) await DeviceDataOwner.claimFor(uid);
     _all = await _store.loadLocal();
     final remote = await _store.pull();
-    if (remote.isNotEmpty) {
+    // Signed in: merge, and send up dates saved on this phone before
+    // (even when the account has none yet).
+    if (uid != null && (remote.isNotEmpty || _all.isNotEmpty)) {
       final byId = {for (final d in _all) d.id: d};
       for (final r in remote) {
         final mine = byId[r.id];

@@ -17,6 +17,7 @@ import '../data/daily_loop_storage.dart';
 import '../domain/daily_loop.dart';
 import '../domain/personal_muhurat.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/dasha_birth_instant.dart';
+import 'package:rv_astro_vastu/features/auth/presentation/providers/auth_provider.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/entities/dasha_birth_data.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/usecases/calculate_vimshottari_dasha.dart';
 import 'package:rv_astro_vastu/features/dasha/domain/usecases/next_dasha_change.dart';
@@ -39,8 +40,13 @@ final dailyLoopProvider =
 
 class DailyLoopNotifier extends AsyncNotifier<DailyLoopRecord> {
   @override
-  Future<DailyLoopRecord> build() =>
-      ref.read(dailyLoopStorageProvider).load();
+  Future<DailyLoopRecord> build() {
+    // Signing in brings the account's remedy days and check-ins back.
+    ref.watch(authUserIdProvider);
+    return ref
+        .read(dailyLoopStorageProvider)
+        .sync(ref.read(loopTodayProvider));
+  }
 
   Future<void> markRemedyDone() async {
     final today = ref.read(loopTodayProvider);

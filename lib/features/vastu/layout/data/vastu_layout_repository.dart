@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../domain/vastu_layout.dart';
 import 'vastu_image_backend.dart';
 import 'vastu_cloud_sync.dart';
+import '../../../../core/storage/device_owner.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
 
 /// Plan images, kept in the app's documents folder on phones and in the
@@ -113,6 +114,8 @@ class VastuLayoutRepository {
   /// Returns the plans now on the phone, or null when nothing changed (a
   /// guest, offline, or already in step).
   Future<List<VastuLayout>?> syncWithAccount() async {
+    final uid = DeviceDataOwner.signedInId;
+    if (uid != null) await DeviceDataOwner.claimFor(uid);
     final remote = await cloud.fetch();
     if (remote == null) return null;
     final local = await loadAll();

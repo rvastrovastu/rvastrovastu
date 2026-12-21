@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../membership/domain/membership.dart';
 import '../../../membership/presentation/providers/membership_provider.dart';
 import '../data/vastu_layout_repository.dart';
+import '../../../../core/storage/device_owner.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../domain/vastu_layout.dart';
 
 final vastuLayoutRepositoryProvider = Provider<VastuLayoutRepository>(
@@ -29,6 +31,10 @@ class VastuLayoutsNotifier extends AsyncNotifier<List<VastuLayout>> {
   @override
   Future<List<VastuLayout>> build() async {
     final repo = ref.watch(vastuLayoutRepositoryProvider);
+    // A different account signing in: its plans, never the last person's.
+    ref.watch(authUserIdProvider);
+    final uid = DeviceDataOwner.signedInId;
+    if (uid != null) await DeviceDataOwner.claimFor(uid);
     final local = await repo.loadAll();
     // Show the phone's plans at once, then bring in the account's.
     Future.microtask(() async {

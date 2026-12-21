@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_initialization.dart';
 import '../../../core/telemetry/telemetry.dart';
+import '../../../core/storage/device_owner.dart';
 import '../domain/angan.dart';
 
 /// The angan, kept on the phone first and, for email accounts, also in
@@ -32,6 +33,8 @@ class AnganRepository {
   }
 
   Future<AnganState> load() async {
+    final signedIn = _userId;
+    if (signedIn != null) await DeviceDataOwner.claimFor(signedIn);
     final local = await _loadLocal();
     final owner = await _owner();
     final client = _client;

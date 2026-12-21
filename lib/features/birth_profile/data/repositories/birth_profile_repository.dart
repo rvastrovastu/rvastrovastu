@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/config/app_initialization.dart';
 import '../../../../core/storage/profile_storage.dart';
 import '../../data/models/birth_profile_model.dart';
+import '../../../../core/storage/device_owner.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
 
 class BirthProfileRepository {
@@ -95,6 +96,8 @@ class BirthProfileRepository {
     final client = AppInitialization.supabase;
     final user = client.auth.currentUser;
     if (user == null || user.isAnonymous) return;
+    // Another account's profiles on this phone never go into this one.
+    await DeviceDataOwner.claimFor(user.id);
 
     try {
       final rows = await client

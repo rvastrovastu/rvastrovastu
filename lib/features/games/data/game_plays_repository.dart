@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_initialization.dart';
+import '../../../core/storage/device_owner.dart';
 import '../../../core/telemetry/telemetry.dart';
 
 /// One finished daily puzzle.
@@ -54,9 +55,10 @@ class GamePlaysRepository {
 
   /// Every saved result, phone and cloud together (the phone's wins a tie).
   Future<Map<String, GamePlay>> load() async {
+    final uid = _userId;
+    if (uid != null) await DeviceDataOwner.claimFor(uid);
     final plays = await _loadLocal();
     final client = _client;
-    final uid = _userId;
     if (client == null || uid == null) return plays;
     try {
       final rows = await client
@@ -66,10 +68,12 @@ class GamePlaysRepository {
           .order('day', ascending: false)
           .limit(keepDays);
       var added = false;
+      final inAccount = <String>{};
       for (final row in rows) {
         final day = GamePlay.parseDay(row['day'] as String);
         if (day == null) continue;
         final key = GamePlay.dayKey(day);
+        inAccount.add(key);
         if (plays.containsKey(key)) continue;
         plays[key] = GamePlay(
           day: day,
@@ -79,6 +83,24 @@ class GamePlaysRepository {
         added = true;
       }
       if (added) await _saveLocal(plays);
+      // Plays saved on this phone before signing in join the account, so
+      // the streak and circle boards have them too.
+      final missing = [
+        for (final p in plays.values)
+          if (!inAccount.contains(p.key)) p,
+      ];
+      if (missing.isNotEmpty) {
+        await client.from(table).upsert([
+          for (final p in missing)
+            {
+              'user_id': uid,
+              'game': game,
+              'day': p.key,
+              'seconds': p.seconds.clamp(1, 86400),
+              'hints': p.hints.clamp(0, 100),
+            },
+        ], ignoreDuplicates: true);
+      }
     } catch (error, stack) {
       debugPrint('Game plays download skipped: $error');
       Telemetry.recordError(error, stack, reason: 'game_plays_pull');

@@ -208,6 +208,49 @@ do $$ begin
 end $$;
 reset role;
 
+-- ---------- Saved daily records (user_state) ----------
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+insert into public.user_state (kind, state) values ('daily_loop', '{"remedy": ["2026-12-20"]}');
+insert into public.user_state (kind, state) values ('sadhana', '{"2026-12-20": ["diya"]}');
+update public.user_state set state = '{"remedy": ["2026-12-20", "2026-12-21"]}' where kind = 'daily_loop';
+do $$ begin
+    if (select jsonb_array_length(state->'remedy') from public.user_state where kind = 'daily_loop') <> 2 then
+        raise exception 'user_state not updated';
+    end if;
+    begin
+        insert into public.user_state (kind, state) values ('passwords', '{}');
+        raise exception 'saved an unknown kind';
+    exception when check_violation then null;
+    end;
+    begin
+        update public.user_state set state = '[1]' where kind = 'sadhana';
+        raise exception 'saved a non-object state';
+    exception when check_violation then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+    if exists (select 1 from public.user_state) then
+        raise exception 'user_state visible to another account';
+    end if;
+    begin
+        insert into public.user_state (user_id, kind, state)
+            values ('11111111-1111-1111-1111-111111111111', 'sadhana', '{}');
+        raise exception 'wrote another account''s state';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333';
+do $$ begin
+    begin
+        insert into public.user_state (kind, state) values ('sadhana', '{}');
+        raise exception 'guest saved state';
+    exception when insufficient_privilege then null;
+    end;
+end $$;
+reset role;
+
 -- ---------- Tulsi Angan ----------
 set role authenticated;
 set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
