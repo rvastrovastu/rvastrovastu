@@ -181,37 +181,43 @@ class _FamilyCard extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: soon
-                            ? color
-                            : Colors.white.withValues(alpha: 0.08),
-                      ),
-                      child: Text(
-                        t.inDays(days),
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
+                // Long words ("In 3 days" in Malayalam) shrink to fit the
+                // card instead of spilling over.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
                           color: soon
-                              ? AppColors.background
-                              : AppColors.textPrimary,
+                              ? color
+                              : Colors.white.withValues(alpha: 0.08),
+                        ),
+                        child: Text(
+                          t.inDays(days),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: soon
+                                ? AppColors.background
+                                : AppColors.textPrimary,
+                          ),
                         ),
                       ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      DateFormat.MMMd(l10n.localeName).format(next),
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: AppColors.textMuted,
+                      const SizedBox(width: 8),
+                      Text(
+                        DateFormat.MMMd(l10n.localeName).format(next),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: AppColors.textMuted,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
