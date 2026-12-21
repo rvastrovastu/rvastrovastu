@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/time/app_clock_provider.dart';
 import '../../../../core/widgets/celestial_background.dart';
+import '../../../../pooja/family/family_strip.dart';
 import '../../../ai_astrologer/presentation/widgets/ask_astrologer_box.dart';
 import '../../../astrology/presentation/providers/astrology_provider.dart';
 import '../../../birth_profile/presentation/providers/birth_profile_provider.dart';
@@ -95,6 +96,12 @@ class HomePage extends ConsumerWidget {
                     const CirclesCard(),
                     // A pooja booked for this week, when there is one.
                     const PanditTodayCard(),
+                    // Coming up for your family: shraddh, tithi birthdays,
+                    // samskaras (the same dates as the iOS pooja app).
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 16),
+                      child: FamilyComingUpStrip(push: true),
+                    ),
                     // What is coming: festival, dasha, year, week, Vastu.
                     const HomeForYouRow(),
                     const SizedBox(height: 16),

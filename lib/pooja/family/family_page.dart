@@ -15,9 +15,12 @@ import 'family_date.dart';
 import 'family_dates_providers.dart';
 
 /// The Family tab: the people poojas are done for (names and gotra for the
-/// sankalp) and the dates the family keeps, with each one's next day.
+/// sankalp) and the dates the family keeps, with each one's next day. The
+/// main app keeps its people as birth profiles, so it shows only the dates.
 class FamilyPage extends ConsumerWidget {
-  const FamilyPage({super.key});
+  final bool showMembers;
+
+  const FamilyPage({super.key, this.showMembers = true});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,32 +30,11 @@ class FamilyPage extends ConsumerWidget {
     final upcoming = ref.watch(upcomingFamilyDatesProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.familyTitle)),
+      appBar: AppBar(title: Text(showMembers ? t.familyTitle : t.dates)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          _Header(
-            title: t.members,
-            action: t.addMember,
-            onAction: () => context.push('/family/member'),
-          ),
-          Text(t.sankalpNote, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 8),
-          if (members.isEmpty)
-            _Empty(text: t.noMembers)
-          else
-            Card(
-              margin: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  for (final (i, m) in members.indexed) ...[
-                    if (i > 0) const Divider(height: 1),
-                    _MemberTile(member: m),
-                  ],
-                ],
-              ),
-            ),
-          const SizedBox(height: 24),
+          if (showMembers) ..._members(context, t, theme, members),
           _Header(
             title: t.dates,
             action: t.addDate,
@@ -82,6 +64,36 @@ class FamilyPage extends ConsumerWidget {
       ),
     );
   }
+
+  List<Widget> _members(
+    BuildContext context,
+    PoojaText t,
+    ThemeData theme,
+    List<BirthProfileModel> members,
+  ) => [
+    _Header(
+      title: t.members,
+      action: t.addMember,
+      onAction: () => context.push('/family/member'),
+    ),
+    Text(t.sankalpNote, style: theme.textTheme.bodySmall),
+    const SizedBox(height: 8),
+    if (members.isEmpty)
+      _Empty(text: t.noMembers)
+    else
+      Card(
+        margin: EdgeInsets.zero,
+        child: Column(
+          children: [
+            for (final (i, m) in members.indexed) ...[
+              if (i > 0) const Divider(height: 1),
+              _MemberTile(member: m),
+            ],
+          ],
+        ),
+      ),
+    const SizedBox(height: 24),
+  ];
 }
 
 class _Header extends StatelessWidget {
