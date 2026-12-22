@@ -299,7 +299,7 @@ class _AnganBody extends ConsumerWidget {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
-        child: _layout(context, scene, svg, l10n, theme, today, tomorrow, sky,
+        child: _layout(context, ref, scene, svg, l10n, theme, today, tomorrow, sky,
             tomorrowSky, morning, plantName, date, done, purnaReady, festival),
       ),
     );
@@ -307,6 +307,7 @@ class _AnganBody extends ConsumerWidget {
 
   Widget _layout(
     BuildContext context,
+    WidgetRef ref,
     Widget scene,
     String svg,
     AppLocalizations l10n,
