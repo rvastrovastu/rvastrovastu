@@ -1674,7 +1674,7 @@ void main() {
         );
         repo.inboxRows = [_booking(PanditBookingStatus.requested, id: 'q1')];
         l10n = await pump(tester, '/partner', size: phone, locale: locale);
-        expect(find.text(l10n.partnerAccept), findsWidgets);
+        expect(find.byKey(const ValueKey('accept_q1')), findsOneWidget);
         for (final tab in [
           l10n.partnerSchedule,
           l10n.partnerSetup,
