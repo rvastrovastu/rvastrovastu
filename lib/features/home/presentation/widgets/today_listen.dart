@@ -53,21 +53,53 @@ class _TtsDaySpeaker implements DaySpeaker {
   @override
   Future<bool> speak(String text, String language) async {
     final tts = await _ready();
-    try {
-      final available = await tts.isLanguageAvailable(language);
-      if (available == false) return false;
-    } catch (_) {
-      // Some platforms can't tell; try anyway.
+    if (kIsWeb) {
+      // Browsers list their own voices, often without an Indian English
+      // one, and load the list a moment after the page opens: wait for it
+      // and take the closest voice instead of giving up.
+      final voice = pickWebVoice(await _webVoices(tts), language);
+      if (voice == null) return false;
+      await tts.setVoice(voice);
+      // Browsers count 1 as normal speed; slightly slower for names.
+      await tts.setSpeechRate(0.9);
+    } else {
+      try {
+        final available = await tts.isLanguageAvailable(language);
+        if (available == false) return false;
+      } catch (_) {
+        // Some platforms can't tell; try anyway.
+      }
+      await tts.setLanguage(language);
+      // Slightly slower than normal, for names like Trayodashi and Abhijit.
+      await tts.setSpeechRate(
+        defaultTargetPlatform == TargetPlatform.iOS ? 0.47 : 0.45,
+      );
     }
-    await tts.setLanguage(language);
-    // Slightly slower than normal, for names like Trayodashi and Abhijit.
-    await tts.setSpeechRate(
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS ? 0.47 : 0.45,
-    );
     final done = _done = Completer<void>();
     await tts.speak(text);
-    await done.future;
+    // Never leave the button on Stop if the browser goes quiet without
+    // saying it has finished.
+    await done.future.timeout(speechTimeout(text), onTimeout: () {});
     return true;
+  }
+
+  /// The browser's voices, waiting up to two seconds for them to load.
+  Future<List<Map<String, String>>> _webVoices(FlutterTts tts) async {
+    for (var i = 0; i < 10; i++) {
+      final raw = await tts.getVoices;
+      final voices = [
+        if (raw is List)
+          for (final v in raw)
+            if (v is Map)
+              {
+                'name': '${v['name'] ?? ''}',
+                'locale': '${v['locale'] ?? ''}',
+              },
+      ];
+      if (voices.isNotEmpty) return voices;
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    return const [];
   }
 
   @override
@@ -77,6 +109,38 @@ class _TtsDaySpeaker implements DaySpeaker {
     if (done != null && !done.isCompleted) done.complete();
   }
 }
+
+/// The closest browser voice for [language] (such as 'en-IN'): that exact
+/// voice, else another of the same language (Indian English, then British,
+/// then American, then any), else none.
+@visibleForTesting
+Map<String, String>? pickWebVoice(
+  List<Map<String, String>> voices,
+  String language,
+) {
+  String norm(String? l) => (l ?? '').replaceAll('_', '-').toLowerCase();
+  final want = norm(language);
+  final code = want.split('-').first;
+  for (final v in voices) {
+    if (norm(v['locale']) == want) return v;
+  }
+  final same = [
+    for (final v in voices)
+      if (norm(v['locale']).split('-').first == code) v,
+  ];
+  if (same.isEmpty) return null;
+  for (final region in ['in', 'gb', 'us']) {
+    for (final v in same) {
+      if (norm(v['locale']) == '$code-$region') return v;
+    }
+  }
+  return same.first;
+}
+
+/// How long [text] can take to read aloud, with room to spare.
+@visibleForTesting
+Duration speechTimeout(String text) =>
+    Duration(seconds: 15 + (text.length / 8).ceil());
 
 /// The voice for the app language: Indian voices for the Indian languages
 /// (and for English, which says Sanskrit names more naturally), Spanish
