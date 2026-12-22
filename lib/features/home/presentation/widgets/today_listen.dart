@@ -7,6 +7,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import 'browser_speech.dart';
 
 /// Reads text aloud with the phone's own voice (free, no server, works
 /// offline once the voice is on the phone).
@@ -54,15 +55,14 @@ class _TtsDaySpeaker implements DaySpeaker {
 
   @override
   Future<bool> speak(String text, String language) async {
-    final tts = await _ready();
     _stopped = false;
-    final ios = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-    if (kIsWeb || ios) {
-      // Browsers and iPhones list their voices: take a calm, female one
-      // for the language (the best quality there is), not just the first.
+    if (kIsWeb) return _speakInBrowser(text, language);
+    final tts = await _ready();
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      // iPhones list their voices: take a calm, female one for the
+      // language (the best quality installed), not just the first.
       final voice = pickVoice(await _voices(tts), language);
       if (voice == null) {
-        if (kIsWeb) return false;
         await tts.setLanguage(language);
       } else {
         await tts.setVoice(voice);
@@ -77,46 +77,56 @@ class _TtsDaySpeaker implements DaySpeaker {
       // Android's own voice for Indian English and Hindi is a woman's.
       await tts.setLanguage(language);
     }
-    // Normal speed (each platform counts it differently) and a touch lower
-    // than default pitch: steady and unhurried, never rushed or slow.
-    await tts.setSpeechRate(kIsWeb ? 1.0 : 0.5);
+    // Normal speed and a touch lower than default pitch: steady and
+    // unhurried, never rushed or slow.
+    await tts.setSpeechRate(0.5);
     await tts.setPitch(0.95);
-    // On the web, one sentence at a time: browsers stumble on long speech.
-    final parts = kIsWeb ? spokenSentences(text) : [text];
-    for (final part in parts) {
+    final done = _done = Completer<void>();
+    await tts.speak(text);
+    // Never leave the button on Stop if the voice goes quiet without
+    // saying it has finished.
+    await done.future.timeout(speechTimeout(text), onTimeout: () {});
+    return true;
+  }
+
+  /// The browser's own speech: a calm, female voice for the language, one
+  /// sentence at a time (browsers stumble on long speech).
+  Future<bool> _speakInBrowser(String text, String language) async {
+    if (!BrowserSpeech.available) return false;
+    final voice = pickVoice(await BrowserSpeech.voices(), language);
+    if (voice == null) return false;
+    for (final sentence in spokenSentences(text)) {
       if (_stopped) break;
-      final done = _done = Completer<void>();
-      await tts.speak(part);
-      // Never leave the button on Stop if the voice goes quiet without
-      // saying it has finished.
-      await done.future.timeout(speechTimeout(part), onTimeout: () {});
+      await BrowserSpeech.say(
+        sentence,
+        voice: voice,
+        language: language,
+        rate: 1.0,
+        pitch: 0.95,
+        timeout: speechTimeout(sentence),
+      );
     }
     return true;
   }
 
-  /// The voices on offer, waiting up to two seconds for a browser to load
-  /// them.
+  /// The phone's voices, with every detail (gender, quality, identifier).
   Future<List<Map<String, String>>> _voices(FlutterTts tts) async {
-    for (var i = 0; i < 10; i++) {
-      final raw = await tts.getVoices;
-      final voices = [
-        if (raw is List)
-          for (final v in raw)
-            if (v is Map)
-              {
-                for (final e in v.entries)
-                  if (e.value != null) '${e.key}': '${e.value}',
-              },
-      ];
-      if (voices.isNotEmpty || !kIsWeb) return voices;
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    }
-    return const [];
+    final raw = await tts.getVoices;
+    return [
+      if (raw is List)
+        for (final v in raw)
+          if (v is Map)
+            {
+              for (final e in v.entries)
+                if (e.value != null) '${e.key}': '${e.value}',
+            },
+    ];
   }
 
   @override
   Future<void> stop() async {
     _stopped = true;
+    if (kIsWeb) BrowserSpeech.cancel();
     await _tts?.stop();
     final done = _done;
     if (done != null && !done.isCompleted) done.complete();
@@ -239,6 +249,8 @@ class _ListenButtonState extends ConsumerState<ListenButton> {
       await _speaker.stop();
       return;
     }
+    // Phone browsers only speak when speech starts inside the tap itself.
+    if (kIsWeb) BrowserSpeech.unlock();
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
     setState(() => _speaking = true);
