@@ -6,6 +6,7 @@ import '../../core/widgets/feature_intro.dart';
 import '../../l10n/app_localizations.dart';
 import '../../pooja/pooja_text.dart';
 import '../angan/presentation/angan_help.dart';
+import '../../core/widgets/home_leading.dart';
 import 'feature_intros.dart';
 
 /// Every newer feature in one place: tap to open it, or the "?" to see how
@@ -75,7 +76,10 @@ class HelpPage extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.helpTitle)),
+      appBar: AppBar(
+        leading: homeLeading(context),
+        title: Text(l10n.helpTitle),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: [

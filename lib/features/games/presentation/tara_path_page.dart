@@ -15,6 +15,7 @@ import '../../panchang/presentation/utils/panchang_localization.dart';
 import '../domain/tara_path.dart';
 import '../../../core/widgets/feature_intro.dart';
 import '../../help/feature_intros.dart';
+import '../../../core/widgets/home_leading.dart';
 import 'tara_path_providers.dart';
 
 /// Where "Play today's" in a shared result leads.
@@ -158,6 +159,7 @@ class _TaraPathPageState extends ConsumerState<TaraPathPage> {
       intro: taraIntro,
       child: Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(l10n.taraTitle),
         actions: [
           FeatureIntroButton(intro: taraIntro(context)),
@@ -237,7 +239,13 @@ class _TaraPathPageState extends ConsumerState<TaraPathPage> {
                 _message ?? '',
                 key: const ValueKey('taraMessage'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.error, fontSize: 14),
+                // A hint's note is information; anything else is a mistake.
+                style: TextStyle(
+                  color: _message == l10n.taraHintNote
+                      ? AppColors.textSecondary
+                      : AppColors.error,
+                  fontSize: 14,
+                ),
               ),
             ),
           ),

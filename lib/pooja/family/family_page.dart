@@ -14,6 +14,7 @@ import '../pooja_text.dart';
 import 'family_date.dart';
 import '../../core/widgets/feature_intro.dart';
 import '../../features/help/feature_intros.dart';
+import '../../core/widgets/home_leading.dart';
 import 'family_dates_providers.dart';
 
 /// The Family tab: the people poojas are done for (names and gotra for the
@@ -36,6 +37,8 @@ class FamilyPage extends ConsumerWidget {
       intro: familyIntro,
       child: Scaffold(
       appBar: AppBar(
+        // The main app's /family can be opened from a link.
+        leading: showMembers ? null : homeLeading(context),
         title: Text(showMembers ? t.familyTitle : t.dates),
         actions: [FeatureIntroButton(intro: familyIntro(context))],
       ),

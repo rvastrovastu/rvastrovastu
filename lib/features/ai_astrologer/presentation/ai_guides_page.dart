@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../domain/ai_guide.dart';
 import '../../../core/widgets/feature_intro.dart';
 import '../../help/feature_intros.dart';
+import '../../../core/widgets/home_leading.dart';
 import 'widgets/ai_guide_widgets.dart';
 
 /// The three AI guides, to choose who to ask.
@@ -21,6 +22,7 @@ class AiGuidesPage extends StatelessWidget {
       intro: guidesIntro,
       child: Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(l10n.aiGuidesTitle),
         actions: [FeatureIntroButton(intro: guidesIntro(context))],
       ),

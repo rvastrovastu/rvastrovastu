@@ -10,6 +10,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/pandit.dart';
 import '../pandit_providers.dart';
 
+export '../../../../core/widgets/home_leading.dart';
+
 String poojaLabel(AppLocalizations l10n, Pooja? pooja) => switch (pooja) {
   Pooja.satyanarayan => l10n.poojaSatyanarayan,
   Pooja.grihaPravesh => l10n.poojaGrihaPravesh,
@@ -308,20 +310,6 @@ String initialOf(String name) {
     orElse: () => words.isEmpty ? '?' : words.first,
   );
   return word.isEmpty ? '?' : word.characters.first.toUpperCase();
-}
-
-/// A Home button for pages opened straight from a link (nothing to go
-/// back to); null otherwise, so the normal back arrow shows.
-Widget? homeLeading(BuildContext context) {
-  if (GoRouter.maybeOf(context)?.canPop() ?? Navigator.canPop(context)) {
-    return null;
-  }
-  return IconButton(
-    key: const ValueKey('panditHome'),
-    tooltip: context.l10n.home,
-    onPressed: () => context.go('/home'),
-    icon: const Icon(Icons.home_rounded),
-  );
 }
 
 /// Find pandits for [pooja], at home near [zip] or online.

@@ -105,6 +105,8 @@ void main() {
       await pump(tester, const HelpPage());
 
       expect(find.text('Help & features'), findsOneWidget);
+      // Opened straight from a link: a Home button, as there is no back.
+      expect(find.byKey(const ValueKey('panditHome')), findsOneWidget);
       for (final id in ['angan', 'tara', 'circles', 'ai', 'family', 'pandit']) {
         expect(find.byKey(ValueKey('help-$id')), findsOneWidget, reason: id);
       }

@@ -10,6 +10,7 @@ import 'circle_labels.dart';
 import 'circle_sheets.dart';
 import '../../../core/widgets/feature_intro.dart';
 import '../../help/feature_intros.dart';
+import '../../../core/widgets/home_leading.dart';
 import 'circles_providers.dart';
 
 /// Circles: the user's family and friends groups, with today's Tara Path
@@ -45,6 +46,7 @@ class _CirclesPageState extends ConsumerState<CirclesPage> {
       intro: circlesIntro,
       child: Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(l10n.circYourCircles),
         actions: [
           FeatureIntroButton(intro: circlesIntro(context)),

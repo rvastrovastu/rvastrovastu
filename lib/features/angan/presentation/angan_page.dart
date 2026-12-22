@@ -29,6 +29,7 @@ import 'angan_providers.dart';
 import 'angan_setup.dart';
 import 'angan_sheets.dart';
 import 'scene/angan_scene.dart';
+import '../../../core/widgets/home_leading.dart';
 import 'scene/angan_scene_input.dart';
 
 /// Tulsi Angan: set up the plant once, then today's three acts.
@@ -173,6 +174,7 @@ class _AnganPageState extends ConsumerState<AnganPage> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(l10n.anganTitle),
         actions: [
           IconButton(
