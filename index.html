@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RV Astro Vastu</title>
-<meta name="description" content="Your family's honest astrologer: daily horoscope, Kundli, Panchang and Vastu from your own chart. No fear, no meter.">
+<title>RV Astro Vastu: Free Kundli, Horoscope, Panchang &amp; Vastu App</title>
+<meta name="description" content="Free Kundli, daily horoscope from your own birth star, Panchang with Rahu Kaal and Choghadiya for your city, Kundli matching, doshas and Vastu, in 11 languages. Real astrologers at fixed prices, not per minute.">
 <link rel="canonical" href="https://www.rvastrovastu.com/">
 <script>
 // Returning web-app users go straight to the app, as signed-in users of
@@ -27,7 +27,7 @@ if(!p.has('home')&&!p.has('paid')&&localStorage.getItem('flutter.web_returning')
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1033">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"RV Astro Vastu","operatingSystem":"Android","applicationCategory":"LifestyleApplication","description":"Daily horoscope, Kundli, Panchang, festivals and Vastu from your own chart, for the whole family, in 11 languages.","url":"https://www.rvastrovastu.com/","installUrl":"https://play.google.com/store/apps/details?id=com.rvastrovastu.app","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","hi","mr","gu","bn","pa","ta","te","kn","ml","es"]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.rvastrovastu.com/#org","name":"RV Astro Vastu","url":"https://www.rvastrovastu.com/","logo":"https://www.rvastrovastu.com/assets/images/logo.png","email":"rvastrovastu@gmail.com","sameAs":["https://play.google.com/store/apps/details?id=com.rvastrovastu.app"]},{"@type":"WebSite","@id":"https://www.rvastrovastu.com/#website","name":"RV Astro Vastu","url":"https://www.rvastrovastu.com/","publisher":{"@id":"https://www.rvastrovastu.com/#org"},"inLanguage":"en"},{"@type":"MobileApplication","name":"RV Astro Vastu","operatingSystem":"Android","applicationCategory":"LifestyleApplication","description":"Daily horoscope, Kundli, Panchang, festivals, Kundli matching, doshas and Vastu from your own chart, for the whole family, in 11 languages.","url":"https://www.rvastrovastu.com/","installUrl":"https://play.google.com/store/apps/details?id=com.rvastrovastu.app","publisher":{"@id":"https://www.rvastrovastu.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","hi","mr","gu","bn","pa","ta","te","kn","ml","es"]},{"@type":"WebApplication","name":"RV Astro Vastu web app","url":"https://www.rvastrovastu.com/app/","browserRequirements":"Requires JavaScript","applicationCategory":"LifestyleApplication","operatingSystem":"Any","publisher":{"@id":"https://www.rvastrovastu.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is RV Astro Vastu free?","acceptedAnswer":{"@type":"Answer","text":"The core is free: Kundli, daily horoscope, Panchang, Rahu Kaal, Choghadiya, festivals, the Kundli matching score, dosha checks and the Vastu compass and plan score. Premium adds detailed reports such as divisional charts, the dasha timeline, transits, remedies and PDFs. Astrologer sessions are booked at a fixed price."}},{"@type":"Question","name":"Does it work outside India?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sunrise, tithi, Rahu Kaal, Choghadiya and muhurat are calculated for your own city and time zone, so festival days and timings are right in the USA, UK, Canada, Australia, the Gulf and Singapore."}},{"@type":"Question","name":"Which languages does it support?","acceptedAnswer":{"@type":"Answer","text":"English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi and Spanish."}},{"@type":"Question","name":"How is it different from other astrology apps?","acceptedAnswer":{"@type":"Answer","text":"Guidance comes from your own chart, with no fear-based predictions. Astrologers are booked at a fixed price for a session, never charged per minute, and your birth details are never sold or used for ads."}},{"@type":"Question","name":"Can I ask an AI astrologer?","acceptedAnswer":{"@type":"Answer","text":"Yes. Three AI guides answer from your chart: Disha Ji for career and Kundli, Shagun Ji for marriage and family, and Aashiyana Ji for Vastu and home. One question a day is free."}},{"@type":"Question","name":"Can I book a pandit for a pooja?","acceptedAnswer":{"@type":"Answer","text":"Yes. Find verified pandits near you by ZIP code, pooja and language, with a live step-by-step vidhi."}}]}]}
 </script>
 <style>
 :root{--bg:#0d1033;--card:#1a1f4d;--gold:#f0b43c;--gold2:#f7cf78;--fg:#f4efe6;--muted:#b9b3c9;--line:#2c3270}
@@ -57,6 +57,12 @@ a.card-link:hover b{text-decoration:underline}
 .partner .cta{margin:0;white-space:nowrap}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .ctas .cta{margin:0}
+section.more{text-align:left;margin:36px 0 0}
+section.more h2{color:var(--gold2);font-size:1.3rem;margin:0 0 10px}
+ul.guides{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+ul.guides a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--gold2);text-decoration:none;font-weight:600}
+.faq h3{font-size:1.05rem;margin:16px 0 4px}
+.faq p{margin:0;color:var(--muted)}
 footer{margin-top:40px;color:var(--muted);font-size:.95rem}
 footer a{color:var(--gold2);margin:0 8px}
 </style>
@@ -93,6 +99,15 @@ footer a{color:var(--gold2);margin:0 8px}
 </div>
 <a class="cta" href="app/#/partner">Join or sign in as a pandit</a>
 </section>
+<section class="more" id="guides">
+<h2>Free guides</h2>
+<ul class="guides"><li><a href="guides/rahu-kaal.html">Rahu Kaal today</a></li><li><a href="guides/choghadiya.html">Choghadiya</a></li><li><a href="guides/panchang.html">Panchang explained</a></li><li><a href="guides/kundli-matching.html">Kundli matching (36 gunas)</a></li><li><a href="guides/manglik-dosha.html">Manglik dosha</a></li><li><a href="guides/sade-sati.html">Sade Sati: who has it now</a></li><li><a href="guides/nakshatras.html">The 27 nakshatras</a></li><li><a href="guides/vastu-for-home.html">Vastu for home</a></li></ul>
+<p style="margin:10px 0 0"><a href="guides/" style="color:var(--gold2)">All guides</a></p>
+</section>
+<section class="more faq" id="faq">
+<h2>Questions</h2>
+<h3>Is RV Astro Vastu free?</h3><p>The core is free: Kundli, daily horoscope, Panchang, Rahu Kaal, Choghadiya, festivals, the Kundli matching score, dosha checks and the Vastu compass and plan score. Premium adds detailed reports such as divisional charts, the dasha timeline, transits, remedies and PDFs. Astrologer sessions are booked at a fixed price.</p><h3>Does it work outside India?</h3><p>Yes. Sunrise, tithi, Rahu Kaal, Choghadiya and muhurat are calculated for your own city and time zone, so festival days and timings are right in the USA, UK, Canada, Australia, the Gulf and Singapore.</p><h3>Which languages does it support?</h3><p>English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi and Spanish.</p><h3>How is it different from other astrology apps?</h3><p>Guidance comes from your own chart, with no fear-based predictions. Astrologers are booked at a fixed price for a session, never charged per minute, and your birth details are never sold or used for ads.</p><h3>Can I ask an AI astrologer?</h3><p>Yes. Three AI guides answer from your chart: Disha Ji for career and Kundli, Shagun Ji for marriage and family, and Aashiyana Ji for Vastu and home. One question a day is free.</p><h3>Can I book a pandit for a pooja?</h3><p>Yes. Find verified pandits near you by ZIP code, pooja and language, with a live step-by-step vidhi.</p>
+</section>
 <p class="cities">Living abroad? Hindu calendar for
 <a href="cities/new-york.html">New York</a> · <a href="cities/dallas.html">Dallas</a> · <a href="cities/houston.html">Houston</a> · <a href="cities/chicago.html">Chicago</a> · <a href="cities/bay-area.html">Bay Area</a> · <a href="cities/toronto.html">Toronto</a> · <a href="cities/london.html">London</a> · <a href="cities/sydney.html">Sydney</a> · <a href="cities/dubai.html">Dubai</a> · <a href="cities/singapore.html">Singapore</a></p>
 <footer>
@@ -100,6 +115,7 @@ footer a{color:var(--gold2);margin:0 8px}
 <a href="legal/terms.html">Terms of Use</a>
 <a href="legal/delete-account.html">Delete your account</a>
 <a href="app/#/partner">Pandit partners</a>
+<a href="guides/">Guides</a>
 <p>Questions? <a href="mailto:rvastrovastu@gmail.com">rvastrovastu@gmail.com</a></p>
 </footer>
 </main>

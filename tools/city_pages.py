@@ -243,6 +243,8 @@ before you pay, at a time listed in your time zone.</p>
 <h2>Other cities</h2>
 <p class="links">{links}</p>
 <footer>
+<a href="../">RV Astro Vastu</a>
+<a href="../guides/">Guides</a>
 <a href="../legal/privacy.html">Privacy</a>
 <a href="../legal/terms.html">Terms</a>
 <p>Times calculated with the Swiss Ephemeris (Lahiri ayanamsa for month

@@ -1,0 +1,34 @@
+# RV Astro Vastu
+
+> RV Astro Vastu is a Vedic astrology and Vastu Shastra app for families, on Android and the web (https://www.rvastrovastu.com/app/), in 11 languages. It calculates the Kundli, daily horoscope, Panchang, Rahu Kaal, Choghadiya, muhurat, festivals, Kundli matching, doshas and Vastu from each person's own birth chart and their current city, and books real astrologers at a fixed price per session (never per minute) and verified pandits for poojas.
+
+Key facts:
+- Positioning: "Your family's honest astrologer": personal guidance from your own chart, no fear-based predictions, no per-minute meter.
+- Free: Kundli, daily horoscope, Panchang with Rahu Kaal and Choghadiya for your city, festivals, Kundli matching score, Manglik and other dosha checks, Vastu compass and house-plan score. Premium adds detailed reports (divisional charts, dasha timeline, transits, remedies, PDFs).
+- Calculations: Swiss Ephemeris, sidereal zodiac with Lahiri ayanamsa; Panchang and timings for the user's own location and time zone, so dates are correct outside India.
+- AI guides: Disha Ji (career and Kundli), Shagun Ji (marriage and family), Aashiyana Ji (Vastu and home); one free question a day.
+- Languages: English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi, Spanish.
+- Privacy: birth details are never sold or used for ads.
+- Contact: rvastrovastu@gmail.com
+
+## Guides
+- [Rahu Kaal](https://www.rvastrovastu.com/guides/rahu-kaal.html): what it is and the weekday rule for which eighth of the daytime it falls in
+- [Choghadiya](https://www.rvastrovastu.com/guides/choghadiya.html): the seven kinds, which are good, and the order for each weekday, day and night
+- [Panchang](https://www.rvastrovastu.com/guides/panchang.html): tithi, vara, nakshatra, yoga and karana, and why the Panchang depends on your city
+- [Kundli matching](https://www.rvastrovastu.com/guides/kundli-matching.html): the eight kootas and 36 gunas, and what score is good
+- [Manglik dosha](https://www.rvastrovastu.com/guides/manglik-dosha.html): how it is checked and when it is cancelled
+- [Sade Sati](https://www.rvastrovastu.com/guides/sade-sati.html): the three phases, and which Moon signs have it now
+- [The 27 nakshatras](https://www.rvastrovastu.com/guides/nakshatras.html): list with ruling planets and spans
+- [Vastu for home](https://www.rvastrovastu.com/guides/vastu-for-home.html): the best and worst zones for each room
+
+## Hindu calendar abroad
+- [New York & New Jersey](https://www.rvastrovastu.com/cities/new-york.html), [Dallas–Fort Worth](https://www.rvastrovastu.com/cities/dallas.html), [Houston](https://www.rvastrovastu.com/cities/houston.html), [Chicago](https://www.rvastrovastu.com/cities/chicago.html), [Bay Area](https://www.rvastrovastu.com/cities/bay-area.html), [Toronto](https://www.rvastrovastu.com/cities/toronto.html), [London](https://www.rvastrovastu.com/cities/london.html), [Sydney](https://www.rvastrovastu.com/cities/sydney.html), [Dubai](https://www.rvastrovastu.com/cities/dubai.html), [Singapore](https://www.rvastrovastu.com/cities/singapore.html): Purnima and Amavasya times in local time and India time, and why festival days differ abroad
+
+## App
+- [Web app](https://www.rvastrovastu.com/app/)
+- [Android app on Google Play](https://play.google.com/store/apps/details?id=com.rvastrovastu.app)
+- [Pandit partners](https://www.rvastrovastu.com/app/#/partner): pandits and purohits can register free
+
+## Optional
+- [Privacy Policy](https://www.rvastrovastu.com/legal/privacy.html)
+- [Terms of Use](https://www.rvastrovastu.com/legal/terms.html)

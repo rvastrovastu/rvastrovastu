@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the whole website into build/site, ready to deploy:
 #
-#   build/site/               landing page (index.html), city pages, legal
+#   build/site/               landing page (index.html), guides, city pages,
+#                             legal, robots.txt, sitemap.xml, llms.txt
 #   build/site/app/           the full RV Astro Vastu app (Flutter web)
 #
 # Usage:
@@ -56,8 +57,8 @@ flutter build web --release --base-href /app/ --no-web-resources-cdn \
 echo "== Assemble $OUT"
 rm -rf "$OUT"
 mkdir -p "$OUT"
-cp index.html consult-success.html robots.txt sitemap.xml "$OUT/"
-cp -r legal cities "$OUT/"
+cp index.html consult-success.html robots.txt sitemap.xml llms.txt "$OUT/"
+cp -r legal cities guides "$OUT/"
 mkdir -p "$OUT/assets"
 cp -r assets/site assets/images "$OUT/assets/"
 cp -r build/web "$OUT/app"
