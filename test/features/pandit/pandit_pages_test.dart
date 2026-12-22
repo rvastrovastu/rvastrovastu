@@ -1641,11 +1641,12 @@ void main() {
   group('pandit pages fit in every language', () {
     const phone = Size(360, 1600);
     for (final code in ['ta', 'ml', 'te', 'kn', 'mr', 'es']) {
-      testWidgets('$code: sign-in, registration and portal', (tester) async {
-        final locale = Locale(code);
+      final locale = Locale(code);
+
+      testWidgets('$code: create-account page', (tester) async {
         repo.guest = true;
         auth.signedInEmail = null;
-        var l10n = await pump(
+        final l10n = await pump(
           tester,
           '/partner/login?mode=create',
           size: phone,
@@ -1653,15 +1654,19 @@ void main() {
         );
         expect(l10n.localeName, code);
         expect(find.text(l10n.partnerCreateAndRegister), findsOneWidget);
+      });
 
-        repo.guest = false;
-        auth.signedInEmail = 'ramesh@example.com';
-        l10n = await pump(tester, '/partner', size: phone, locale: locale);
+      testWidgets('$code: invitation and first registration step', (
+        tester,
+      ) async {
+        final l10n = await pump(tester, '/partner', size: phone, locale: locale);
         expect(find.text(l10n.partnerJoinTitle), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('partnerStartJoin')));
         await tester.pumpAndSettle();
         expect(find.text(l10n.joinStepOf(1, 8)), findsOneWidget);
+      });
 
+      testWidgets('$code: every portal tab', (tester) async {
         repo.profile = PanditProfile(
           id: 'p1',
           name: 'Pt Ramesh Sharma',
@@ -1673,7 +1678,7 @@ void main() {
           submittedAt: DateTime(2026, 11, 1),
         );
         repo.inboxRows = [_booking(PanditBookingStatus.requested, id: 'q1')];
-        l10n = await pump(tester, '/partner', size: phone, locale: locale);
+        final l10n = await pump(tester, '/partner', size: phone, locale: locale);
         expect(find.byKey(const ValueKey('accept_q1')), findsOneWidget);
         for (final tab in [
           l10n.partnerSchedule,
@@ -1685,6 +1690,8 @@ void main() {
           await tester.pumpAndSettle();
         }
       });
+    }
+  });
     }
   });
 }
