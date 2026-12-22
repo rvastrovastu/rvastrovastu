@@ -149,15 +149,18 @@ class _GettingStartedCardState extends ConsumerState<GettingStartedCard> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: Container(
+      // A Material, so the rows' tap ripples show on it.
+      child: Material(
         key: const ValueKey('gettingStarted'),
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
+        color: AppColors.surface,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.primary.withValues(alpha: .6)),
+          side: BorderSide(color: AppColors.primary.withValues(alpha: .6)),
         ),
-        child: Column(
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
@@ -231,6 +234,7 @@ class _GettingStartedCardState extends ConsumerState<GettingStartedCard> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
