@@ -50,18 +50,23 @@ class _TtsDaySpeaker implements DaySpeaker {
     return _tts = tts;
   }
 
+  bool _stopped = false;
+
   @override
   Future<bool> speak(String text, String language) async {
     final tts = await _ready();
-    if (kIsWeb) {
-      // Browsers list their own voices, often without an Indian English
-      // one, and load the list a moment after the page opens: wait for it
-      // and take the closest voice instead of giving up.
-      final voice = pickWebVoice(await _webVoices(tts), language);
-      if (voice == null) return false;
-      await tts.setVoice(voice);
-      // Browsers count 1 as normal speed; slightly slower for names.
-      await tts.setSpeechRate(0.9);
+    _stopped = false;
+    final ios = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    if (kIsWeb || ios) {
+      // Browsers and iPhones list their voices: take a calm, female one
+      // for the language (the best quality there is), not just the first.
+      final voice = pickVoice(await _voices(tts), language);
+      if (voice == null) {
+        if (kIsWeb) return false;
+        await tts.setLanguage(language);
+      } else {
+        await tts.setVoice(voice);
+      }
     } else {
       try {
         final available = await tts.isLanguageAvailable(language);
@@ -69,22 +74,29 @@ class _TtsDaySpeaker implements DaySpeaker {
       } catch (_) {
         // Some platforms can't tell; try anyway.
       }
+      // Android's own voice for Indian English and Hindi is a woman's.
       await tts.setLanguage(language);
-      // Slightly slower than normal, for names like Trayodashi and Abhijit.
-      await tts.setSpeechRate(
-        defaultTargetPlatform == TargetPlatform.iOS ? 0.47 : 0.45,
-      );
     }
-    final done = _done = Completer<void>();
-    await tts.speak(text);
-    // Never leave the button on Stop if the browser goes quiet without
-    // saying it has finished.
-    await done.future.timeout(speechTimeout(text), onTimeout: () {});
+    // Normal speed (each platform counts it differently) and a touch lower
+    // than default pitch: steady and unhurried, never rushed or slow.
+    await tts.setSpeechRate(kIsWeb ? 1.0 : 0.5);
+    await tts.setPitch(0.95);
+    // On the web, one sentence at a time: browsers stumble on long speech.
+    final parts = kIsWeb ? spokenSentences(text) : [text];
+    for (final part in parts) {
+      if (_stopped) break;
+      final done = _done = Completer<void>();
+      await tts.speak(part);
+      // Never leave the button on Stop if the voice goes quiet without
+      // saying it has finished.
+      await done.future.timeout(speechTimeout(part), onTimeout: () {});
+    }
     return true;
   }
 
-  /// The browser's voices, waiting up to two seconds for them to load.
-  Future<List<Map<String, String>>> _webVoices(FlutterTts tts) async {
+  /// The voices on offer, waiting up to two seconds for a browser to load
+  /// them.
+  Future<List<Map<String, String>>> _voices(FlutterTts tts) async {
     for (var i = 0; i < 10; i++) {
       final raw = await tts.getVoices;
       final voices = [
@@ -92,11 +104,11 @@ class _TtsDaySpeaker implements DaySpeaker {
           for (final v in raw)
             if (v is Map)
               {
-                'name': '${v['name'] ?? ''}',
-                'locale': '${v['locale'] ?? ''}',
+                for (final e in v.entries)
+                  if (e.value != null) '${e.key}': '${e.value}',
               },
       ];
-      if (voices.isNotEmpty) return voices;
+      if (voices.isNotEmpty || !kIsWeb) return voices;
       await Future<void>.delayed(const Duration(milliseconds: 200));
     }
     return const [];
@@ -104,38 +116,94 @@ class _TtsDaySpeaker implements DaySpeaker {
 
   @override
   Future<void> stop() async {
+    _stopped = true;
     await _tts?.stop();
     final done = _done;
     if (done != null && !done.isCompleted) done.complete();
   }
 }
 
-/// The closest browser voice for [language] (such as 'en-IN'): that exact
-/// voice, else another of the same language (Indian English, then British,
-/// then American, then any), else none.
+// Voices that browsers and phones name, by who speaks. Female ones first;
+// a male voice is used only when there is nothing else for the language.
+const _femaleVoices = {
+  'female', 'neerja', 'swara', 'heera', 'kalpana', 'veena', 'lekha',
+  'samantha', 'karen', 'moira', 'tessa', 'fiona', 'victoria', 'zira',
+  'aria', 'jenny', 'sonia', 'libby', 'natasha', 'monica', 'paulina',
+  'elvira', 'helena', 'laura', 'pallavi', 'shruti', 'sapna', 'sobhana',
+  'aarohi', 'dhwani', 'tanishaa', 'vaani', 'google हिन्दी',
+  'google us english', 'google español',
+};
+const _maleVoices = {
+  'male', 'rishi', 'ravi', 'hemant', 'prabhat', 'madhur', 'daniel', 'alex',
+  'fred', 'david', 'mark', 'guy', 'ryan', 'jorge', 'diego', 'juan',
+  'pablo', 'alvaro', 'valluvar', 'mohan', 'gagan', 'midhun', 'manohar',
+  'niranjan', 'bashkar', 'aaron', 'arthur', 'rocko', 'eddy', 'grandpa',
+  'reed', 'ojas',
+};
+
+int _who(Map<String, String> v) {
+  final gender = (v['gender'] ?? '').toLowerCase();
+  if (gender == 'female') return 1;
+  if (gender == 'male') return -1;
+  final name = (v['name'] ?? '').toLowerCase();
+  final words = name.split(RegExp(r'[^a-z]+')).toSet();
+  if (words.contains('female')) return 1;
+  if (words.contains('male')) return -1;
+  for (final f in _femaleVoices) {
+    if (f.contains(' ') ? name.startsWith(f) : words.contains(f)) return 1;
+  }
+  for (final m in _maleVoices) {
+    if (words.contains(m)) return -1;
+  }
+  return 0;
+}
+
+/// The best voice for [language] (such as 'en-IN') from [voices]: of that
+/// language, a woman's voice before any other, natural-sounding and
+/// high-quality voices first, then the language's own region (Indian
+/// English, then British, then American). Null when none speaks it.
 @visibleForTesting
-Map<String, String>? pickWebVoice(
+Map<String, String>? pickVoice(
   List<Map<String, String>> voices,
   String language,
 ) {
   String norm(String? l) => (l ?? '').replaceAll('_', '-').toLowerCase();
   final want = norm(language);
   final code = want.split('-').first;
-  for (final v in voices) {
-    if (norm(v['locale']) == want) return v;
+  int score(Map<String, String> v) {
+    final locale = norm(v['locale']);
+    final name = (v['name'] ?? '').toLowerCase();
+    final quality = (v['quality'] ?? '').toLowerCase();
+    var s = 0;
+    s += switch (_who(v)) { 1 => 1000, -1 => -1000, _ => 0 };
+    if (name.contains('natural') || name.contains('neural')) s += 300;
+    if (quality == 'premium' || quality == 'enhanced') s += 300;
+    if (name.contains('online') || name.startsWith('google')) s += 100;
+    if (locale == want) s += 60;
+    s += switch (locale.split('-').skip(1).firstOrNull) {
+      'in' => 30,
+      'gb' => 20,
+      'us' => 10,
+      _ => 0,
+    };
+    return s;
   }
+
   final same = [
     for (final v in voices)
       if (norm(v['locale']).split('-').first == code) v,
   ];
   if (same.isEmpty) return null;
-  for (final region in ['in', 'gb', 'us']) {
-    for (final v in same) {
-      if (norm(v['locale']) == '$code-$region') return v;
-    }
-  }
+  same.sort((a, b) => score(b).compareTo(score(a)));
   return same.first;
 }
+
+/// [text] as sentences, each read on its own.
+@visibleForTesting
+List<String> spokenSentences(String text) => [
+  for (final s in text.split(RegExp(r'(?<=[.।!?])\s+')))
+    if (s.trim().isNotEmpty) s.trim(),
+];
 
 /// How long [text] can take to read aloud, with room to spare.
 @visibleForTesting
