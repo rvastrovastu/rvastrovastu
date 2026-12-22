@@ -500,6 +500,7 @@ void main() {
     WidgetTester tester,
     String location, {
     Size size = const Size(420, 1400),
+    Locale? locale,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -599,6 +600,7 @@ void main() {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          locale: locale,
         ),
       ),
     );
@@ -1632,5 +1634,57 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.reportedPayment, (31500, '412345678901'));
     });
+  });
+
+  // The longest-running scripts on a small phone: any text that doesn't
+  // fit fails the test with an overflow.
+  group('pandit pages fit in every language', () {
+    const phone = Size(360, 1600);
+    for (final code in ['ta', 'ml', 'te', 'kn', 'mr', 'es']) {
+      testWidgets('$code: sign-in, registration and portal', (tester) async {
+        final locale = Locale(code);
+        repo.guest = true;
+        auth.signedInEmail = null;
+        var l10n = await pump(
+          tester,
+          '/partner/login?mode=create',
+          size: phone,
+          locale: locale,
+        );
+        expect(l10n.localeName, code);
+        expect(find.text(l10n.partnerCreateAndRegister), findsOneWidget);
+
+        repo.guest = false;
+        auth.signedInEmail = 'ramesh@example.com';
+        l10n = await pump(tester, '/partner', size: phone, locale: locale);
+        expect(find.text(l10n.partnerJoinTitle), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('partnerStartJoin')));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.joinStepOf(1, 8)), findsOneWidget);
+
+        repo.profile = PanditProfile(
+          id: 'p1',
+          name: 'Pt Ramesh Sharma',
+          phone: '5551234567',
+          zip: '75038',
+          status: PanditStatus.approved,
+          payoutsEnabled: true,
+          hasStripeAccount: true,
+          submittedAt: DateTime(2026, 11, 1),
+        );
+        repo.inboxRows = [_booking(PanditBookingStatus.requested, id: 'q1')];
+        l10n = await pump(tester, '/partner', size: phone, locale: locale);
+        expect(find.text(l10n.partnerAccept), findsWidgets);
+        for (final tab in [
+          l10n.partnerSchedule,
+          l10n.partnerSetup,
+          l10n.partnerEarnings,
+          l10n.partnerReviews,
+        ]) {
+          await tester.tap(find.text(tab));
+          await tester.pumpAndSettle();
+        }
+      });
+    }
   });
 }

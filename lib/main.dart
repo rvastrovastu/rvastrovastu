@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
@@ -8,6 +9,12 @@ import 'core/telemetry/telemetry.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // On the web, ?a11y=1 in the address turns on the accessibility layer
+  // straight away: every button becomes a real element that screen readers
+  // and browser testing can press.
+  if (kIsWeb && webAccessibilityRequested(Uri.base)) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
 
   // On iPhone only the App Store app "RV Vastu: Pandit & Pooja" ships
   // (lib/main_pooja.dart, built with tools/build_ios.sh). A release build of
@@ -73,3 +80,11 @@ class _WrongIosBuild extends StatelessWidget {
     ),
   );
 }
+
+/// Whether the web address asks for the accessibility layer from the start.
+@visibleForTesting
+bool webAccessibilityRequested(Uri uri) {
+  final v = uri.queryParameters['a11y']?.toLowerCase();
+  return v == '1' || v == 'true' || v == 'on';
+}
+
