@@ -10088,4 +10088,192 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get circSeeCircle => 'તમારી મંડળીના સમય જુઓ';
+
+  @override
+  String get introHowItWorks => 'કેવી રીતે કામ કરે છે';
+
+  @override
+  String get introQuestions => 'પ્રશ્નો';
+
+  @override
+  String get introGotIt => 'સમજાઈ ગયું';
+
+  @override
+  String get introHelpTooltip => 'કેવી રીતે કામ કરે છે';
+
+  @override
+  String get taraIntroTitle => 'તારા પથ કેવી રીતે રમવું';
+
+  @override
+  String get taraIntro1 => '1 પર દબાવો અને દરેક ખાનામાંથી એક રેખા દોરો.';
+
+  @override
+  String get taraIntro2 => 'નંબરવાળા તારા ક્રમમાં પસાર કરો: પહેલા 1, પછી 2, પછી 3. પાછળ ખેંચીને પાછા જાઓ.';
+
+  @override
+  String get taraIntro3 => 'દરેક ખાનું ભરો અને છેલ્લા નંબર પર પૂરું કરો, કોયડો ઉકેલાઈ ગયો. દરરોજ નવો કોયડો આવે છે.';
+
+  @override
+  String get taraFaq1Q => 'અટવાઈ ગયા?';
+
+  @override
+  String get taraFaq1A => 'આગળનું ખાનું ભરવા સંકેત દબાવો. દરેક સંકેત તમારા સમયમાં 10 સેકંડ ઉમેરે છે.';
+
+  @override
+  String get taraFaq2Q => 'શું આ તુલસી આંગણમાં ગણાય છે?';
+
+  @override
+  String get taraFaq2A => 'હા. આજનો કોયડો ઉકેલવો એ તમારી તુલસી ઉછેરતાં ત્રણ કામમાંનું એક છે.';
+
+  @override
+  String get taraFaq3Q => 'મારા સળંગ દિવસો કેવી રીતે ચાલે છે?';
+
+  @override
+  String get taraFaq3A => 'સળંગ દિવસો ટકાવવા દરરોજ એક કોયડો ઉકેલો. એક દિવસ ચૂક્યા તો ફરી શરૂ થાય છે.';
+
+  @override
+  String get circIntroTitle => 'મંડળો કેવી રીતે કામ કરે છે';
+
+  @override
+  String get circIntro1 => 'કુટુંબ માટે પરિવાર, મિત્રો કે સત્સંગ માટે મંડળી, કે બીજા કશા માટે સર્કલ બનાવો.';
+
+  @override
+  String get circIntro2 => 'આમંત્રણ કોડ WhatsApp પર મોકલો. બધા મફત ખાતાથી જોડાય છે.';
+
+  @override
+  String get circIntro3 => 'દરરોજ તારા પથ રમો અને તુલસીની સંભાળ રાખો: અઠવાડિયાનું બોર્ડ રોજ આવવાને ઇનામ આપે છે, માત્ર ઝડપને નહીં.';
+
+  @override
+  String get circFaq1Q => 'મારી જન્મ વિગતો કોણ જોઈ શકે?';
+
+  @override
+  String get circFaq1A => 'કોઈ નહીં. મંડળી તમારું નામ, છોડ, સળંગ દિવસો, સમય અને પોઇન્ટ જુએ છે. કુંડળી ત્યારે જ મેળવાય જ્યારે તમે બંને હા કહો.';
+
+  @override
+  String get circFaq2Q => 'શું હું છોડી કે છુપાઈ શકું?';
+
+  @override
+  String get circFaq2A => 'હા. ગમે ત્યારે છોડો, કે સભ્યોમાં જઈને પોતાને બોર્ડથી છુપાવો.';
+
+  @override
+  String get circFaq3Q => 'પોઇન્ટ કેવી રીતે ગણાય?';
+
+  @override
+  String get circFaq3A => 'તારા પથ રમેલા દરેક દિવસના 10, તુલસી આંગણના દરેક પૂર્ણ દિવસના 5, દિવસના સૌથી ઝડપી ત્રણને નાનું બોનસ, અને આખું અઠવાડિયું રમો તો 15.';
+
+  @override
+  String get aiIntroTitle => 'તમારા AI માર્ગદર્શકો કેવી રીતે કામ કરે છે';
+
+  @override
+  String get aiIntro1 => 'માર્ગદર્શક પસંદ કરો: કારકિર્દી અને કુંડળી માટે દિશા જી, લગ્ન અને પરિવાર માટે શગુન જી, વાસ્તુ અને ઘર માટે આશિયાના જી.';
+
+  @override
+  String get aiIntro2 => 'તમારા શબ્દોમાં પૂછો. જવાબ તમારી પોતાની કુંડળીમાંથી આવે છે, તેથી પહેલા જન્મ વિગતો ઉમેરો.';
+
+  @override
+  String get aiIntro3 => 'દરરોજ એક પ્રશ્ન મફત, સાથે કલાકમાં બે મફત આગળના પ્રશ્નો.';
+
+  @override
+  String get aiFaq1Q => 'શું આ સાચા જ્યોતિષી છે?';
+
+  @override
+  String get aiFaq1A => 'ના, આ તમારી કુંડળી વાંચતું AI છે. વ્યક્તિ સાથે વાત કરવા પરામર્શમાં નક્કી ભાવે સત્ર બુક કરો.';
+
+  @override
+  String get aiFaq2Q => 'શું આ ભવિષ્યવાણીથી ડરાવશે?';
+
+  @override
+  String get aiFaq2A => 'ના. તે તમારી દશા અને ગોચરથી વલણો અને સમય સમજાવે છે, અને પહેલા મફત ઉપાયો સૂચવે છે.';
+
+  @override
+  String get aiFaq3Q => 'શું પ્રીમિયમ જોઈએ?';
+
+  @override
+  String get aiFaq3A => 'ના. દરરોજ એક પ્રશ્ન મફત છે, અને તમે એપમાં વધુ પ્રશ્નો ઉમેરી શકો.';
+
+  @override
+  String get famIntroTitle => 'પરિવારની તિથિઓ કેવી રીતે કામ કરે છે';
+
+  @override
+  String get famIntro1 => 'તિથિ ઉમેરો: શ્રાદ્ધ, જન્મદિવસ, લગ્નતિથિ, સંસ્કાર કે પરિવાર ઉજવતો કોઈ પણ દિવસ.';
+
+  @override
+  String get famIntro2 => 'હિંદુ પંચાંગ પ્રમાણે ઉજવવા તિથિથી પસંદ કરો, કે નક્કી દિવસ માટે તારીખથી.';
+
+  @override
+  String get famIntro3 => 'અમે દર વર્ષે સાચો દિવસ કાઢીએ છીએ અને તેને આજમાં \'તમારા પરિવાર માટે આવતા દિવસો\' હેઠળ બતાવીએ છીએ.';
+
+  @override
+  String get famFaq1Q => 'તિથિનો દિવસ કેવી રીતે નક્કી થાય?';
+
+  @override
+  String get famFaq1A => 'હિંદુ મહિનો, પક્ષ અને તિથિથી, તમારા શહેરના પંચાંગ મુજબ, તેથી તે પરિવારના કેલેન્ડરની જેમ દર વર્ષે બદલાય છે.';
+
+  @override
+  String get famFaq2Q => 'શું આ મારા બધા ઉપકરણો પર છે?';
+
+  @override
+  String get famFaq2A => 'હા. ખાતા સાથે તમારી તિથિઓ તેમાં સચવાય છે, તેથી દરેક ફોન અને વેબ પર દેખાય છે.';
+
+  @override
+  String get famFaq3Q => 'શું હું તિથિ કાઢી શકું?';
+
+  @override
+  String get famFaq3A => 'હા. આજમાં \'બધું જુઓ\' દબાવીને પરિવારની તિથિઓ ખોલો, પછી તિથિની બાજુનું કચરાપેટી દબાવો.';
+
+  @override
+  String get gsTitle => 'શરૂઆત કરો';
+
+  @override
+  String gsProgress(String done, String total) {
+    return '${total} માંથી ${done} પૂરાં';
+  }
+
+  @override
+  String get gsBirth => 'તમારી જન્મ વિગતો ઉમેરો';
+
+  @override
+  String get gsTulsi => 'તમારી તુલસી વાવો';
+
+  @override
+  String get gsTara => 'આજનો તારા પથ ઉકેલો';
+
+  @override
+  String get gsFamily => 'પરિવારની તિથિ ઉમેરો';
+
+  @override
+  String get gsCircle => 'મંડળી બનાવો કે જોડાઓ';
+
+  @override
+  String get gsHide => 'છુપાવો';
+
+  @override
+  String get gsTour => 'બધી સુવિધાઓ જુઓ';
+
+  @override
+  String get helpTitle => 'મદદ અને સુવિધાઓ';
+
+  @override
+  String get helpIntro => 'સુવિધા કેવી રીતે કામ કરે છે તે જોવા તેના પર દબાવો.';
+
+  @override
+  String get helpAnganDesc => 'રોજ ત્રણ નાનાં કામ કરીને તુલસી ઉછેરો: પંક્તિ વાંચો, દીવો કરો, કોયડો ઉકેલો.';
+
+  @override
+  String get helpTaraDesc => 'દરરોજ નવો તારા કોયડો. સળંગ દિવસો ટકાવો.';
+
+  @override
+  String get helpCirclesDesc => 'પરિવાર અને મિત્રોની મંડળીઓ, તારા પથ બોર્ડ, આંગણ મુલાકાત અને આશીર્વાદ સાથે.';
+
+  @override
+  String get helpGuidesDesc => 'દિશા જી, શગુન જી કે આશિયાના જીને પૂછો. દરરોજ એક પ્રશ્ન મફત.';
+
+  @override
+  String get helpFamilyDesc => 'શ્રાદ્ધ, તિથિથી જન્મદિવસ અને સંસ્કાર, દર વર્ષે સાચા દિવસે.';
+
+  @override
+  String get helpPanditTitle => 'પંડિત બુક કરો';
+
+  @override
+  String get helpPanditDesc => 'કોઈ પણ પૂજા માટે નજીકના ચકાસેલા પંડિત, લાઇવ પગલાવાર વિધિ સાથે.';
 }

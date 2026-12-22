@@ -12,6 +12,8 @@ import '../../features/panchang/presentation/utils/panchang_localization.dart';
 import '../../l10n/app_localizations.dart';
 import '../pooja_text.dart';
 import 'family_date.dart';
+import '../../core/widgets/feature_intro.dart';
+import '../../features/help/feature_intros.dart';
 import 'family_dates_providers.dart';
 
 /// The Family tab: the people poojas are done for (names and gotra for the
@@ -29,8 +31,14 @@ class FamilyPage extends ConsumerWidget {
     final members = ref.watch(birthProfilesProvider);
     final upcoming = ref.watch(upcomingFamilyDatesProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(showMembers ? t.familyTitle : t.dates)),
+    return FeatureIntroOnce(
+      id: 'family',
+      intro: familyIntro,
+      child: Scaffold(
+      appBar: AppBar(
+        title: Text(showMembers ? t.familyTitle : t.dates),
+        actions: [FeatureIntroButton(intro: familyIntro(context))],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -63,6 +71,7 @@ class FamilyPage extends ConsumerWidget {
           ),
         ],
       ),
+    ),
     );
   }
 

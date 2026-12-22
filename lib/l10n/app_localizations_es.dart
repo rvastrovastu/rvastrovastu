@@ -10233,4 +10233,192 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get circSeeCircle => 'Ver los tiempos de tu círculo';
+
+  @override
+  String get introHowItWorks => 'Cómo funciona';
+
+  @override
+  String get introQuestions => 'Preguntas';
+
+  @override
+  String get introGotIt => 'Entendido';
+
+  @override
+  String get introHelpTooltip => 'Cómo funciona';
+
+  @override
+  String get taraIntroTitle => 'Cómo se juega Tara Path';
+
+  @override
+  String get taraIntro1 => 'Pulsa el 1 y traza una sola línea por todas las casillas.';
+
+  @override
+  String get taraIntro2 => 'Pasa por las estrellas numeradas en orden: 1, luego 2, luego 3. Arrastra hacia atrás para deshacer.';
+
+  @override
+  String get taraIntro3 => 'Llena todas las casillas y termina en el último número para resolverlo. Cada día hay un acertijo nuevo.';
+
+  @override
+  String get taraFaq1Q => '¿Atascado?';
+
+  @override
+  String get taraFaq1A => 'Pulsa Pista para llenar la siguiente casilla. Cada pista suma 10 segundos a tu tiempo.';
+
+  @override
+  String get taraFaq2Q => '¿Cuenta para Tulsi Angan?';
+
+  @override
+  String get taraFaq2A => 'Sí. Resolver el acertijo del día es uno de los tres gestos que hacen crecer tu Tulsi.';
+
+  @override
+  String get taraFaq3Q => '¿Cómo funciona mi racha?';
+
+  @override
+  String get taraFaq3A => 'Resuelve un acertijo cada día para mantener tu racha. Si faltas un día, empieza de nuevo.';
+
+  @override
+  String get circIntroTitle => 'Cómo funcionan los círculos';
+
+  @override
+  String get circIntro1 => 'Crea un Parivaar para la familia, una Mandali para amigos o satsang, o un Círculo para lo que quieras.';
+
+  @override
+  String get circIntro2 => 'Comparte el código de invitación por WhatsApp. Todos se unen con una cuenta gratuita.';
+
+  @override
+  String get circIntro3 => 'Juega Tara Path y cuida tu Tulsi cada día: la tabla semanal premia la constancia, no solo la rapidez.';
+
+  @override
+  String get circFaq1Q => '¿Quién puede ver mis datos de nacimiento?';
+
+  @override
+  String get circFaq1A => 'Nadie. Tu círculo ve tu nombre, planta, racha, tiempos y puntos. Las cartas solo se comparan si ambos aceptan.';
+
+  @override
+  String get circFaq2Q => '¿Puedo salir u ocultarme?';
+
+  @override
+  String get circFaq2A => 'Sí. Sal cuando quieras, u ocúltate de las tablas en Miembros.';
+
+  @override
+  String get circFaq3Q => '¿Cómo se cuentan los puntos?';
+
+  @override
+  String get circFaq3A => '10 por cada día que juegas Tara Path, 5 por cada día Purna en Tulsi Angan, un pequeño extra para los tres más rápidos del día y 15 por jugar toda la semana.';
+
+  @override
+  String get aiIntroTitle => 'Cómo funcionan tus guías de IA';
+
+  @override
+  String get aiIntro1 => 'Elige una guía: Disha Ji para carrera y Kundli, Shagun Ji para matrimonio y familia, Aashiyana Ji para Vastu y hogar.';
+
+  @override
+  String get aiIntro2 => 'Pregunta con tus palabras. Las respuestas salen de tu propia carta, así que añade antes tus datos de nacimiento.';
+
+  @override
+  String get aiIntro3 => 'Una pregunta al día es gratis, con hasta dos seguimientos gratis dentro de la hora.';
+
+  @override
+  String get aiFaq1Q => '¿Es un astrólogo de verdad?';
+
+  @override
+  String get aiFaq1A => 'No, es una IA que lee tu carta. Para hablar con una persona, reserva una sesión en Consulta a precio fijo.';
+
+  @override
+  String get aiFaq2Q => '¿Me asustará con predicciones?';
+
+  @override
+  String get aiFaq2A => 'No. Explica tendencias y momentos según tu dasha y tránsitos, y sugiere primero remedios gratuitos.';
+
+  @override
+  String get aiFaq3Q => '¿Necesito Premium?';
+
+  @override
+  String get aiFaq3A => 'No. Una pregunta al día es gratis, y puedes añadir más preguntas en la app.';
+
+  @override
+  String get famIntroTitle => 'Cómo funcionan las fechas familiares';
+
+  @override
+  String get famIntro1 => 'Añade una fecha: un shraddh, un cumpleaños, un aniversario, un samskara o cualquier día que tu familia guarde.';
+
+  @override
+  String get famIntro2 => 'Elige Por tithi para guardarla según el calendario hindú, o Por fecha para un día fijo.';
+
+  @override
+  String get famIntro3 => 'Calculamos el día correcto cada año y lo mostramos en Hoy, en Próximas fechas de tu familia.';
+
+  @override
+  String get famFaq1Q => '¿Cómo se calcula una fecha por tithi?';
+
+  @override
+  String get famFaq1A => 'Con el mes hindú, la paksha y la tithi, usando el Panchang de tu ciudad, así que cambia cada año como el calendario de tu familia.';
+
+  @override
+  String get famFaq2Q => '¿Está en todos mis dispositivos?';
+
+  @override
+  String get famFaq2A => 'Sí. Con una cuenta tus fechas se guardan en ella y aparecen en cada teléfono y en la web.';
+
+  @override
+  String get famFaq3Q => '¿Puedo borrar una fecha?';
+
+  @override
+  String get famFaq3A => 'Sí. Pulsa Ver todo en Hoy para abrir tus fechas familiares y luego la papelera junto a la fecha.';
+
+  @override
+  String get gsTitle => 'Primeros pasos';
+
+  @override
+  String gsProgress(String done, String total) {
+    return '${done} de ${total} hechos';
+  }
+
+  @override
+  String get gsBirth => 'Añade tus datos de nacimiento';
+
+  @override
+  String get gsTulsi => 'Planta tu Tulsi';
+
+  @override
+  String get gsTara => 'Resuelve el Tara Path de hoy';
+
+  @override
+  String get gsFamily => 'Añade una fecha familiar';
+
+  @override
+  String get gsCircle => 'Crea o únete a un círculo';
+
+  @override
+  String get gsHide => 'Ocultar';
+
+  @override
+  String get gsTour => 'Ver todas las funciones';
+
+  @override
+  String get helpTitle => 'Ayuda y funciones';
+
+  @override
+  String get helpIntro => 'Toca una función para ver cómo se usa.';
+
+  @override
+  String get helpAnganDesc => 'Haz crecer un Tulsi con tres gestos al día: lee la frase, enciende el diya, resuelve el acertijo.';
+
+  @override
+  String get helpTaraDesc => 'Un acertijo de estrellas nuevo cada día. Mantén tu racha.';
+
+  @override
+  String get helpCirclesDesc => 'Grupos de familia y amigos con tabla de Tara Path, visitas y bendiciones.';
+
+  @override
+  String get helpGuidesDesc => 'Pregunta a Disha Ji, Shagun Ji o Aashiyana Ji. Una pregunta gratis al día.';
+
+  @override
+  String get helpFamilyDesc => 'Shraddh, cumpleaños por tithi y samskaras, en el día correcto cada año.';
+
+  @override
+  String get helpPanditTitle => 'Reservar un pandit';
+
+  @override
+  String get helpPanditDesc => 'Pandits verificados cerca de ti para cualquier pooja, con el vidhi paso a paso en vivo.';
 }

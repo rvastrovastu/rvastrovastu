@@ -21,6 +21,7 @@ import '../widgets/dashboard_state_widgets.dart';
 import '../widgets/home_for_you_row.dart';
 import '../widgets/home_more_links.dart';
 import '../widgets/quick_actions.dart';
+import '../../../help/getting_started_card.dart';
 import '../widgets/today_hero.dart';
 
 /// Today, built for the first five seconds.
@@ -90,6 +91,8 @@ class HomePage extends ConsumerWidget {
                         );
                       },
                     ),
+                    // New here: the first steps, ticked off as they're done.
+                    const GettingStartedCard(),
                     // Tulsi Angan: the plant and today's three acts (Tara Path is one).
                     const AnganCard(),
                     // Family and friends: who leads this week.

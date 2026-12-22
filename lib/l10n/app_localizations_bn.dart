@@ -10086,4 +10086,192 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get circSeeCircle => 'আপনার মণ্ডলীর সময় দেখুন';
+
+  @override
+  String get introHowItWorks => 'কীভাবে কাজ করে';
+
+  @override
+  String get introQuestions => 'প্রশ্ন';
+
+  @override
+  String get introGotIt => 'বুঝেছি';
+
+  @override
+  String get introHelpTooltip => 'কীভাবে কাজ করে';
+
+  @override
+  String get taraIntroTitle => 'তারা পথ কীভাবে খেলবেন';
+
+  @override
+  String get taraIntro1 => '1-এ চাপুন আর প্রতিটি ঘরের মধ্য দিয়ে একটি রেখা টানুন।';
+
+  @override
+  String get taraIntro2 => 'নম্বর দেওয়া তারাগুলো ক্রমে পার করুন: আগে 1, তারপর 2, তারপর 3। পিছনে টেনে ফিরে যান।';
+
+  @override
+  String get taraIntro3 => 'প্রতিটি ঘর ভরুন আর শেষ নম্বরে শেষ করুন, ধাঁধা মিলে গেল। প্রতিদিন নতুন ধাঁধা আসে।';
+
+  @override
+  String get taraFaq1Q => 'আটকে গেছেন?';
+
+  @override
+  String get taraFaq1A => 'পরের ঘর ভরতে সংকেত চাপুন। প্রতিটি সংকেতে আপনার সময়ে 10 সেকেন্ড যোগ হয়।';
+
+  @override
+  String get taraFaq2Q => 'এটা কি তুলসী উঠোনে গোনা হয়?';
+
+  @override
+  String get taraFaq2A => 'হ্যাঁ। আজকের ধাঁধা মেলানো আপনার তুলসী বাড়ানোর তিনটি কাজের একটি।';
+
+  @override
+  String get taraFaq3Q => 'আমার টানা দিন কীভাবে চলে?';
+
+  @override
+  String get taraFaq3A => 'টানা দিন ধরে রাখতে রোজ একটি ধাঁধা মেলান। একদিন বাদ গেলে আবার শুরু হয়।';
+
+  @override
+  String get circIntroTitle => 'মণ্ডলী কীভাবে কাজ করে';
+
+  @override
+  String get circIntro1 => 'পরিবারের জন্য পরিবার, বন্ধু বা সৎসঙ্গের জন্য মণ্ডলী, বা অন্য কিছুর জন্য সার্কেল বানান।';
+
+  @override
+  String get circIntro2 => 'আমন্ত্রণ কোড WhatsApp-এ পাঠান। সবাই বিনামূল্যের অ্যাকাউন্টে যোগ দেন।';
+
+  @override
+  String get circIntro3 => 'রোজ তারা পথ খেলুন আর তুলসীর যত্ন নিন: সপ্তাহের বোর্ড রোজ আসাকে পুরস্কার দেয়, শুধু গতিকে নয়।';
+
+  @override
+  String get circFaq1Q => 'আমার জন্মের বিবরণ কে দেখতে পায়?';
+
+  @override
+  String get circFaq1A => 'কেউ না। মণ্ডলী আপনার নাম, গাছ, টানা দিন, সময় আর পয়েন্ট দেখে। দুজনেই রাজি হলে তবেই কুষ্ঠি মেলানো হয়।';
+
+  @override
+  String get circFaq2Q => 'আমি কি ছাড়তে বা লুকোতে পারি?';
+
+  @override
+  String get circFaq2A => 'হ্যাঁ। যেকোনো সময় ছাড়ুন, বা সদস্য-এ গিয়ে বোর্ড থেকে নিজেকে লুকান।';
+
+  @override
+  String get circFaq3Q => 'পয়েন্ট কীভাবে গোনা হয়?';
+
+  @override
+  String get circFaq3A => 'তারা পথ খেলার প্রতিদিন 10, তুলসী উঠোনের প্রতিটি পূর্ণ দিনে 5, দিনের সবচেয়ে দ্রুত তিনজনের ছোট বোনাস, আর পুরো সপ্তাহ খেললে 15।';
+
+  @override
+  String get aiIntroTitle => 'আপনার AI গাইড কীভাবে কাজ করে';
+
+  @override
+  String get aiIntro1 => 'গাইড বাছুন: কেরিয়ার আর কুষ্ঠির জন্য দিশা জি, বিয়ে আর পরিবারের জন্য শগুন জি, বাস্তু আর বাড়ির জন্য আশিয়ানা জি।';
+
+  @override
+  String get aiIntro2 => 'নিজের ভাষায় জিজ্ঞেস করুন। উত্তর আসে আপনার নিজের কুষ্ঠি থেকে, তাই আগে জন্মের বিবরণ যোগ করুন।';
+
+  @override
+  String get aiIntro3 => 'রোজ একটি প্রশ্ন বিনামূল্যে, সঙ্গে এক ঘণ্টার মধ্যে দুটি বিনামূল্যের পরের প্রশ্ন।';
+
+  @override
+  String get aiFaq1Q => 'এটা কি আসল জ্যোতিষী?';
+
+  @override
+  String get aiFaq1A => 'না, এটা AI যা আপনার কুষ্ঠি পড়ে। মানুষের সঙ্গে কথা বলতে পরামর্শ-এ নির্দিষ্ট দামে সেশন বুক করুন।';
+
+  @override
+  String get aiFaq2Q => 'এটা কি ভবিষ্যদ্বাণী দিয়ে ভয় দেখাবে?';
+
+  @override
+  String get aiFaq2A => 'না। এটা আপনার দশা আর গোচর থেকে প্রবণতা আর সময় বোঝায়, আর আগে বিনামূল্যের প্রতিকার বলে।';
+
+  @override
+  String get aiFaq3Q => 'প্রিমিয়াম কি লাগবে?';
+
+  @override
+  String get aiFaq3A => 'না। রোজ একটি প্রশ্ন বিনামূল্যে, আর অ্যাপে আরও প্রশ্ন যোগ করা যায়।';
+
+  @override
+  String get famIntroTitle => 'পরিবারের দিনগুলো কীভাবে কাজ করে';
+
+  @override
+  String get famIntro1 => 'একটি দিন যোগ করুন: শ্রাদ্ধ, জন্মদিন, বিবাহবার্ষিকী, সংস্কার বা পরিবার পালন করে এমন যেকোনো দিন।';
+
+  @override
+  String get famIntro2 => 'হিন্দু পঞ্জিকা মেনে পালন করতে তিথি দিয়ে বাছুন, বা নির্দিষ্ট দিনের জন্য তারিখ দিয়ে।';
+
+  @override
+  String get famIntro3 => 'আমরা প্রতি বছর সঠিক দিন বের করি আর তা আজ-এ \'পরিবারের আসন্ন দিন\'-এ দেখাই।';
+
+  @override
+  String get famFaq1Q => 'তিথির দিন কীভাবে বের হয়?';
+
+  @override
+  String get famFaq1A => 'হিন্দু মাস, পক্ষ আর তিথি থেকে, আপনার শহরের পঞ্জিকা মেনে, তাই পরিবারের ক্যালেন্ডারের মতো প্রতি বছর বদলায়।';
+
+  @override
+  String get famFaq2Q => 'এটা কি আমার সব ডিভাইসে আছে?';
+
+  @override
+  String get famFaq2A => 'হ্যাঁ। অ্যাকাউন্টে আপনার দিনগুলো সেভ থাকে, তাই প্রতিটি ফোনে আর ওয়েবে দেখা যায়।';
+
+  @override
+  String get famFaq3Q => 'আমি কি কোনো দিন মুছতে পারি?';
+
+  @override
+  String get famFaq3A => 'হ্যাঁ। আজ-এ \'সব দেখুন\' চেপে পরিবারের দিনগুলো খুলুন, তারপর দিনের পাশের ময়লার ঝুড়ি চাপুন।';
+
+  @override
+  String get gsTitle => 'শুরু করুন';
+
+  @override
+  String gsProgress(String done, String total) {
+    return '${total}-এর মধ্যে ${done}টি হয়েছে';
+  }
+
+  @override
+  String get gsBirth => 'আপনার জন্মের বিবরণ যোগ করুন';
+
+  @override
+  String get gsTulsi => 'আপনার তুলসী লাগান';
+
+  @override
+  String get gsTara => 'আজকের তারা পথ মেলান';
+
+  @override
+  String get gsFamily => 'পরিবারের একটি দিন যোগ করুন';
+
+  @override
+  String get gsCircle => 'মণ্ডলী বানান বা যোগ দিন';
+
+  @override
+  String get gsHide => 'লুকান';
+
+  @override
+  String get gsTour => 'সব সুবিধা দেখুন';
+
+  @override
+  String get helpTitle => 'সাহায্য ও সুবিধা';
+
+  @override
+  String get helpIntro => 'কোনো সুবিধা কীভাবে কাজ করে দেখতে তাতে চাপুন।';
+
+  @override
+  String get helpAnganDesc => 'রোজ তিনটি ছোট কাজে তুলসী বাড়ান: লাইন পড়ুন, প্রদীপ জ্বালান, ধাঁধা মেলান।';
+
+  @override
+  String get helpTaraDesc => 'রোজ নতুন তারা ধাঁধা। টানা দিন ধরে রাখুন।';
+
+  @override
+  String get helpCirclesDesc => 'পরিবার আর বন্ধুদের মণ্ডলী, তারা পথ বোর্ড, উঠোন দেখা আর আশীর্বাদ সহ।';
+
+  @override
+  String get helpGuidesDesc => 'দিশা জি, শগুন জি বা আশিয়ানা জিকে জিজ্ঞেস করুন। রোজ একটি প্রশ্ন বিনামূল্যে।';
+
+  @override
+  String get helpFamilyDesc => 'শ্রাদ্ধ, তিথি অনুযায়ী জন্মদিন আর সংস্কার, প্রতি বছর সঠিক দিনে।';
+
+  @override
+  String get helpPanditTitle => 'পণ্ডিত বুক করুন';
+
+  @override
+  String get helpPanditDesc => 'যেকোনো পূজার জন্য কাছের যাচাই করা পণ্ডিত, লাইভ ধাপে ধাপে বিধি সহ।';
 }

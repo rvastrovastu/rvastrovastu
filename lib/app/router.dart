@@ -61,6 +61,7 @@ import '../features/pandit/presentation/pandit_hub_page.dart';
 import '../features/today_widget/add_widget_page.dart';
 import '../pooja/family/family_date_page.dart';
 import '../pooja/family/family_page.dart';
+import '../features/help/help_page.dart';
 import '../features/pandit/presentation/partner/partner_widgets.dart';
 
 class AppRouter {
@@ -338,6 +339,7 @@ class AppRouter {
       ),
       // Family dates (shraddh, tithi birthdays, samskaras), shared with the
       // iOS pooja app and synced with the account.
+      GoRoute(path: '/help', builder: (context, state) => const HelpPage()),
       GoRoute(
         path: '/family',
         builder: (context, state) => const FamilyPage(showMembers: false),

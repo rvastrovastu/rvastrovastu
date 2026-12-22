@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../domain/ai_guide.dart';
+import '../../../core/widgets/feature_intro.dart';
+import '../../help/feature_intros.dart';
 import 'widgets/ai_guide_widgets.dart';
 
 /// The three AI guides, to choose who to ask.
@@ -14,8 +16,14 @@ class AiGuidesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.aiGuidesTitle)),
+    return FeatureIntroOnce(
+      id: 'ai',
+      intro: guidesIntro,
+      child: Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.aiGuidesTitle),
+        actions: [FeatureIntroButton(intro: guidesIntro(context))],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
@@ -53,6 +61,7 @@ class AiGuidesPage extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

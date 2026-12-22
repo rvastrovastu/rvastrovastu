@@ -141,6 +141,7 @@ class AppDrawer extends ConsumerWidget {
               '/reminders',
             ),
           item(Icons.language, l10n.homeLanguage, '/language?edit=true'),
+          item(Icons.explore_outlined, l10n.helpTitle, '/help'),
           item(Icons.workspace_premium_rounded, l10n.premiumTitle, '/premium'),
           item(Icons.account_circle_outlined, l10n.accountTitle, '/account'),
           // Only for accounts listed in app_admins: approve pandits, settle

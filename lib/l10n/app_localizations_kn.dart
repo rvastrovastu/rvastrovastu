@@ -10130,4 +10130,192 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get circSeeCircle => 'ನಿಮ್ಮ ಮಂಡಳಿಯ ಸಮಯಗಳನ್ನು ನೋಡಿ';
+
+  @override
+  String get introHowItWorks => 'ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ';
+
+  @override
+  String get introQuestions => 'ಪ್ರಶ್ನೆಗಳು';
+
+  @override
+  String get introGotIt => 'ಅರ್ಥವಾಯಿತು';
+
+  @override
+  String get introHelpTooltip => 'ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ';
+
+  @override
+  String get taraIntroTitle => 'ತಾರಾ ಪಥ ಆಡುವುದು ಹೇಗೆ';
+
+  @override
+  String get taraIntro1 => '1 ಅನ್ನು ಒತ್ತಿ, ಪ್ರತಿ ಚೌಕದ ಮೂಲಕ ಒಂದೇ ಗೆರೆ ಎಳೆಯಿರಿ.';
+
+  @override
+  String get taraIntro2 => 'ಸಂಖ್ಯೆಯ ನಕ್ಷತ್ರಗಳನ್ನು ಕ್ರಮವಾಗಿ ದಾಟಿ: ಮೊದಲು 1, ನಂತರ 2, ನಂತರ 3. ಹಿಂದಕ್ಕೆ ಎಳೆದು ರದ್ದುಮಾಡಿ.';
+
+  @override
+  String get taraIntro3 => 'ಪ್ರತಿ ಚೌಕ ತುಂಬಿ ಕೊನೆಯ ಸಂಖ್ಯೆಯಲ್ಲಿ ಮುಗಿಸಿ, ಒಗಟು ಬಿಡಿಸಿದಿರಿ. ಪ್ರತಿದಿನ ಹೊಸ ಒಗಟು ಬರುತ್ತದೆ.';
+
+  @override
+  String get taraFaq1Q => 'ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿರಾ?';
+
+  @override
+  String get taraFaq1A => 'ಮುಂದಿನ ಚೌಕ ತುಂಬಲು ಸುಳಿವು ಒತ್ತಿ. ಪ್ರತಿ ಸುಳಿವು ನಿಮ್ಮ ಸಮಯಕ್ಕೆ 10 ಸೆಕೆಂಡ್ ಸೇರಿಸುತ್ತದೆ.';
+
+  @override
+  String get taraFaq2Q => 'ಇದು ತುಳಸಿ ಅಂಗಳದಲ್ಲಿ ಎಣಿಕೆಯಾಗುತ್ತದೆಯೇ?';
+
+  @override
+  String get taraFaq2A => 'ಹೌದು. ಇಂದಿನ ಒಗಟು ಬಿಡಿಸುವುದು ನಿಮ್ಮ ತುಳಸಿ ಬೆಳೆಸುವ ಮೂರು ಕೆಲಸಗಳಲ್ಲಿ ಒಂದು.';
+
+  @override
+  String get taraFaq3Q => 'ನನ್ನ ಸತತ ದಿನಗಳು ಹೇಗೆ ನಡೆಯುತ್ತವೆ?';
+
+  @override
+  String get taraFaq3A => 'ಸತತ ದಿನಗಳನ್ನು ಉಳಿಸಲು ಪ್ರತಿದಿನ ಒಂದು ಒಗಟು ಬಿಡಿಸಿ. ಒಂದು ದಿನ ತಪ್ಪಿದರೆ ಮತ್ತೆ ಶುರುವಾಗುತ್ತದೆ.';
+
+  @override
+  String get circIntroTitle => 'ಮಂಡಳಿಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ';
+
+  @override
+  String get circIntro1 => 'ಕುಟುಂಬಕ್ಕೆ ಪರಿವಾರ, ಸ್ನೇಹಿತರು ಅಥವಾ ಸತ್ಸಂಗಕ್ಕೆ ಮಂಡಳಿ, ಅಥವಾ ಬೇರೆ ಯಾವುದಕ್ಕಾದರೂ ಸರ್ಕಲ್ ರಚಿಸಿ.';
+
+  @override
+  String get circIntro2 => 'ಆಹ್ವಾನ ಕೋಡ್ ಅನ್ನು WhatsApp ನಲ್ಲಿ ಹಂಚಿ. ಎಲ್ಲರೂ ಉಚಿತ ಖಾತೆಯೊಂದಿಗೆ ಸೇರುತ್ತಾರೆ.';
+
+  @override
+  String get circIntro3 => 'ಪ್ರತಿದಿನ ತಾರಾ ಪಥ ಆಡಿ ಮತ್ತು ತುಳಸಿಯನ್ನು ನೋಡಿಕೊಳ್ಳಿ: ವಾರದ ಬೋರ್ಡ್ ವೇಗಕ್ಕಷ್ಟೇ ಅಲ್ಲ, ಪ್ರತಿದಿನ ಬರುವುದಕ್ಕೆ ಬಹುಮಾನ ನೀಡುತ್ತದೆ.';
+
+  @override
+  String get circFaq1Q => 'ನನ್ನ ಜನ್ಮ ವಿವರ ಯಾರು ನೋಡಬಹುದು?';
+
+  @override
+  String get circFaq1A => 'ಯಾರೂ ಇಲ್ಲ. ಮಂಡಳಿ ನಿಮ್ಮ ಹೆಸರು, ಗಿಡ, ಸತತ ದಿನ, ಸಮಯ ಮತ್ತು ಅಂಕ ನೋಡುತ್ತದೆ. ಇಬ್ಬರೂ ಒಪ್ಪಿದಾಗ ಮಾತ್ರ ಜಾತಕ ಹೋಲಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get circFaq2Q => 'ನಾನು ಬಿಡಬಹುದೇ ಅಥವಾ ಮರೆಯಾಗಬಹುದೇ?';
+
+  @override
+  String get circFaq2A => 'ಹೌದು. ಯಾವಾಗ ಬೇಕಾದರೂ ಬಿಡಿ, ಅಥವಾ ಸದಸ್ಯರು ಒಳಗೆ ಹೋಗಿ ಬೋರ್ಡ್‌ನಿಂದ ನಿಮ್ಮನ್ನು ಮರೆಮಾಡಿ.';
+
+  @override
+  String get circFaq3Q => 'ಅಂಕಗಳನ್ನು ಹೇಗೆ ಎಣಿಸುತ್ತಾರೆ?';
+
+  @override
+  String get circFaq3A => 'ತಾರಾ ಪಥ ಆಡಿದ ಪ್ರತಿ ದಿನಕ್ಕೆ 10, ತುಳಸಿ ಅಂಗಳದ ಪ್ರತಿ ಪೂರ್ಣ ದಿನಕ್ಕೆ 5, ದಿನದ ಅತಿ ವೇಗದ ಮೂವರಿಗೆ ಸಣ್ಣ ಬೋನಸ್, ಮತ್ತು ಇಡೀ ವಾರ ಆಡಿದರೆ 15.';
+
+  @override
+  String get aiIntroTitle => 'ನಿಮ್ಮ AI ಮಾರ್ಗದರ್ಶಕರು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತಾರೆ';
+
+  @override
+  String get aiIntro1 => 'ಮಾರ್ಗದರ್ಶಕರನ್ನು ಆರಿಸಿ: ವೃತ್ತಿ ಮತ್ತು ಜಾತಕಕ್ಕೆ ದಿಶಾ ಜೀ, ಮದುವೆ ಮತ್ತು ಕುಟುಂಬಕ್ಕೆ ಶಗುನ್ ಜೀ, ವಾಸ್ತು ಮತ್ತು ಮನೆಗೆ ಆಶಿಯಾನಾ ಜೀ.';
+
+  @override
+  String get aiIntro2 => 'ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ಕೇಳಿ. ಉತ್ತರಗಳು ನಿಮ್ಮ ಸ್ವಂತ ಜಾತಕದಿಂದ ಬರುತ್ತವೆ, ಹಾಗಾಗಿ ಮೊದಲು ಜನ್ಮ ವಿವರ ಸೇರಿಸಿ.';
+
+  @override
+  String get aiIntro3 => 'ಪ್ರತಿದಿನ ಒಂದು ಪ್ರಶ್ನೆ ಉಚಿತ, ಜೊತೆಗೆ ಒಂದು ಗಂಟೆಯೊಳಗೆ ಎರಡು ಉಚಿತ ಮುಂದಿನ ಪ್ರಶ್ನೆಗಳು.';
+
+  @override
+  String get aiFaq1Q => 'ಇದು ನಿಜವಾದ ಜ್ಯೋತಿಷಿಯೇ?';
+
+  @override
+  String get aiFaq1A => 'ಇಲ್ಲ, ಇದು ನಿಮ್ಮ ಜಾತಕ ಓದುವ AI. ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಸಲಹೆ ಯಲ್ಲಿ ನಿಗದಿತ ಬೆಲೆಗೆ ಸೆಷನ್ ಬುಕ್ ಮಾಡಿ.';
+
+  @override
+  String get aiFaq2Q => 'ಇದು ಭವಿಷ್ಯದಿಂದ ಭಯಪಡಿಸುತ್ತದೆಯೇ?';
+
+  @override
+  String get aiFaq2A => 'ಇಲ್ಲ. ಇದು ನಿಮ್ಮ ದಶಾ ಮತ್ತು ಗೋಚಾರದಿಂದ ಪ್ರವೃತ್ತಿ ಮತ್ತು ಸಮಯ ವಿವರಿಸುತ್ತದೆ, ಮತ್ತು ಮೊದಲು ಉಚಿತ ಪರಿಹಾರ ಸೂಚಿಸುತ್ತದೆ.';
+
+  @override
+  String get aiFaq3Q => 'ಪ್ರೀಮಿಯಂ ಬೇಕೇ?';
+
+  @override
+  String get aiFaq3A => 'ಇಲ್ಲ. ಪ್ರತಿದಿನ ಒಂದು ಪ್ರಶ್ನೆ ಉಚಿತ, ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹೆಚ್ಚು ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಬಹುದು.';
+
+  @override
+  String get famIntroTitle => 'ಕುಟುಂಬದ ದಿನಾಂಕಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ';
+
+  @override
+  String get famIntro1 => 'ದಿನಾಂಕ ಸೇರಿಸಿ: ಶ್ರಾದ್ಧ, ಹುಟ್ಟುಹಬ್ಬ, ವಾರ್ಷಿಕೋತ್ಸವ, ಸಂಸ್ಕಾರ ಅಥವಾ ಕುಟುಂಬ ಆಚರಿಸುವ ಯಾವುದೇ ದಿನ.';
+
+  @override
+  String get famIntro2 => 'ಹಿಂದೂ ಪಂಚಾಂಗದಂತೆ ಆಚರಿಸಲು ತಿಥಿಯಿಂದ ಆರಿಸಿ, ಅಥವಾ ನಿಗದಿತ ದಿನಕ್ಕೆ ದಿನಾಂಕದಿಂದ.';
+
+  @override
+  String get famIntro3 => 'ನಾವು ಪ್ರತಿ ವರ್ಷ ಸರಿಯಾದ ದಿನ ಕಂಡುಹಿಡಿದು ಇಂದು ವಿಭಾಗದಲ್ಲಿ \'ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಬರಲಿರುವ ದಿನಗಳು\' ಅಡಿ ತೋರಿಸುತ್ತೇವೆ.';
+
+  @override
+  String get famFaq1Q => 'ತಿಥಿ ದಿನ ಹೇಗೆ ಕಂಡುಹಿಡಿಯುತ್ತಾರೆ?';
+
+  @override
+  String get famFaq1A => 'ಹಿಂದೂ ತಿಂಗಳು, ಪಕ್ಷ ಮತ್ತು ತಿಥಿಯಿಂದ, ನಿಮ್ಮ ನಗರದ ಪಂಚಾಂಗದಂತೆ, ಹಾಗಾಗಿ ಕುಟುಂಬದ ಕ್ಯಾಲೆಂಡರ್‌ನಂತೆ ಪ್ರತಿ ವರ್ಷ ಬದಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get famFaq2Q => 'ಇದು ನನ್ನ ಎಲ್ಲ ಸಾಧನಗಳಲ್ಲಿದೆಯೇ?';
+
+  @override
+  String get famFaq2A => 'ಹೌದು. ಖಾತೆಯೊಂದಿಗೆ ನಿಮ್ಮ ದಿನಾಂಕಗಳು ಅದರಲ್ಲಿ ಉಳಿಯುತ್ತವೆ, ಹಾಗಾಗಿ ಪ್ರತಿ ಫೋನ್ ಮತ್ತು ವೆಬ್‌ನಲ್ಲಿ ಕಾಣುತ್ತವೆ.';
+
+  @override
+  String get famFaq3Q => 'ನಾನು ದಿನಾಂಕ ಅಳಿಸಬಹುದೇ?';
+
+  @override
+  String get famFaq3A => 'ಹೌದು. ಇಂದು ವಿಭಾಗದಲ್ಲಿ \'ಎಲ್ಲ ನೋಡಿ\' ಒತ್ತಿ ಕುಟುಂಬದ ದಿನಾಂಕಗಳನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ದಿನಾಂಕದ ಪಕ್ಕದ ಕಸದ ಡಬ್ಬಿ ಒತ್ತಿ.';
+
+  @override
+  String get gsTitle => 'ಪ್ರಾರಂಭಿಸಿ';
+
+  @override
+  String gsProgress(String done, String total) {
+    return '${total} ರಲ್ಲಿ ${done} ಮುಗಿದಿದೆ';
+  }
+
+  @override
+  String get gsBirth => 'ನಿಮ್ಮ ಜನ್ಮ ವಿವರ ಸೇರಿಸಿ';
+
+  @override
+  String get gsTulsi => 'ನಿಮ್ಮ ತುಳಸಿ ನೆಡಿ';
+
+  @override
+  String get gsTara => 'ಇಂದಿನ ತಾರಾ ಪಥ ಬಿಡಿಸಿ';
+
+  @override
+  String get gsFamily => 'ಕುಟುಂಬದ ದಿನಾಂಕ ಸೇರಿಸಿ';
+
+  @override
+  String get gsCircle => 'ಮಂಡಳಿ ರಚಿಸಿ ಅಥವಾ ಸೇರಿ';
+
+  @override
+  String get gsHide => 'ಮರೆಮಾಡಿ';
+
+  @override
+  String get gsTour => 'ಎಲ್ಲ ಸೌಲಭ್ಯಗಳನ್ನು ನೋಡಿ';
+
+  @override
+  String get helpTitle => 'ಸಹಾಯ ಮತ್ತು ಸೌಲಭ್ಯಗಳು';
+
+  @override
+  String get helpIntro => 'ಸೌಲಭ್ಯ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ನೋಡಲು ಅದನ್ನು ಒತ್ತಿ.';
+
+  @override
+  String get helpAnganDesc => 'ದಿನಕ್ಕೆ ಮೂರು ಸಣ್ಣ ಕೆಲಸಗಳಿಂದ ತುಳಸಿ ಬೆಳೆಸಿ: ಸಾಲು ಓದಿ, ದೀಪ ಹಚ್ಚಿ, ಒಗಟು ಬಿಡಿಸಿ.';
+
+  @override
+  String get helpTaraDesc => 'ಪ್ರತಿದಿನ ಹೊಸ ನಕ್ಷತ್ರ ಒಗಟು. ಸತತ ದಿನಗಳನ್ನು ಉಳಿಸಿ.';
+
+  @override
+  String get helpCirclesDesc => 'ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರ ಮಂಡಳಿಗಳು, ತಾರಾ ಪಥ ಬೋರ್ಡ್, ಅಂಗಳ ಭೇಟಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳೊಂದಿಗೆ.';
+
+  @override
+  String get helpGuidesDesc => 'ದಿಶಾ ಜೀ, ಶಗುನ್ ಜೀ ಅಥವಾ ಆಶಿಯಾನಾ ಜೀ ಅವರನ್ನು ಕೇಳಿ. ಪ್ರತಿದಿನ ಒಂದು ಪ್ರಶ್ನೆ ಉಚಿತ.';
+
+  @override
+  String get helpFamilyDesc => 'ಶ್ರಾದ್ಧ, ತಿಥಿಯಂತೆ ಹುಟ್ಟುಹಬ್ಬ ಮತ್ತು ಸಂಸ್ಕಾರಗಳು, ಪ್ರತಿ ವರ್ಷ ಸರಿಯಾದ ದಿನ.';
+
+  @override
+  String get helpPanditTitle => 'ಪಂಡಿತರನ್ನು ಬುಕ್ ಮಾಡಿ';
+
+  @override
+  String get helpPanditDesc => 'ಯಾವುದೇ ಪೂಜೆಗೆ ಹತ್ತಿರದ ಪರಿಶೀಲಿತ ಪಂಡಿತರು, ನೇರ ಹಂತ-ಹಂತದ ವಿಧಿಯೊಂದಿಗೆ.';
 }

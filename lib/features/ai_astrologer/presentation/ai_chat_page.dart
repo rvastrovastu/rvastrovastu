@@ -12,6 +12,8 @@ import 'ai_chat_provider.dart';
 import 'ai_consent_strings.dart';
 import '../domain/ai_guide.dart';
 import 'widgets/ai_guide_widgets.dart';
+import '../../../core/widgets/feature_intro.dart';
+import '../../help/feature_intros.dart';
 import 'package:rv_astro_vastu/core/telemetry/telemetry.dart';
 
 /// Chat with the AI astrologer about the active profile's chart.
@@ -153,7 +155,10 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
     final guide = chat.guide;
     final name = guide.label(l10n);
 
-    return Scaffold(
+    return FeatureIntroOnce(
+      id: 'ai',
+      intro: guidesIntro,
+      child: Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
         title: Row(
@@ -185,6 +190,7 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
           ],
         ),
         actions: [
+          FeatureIntroButton(intro: guidesIntro(context)),
           IconButton(
             key: const ValueKey('aiChangeGuide'),
             tooltip: l10n.aiChangeGuide,
@@ -419,6 +425,7 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
             ),
         ],
       ),
+    ),
     );
   }
 }

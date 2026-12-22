@@ -8,6 +8,8 @@ import '../../daily_loop/presentation/daily_loop_providers.dart';
 import '../domain/circle.dart';
 import 'circle_labels.dart';
 import 'circle_sheets.dart';
+import '../../../core/widgets/feature_intro.dart';
+import '../../help/feature_intros.dart';
 import 'circles_providers.dart';
 
 /// Circles: the user's family and friends groups, with today's Tara Path
@@ -38,10 +40,14 @@ class _CirclesPageState extends ConsumerState<CirclesPage> {
     final circles = ref.watch(myCirclesProvider);
     final circle = ref.watch(selectedCircleProvider);
 
-    return Scaffold(
+    return FeatureIntroOnce(
+      id: 'circles',
+      intro: circlesIntro,
+      child: Scaffold(
       appBar: AppBar(
         title: Text(l10n.circYourCircles),
         actions: [
+          FeatureIntroButton(intro: circlesIntro(context)),
           if (circle != null)
             IconButton(
               key: const ValueKey('circMembers'),
@@ -52,7 +58,7 @@ class _CirclesPageState extends ConsumerState<CirclesPage> {
           IconButton(
             key: const ValueKey('circRules'),
             tooltip: l10n.circHowDecided,
-            icon: const Icon(Icons.help_outline_rounded),
+            icon: const Icon(Icons.emoji_events_outlined),
             onPressed: () => context.push('/circles/rules'),
           ),
         ],
@@ -125,6 +131,7 @@ class _CirclesPageState extends ConsumerState<CirclesPage> {
                       ),
                     ),
             ),
+    ),
     );
   }
 }

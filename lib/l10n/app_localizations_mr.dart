@@ -10124,4 +10124,192 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get circSeeCircle => 'तुमच्या मंडळीच्या वेळा पाहा';
+
+  @override
+  String get introHowItWorks => 'कसे काम करते';
+
+  @override
+  String get introQuestions => 'प्रश्न';
+
+  @override
+  String get introGotIt => 'समजले';
+
+  @override
+  String get introHelpTooltip => 'कसे काम करते';
+
+  @override
+  String get taraIntroTitle => 'तारा पथ कसा खेळायचा';
+
+  @override
+  String get taraIntro1 => '1 वर दाबा आणि प्रत्येक चौकोनातून एक रेषा काढा.';
+
+  @override
+  String get taraIntro2 => 'क्रमांकाचे तारे क्रमाने पार करा: आधी 1, मग 2, मग 3. मागे ओढून परत जा.';
+
+  @override
+  String get taraIntro3 => 'प्रत्येक चौकोन भरा आणि शेवटच्या क्रमांकावर संपवा, कोडे सुटले. रोज नवे कोडे येते.';
+
+  @override
+  String get taraFaq1Q => 'अडकलात?';
+
+  @override
+  String get taraFaq1A => 'पुढचा चौकोन भरण्यासाठी संकेत दाबा. प्रत्येक संकेताने तुमच्या वेळेत 10 सेकंद जोडले जातात.';
+
+  @override
+  String get taraFaq2Q => 'हे तुळस अंगणात मोजले जाते का?';
+
+  @override
+  String get taraFaq2A => 'हो. आजचे कोडे सोडवणे हे तुमची तुळस वाढवणाऱ्या तीन कामांपैकी एक आहे.';
+
+  @override
+  String get taraFaq3Q => 'माझे सलग दिवस कसे मोजतात?';
+
+  @override
+  String get taraFaq3A => 'सलग दिवस टिकवण्यासाठी रोज एक कोडे सोडवा. एक दिवस चुकला तर ते पुन्हा सुरू होतात.';
+
+  @override
+  String get circIntroTitle => 'मंडळ्या कशा काम करतात';
+
+  @override
+  String get circIntro1 => 'कुटुंबासाठी परिवार, मित्र किंवा सत्संगासाठी मंडळी, किंवा इतर कशासाठीही सर्कल तयार करा.';
+
+  @override
+  String get circIntro2 => 'आमंत्रण कोड WhatsApp वर पाठवा. सगळे मोफत खात्याने सामील होतात.';
+
+  @override
+  String get circIntro3 => 'रोज तारा पथ खेळा आणि तुळशीची काळजी घ्या: आठवड्याचा बोर्ड रोज येण्याला बक्षीस देतो, फक्त वेगाला नाही.';
+
+  @override
+  String get circFaq1Q => 'माझे जन्मतपशील कोण पाहू शकते?';
+
+  @override
+  String get circFaq1A => 'कोणीही नाही. मंडळी तुमचे नाव, रोप, सलग दिवस, वेळ आणि गुण पाहते. कुंडली दोघांनी हो म्हटल्यावरच जुळवली जाते.';
+
+  @override
+  String get circFaq2Q => 'मी सोडू किंवा लपू शकतो का?';
+
+  @override
+  String get circFaq2A => 'हो. कधीही सोडा, किंवा सदस्य मध्ये जाऊन स्वतःला बोर्डवरून लपवा.';
+
+  @override
+  String get circFaq3Q => 'गुण कसे मोजतात?';
+
+  @override
+  String get circFaq3A => 'तारा पथ खेळलेल्या प्रत्येक दिवसाचे 10, तुळस अंगणातील प्रत्येक पूर्ण दिवसाचे 5, दिवसाच्या सर्वात जलद तिघांना छोटा बोनस, आणि पूर्ण आठवडा खेळल्यास 15.';
+
+  @override
+  String get aiIntroTitle => 'तुमचे AI मार्गदर्शक कसे काम करतात';
+
+  @override
+  String get aiIntro1 => 'मार्गदर्शक निवडा: करिअर आणि कुंडलीसाठी दिशा जी, विवाह आणि कुटुंबासाठी शगुन जी, वास्तु आणि घरासाठी आशियाना जी.';
+
+  @override
+  String get aiIntro2 => 'तुमच्या शब्दांत विचारा. उत्तरे तुमच्या स्वतःच्या कुंडलीतून येतात, म्हणून आधी जन्मतपशील जोडा.';
+
+  @override
+  String get aiIntro3 => 'रोज एक प्रश्न मोफत, आणि तासाभरात दोन मोफत पुढील प्रश्न.';
+
+  @override
+  String get aiFaq1Q => 'हा खरा ज्योतिषी आहे का?';
+
+  @override
+  String get aiFaq1A => 'नाही, हे तुमची कुंडली वाचणारे AI आहे. व्यक्तीशी बोलण्यासाठी सल्ला मध्ये ठरलेल्या दरात सत्र बुक करा.';
+
+  @override
+  String get aiFaq2Q => 'हे भविष्यवाणीने घाबरवेल का?';
+
+  @override
+  String get aiFaq2A => 'नाही. हे तुमच्या दशा आणि गोचरावरून प्रवृत्ती आणि वेळ समजावते, आणि आधी मोफत उपाय सुचवते.';
+
+  @override
+  String get aiFaq3Q => 'प्रीमियम लागते का?';
+
+  @override
+  String get aiFaq3A => 'नाही. रोज एक प्रश्न मोफत आहे, आणि तुम्ही अॅपमध्ये आणखी प्रश्न जोडू शकता.';
+
+  @override
+  String get famIntroTitle => 'कुटुंबाच्या तिथी कशा काम करतात';
+
+  @override
+  String get famIntro1 => 'तिथी जोडा: श्राद्ध, वाढदिवस, लग्नाचा वाढदिवस, संस्कार किंवा कुटुंब पाळत असलेला कोणताही दिवस.';
+
+  @override
+  String get famIntro2 => 'हिंदू पंचांगानुसार पाळण्यासाठी तिथीने निवडा, किंवा ठरलेल्या दिवसासाठी तारखेने.';
+
+  @override
+  String get famIntro3 => 'आम्ही दरवर्षी योग्य दिवस काढतो आणि तो आज मध्ये \'तुमच्या कुटुंबासाठी येणारे दिवस\' खाली दाखवतो.';
+
+  @override
+  String get famFaq1Q => 'तिथीचा दिवस कसा काढतात?';
+
+  @override
+  String get famFaq1A => 'हिंदू महिना, पक्ष आणि तिथीवरून, तुमच्या शहराच्या पंचांगानुसार, म्हणून तो कुटुंबाच्या दिनदर्शिकेसारखा दरवर्षी बदलतो.';
+
+  @override
+  String get famFaq2Q => 'हे माझ्या सगळ्या उपकरणांवर आहे का?';
+
+  @override
+  String get famFaq2A => 'हो. खात्यासह तुमच्या तिथी त्यात जतन होतात, म्हणून प्रत्येक फोनवर आणि वेबवर दिसतात.';
+
+  @override
+  String get famFaq3Q => 'मी तिथी हटवू शकतो का?';
+
+  @override
+  String get famFaq3A => 'हो. आज मध्ये \'सर्व पाहा\' दाबून कुटुंबाच्या तिथी उघडा, मग तिथीजवळील कचरापेटी दाबा.';
+
+  @override
+  String get gsTitle => 'सुरुवात करा';
+
+  @override
+  String gsProgress(String done, String total) {
+    return '${total} पैकी ${done} पूर्ण';
+  }
+
+  @override
+  String get gsBirth => 'तुमचे जन्मतपशील जोडा';
+
+  @override
+  String get gsTulsi => 'तुमची तुळस लावा';
+
+  @override
+  String get gsTara => 'आजचा तारा पथ सोडवा';
+
+  @override
+  String get gsFamily => 'कुटुंबाची तिथी जोडा';
+
+  @override
+  String get gsCircle => 'मंडळी तयार करा किंवा सामील व्हा';
+
+  @override
+  String get gsHide => 'लपवा';
+
+  @override
+  String get gsTour => 'सर्व वैशिष्ट्ये पाहा';
+
+  @override
+  String get helpTitle => 'मदत आणि वैशिष्ट्ये';
+
+  @override
+  String get helpIntro => 'वैशिष्ट्य कसे काम करते ते पाहण्यासाठी त्यावर दाबा.';
+
+  @override
+  String get helpAnganDesc => 'रोज तीन छोटी कामे करून तुळस वाढवा: ओळ वाचा, दिवा लावा, कोडे सोडवा.';
+
+  @override
+  String get helpTaraDesc => 'रोज नवे तारा कोडे. सलग दिवस टिकवा.';
+
+  @override
+  String get helpCirclesDesc => 'कुटुंब आणि मित्रांच्या मंडळ्या, तारा पथ बोर्ड, अंगण भेटी आणि आशीर्वादांसह.';
+
+  @override
+  String get helpGuidesDesc => 'दिशा जी, शगुन जी किंवा आशियाना जी यांना विचारा. रोज एक प्रश्न मोफत.';
+
+  @override
+  String get helpFamilyDesc => 'श्राद्ध, तिथीने वाढदिवस आणि संस्कार, दरवर्षी योग्य दिवशी.';
+
+  @override
+  String get helpPanditTitle => 'पंडित बुक करा';
+
+  @override
+  String get helpPanditDesc => 'कोणत्याही पूजेसाठी जवळचे सत्यापित पंडित, थेट टप्प्याटप्प्याने विधीसह.';
 }

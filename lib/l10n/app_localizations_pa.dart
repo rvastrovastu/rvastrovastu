@@ -10113,4 +10113,192 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get circSeeCircle => 'ਆਪਣੀ ਮੰਡਲੀ ਦੇ ਸਮੇਂ ਦੇਖੋ';
+
+  @override
+  String get introHowItWorks => 'ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ';
+
+  @override
+  String get introQuestions => 'ਸਵਾਲ';
+
+  @override
+  String get introGotIt => 'ਸਮਝ ਗਏ';
+
+  @override
+  String get introHelpTooltip => 'ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ';
+
+  @override
+  String get taraIntroTitle => 'ਤਾਰਾ ਪੱਥ ਕਿਵੇਂ ਖੇਡੀਏ';
+
+  @override
+  String get taraIntro1 => '1 \'ਤੇ ਦਬਾਓ ਅਤੇ ਹਰ ਖਾਨੇ ਵਿੱਚੋਂ ਇੱਕ ਲਕੀਰ ਖਿੱਚੋ।';
+
+  @override
+  String get taraIntro2 => 'ਨੰਬਰ ਵਾਲੇ ਤਾਰੇ ਕ੍ਰਮ ਨਾਲ ਲੰਘੋ: ਪਹਿਲਾਂ 1, ਫਿਰ 2, ਫਿਰ 3। ਪਿੱਛੇ ਖਿੱਚ ਕੇ ਵਾਪਸ ਜਾਓ।';
+
+  @override
+  String get taraIntro3 => 'ਹਰ ਖਾਨਾ ਭਰੋ ਅਤੇ ਆਖ਼ਰੀ ਨੰਬਰ \'ਤੇ ਖ਼ਤਮ ਕਰੋ, ਬੁਝਾਰਤ ਹੱਲ। ਹਰ ਦਿਨ ਨਵੀਂ ਬੁਝਾਰਤ ਆਉਂਦੀ ਹੈ।';
+
+  @override
+  String get taraFaq1Q => 'ਅਟਕ ਗਏ?';
+
+  @override
+  String get taraFaq1A => 'ਅਗਲਾ ਖਾਨਾ ਭਰਨ ਲਈ ਸੰਕੇਤ ਦਬਾਓ। ਹਰ ਸੰਕੇਤ ਤੁਹਾਡੇ ਸਮੇਂ ਵਿੱਚ 10 ਸਕਿੰਟ ਜੋੜਦਾ ਹੈ।';
+
+  @override
+  String get taraFaq2Q => 'ਕੀ ਇਹ ਤੁਲਸੀ ਵਿਹੜੇ ਵਿੱਚ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ?';
+
+  @override
+  String get taraFaq2A => 'ਹਾਂ। ਅੱਜ ਦੀ ਬੁਝਾਰਤ ਹੱਲ ਕਰਨਾ ਤੁਹਾਡੀ ਤੁਲਸੀ ਵਧਾਉਣ ਵਾਲੇ ਤਿੰਨ ਕੰਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।';
+
+  @override
+  String get taraFaq3Q => 'ਮੇਰੇ ਲਗਾਤਾਰ ਦਿਨ ਕਿਵੇਂ ਚੱਲਦੇ ਹਨ?';
+
+  @override
+  String get taraFaq3A => 'ਲਗਾਤਾਰ ਦਿਨ ਬਣਾਈ ਰੱਖਣ ਲਈ ਰੋਜ਼ ਇੱਕ ਬੁਝਾਰਤ ਹੱਲ ਕਰੋ। ਇੱਕ ਦਿਨ ਖੁੰਝਿਆ ਤਾਂ ਫਿਰ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।';
+
+  @override
+  String get circIntroTitle => 'ਮੰਡਲੀਆਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ';
+
+  @override
+  String get circIntro1 => 'ਪਰਿਵਾਰ ਲਈ ਪਰਿਵਾਰ, ਦੋਸਤਾਂ ਜਾਂ ਸਤਿਸੰਗ ਲਈ ਮੰਡਲੀ, ਜਾਂ ਕਿਸੇ ਹੋਰ ਲਈ ਸਰਕਲ ਬਣਾਓ।';
+
+  @override
+  String get circIntro2 => 'ਸੱਦਾ ਕੋਡ WhatsApp \'ਤੇ ਭੇਜੋ। ਸਾਰੇ ਮੁਫ਼ਤ ਖਾਤੇ ਨਾਲ ਜੁੜਦੇ ਹਨ।';
+
+  @override
+  String get circIntro3 => 'ਰੋਜ਼ ਤਾਰਾ ਪੱਥ ਖੇਡੋ ਅਤੇ ਤੁਲਸੀ ਦੀ ਸੰਭਾਲ ਕਰੋ: ਹਫ਼ਤੇ ਦਾ ਬੋਰਡ ਰੋਜ਼ ਆਉਣ ਨੂੰ ਇਨਾਮ ਦਿੰਦਾ ਹੈ, ਸਿਰਫ਼ ਰਫ਼ਤਾਰ ਨੂੰ ਨਹੀਂ।';
+
+  @override
+  String get circFaq1Q => 'ਮੇਰਾ ਜਨਮ ਵੇਰਵਾ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ?';
+
+  @override
+  String get circFaq1A => 'ਕੋਈ ਨਹੀਂ। ਮੰਡਲੀ ਤੁਹਾਡਾ ਨਾਮ, ਪੌਦਾ, ਲਗਾਤਾਰ ਦਿਨ, ਸਮਾਂ ਅਤੇ ਅੰਕ ਦੇਖਦੀ ਹੈ। ਕੁੰਡਲੀ ਤਾਂ ਹੀ ਮਿਲਾਈ ਜਾਂਦੀ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਦੋਵੇਂ ਹਾਂ ਕਹੋ।';
+
+  @override
+  String get circFaq2Q => 'ਕੀ ਮੈਂ ਛੱਡ ਜਾਂ ਲੁਕ ਸਕਦਾ ਹਾਂ?';
+
+  @override
+  String get circFaq2A => 'ਹਾਂ। ਕਦੇ ਵੀ ਛੱਡੋ, ਜਾਂ ਮੈਂਬਰ ਵਿੱਚ ਜਾ ਕੇ ਆਪਣੇ ਆਪ ਨੂੰ ਬੋਰਡ ਤੋਂ ਲੁਕਾਓ।';
+
+  @override
+  String get circFaq3Q => 'ਅੰਕ ਕਿਵੇਂ ਗਿਣੇ ਜਾਂਦੇ ਹਨ?';
+
+  @override
+  String get circFaq3A => 'ਤਾਰਾ ਪੱਥ ਖੇਡਣ ਦੇ ਹਰ ਦਿਨ ਦੇ 10, ਤੁਲਸੀ ਵਿਹੜੇ ਦੇ ਹਰ ਪੂਰਨ ਦਿਨ ਦੇ 5, ਦਿਨ ਦੇ ਸਭ ਤੋਂ ਤੇਜ਼ ਤਿੰਨਾਂ ਨੂੰ ਛੋਟਾ ਬੋਨਸ, ਅਤੇ ਪੂਰਾ ਹਫ਼ਤਾ ਖੇਡਣ \'ਤੇ 15।';
+
+  @override
+  String get aiIntroTitle => 'ਤੁਹਾਡੇ AI ਗਾਈਡ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਨ';
+
+  @override
+  String get aiIntro1 => 'ਗਾਈਡ ਚੁਣੋ: ਕਰੀਅਰ ਅਤੇ ਕੁੰਡਲੀ ਲਈ ਦਿਸ਼ਾ ਜੀ, ਵਿਆਹ ਅਤੇ ਪਰਿਵਾਰ ਲਈ ਸ਼ਗਨ ਜੀ, ਵਾਸਤੂ ਅਤੇ ਘਰ ਲਈ ਆਸ਼ਿਆਨਾ ਜੀ।';
+
+  @override
+  String get aiIntro2 => 'ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਪੁੱਛੋ। ਜਵਾਬ ਤੁਹਾਡੀ ਆਪਣੀ ਕੁੰਡਲੀ ਤੋਂ ਆਉਂਦੇ ਹਨ, ਇਸ ਲਈ ਪਹਿਲਾਂ ਜਨਮ ਵੇਰਵਾ ਜੋੜੋ।';
+
+  @override
+  String get aiIntro3 => 'ਹਰ ਦਿਨ ਇੱਕ ਸਵਾਲ ਮੁਫ਼ਤ, ਨਾਲ ਘੰਟੇ ਵਿੱਚ ਦੋ ਮੁਫ਼ਤ ਅਗਲੇ ਸਵਾਲ।';
+
+  @override
+  String get aiFaq1Q => 'ਕੀ ਇਹ ਅਸਲੀ ਜੋਤਸ਼ੀ ਹੈ?';
+
+  @override
+  String get aiFaq1A => 'ਨਹੀਂ, ਇਹ AI ਹੈ ਜੋ ਤੁਹਾਡੀ ਕੁੰਡਲੀ ਪੜ੍ਹਦਾ ਹੈ। ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਲਈ ਸਲਾਹ ਵਿੱਚ ਤੈਅ ਕੀਮਤ \'ਤੇ ਸੈਸ਼ਨ ਬੁੱਕ ਕਰੋ।';
+
+  @override
+  String get aiFaq2Q => 'ਕੀ ਇਹ ਭਵਿੱਖਬਾਣੀ ਨਾਲ ਡਰਾਏਗਾ?';
+
+  @override
+  String get aiFaq2A => 'ਨਹੀਂ। ਇਹ ਤੁਹਾਡੀ ਦਸ਼ਾ ਅਤੇ ਗੋਚਰ ਤੋਂ ਰੁਝਾਨ ਅਤੇ ਸਮਾਂ ਸਮਝਾਉਂਦਾ ਹੈ, ਅਤੇ ਪਹਿਲਾਂ ਮੁਫ਼ਤ ਉਪਾਅ ਦੱਸਦਾ ਹੈ।';
+
+  @override
+  String get aiFaq3Q => 'ਕੀ ਪ੍ਰੀਮੀਅਮ ਲੋੜੀਂਦਾ ਹੈ?';
+
+  @override
+  String get aiFaq3A => 'ਨਹੀਂ। ਹਰ ਦਿਨ ਇੱਕ ਸਵਾਲ ਮੁਫ਼ਤ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਐਪ ਵਿੱਚ ਹੋਰ ਸਵਾਲ ਜੋੜ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get famIntroTitle => 'ਪਰਿਵਾਰ ਦੀਆਂ ਤਿਥੀਆਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ';
+
+  @override
+  String get famIntro1 => 'ਤਿਥੀ ਜੋੜੋ: ਸ਼ਰਾਧ, ਜਨਮਦਿਨ, ਵਰ੍ਹੇਗੰਢ, ਸੰਸਕਾਰ ਜਾਂ ਪਰਿਵਾਰ ਦਾ ਕੋਈ ਵੀ ਦਿਨ।';
+
+  @override
+  String get famIntro2 => 'ਹਿੰਦੂ ਪੰਚਾਂਗ ਅਨੁਸਾਰ ਮਨਾਉਣ ਲਈ ਤਿਥੀ ਨਾਲ ਚੁਣੋ, ਜਾਂ ਤੈਅ ਦਿਨ ਲਈ ਤਾਰੀਖ ਨਾਲ।';
+
+  @override
+  String get famIntro3 => 'ਅਸੀਂ ਹਰ ਸਾਲ ਸਹੀ ਦਿਨ ਕੱਢਦੇ ਹਾਂ ਅਤੇ ਉਸਨੂੰ ਅੱਜ ਵਿੱਚ \'ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਲਈ ਆਉਣ ਵਾਲੇ ਦਿਨ\' ਹੇਠ ਦਿਖਾਉਂਦੇ ਹਾਂ।';
+
+  @override
+  String get famFaq1Q => 'ਤਿਥੀ ਵਾਲਾ ਦਿਨ ਕਿਵੇਂ ਕੱਢਿਆ ਜਾਂਦਾ ਹੈ?';
+
+  @override
+  String get famFaq1A => 'ਹਿੰਦੂ ਮਹੀਨੇ, ਪੱਖ ਅਤੇ ਤਿਥੀ ਤੋਂ, ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੇ ਪੰਚਾਂਗ ਅਨੁਸਾਰ, ਇਸ ਲਈ ਇਹ ਪਰਿਵਾਰ ਦੇ ਕੈਲੰਡਰ ਵਾਂਗ ਹਰ ਸਾਲ ਬਦਲਦਾ ਹੈ।';
+
+  @override
+  String get famFaq2Q => 'ਕੀ ਇਹ ਮੇਰੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ \'ਤੇ ਹੈ?';
+
+  @override
+  String get famFaq2A => 'ਹਾਂ। ਖਾਤੇ ਨਾਲ ਤੁਹਾਡੀਆਂ ਤਿਥੀਆਂ ਉਸ ਵਿੱਚ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਹਰ ਫ਼ੋਨ ਅਤੇ ਵੈੱਬ \'ਤੇ ਦਿਖਦੀਆਂ ਹਨ।';
+
+  @override
+  String get famFaq3Q => 'ਕੀ ਮੈਂ ਕੋਈ ਤਿਥੀ ਮਿਟਾ ਸਕਦਾ ਹਾਂ?';
+
+  @override
+  String get famFaq3A => 'ਹਾਂ। ਅੱਜ ਵਿੱਚ \'ਸਭ ਦੇਖੋ\' ਦਬਾ ਕੇ ਪਰਿਵਾਰ ਦੀਆਂ ਤਿਥੀਆਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਤਿਥੀ ਦੇ ਕੋਲ ਕੂੜੇਦਾਨ ਦਬਾਓ।';
+
+  @override
+  String get gsTitle => 'ਸ਼ੁਰੂਆਤ ਕਰੋ';
+
+  @override
+  String gsProgress(String done, String total) {
+    return '${total} ਵਿੱਚੋਂ ${done} ਪੂਰੇ';
+  }
+
+  @override
+  String get gsBirth => 'ਆਪਣਾ ਜਨਮ ਵੇਰਵਾ ਜੋੜੋ';
+
+  @override
+  String get gsTulsi => 'ਆਪਣੀ ਤੁਲਸੀ ਲਾਓ';
+
+  @override
+  String get gsTara => 'ਅੱਜ ਦਾ ਤਾਰਾ ਪੱਥ ਹੱਲ ਕਰੋ';
+
+  @override
+  String get gsFamily => 'ਪਰਿਵਾਰ ਦੀ ਤਿਥੀ ਜੋੜੋ';
+
+  @override
+  String get gsCircle => 'ਮੰਡਲੀ ਬਣਾਓ ਜਾਂ ਜੁੜੋ';
+
+  @override
+  String get gsHide => 'ਲੁਕਾਓ';
+
+  @override
+  String get gsTour => 'ਸਾਰੀਆਂ ਸਹੂਲਤਾਂ ਦੇਖੋ';
+
+  @override
+  String get helpTitle => 'ਮਦਦ ਅਤੇ ਸਹੂਲਤਾਂ';
+
+  @override
+  String get helpIntro => 'ਕੋਈ ਸਹੂਲਤ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ ਦੇਖਣ ਲਈ ਉਸ \'ਤੇ ਦਬਾਓ।';
+
+  @override
+  String get helpAnganDesc => 'ਰੋਜ਼ ਤਿੰਨ ਛੋਟੇ ਕੰਮਾਂ ਨਾਲ ਤੁਲਸੀ ਵਧਾਓ: ਸਤਰ ਪੜ੍ਹੋ, ਦੀਵਾ ਜਗਾਓ, ਬੁਝਾਰਤ ਹੱਲ ਕਰੋ।';
+
+  @override
+  String get helpTaraDesc => 'ਹਰ ਦਿਨ ਨਵੀਂ ਤਾਰਾ ਬੁਝਾਰਤ। ਲਗਾਤਾਰ ਦਿਨ ਬਣਾਈ ਰੱਖੋ।';
+
+  @override
+  String get helpCirclesDesc => 'ਪਰਿਵਾਰ ਅਤੇ ਦੋਸਤਾਂ ਦੀਆਂ ਮੰਡਲੀਆਂ, ਤਾਰਾ ਪੱਥ ਬੋਰਡ, ਵਿਹੜੇ ਦੀਆਂ ਫੇਰੀਆਂ ਅਤੇ ਅਸ਼ੀਰਵਾਦ ਨਾਲ।';
+
+  @override
+  String get helpGuidesDesc => 'ਦਿਸ਼ਾ ਜੀ, ਸ਼ਗਨ ਜੀ ਜਾਂ ਆਸ਼ਿਆਨਾ ਜੀ ਨੂੰ ਪੁੱਛੋ। ਹਰ ਦਿਨ ਇੱਕ ਸਵਾਲ ਮੁਫ਼ਤ।';
+
+  @override
+  String get helpFamilyDesc => 'ਸ਼ਰਾਧ, ਤਿਥੀ ਨਾਲ ਜਨਮਦਿਨ ਅਤੇ ਸੰਸਕਾਰ, ਹਰ ਸਾਲ ਸਹੀ ਦਿਨ।';
+
+  @override
+  String get helpPanditTitle => 'ਪੰਡਿਤ ਬੁੱਕ ਕਰੋ';
+
+  @override
+  String get helpPanditDesc => 'ਕਿਸੇ ਵੀ ਪੂਜਾ ਲਈ ਨੇੜਲੇ ਪ੍ਰਮਾਣਿਤ ਪੰਡਿਤ, ਲਾਈਵ ਕਦਮ-ਦਰ-ਕਦਮ ਵਿਧੀ ਨਾਲ।';
 }

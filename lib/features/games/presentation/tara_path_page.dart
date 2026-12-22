@@ -13,6 +13,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../daily_loop/presentation/widgets/family_day_card.dart';
 import '../../panchang/presentation/utils/panchang_localization.dart';
 import '../domain/tara_path.dart';
+import '../../../core/widgets/feature_intro.dart';
+import '../../help/feature_intros.dart';
 import 'tara_path_providers.dart';
 
 /// Where "Play today's" in a shared result leads.
@@ -151,10 +153,14 @@ class _TaraPathPageState extends ConsumerState<TaraPathPage> {
     ];
     final reached = doneEarlier ? puzzle.count : _line.expected - 1;
 
-    return Scaffold(
+    return FeatureIntroOnce(
+      id: 'tara',
+      intro: taraIntro,
+      child: Scaffold(
       appBar: AppBar(
         title: Text(l10n.taraTitle),
         actions: [
+          FeatureIntroButton(intro: taraIntro(context)),
           Center(
             child: Padding(
               padding: const EdgeInsets.only(right: 16),
@@ -275,6 +281,7 @@ class _TaraPathPageState extends ConsumerState<TaraPathPage> {
             ),
         ],
       ),
+    ),
     );
   }
 }

@@ -13245,6 +13245,254 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **"See your circle's times"**
   String get circSeeCircle;
+
+  /// In en, this message translates to:
+  /// **"How it works"**
+  String get introHowItWorks;
+
+  /// In en, this message translates to:
+  /// **"Questions"**
+  String get introQuestions;
+
+  /// In en, this message translates to:
+  /// **"Got it"**
+  String get introGotIt;
+
+  /// In en, this message translates to:
+  /// **"How it works"**
+  String get introHelpTooltip;
+
+  /// In en, this message translates to:
+  /// **"How Tara Path works"**
+  String get taraIntroTitle;
+
+  /// In en, this message translates to:
+  /// **"Press on 1 and draw one line through every box."**
+  String get taraIntro1;
+
+  /// In en, this message translates to:
+  /// **"Pass the numbered stars in order: 1, then 2, then 3. Drag back to undo."**
+  String get taraIntro2;
+
+  /// In en, this message translates to:
+  /// **"Fill every box and end on the last number to solve it. A new puzzle comes every day."**
+  String get taraIntro3;
+
+  /// In en, this message translates to:
+  /// **"Stuck?"**
+  String get taraFaq1Q;
+
+  /// In en, this message translates to:
+  /// **"Tap Hint to fill in the next box. Each hint adds 10 seconds to your time."**
+  String get taraFaq1A;
+
+  /// In en, this message translates to:
+  /// **"Does it count for Tulsi Angan?"**
+  String get taraFaq2Q;
+
+  /// In en, this message translates to:
+  /// **"Yes. Solving today's puzzle is one of the three acts that grow your Tulsi."**
+  String get taraFaq2A;
+
+  /// In en, this message translates to:
+  /// **"How does my streak work?"**
+  String get taraFaq3Q;
+
+  /// In en, this message translates to:
+  /// **"Solve one puzzle each day to keep your streak going. Miss a day and it starts again."**
+  String get taraFaq3A;
+
+  /// In en, this message translates to:
+  /// **"How Circles work"**
+  String get circIntroTitle;
+
+  /// In en, this message translates to:
+  /// **"Make a Parivaar for family, a Mandali for friends or satsang, or a Circle for anything else."**
+  String get circIntro1;
+
+  /// In en, this message translates to:
+  /// **"Share the invite code on WhatsApp. Everyone joins with a free account."**
+  String get circIntro2;
+
+  /// In en, this message translates to:
+  /// **"Play Tara Path and tend your Tulsi each day: the weekly board rewards showing up, not just speed."**
+  String get circIntro3;
+
+  /// In en, this message translates to:
+  /// **"Who can see my birth details?"**
+  String get circFaq1Q;
+
+  /// In en, this message translates to:
+  /// **"No one. Your circle sees your name, plant, streak, times and points. Charts are compared only when both of you agree."**
+  String get circFaq1A;
+
+  /// In en, this message translates to:
+  /// **"Can I leave or hide?"**
+  String get circFaq2Q;
+
+  /// In en, this message translates to:
+  /// **"Yes. Leave any time, or hide yourself from the boards under Members."**
+  String get circFaq2A;
+
+  /// In en, this message translates to:
+  /// **"How are points counted?"**
+  String get circFaq3Q;
+
+  /// In en, this message translates to:
+  /// **"10 for each day you play Tara Path, 5 for each Purna day in Tulsi Angan, a small bonus for the day's fastest three, and 15 for playing all week."**
+  String get circFaq3A;
+
+  /// In en, this message translates to:
+  /// **"How your AI guides work"**
+  String get aiIntroTitle;
+
+  /// In en, this message translates to:
+  /// **"Pick a guide: Disha Ji for career and Kundli, Shagun Ji for marriage and family, Aashiyana Ji for Vastu and home."**
+  String get aiIntro1;
+
+  /// In en, this message translates to:
+  /// **"Ask in your own words. Answers come from your own chart, so add your birth details first."**
+  String get aiIntro2;
+
+  /// In en, this message translates to:
+  /// **"One question a day is free, with up to two free follow-ups within the hour."**
+  String get aiIntro3;
+
+  /// In en, this message translates to:
+  /// **"Is it a real astrologer?"**
+  String get aiFaq1Q;
+
+  /// In en, this message translates to:
+  /// **"No, it is AI that reads your chart. To talk to a person, book a session under Consult at a fixed price."**
+  String get aiFaq1A;
+
+  /// In en, this message translates to:
+  /// **"Will it scare me with predictions?"**
+  String get aiFaq2Q;
+
+  /// In en, this message translates to:
+  /// **"No. It explains tendencies and timing from your dasha and transits, and suggests free remedies first."**
+  String get aiFaq2A;
+
+  /// In en, this message translates to:
+  /// **"Do I need Premium?"**
+  String get aiFaq3Q;
+
+  /// In en, this message translates to:
+  /// **"No. One question a day is free, and you can add more questions in the app."**
+  String get aiFaq3A;
+
+  /// In en, this message translates to:
+  /// **"How family dates work"**
+  String get famIntroTitle;
+
+  /// In en, this message translates to:
+  /// **"Add a date: a shraddh, a birthday, an anniversary, a samskara or anything your family keeps."**
+  String get famIntro1;
+
+  /// In en, this message translates to:
+  /// **"Choose By tithi to keep it by the Hindu calendar, or By date for a fixed day."**
+  String get famIntro2;
+
+  /// In en, this message translates to:
+  /// **"We work out the right day every year and show it on Today under Coming up for your family."**
+  String get famIntro3;
+
+  /// In en, this message translates to:
+  /// **"How is a tithi date worked out?"**
+  String get famFaq1Q;
+
+  /// In en, this message translates to:
+  /// **"From the Hindu month, paksha and tithi, using the Panchang for your city, so it moves each year like your family calendar."**
+  String get famFaq1A;
+
+  /// In en, this message translates to:
+  /// **"Is it on all my devices?"**
+  String get famFaq2Q;
+
+  /// In en, this message translates to:
+  /// **"Yes. With an account your dates are saved to it, so they show on every phone and on the web."**
+  String get famFaq2A;
+
+  /// In en, this message translates to:
+  /// **"Can I delete a date?"**
+  String get famFaq3Q;
+
+  /// In en, this message translates to:
+  /// **"Yes. Tap See all on Today to open your family dates, then tap the bin next to a date."**
+  String get famFaq3A;
+
+  /// In en, this message translates to:
+  /// **"Getting started"**
+  String get gsTitle;
+
+  /// In en, this message translates to:
+  /// **"{done} of {total} done"**
+  String gsProgress(String done, String total);
+
+  /// In en, this message translates to:
+  /// **"Add your birth details"**
+  String get gsBirth;
+
+  /// In en, this message translates to:
+  /// **"Plant your Tulsi"**
+  String get gsTulsi;
+
+  /// In en, this message translates to:
+  /// **"Solve today's Tara Path"**
+  String get gsTara;
+
+  /// In en, this message translates to:
+  /// **"Add a family date"**
+  String get gsFamily;
+
+  /// In en, this message translates to:
+  /// **"Start or join a Circle"**
+  String get gsCircle;
+
+  /// In en, this message translates to:
+  /// **"Hide"**
+  String get gsHide;
+
+  /// In en, this message translates to:
+  /// **"See every feature"**
+  String get gsTour;
+
+  /// In en, this message translates to:
+  /// **"Help & features"**
+  String get helpTitle;
+
+  /// In en, this message translates to:
+  /// **"Tap a feature to see how it works."**
+  String get helpIntro;
+
+  /// In en, this message translates to:
+  /// **"Grow a Tulsi with three small acts a day: read the line, light the diya, solve the puzzle."**
+  String get helpAnganDesc;
+
+  /// In en, this message translates to:
+  /// **"A new star puzzle every day. Keep your streak going."**
+  String get helpTaraDesc;
+
+  /// In en, this message translates to:
+  /// **"Family and friends groups with a Tara Path board, visits and blessings."**
+  String get helpCirclesDesc;
+
+  /// In en, this message translates to:
+  /// **"Ask Disha Ji, Shagun Ji or Aashiyana Ji. One free question a day."**
+  String get helpGuidesDesc;
+
+  /// In en, this message translates to:
+  /// **"Shraddh, tithi birthdays and samskaras, on the right day every year."**
+  String get helpFamilyDesc;
+
+  /// In en, this message translates to:
+  /// **"Book a pandit"**
+  String get helpPanditTitle;
+
+  /// In en, this message translates to:
+  /// **"Verified pandits near you for any pooja, with a live step-by-step vidhi."**
+  String get helpPanditDesc;
 }
 
 class _AppLocalizationsDelegate
