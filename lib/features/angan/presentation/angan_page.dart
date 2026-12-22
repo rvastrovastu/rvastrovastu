@@ -294,6 +294,34 @@ class _AnganBody extends ConsumerWidget {
           : null,
     );
 
+    // On a wide screen (web, tablet) the page stays phone-width and
+    // centred, so the scene isn't cropped down to its floor.
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: _layout(context, scene, svg, l10n, theme, today, tomorrow, sky,
+            tomorrowSky, morning, plantName, date, done, purnaReady, festival),
+      ),
+    );
+  }
+
+  Widget _layout(
+    BuildContext context,
+    Widget scene,
+    String svg,
+    AppLocalizations l10n,
+    ThemeData theme,
+    DateTime today,
+    DateTime tomorrow,
+    AnganSky sky,
+    AnganSky tomorrowSky,
+    bool morning,
+    String plantName,
+    String date,
+    int done,
+    bool purnaReady,
+    AnganFestival? festival,
+  ) {
     return LayoutBuilder(
       builder: (context, box) {
         // The scene keeps its own shape (360 by 440) and stays pinned: it
@@ -574,16 +602,16 @@ class _SceneView extends StatelessWidget {
               ),
             ),
             // While the diya is held, its light grows on the picture.
-            ValueListenableBuilder<double>(
-              valueListenable: hold,
-              builder: (context, v, _) => v <= 0
-                  ? const SizedBox.shrink()
-                  : Positioned(
-                      left: diya.dx - 70,
-                      top: diya.dy - 70,
-                      width: 140,
-                      height: 140,
-                      child: IgnorePointer(
+            Positioned(
+              left: diya.dx - 70,
+              top: diya.dy - 70,
+              width: 140,
+              height: 140,
+              child: ValueListenableBuilder<double>(
+                valueListenable: hold,
+                builder: (context, v, _) => v <= 0
+                    ? const SizedBox.shrink()
+                    : IgnorePointer(
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
@@ -598,7 +626,7 @@ class _SceneView extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
+              ),
             ),
             Positioned(
               left: 10,

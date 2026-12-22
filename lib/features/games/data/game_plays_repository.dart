@@ -83,11 +83,17 @@ class GamePlaysRepository {
         added = true;
       }
       if (added) await _saveLocal(plays);
-      // Plays saved on this phone before signing in join the account, so
-      // the streak and circle boards have them too.
+      // Today's play saved on this phone before signing in joins the
+      // account, so circle boards have it too. The server takes only the
+      // current puzzle (a day either side), so older ones stay on the phone,
+      // where they still count for the streak.
+      final now = DateTime.now();
+      final from = GamePlay.dayKey(
+        DateTime(now.year, now.month, now.day - 1),
+      );
       final missing = [
         for (final p in plays.values)
-          if (!inAccount.contains(p.key)) p,
+          if (!inAccount.contains(p.key) && p.key.compareTo(from) >= 0) p,
       ];
       if (missing.isNotEmpty) {
         await client.from(table).upsert([
