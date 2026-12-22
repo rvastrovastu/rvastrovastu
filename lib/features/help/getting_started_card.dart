@@ -18,6 +18,15 @@ class GettingStartedCard extends ConsumerStatefulWidget {
 
   static const hiddenKey = 'getting_started_hidden';
 
+  /// Set once the card has decided whether this is someone new.
+  static const checkedKey = 'getting_started_checked';
+
+  /// Someone who has already done this many of the four app steps (Tulsi,
+  /// Tara Path, a family date, a circle) when the card first looks knows
+  /// the app: it stays away for them. Birth details don't count, as they
+  /// come with onboarding.
+  static const knownAfter = 2;
+
   /// Off in tests (see test/flutter_test_config.dart) so Today opens as is.
   static bool enabled = true;
 
@@ -27,16 +36,43 @@ class GettingStartedCard extends ConsumerStatefulWidget {
 
 class _GettingStartedCardState extends ConsumerState<GettingStartedCard> {
   bool? _hidden;
+  bool _checked = true;
 
   @override
   void initState() {
     super.initState();
     SharedPreferences.getInstance()
-        .then((p) => p.getBool(GettingStartedCard.hiddenKey) ?? false)
-        .catchError((_) => true)
-        .then((h) {
-          if (mounted) setState(() => _hidden = h);
+        .then(
+          (p) => (
+            p.getBool(GettingStartedCard.hiddenKey) ?? false,
+            p.getBool(GettingStartedCard.checkedKey) ?? false,
+          ),
+        )
+        .catchError((_) => (true, true))
+        .then((r) {
+          if (mounted) {
+            setState(() {
+              _hidden = r.$1;
+              _checked = r.$2;
+            });
+          }
         });
+  }
+
+  /// The first time everything has loaded: someone who has already done
+  /// most of the steps isn't new, so the card never shows for them.
+  void _decide(int used) {
+    _checked = true;
+    final known = used >= GettingStartedCard.knownAfter;
+    if (known) _hidden = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (mounted && known) setState(() {});
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(GettingStartedCard.checkedKey, true);
+        if (known) await prefs.setBool(GettingStartedCard.hiddenKey, true);
+      } catch (_) {}
+    });
   }
 
   Future<void> _hide() async {
@@ -55,6 +91,16 @@ class _GettingStartedCardState extends ConsumerState<GettingStartedCard> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
+    final angan = ref.watch(anganProvider);
+    final plays = ref.watch(taraPlaysProvider);
+    final dates = ref.watch(familyDatesProvider);
+    final circles = ref.watch(myCirclesProvider);
+    final loading =
+        angan.isLoading ||
+        plays.isLoading ||
+        dates.isLoading ||
+        circles.isLoading;
+
     final steps = [
       (
         'birth',
@@ -67,32 +113,38 @@ class _GettingStartedCardState extends ConsumerState<GettingStartedCard> {
         'tulsi',
         Icons.spa_rounded,
         l10n.gsTulsi,
-        ref.watch(anganProvider).value?.setup ?? false,
+        angan.value?.setup ?? false,
         '/angan',
       ),
       (
         'tara',
         Icons.auto_awesome_rounded,
         l10n.gsTara,
-        ref.watch(taraPlaysProvider).value?.isNotEmpty ?? false,
+        plays.value?.isNotEmpty ?? false,
         '/tara-path',
       ),
       (
         'family',
         Icons.event_note_rounded,
         l10n.gsFamily,
-        ref.watch(familyDatesProvider).value?.isNotEmpty ?? false,
+        dates.value?.isNotEmpty ?? false,
         '/family/date',
       ),
       (
         'circle',
         Icons.groups_rounded,
         l10n.gsCircle,
-        ref.watch(myCirclesProvider).value?.isNotEmpty ?? false,
+        circles.value?.isNotEmpty ?? false,
         '/circles',
       ),
     ];
     final done = steps.where((s) => s.$4).length;
+    if (!_checked) {
+      // Nothing shows until we know whether this is someone new.
+      if (loading) return const SizedBox.shrink();
+      _decide(steps.skip(1).where((s) => s.$4).length);
+      if (_hidden == true) return const SizedBox.shrink();
+    }
     if (done == steps.length) return const SizedBox.shrink();
 
     return Padding(

@@ -7993,7 +7993,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileGotraHint => 'p. ej. Kashyap';
 
   @override
-  String get profileGotraHelp => 'Said in the sankalp when you book a pandit.';
+  String get profileGotraHelp => 'Se dice en el sankalp cuando reservas un pandit.';
 
   @override
   String get panditJoinVideo => 'Unirse al video';
@@ -8643,53 +8643,53 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get consultWhoTitle => 'Who would you like to talk to?';
+  String get consultWhoTitle => '¿Con quién te gustaría hablar?';
 
   @override
-  String get consultHouseAstrologer => 'RV Astro Vastu astrologer';
+  String get consultHouseAstrologer => 'Astrólogo de RV Astro Vastu';
 
   @override
   String get consultHouseAstrologerNote =>
-      'Kundli, marriage, career and Vastu · book below';
+      'Kundli, matrimonio, carrera y Vastu · reserva abajo';
 
   @override
   String get consultOrPandit =>
-      'Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.';
+      'O elige un pandit o astrólogo: sus propios horarios (en tu zona horaria) y precios.';
 
   @override
-  String get consultWithHouse => 'Book with the RV Astro Vastu astrologer';
+  String get consultWithHouse => 'Reservar con el astrólogo de RV Astro Vastu';
 
   @override
-  String get fabConsultAstro => 'Consult Astro';
+  String get fabConsultAstro => 'Consulta astral';
 
   @override
   String get fabConsultTooltip =>
-      'Book a consultation with an astrologer or pandit';
+      'Reserva una consulta con un astrólogo o pandit';
 
   @override
   String get consultPickIntro =>
-      'Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.';
+      'Elige un astrólogo o pandit y luego un día y una hora. Las horas se muestran en tu zona horaria.';
 
   @override
   String consultHouseAbout(String price) {
-    return 'Kundli, marriage, career and Vastu · from $price';
+    return 'Kundli, matrimonio, carrera y Vastu · desde ${price}';
   }
 
   @override
-  String get consultBookButton => 'Book';
+  String get consultBookButton => 'Reservar';
 
   @override
-  String get consultFilterAll => 'All';
+  String get consultFilterAll => 'Todos';
 
   @override
-  String get consultPanditsTitle => 'Pandits and astrologers';
+  String get consultPanditsTitle => 'Pandits y astrólogos';
 
   @override
   String get consultNoPandits =>
-      'No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.';
+      'Ningún otro pandit está dando consultas ahora. Puedes reservar con el astrólogo de RV Astro Vastu arriba.';
 
   @override
-  String get consultPanditsError => 'Couldn\'t load pandits and astrologers.';
+  String get consultPanditsError => 'No se pudieron cargar los pandits y astrólogos.';
 
   @override
   String get reviewStars1 => 'Mala';
@@ -8710,14 +8710,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reviewEditTitle => 'Editar tu reseña';
 
   @override
-  String get reviewRateConsultTitle => 'How was your consultation?';
+  String get reviewRateConsultTitle => '¿Qué tal tu consulta?';
 
   @override
-  String get reviewRateConsult => 'Rate your consultation';
+  String get reviewRateConsult => 'Valora tu consulta';
 
   @override
   String get reviewConsultHint =>
-      'Tell other families about your consultation (optional)';
+      'Cuéntales a otras familias sobre tu consulta (opcional)';
 
   @override
   String get reviewYourRating => 'Tu valoración';

@@ -7835,7 +7835,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get accountTabPartner => 'పండిత పార్టనర్';
 
   @override
-  String get navPandit => 'Pandit';
+  String get navPandit => 'పండితుడు';
 
   @override
   String get panditAtHome => 'నా ఇంట్లో';
@@ -7897,7 +7897,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get profileGotraHint => 'ఉదా. కాశ్యప';
 
   @override
-  String get profileGotraHelp => 'Said in the sankalp when you book a pandit.';
+  String get profileGotraHelp => 'పండితుడిని బుక్ చేసినప్పుడు సంకల్పంలో చెబుతారు.';
 
   @override
   String get panditJoinVideo => 'వీడియోలో చేరండి';
@@ -8546,53 +8546,53 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get consultWhoTitle => 'Who would you like to talk to?';
+  String get consultWhoTitle => 'మీరు ఎవరితో మాట్లాడాలనుకుంటున్నారు?';
 
   @override
-  String get consultHouseAstrologer => 'RV Astro Vastu astrologer';
+  String get consultHouseAstrologer => 'RV Astro Vastu జ్యోతిష్యుడు';
 
   @override
   String get consultHouseAstrologerNote =>
-      'Kundli, marriage, career and Vastu · book below';
+      'జాతకం, వివాహం, కెరీర్, వాస్తు · కింద బుక్ చేయండి';
 
   @override
   String get consultOrPandit =>
-      'Or choose a pandit or astrologer: their own times (shown in your time zone) and prices.';
+      'లేదా ఒక పండితుడిని లేదా జ్యోతిష్యుడిని ఎంచుకోండి: వారి సొంత సమయాలు (మీ టైమ్ జోన్‌లో) మరియు ఫీజు.';
 
   @override
-  String get consultWithHouse => 'Book with the RV Astro Vastu astrologer';
+  String get consultWithHouse => 'RV Astro Vastu జ్యోతిష్యుడితో బుక్ చేయండి';
 
   @override
-  String get fabConsultAstro => 'Consult Astro';
+  String get fabConsultAstro => 'జ్యోతిష సంప్రదింపు';
 
   @override
   String get fabConsultTooltip =>
-      'Book a consultation with an astrologer or pandit';
+      'జ్యోతిష్యుడు లేదా పండితుడితో సంప్రదింపు బుక్ చేయండి';
 
   @override
   String get consultPickIntro =>
-      'Choose an astrologer or pandit, then pick a day and time. Times are shown in your time zone.';
+      'ఒక జ్యోతిష్యుడిని లేదా పండితుడిని ఎంచుకోండి, తర్వాత రోజు మరియు సమయం. సమయాలు మీ టైమ్ జోన్‌లో చూపబడతాయి.';
 
   @override
   String consultHouseAbout(String price) {
-    return 'Kundli, marriage, career and Vastu · from $price';
+    return 'జాతకం, వివాహం, కెరీర్, వాస్తు · ${price} నుండి';
   }
 
   @override
-  String get consultBookButton => 'Book';
+  String get consultBookButton => 'బుక్ చేయండి';
 
   @override
-  String get consultFilterAll => 'All';
+  String get consultFilterAll => 'అన్నీ';
 
   @override
-  String get consultPanditsTitle => 'Pandits and astrologers';
+  String get consultPanditsTitle => 'పండితులు మరియు జ్యోతిష్యులు';
 
   @override
   String get consultNoPandits =>
-      'No other pandits are taking consultations right now. You can book the RV Astro Vastu astrologer above.';
+      'ప్రస్తుతం ఇతర పండితులు సంప్రదింపులు తీసుకోవడం లేదు. పైన RV Astro Vastu జ్యోతిష్యుడితో బుక్ చేయవచ్చు.';
 
   @override
-  String get consultPanditsError => 'Couldn\'t load pandits and astrologers.';
+  String get consultPanditsError => 'పండితులు మరియు జ్యోతిష్యులను లోడ్ చేయలేకపోయాం.';
 
   @override
   String get reviewStars1 => 'బాగాలేదు';
@@ -8613,14 +8613,14 @@ class AppLocalizationsTe extends AppLocalizations {
   String get reviewEditTitle => 'మీ సమీక్షను మార్చండి';
 
   @override
-  String get reviewRateConsultTitle => 'How was your consultation?';
+  String get reviewRateConsultTitle => 'మీ సంప్రదింపు ఎలా జరిగింది?';
 
   @override
-  String get reviewRateConsult => 'Rate your consultation';
+  String get reviewRateConsult => 'మీ సంప్రదింపుకు రేటింగ్ ఇవ్వండి';
 
   @override
   String get reviewConsultHint =>
-      'Tell other families about your consultation (optional)';
+      'ఇతర కుటుంబాలకు మీ సంప్రదింపు గురించి చెప్పండి (ఐచ్ఛికం)';
 
   @override
   String get reviewYourRating => 'మీ రేటింగ్';
