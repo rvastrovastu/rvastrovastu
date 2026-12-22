@@ -70,6 +70,7 @@ class HelpPage extends StatelessWidget {
         title: l10n.helpPanditTitle,
         body: l10n.helpPanditDesc,
         route: '/pandit',
+        tab: true,
       ),
     ];
 
@@ -94,7 +95,10 @@ class HelpPage extends StatelessWidget {
                 child: InkWell(
                   key: ValueKey('help-${item.id}'),
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () => context.push(item.route),
+                  // A bottom tab is gone to, not pushed, as elsewhere.
+                  onTap: () => item.tab
+                      ? context.go(item.route)
+                      : context.push(item.route),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
                     child: Row(
@@ -152,6 +156,7 @@ class _HelpItem {
   final String body;
   final String route;
   final Future<void> Function(BuildContext context)? howTo;
+  final bool tab;
 
   const _HelpItem({
     required this.id,
@@ -161,5 +166,6 @@ class _HelpItem {
     required this.body,
     required this.route,
     this.howTo,
+    this.tab = false,
   });
 }
