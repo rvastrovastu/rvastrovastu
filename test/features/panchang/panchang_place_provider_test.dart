@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rv_astro_vastu/core/location/current_location.dart';
@@ -21,6 +23,16 @@ class _Location extends CurrentLocationNotifier {
 
   @override
   Future<CurrentLocation?> build() async => value;
+}
+
+/// A location prompt nobody has answered yet.
+class _Unanswered extends CurrentLocationNotifier {
+  final Completer<CurrentLocation?> answer;
+
+  _Unanswered(this.answer);
+
+  @override
+  Future<CurrentLocation?> build() => answer.future;
 }
 
 class _Profile extends BirthProfileNotifier {
@@ -107,6 +119,37 @@ void main() {
   test('is empty with none of them', () async {
     expect(await _place(), isNull);
     expect(await _place(zone: 'Etc/UTC'), isNull);
+  });
+
+  testWidgets('stops loading when a location prompt is not answered', (
+    tester,
+  ) async {
+    final answer = Completer<CurrentLocation?>();
+    final container = ProviderContainer(
+      overrides: [
+        currentLocationProvider.overrideWith(() => _Unanswered(answer)),
+        birthProfileProvider.overrideWith(() => _Profile(null)),
+        deviceTimeZoneProvider.overrideWith((ref) async => 'Etc/UTC'),
+      ],
+    );
+    final sub = container.listen(panchangPlaceProvider, (_, _) {});
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(sub.read().isLoading, isTrue);
+
+    await tester.pump(locationPatience);
+    expect(sub.read().isLoading, isFalse);
+    expect(sub.read().value, isNull);
+
+    // Answered in the end: Today picks it up.
+    answer.complete(_dallas);
+    await tester.pump();
+    await tester.pump();
+    expect(sub.read().value!.location, _dallas);
+
+    sub.close();
+    container.dispose();
+    await tester.pump();
   });
 
   test('zone names map to their principal city', () {

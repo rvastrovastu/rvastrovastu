@@ -565,6 +565,10 @@ class SkyTithiLabel extends StatelessWidget {
   final int? tithiIndex;
   final bool loading;
   final bool failed;
+
+  /// There is no place to work out the Panchang for: ask for the location
+  /// instead of saying something went wrong.
+  final bool noPlace;
   final VoidCallback onRetry;
 
   const SkyTithiLabel({
@@ -574,6 +578,7 @@ class SkyTithiLabel extends StatelessWidget {
     required this.tithiIndex,
     required this.loading,
     required this.failed,
+    this.noPlace = false,
     required this.onRetry,
   });
 
@@ -589,7 +594,7 @@ class SkyTithiLabel extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              t.panchangError,
+              noPlace ? t.panchangNoPlace : t.panchangError,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.white.withValues(alpha: 0.8),

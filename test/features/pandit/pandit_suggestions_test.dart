@@ -29,6 +29,13 @@ BirthProfileModel _child(
 void main() {
   final today = DateTime(2026, 12, 1);
 
+  test('dosha poojas wait until a new profile is a week old', () {
+    final added = DateTime(2026, 12, 1, 9);
+    expect(chartSuggestionsReady(added, added), isFalse);
+    expect(chartSuggestionsReady(added, DateTime(2026, 12, 8, 8)), isFalse);
+    expect(chartSuggestionsReady(added, DateTime(2026, 12, 8, 9)), isTrue);
+  });
+
   test('the chart suggests remedy poojas for each dosha present', () {
     final out = panditSuggestions(
       today: today,

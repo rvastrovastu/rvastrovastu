@@ -42,8 +42,14 @@ final panditSuggestionsProvider =
     FutureProvider.autoDispose<List<PanditSuggestion>>((ref) async {
       final profile = ref.watch(birthProfileProvider);
       final family = ref.watch(birthProfilesProvider);
-      // The App Store pooja app has no charts: no dosha suggestions.
-      final doshaFuture = AppEdition.pooja
+      final now = DateTime.now();
+      // No dosha suggestions in the App Store pooja app (it has no charts)
+      // or in a new user's first week.
+      final showChart =
+          !AppEdition.pooja &&
+          profile != null &&
+          chartSuggestionsReady(profile.createdAt, now);
+      final doshaFuture = !showChart
           ? null
           : ref.watch(doshaReportProvider.future);
       final calendarFuture = ref.watch(upcomingAllFestivalsProvider.future);
@@ -61,7 +67,7 @@ final panditSuggestionsProvider =
       final calendar = await safe(calendarFuture);
       final plans = await safe(plansFuture);
       return panditSuggestions(
-        today: DateTime.now(),
+        today: now,
         chart: dosha == null || profile == null
             ? null
             : (

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/location/current_location_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../../core/widgets/moon_phase_disc.dart';
@@ -262,7 +263,10 @@ class _TodayHeroState extends ConsumerState<TodayHero> {
                     failed:
                         (panchangAsync?.hasError ?? false) ||
                         (!place.isLoading && location == null),
-                    onRetry: () => ref.invalidate(dailyPanchangProvider),
+                    noPlace: !place.isLoading && location == null,
+                    onRetry: () => location == null
+                        ? ref.invalidate(currentLocationProvider)
+                        : ref.invalidate(dailyPanchangProvider),
                   ),
                 ),
                 if (profile != null) ...[

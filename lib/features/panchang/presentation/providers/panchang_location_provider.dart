@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -68,6 +70,23 @@ PanchangPlace? resolvePanchangPlace({
   return null;
 }
 
+/// How long to wait for the phone's location when there is no other place
+/// to show. A location prompt nobody answers never finishes by itself.
+const locationPatience = Duration(seconds: 8);
+
+/// Turns true once [locationPatience] has passed.
+final _locationOverdueProvider =
+    NotifierProvider.autoDispose<_LocationOverdue, bool>(_LocationOverdue.new);
+
+class _LocationOverdue extends Notifier<bool> {
+  @override
+  bool build() {
+    final timer = Timer(locationPatience, () => state = true);
+    ref.onDispose(timer.cancel);
+    return false;
+  }
+}
+
 /// Shared by Today, Daily Timing and the Muhurat planner so they always
 /// agree. See [resolvePanchangPlace].
 final panchangPlaceProvider = Provider<AsyncValue<PanchangPlace?>>((ref) {
@@ -85,7 +104,13 @@ final panchangPlaceProvider = Provider<AsyncValue<PanchangPlace?>>((ref) {
   );
   if (place != null) return AsyncData(place);
 
-  if (live.isLoading) return const AsyncLoading();
+  // Still waiting: stop showing a spinner after a while. If the location
+  // does arrive later, this updates.
+  if (live.isLoading) {
+    return ref.watch(_locationOverdueProvider)
+        ? const AsyncData(null)
+        : const AsyncLoading();
+  }
   if (live.hasError) return AsyncError(live.error!, live.stackTrace!);
   return const AsyncData(null);
 });

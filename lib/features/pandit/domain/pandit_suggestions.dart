@@ -51,6 +51,15 @@ typedef ChartFlags = ({
   bool pitra,
 });
 
+/// How long after a birth profile is added before "For you" suggests
+/// poojas for its doshas. Someone who has just joined shouldn't be met by
+/// a dosha and a pandit to book; the Dosha page still shows everything.
+const chartSuggestionsAfter = Duration(days: 7);
+
+/// Whether a profile added at [profileCreatedAt] is past that first week.
+bool chartSuggestionsReady(DateTime profileCreatedAt, DateTime now) =>
+    now.difference(profileCreatedAt) >= chartSuggestionsAfter;
+
 /// A saved Vastu plan and how many major issues it has.
 typedef PlanIssues = ({String name, int majorIssues});
 
