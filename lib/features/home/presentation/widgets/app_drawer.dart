@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/config/app_edition.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/share/share_card.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/web/install_app.dart';
 import '../../../../core/widgets/app_logo.dart';
@@ -16,6 +18,14 @@ import 'install_app_sheet.dart';
 
 /// Support address shown in the menu.
 const supportEmail = 'rvastrovastu@gmail.com';
+
+/// The "Share app" message: [message], then where to get the app. The Play
+/// link comes first, so chat apps preview it; the website works on any
+/// phone or computer. The App Store edition has no listing to link to yet,
+/// and must not send people to the Android app.
+String appInviteText(String message) => AppEdition.pooja
+    ? message
+    : '$message\n\nAndroid: $googlePlayUrl\nWeb: $appShareUrl';
 
 /// The three-bar menu: every feature in one place, grouped, plus the
 /// account, settings and help links.
@@ -197,7 +207,8 @@ class AppDrawer extends ConsumerWidget {
                 size: 22,
               ),
               title: Text(l10n.menuShareApp, style: theme.textTheme.bodyLarge),
-              onTap: () => _shareApp(tileContext, l10n.menuShareText),
+              onTap: () =>
+                  _shareApp(tileContext, appInviteText(l10n.menuShareText)),
             ),
           ),
           ListTile(
