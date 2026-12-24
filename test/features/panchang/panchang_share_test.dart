@@ -63,7 +63,11 @@ void main() {
     expect(text, contains('• ${l10n.choghadiyaName('amrit')} 10:30 – 12:00'));
     expect(text, contains('• ${l10n.choghadiyaName('shubh')} 13:30 – 15:00'));
     expect(text, isNot(contains(l10n.choghadiyaName('udveg'))));
-    expect(text, endsWith(l10n.panchangShareFooter));
+    // Ends with where to get the app.
+    expect(
+      text,
+      endsWith('${l10n.panchangShareFooter}\nhttps://www.rvastrovastu.com/'),
+    );
     expect(text, isNot(contains('\n\n\n')));
   });
 

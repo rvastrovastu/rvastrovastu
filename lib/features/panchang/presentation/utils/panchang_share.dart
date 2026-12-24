@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../../core/config/app_edition.dart';
+import '../../../../core/share/share_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/daily_panchang.dart';
 import '../../domain/entities/day_divisions.dart';
@@ -50,6 +52,8 @@ String buildPanchangShareText({
     ],
     '',
     l10n.panchangShareFooter,
+    // The App Store edition does not link to the full app's website.
+    if (!AppEdition.pooja) appShareUrl,
   ];
 
   // Collapse blank lines left behind by skipped sections.
